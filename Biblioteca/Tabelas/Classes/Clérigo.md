@@ -1,0 +1,7 @@
+|1d10|Arquétipo|
+|:-:|:--|
+|1–2|**Capelão**|
+|3–4|**Frade**|
+|5–6|**Inquisidor**|
+|7–8|**Mártir**|
+|9–10|**Oráculo**|

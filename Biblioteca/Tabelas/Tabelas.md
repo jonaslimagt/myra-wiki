@@ -1,0 +1,6 @@
+ [[Jonas Vault/vault-control/Myra/Biblioteca/Tabelas/Ancestralidades/Ancestralidades|Ancestralidades]]
+ [[Armas|Armas]]
+ [[Jonas Vault/vault-control/Myra/Biblioteca/Tabelas/Classes/Classes|Classes]]
+ [[Elementos|Elementos]]
+ [[Itens|Itens]]
+ [[Metais Aleatórios|Metais Aleatórios]]

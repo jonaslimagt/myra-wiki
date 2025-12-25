@@ -1,0 +1,5 @@
+ [[Ancestralidades Aleatórias|Ancestralidades Aleatórias]]
+ [[Ancestralidades Exóticas|Ancestralidades Exóticas]]
+ [[Animorfos|Animorfos]]
+ [[Jonas Vault/vault-control/Myra/Biblioteca/Tabelas/Ancestralidades/Goblinóides|Goblinóides]]
+ [[Jonas Vault/vault-control/Myra/Biblioteca/Tabelas/Ancestralidades/Híbridos|Híbridos]]
