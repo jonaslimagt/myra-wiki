@@ -1,7 +1,4 @@
----
-D100: "50"
----
-#Myra #Raças 
+\#Myra #Raças 
 
 > *“Aqueles que temem, não sabem quão fascinantes são essas criaturinhas que conhecem os segredos dos céus.”* - Manual de Ornitologia Mágica
 
