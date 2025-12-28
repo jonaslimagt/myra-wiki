@@ -9,23 +9,24 @@ Seres com sangue élfico que se mesclaram com os animais da fauna deste mundo e 
 ## Tipos de Animorfos
 
 1. [Adaro](adaro.md)
-2. [Anuro](anuro.md)
-3. [Elefantino](elefantino.md) ou Loxodonte
-4. [Gnoll](gnoll.md) ou Moreau da Hiena
-5. [Kappa](kappa.md) ou Moreau da Tartaruga
-6. [Leporino](leporino.md) ou Moreau do Coelho
-7. [Minotauro](minotauro.md) ou Moreau do Búfalo
-8. Moreau do Camundongo
-9. Moreau da Coruja
-10. Moreau do Crocodilo
-11. Moreau do Gato
-12. Moreau do Leão
-13. Moreau do Lobo
-14. Moreau do Morcego
-15. Moreau do Pato
-16. Moreau da Raposa
-17. Moreau do Urso
-18. [Naga](naga.md) ou Moreau da Serpente
-19. [Silurim](silurim.md)
-20. [Troglodita](troglodita.md) ou Povo-Lagarto
+2. [Alarim](alarim.md) ou Moreau do Canguru 
+3. [Anatino](anatino.md) ou Moreau do Pato
+4. [Anuro](anuro.md)
+5. [Cerato](cerato.md) ou Moreau do Rinoceronte
+6. [Elefantino](elefantino.md) ou Loxodonte
+7. [Felinato](felinato.md) ou Moreau do Gato
+8. [Gnoll](gnoll.md)
+9. [Kaiman](kaiman.md) ou Moreau do Crocodilo
+10. [Kappa](kappa.md) ou Quelônio
+11. [Leporim](leporim.md) ou Moreau do Coelho
+12. [Lupino](lupino.md) ou Moreau do Lobo
+13. [Minotauro](minotauro.md)
+14. [Naga](naga.md)
+15. [Panterino](panterino.md) ou Moreau do Leão
+16. [Rapinante](rapinante.md) ou Moreau da Coruja
+17. [Sauriano](saurino.md) ou Povo-Lagarto
+18. [Silurim](silurim.md) ou Povo-Peixe
+19. [Topolino](topolino.md) ou Moreau do Camundongo
+20. [Ursino](ursino.md) ou Moreau do Urso
 21. [Vanara](vanara.md) ou Moreau do Macaco
+22. [Vulpino](vulpino.md) ou Moreau da Raposa
