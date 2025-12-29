@@ -1,0 +1,26 @@
+# --- Python / virtualenv ---
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# --- MkDocs ---
+site/
+
+# --- OS / Editor ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# --- Logs ---
+*.log
+
+# --- Environment files ---
+.env
+.env.*
+
+# --- Temporary files ---
+*.tmp
+*.bak

@@ -1,0 +1,351 @@
+myra-wiki-ptbr tree
+
+C:.
+│   mkdocs.yml
+│   myra-wiki-ptbr tree.txt
+│
+└───docs
+    │   index.md
+    │
+    ├───biblioteca
+    │   │   anais-de-myra.md
+    │   │   biblioteca.md
+    │   │   calendario.md
+    │   │
+    │   ├───ancestralidades
+    │   │   │   aberrante.md
+    │   │   │   anao.md
+    │   │   │   ancestralidades.md
+    │   │   │   centauro.md
+    │   │   │   dampiro.md
+    │   │   │   deva.md
+    │   │   │   draconato.md
+    │   │   │   gnomo.md
+    │   │   │   golem.md
+    │   │   │   harpia.md
+    │   │   │   humano.md
+    │   │   │   jotum.md
+    │   │   │   kobold.md
+    │   │   │   miconideo.md
+    │   │   │   mirmidone.md
+    │   │   │   oni.md
+    │   │   │   orque.md
+    │   │   │   paramorfo.md
+    │   │   │   pequenino.md
+    │   │   │   plasmoide.md
+    │   │   │   revivido.md
+    │   │   │   satiro.md
+    │   │   │   silfide.md
+    │   │   │   tritao.md
+    │   │   │   yokai.md
+    │   │   │
+    │   │   ├───animorfos
+    │   │   │       adaro.md
+    │   │   │       alarim.md
+    │   │   │       anatino.md
+    │   │   │       anuro.md
+    │   │   │       cerato.md
+    │   │   │       elefantino.md
+    │   │   │       felinato.md
+    │   │   │       gnoll.md
+    │   │   │       kaiman.md
+    │   │   │       kappa.md
+    │   │   │       leporim.md
+    │   │   │       lupino.md
+    │   │   │       minotauro.md
+    │   │   │       moreau.md
+    │   │   │       naga.md
+    │   │   │       panterino.md
+    │   │   │       rapinante.md
+    │   │   │       sauriano.md
+    │   │   │       silurim.md
+    │   │   │       topolino.md
+    │   │   │       ursino.md
+    │   │   │       vanara.md
+    │   │   │       vulpino.md
+    │   │   │
+    │   │   ├───elfos
+    │   │   │       elfo-da-lua.md
+    │   │   │       elfo-das-estrelas.md
+    │   │   │       elfo-do-eclipse.md
+    │   │   │       elfo-do-mar.md
+    │   │   │       elfo-do-sol.md
+    │   │   │       elfos.md
+    │   │   │       tabela-de-elfos.md
+    │   │   │
+    │   │   ├───goblinoides
+    │   │   │       gobelim.md
+    │   │   │       goblinoides.md
+    │   │   │       hobelim.md
+    │   │   │       manjaleu.md
+    │   │   │       troll.md
+    │   │   │
+    │   │   └───hibridos
+    │   │           hibridos.md
+    │   │           meio-elfo.md
+    │   │           meio-genio.md
+    │   │           meio-orque.md
+    │   │
+    │   ├───classes
+    │   │       classes.md
+    │   │
+    │   ├───divindades-e-entidades
+    │   │   │   divindades-e-entidades.md
+    │   │   │   ordem-e-caos.md
+    │   │   │
+    │   │   ├───dragoes-celestiais
+    │   │   │       dragoes-celestiais.md
+    │   │   │
+    │   │   ├───entidades-mortas-ou-perdidas
+    │   │   │       ad.md
+    │   │   │       entidades-mortas-ou-perdidas.md
+    │   │   │       furioso.md
+    │   │   │       gandarella.md
+    │   │   │       graciosa.md
+    │   │   │       o-primeiro-augusto.md
+    │   │   │       o-primeiro-coletor.md
+    │   │   │       o-primeiro-menestrel.md
+    │   │   │       o-primeiro-navegante.md
+    │   │   │       o-segundo-marechal.md
+    │   │   │       valente.md
+    │   │   │
+    │   │   ├───panteao
+    │   │   │       acesso.md
+    │   │   │       arcanista.md
+    │   │   │       arrebol.md
+    │   │   │       artificie.md
+    │   │   │       augusta.md
+    │   │   │       coletora.md
+    │   │   │       farol.md
+    │   │   │       flagelador.md
+    │   │   │       indomavel.md
+    │   │   │       jardineira.md
+    │   │   │       magistrada.md
+    │   │   │       menestrel.md
+    │   │   │       navegante.md
+    │   │   │       negociador.md
+    │   │   │       ocultista.md
+    │   │   │       panteao.md
+    │   │   │       pastor.md
+    │   │   │       pelegrino.md
+    │   │   │       trapaceiro.md
+    │   │   │       usurpador.md
+    │   │   │       zelosa.md
+    │   │   │
+    │   │   └───zodiaco
+    │   │           alpha.md
+    │   │           archibald-meia-orelha-verdi.md
+    │   │           athylon.md
+    │   │           capita-vix-sarroya.md
+    │   │           dealer.md
+    │   │           eleanor.md
+    │   │           escriba.md
+    │   │           hulo.md
+    │   │           karelena.md
+    │   │           obsidian.md
+    │   │           redencao-elerin.md
+    │   │           saar.md
+    │   │           tenji-aotsuki.md
+    │   │           zodiaco.md
+    │   │
+    │   ├───nacoes-e-estados
+    │   │   │   nacoes-e-estados.md
+    │   │   │
+    │   │   ├───aguas-livres
+    │   │   │       aguas-livres.md
+    │   │   │
+    │   │   ├───albonia
+    │   │   │       albonia.md
+    │   │   │
+    │   │   ├───carminvania
+    │   │   │       carminvania.md
+    │   │   │
+    │   │   ├───grande-deserto-orque
+    │   │   │       grande-deserto-orque.md
+    │   │   │
+    │   │   ├───grandlion
+    │   │   │       grandlion.md
+    │   │   │
+    │   │   ├───ilhas-do-oceano-infindo
+    │   │   │       ilhas-do-oceano-infindo.md
+    │   │   │
+    │   │   ├───imperio-kizir
+    │   │   │       imperio-kizir.md
+    │   │   │
+    │   │   ├───liga-das-cidades-livres
+    │   │   │   │   guarda-rapina.md
+    │   │   │   │   liga-das-cidades-livres.md
+    │   │   │   │
+    │   │   │   ├───alilio
+    │   │   │   │   │   alilio.md
+    │   │   │   │   │
+    │   │   │   │   └───tabelas
+    │   │   │   │           especies-de-alilio.md
+    │   │   │   │           tabelas.md
+    │   │   │   │
+    │   │   │   ├───astar
+    │   │   │   │       astar.md
+    │   │   │   │
+    │   │   │   ├───daluz
+    │   │   │   │       daluz.md
+    │   │   │   │
+    │   │   │   ├───haeluran
+    │   │   │   │       haeluran.md
+    │   │   │   │
+    │   │   │   ├───nova
+    │   │   │   │       nova.md
+    │   │   │   │
+    │   │   │   ├───safimon
+    │   │   │   │   │   safimon.md
+    │   │   │   │   │
+    │   │   │   │   └───tabelas
+    │   │   │   │           especies-de-safimon.md
+    │   │   │   │           tabelas.md
+    │   │   │   │
+    │   │   │   ├───sargo
+    │   │   │   │       sargo.md
+    │   │   │   │
+    │   │   │   ├───scatania
+    │   │   │   │       scatania.md
+    │   │   │   │
+    │   │   │   └───valoir
+    │   │   │           valoir.md
+    │   │   │
+    │   │   ├───nijishima
+    │   │   │       nijishima.md
+    │   │   │
+    │   │   ├───pindoria
+    │   │   │       pindoria.md
+    │   │   │
+    │   │   ├───shaoshu
+    │   │   │       shaoshu.md
+    │   │   │
+    │   │   ├───sibarat
+    │   │   │       sibarat.md
+    │   │   │
+    │   │   └───yardania
+    │   │           yardania.md
+    │   │
+    │   ├───organizacoes
+    │   │   │   organizacoes.md
+    │   │   │
+    │   │   ├───adaga-da-montanha
+    │   │   │       adaga-da-montanha.md
+    │   │   │
+    │   │   ├───armada-do-tridente-sagrado
+    │   │   │       armada-do-tridente-sagrado.md
+    │   │   │
+    │   │   ├───clarim-da-manha
+    │   │   │       clarim-da-manha.md
+    │   │   │
+    │   │   ├───guilda-do-aco-draconico
+    │   │   │       guilda-do-aco-draconico.md
+    │   │   │
+    │   │   ├───guilda-do-caixeiro-viajante
+    │   │   │       guilda-do-caixeiro-viajante.md
+    │   │   │
+    │   │   ├───horda-do-mar
+    │   │   │       horda-do-mar.md
+    │   │   │
+    │   │   ├───igreja-do-fim
+    │   │   │       igreja-do-fim.md
+    │   │   │
+    │   │   ├───irmao-renegado
+    │   │   │       irmao-renegado.md
+    │   │   │
+    │   │   ├───olhos-da-noite
+    │   │   │       olhos-da-noite.md
+    │   │   │
+    │   │   ├───ordem-de-athar
+    │   │   │       ordem-de-athar.md
+    │   │   │
+    │   │   ├───ordem-dos-draconautas
+    │   │   │       ordem-dos-draconautas.md
+    │   │   │
+    │   │   ├───ordem-postal
+    │   │   │       ordem-postal.md
+    │   │   │
+    │   │   ├───pequena-familia
+    │   │   │       pequena-familia.md
+    │   │   │
+    │   │   └───rosa-azul
+    │   │           rosa-azul.md
+    │   │
+    │   └───tabelas
+    │       │   elementos.md
+    │       │   metais-aleatorios.md
+    │       │   tabelas.md
+    │       │
+    │       ├───ancestralidades
+    │       │       ancestralidades-exoticas.md
+    │       │       ancestralidades.md
+    │       │       animorfos.md
+    │       │       goblinoides.md
+    │       │       hibridos.md
+    │       │
+    │       ├───armas
+    │       │       armas-a-distancia.md
+    │       │       armas-de-fogo.md
+    │       │       armas-exoticas.md
+    │       │       armas-leves.md
+    │       │       armas.md
+    │       │
+    │       ├───classes
+    │       │       arcanista.md
+    │       │       artifice.md
+    │       │       atirador.md
+    │       │       barbaro.md
+    │       │       bardo.md
+    │       │       cavaleiro.md
+    │       │       classes.md
+    │       │       clerigo.md
+    │       │       druida.md
+    │       │       guerreiro.md
+    │       │       ladino.md
+    │       │       lutador.md
+    │       │       mistico.md
+    │       │       nobre.md
+    │       │       patrulheiro.md
+    │       │
+    │       └───itens
+    │               bebidas-comuns.md
+    │               bolsas-e-afins.md
+    │               bugigangas.md
+    │               instrumentos-musicais-aleatorios.md
+    │               itens-aleatorios.md
+    │               itens-culinarios.md
+    │               itens-de-aventura.md
+    │               itens.md
+    │               kit-de-ferramentas.md
+    │               kit-de-jogos.md
+    │               trajes.md
+    │
+    │
+    └───literatura
+        │   literatura.md
+        │
+        └───harpia-marujo-kobold-e-golem
+            │   harpia-marujo-kobold-e-golem.md
+            │
+            └───livro-1
+                │   escuna-ultima-carta.md
+                │
+                └───personagens
+                        alix.md
+                        caymmi.md
+                        delabel-zeta-faber.md
+                        don-auger.md
+                        elwin-chaebanise.md
+                        kai.md
+                        katalina.md
+                        lariel-ophanim.md
+                        mistral.md
+                        mori-nobukage.md
+                        moriana.md
+                        muzaaral.md
+                        niccola.md
+                        oz-vis-alba.md
+                        personagens.md
+                        valentine-pelletier.md
+                        ximena.md
+                        zari.md
