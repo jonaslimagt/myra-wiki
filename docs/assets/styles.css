@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap');
+
+.md-header__source,
+.md-header__title,
+.md-header__topic,
+.md-header__topic strong {
+  font-family: "DM Serif Display", serif;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  font-synthesis: none;
+}
+
+.md-header__topic {
+    font-size: 1.4em;
+}
+
+/* Headings only */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
+  font-family: "DM Serif Display", serif;
+  letter-spacing: 0.02em;
+}
+
+[data-md-color-scheme="default"] .md-typeset h1,
+[data-md-color-scheme="default"] .md-typeset h2,
+[data-md-color-scheme="default"] .md-typeset h3,
+[data-md-color-scheme="default"] .md-typeset h4,
+[data-md-color-scheme="default"] .md-typeset h5,
+[data-md-color-scheme="default"] .md-typeset h6 {
+  color: #000000a1 !important; /* Black with alpha transparency */
+}
+
+/* Safety: keep code readable */
+.md-typeset code,
+.md-typeset pre {
+  font-family: var(--md-code-font-family);
+}
+
+/* Citation typography */
+.md-typeset blockquote {
+  font-family: "Roboto Serif", serif;
+  font-weight: 400;
+  font-size: 0.95em;
+}
+
+/* Override anchor colors only in dark mode */
+[data-md-color-scheme="slate"] {
+  --md-typeset-a-color: #8bb9dd; /* Light blue for dark mode */
+}
+
+/* Tables typography */
+.md-typeset__table {
+  font-family: "Fira Code", monospace;
+  font-size: 0.72rem !important;
+  border-collapse: collapse;
+}
+
+.md-typeset__table table,
+.md-typeset__table td,
+.md-typeset__table th {
+  font-size: inherit !important;
+}
+
+.md-typeset__table th {
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.md-typeset__table td,
+.md-typeset__table th {
+  padding: 0.6em 0.8em;
+}

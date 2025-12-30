@@ -1,10 +1,28 @@
 site_name: Myra — Wiki Oficial
 site_description: Enciclopédia do mundo de Myra
 site_language: pt-BR
+site_url: https://saint-lemon.codeberg.page/myra-wiki/
 
 theme:
   name: material
   language: pt
+  palette:
+    - scheme: slate
+      primary: grey blue
+      accent: red
+      toggle:
+        icon: material/weather-sunny
+        name: Modo Claro
+    - scheme: default
+      primary: grey blue
+      accent: red
+      toggle:
+        icon: material/weather-night
+        name: Modo Escuro
+  font:
+    text: Open Sans
+    code: Fira Code
+
   features:
     - navigation.instant
     - navigation.tracking
@@ -41,6 +59,7 @@ nav:
               - Minotauro: biblioteca/ancestralidades/animorfos/minotauro.md
               - Naga: biblioteca/ancestralidades/animorfos/naga.md
               - Panterino: biblioteca/ancestralidades/animorfos/panterino.md
+              - Rapinante: biblioteca/ancestralidades/animorfos/rapinante.md
               - Sauriano: biblioteca/ancestralidades/animorfos/sauriano.md
               - Silurim: biblioteca/ancestralidades/animorfos/silurim.md
               - Topolino: biblioteca/ancestralidades/animorfos/topolino.md
