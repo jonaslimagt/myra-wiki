@@ -1,6 +1,5 @@
 # Deva
 
-\#Myra #Raças 
 > *“Se você soubesse quanto sangue minhas mãos fizeram derramar, você não me chamaria de ‘anjo’.”* - Lariel Ophanim, Deva Redimida
 
 Criados quando a Magistrada, em seu exílio, presenteou alguns seres dos planos superiores com livre arbítrio, os Deva são criaturas divididas entre a grandeza de sua linhagem e a sua natureza mortal, se mantendo isentos dos problemas dos outros mortais, exceto aqueles que ameacem os planos superiores, seu lugar de origem.

@@ -49,6 +49,12 @@
   font-size: 0.95em;
 }
 
+/*Justify all paragraphs */
+.md-typeset > p {
+  text-align: justify;
+  text-justify: distribute;
+}
+
 /* Override anchor colors only in dark mode */
 [data-md-color-scheme="slate"] {
   --md-typeset-a-color: #8bb9dd; /* Light blue for dark mode */

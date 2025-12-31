@@ -1,7 +1,5 @@
 # Animorfos
 
-\#Myra #Raças
-
 > *“Antropomorfo é a mãe, seu maldito!”* - Moreau do Camundongo iniciando briga generalizada em taverna em [Grandlion](../../nacoes-e-estados/grandlion/grandlion.md)
 
 Seres com sangue élfico que se mesclaram com os animais da fauna deste mundo e se espalharam por todos os lugares, Moreaus, também chamados Animorfos, são uma das ancestralidades mais comuns em Myra, sempre em um eterno antagonismo de interesses com Humanos e Onis.

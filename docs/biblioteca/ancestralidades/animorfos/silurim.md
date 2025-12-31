@@ -1,5 +1,4 @@
 # Silurim
-\#Myra #Raças #RPG
 
 > *“Quem dera ser um Silurim...”* - Canção de amor adorada pelos bardos de Myra
 

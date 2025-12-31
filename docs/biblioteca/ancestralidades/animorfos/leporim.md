@@ -1,5 +1,4 @@
 # Leporim
-\#Myra #Raças 
 
 > *"O que que há, velhinho?"* - Diz um animorfo leporim abordando diretamente um caçador de recompensas [pequenino](../pequenino.md) lhe perseguindo
 
