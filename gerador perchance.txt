@@ -1,0 +1,1503 @@
+// Note: Text that comes after "//" is ignored, which allows
+// you to write notes - like the one you're reading now!
+
+lockableList = {import:lockable-list-plugin}
+
+title
+  Gerador de Personagens para Arym em Tormenta20
+subtitle
+  Por Jonas "Saint Lemon" Lima
+version
+  Versão 4.0
+  
+output
+  [lockableList(comeco)][lockableList(classemais)][lockableList(focado_atributos)][lockableList(defeito)][lockableList(inventario)]
+  
+//Estrutura do Output
+  
+comeco
+  [esporigem], origem [lockableList(origens)] ^39
+  [tipogolem]
+  
+//Espécies
+
+esporigem
+  Um Aasimar [lockableList(tipoaasimar)], com [lockableList(apalien.selectUnique(2).joinItems(" e "))]
+  Um Anão
+  Um Anuro
+  Um Bugbear
+  Um Dahllan
+  Um Dampiro, com olhar de [lockableList(tipodampiro.selectUnique(2).joinItems(" e "))]
+  Um Draconato [lockableList(draco)]
+  Um Duplo disfarçado de [lockableList(disfarceesp)]
+  Um Elfo [lockableList(tipoelfo)]
+  Um Gnoll
+  Um Gnomo
+  Um Goblin
+  Um Halfling
+  Uma Harpia
+  Um Hobgoblin
+  Um Humano, com conhecimento versátil d[lockableList(versatil)]
+  Um Kaijin, com o poder da Tormenta [lockableList(PodTormenta)] ^0.5
+  Um Kappa
+  Um Kliren, treinado em [lockableList(pericias)]
+  Um Kobold [lockableList(draco)]
+  Um Lefou com [lockableList(deformidade)] ^0.5
+  Uma Medusa
+  Um Meio-Elfo, treinado em [lockableList(comercial)]
+  Um Meio-Orc, treinado em [lockableList(pericias)]
+  Um Minauro, plurivalente em [lockableList(PodGeral)]
+  Um Minotauro
+  Um Moreau da herança d[lockableList(ancestral)]
+  Um Nezumi
+  Um Ogro
+  Um Oni
+  Um Orc
+  Um Osteon, com a memória postuma d[lockableList(postuma)]
+  Um Quareen de [lockableList(elementos)], com tatuagem de [lockableList(magia1c)]
+  Um Sátiro
+  Um Sílfide, com as magias de [lockableList(fadas.selectUnique(2).joinItems(" e "))]
+  Um Tengu
+  Um Troglodita [lockableList(tipotrog)]
+  Um Tritão, com as canções [lockableList(cançao.selectUnique(2).joinItems(" e "))]
+  Um Yokai, com as magias [lockableList(tipoyokai.selectUnique(2).joinItems(" e "))], tocado com [lockableList(toque.selectUnique(3).joinItems(", "))]
+  
+//---------------------
+
+classemais
+  , arcanista [lockableList(tipoarcanista)][lockableList(devoto)][lockableList(arcanistaequip)]
+  , bárbaro[lockableList(devoto)][lockableList(barbequip)]
+  , bardo das escolas de [lockableList(escolas.selectUnique(3).joinItems(", "))][lockableList(devoto)][lockableList(bardoequip)]
+  , bucaneiro[lockableList(devoto)][lockableList(bucaneiroequip)]
+  , caçador[lockableList(devoto)][lockableList(cacequip)]
+  , cavaleiro[lockableList(devoto)][lockableList(cavequip)]
+  , clérigo devoto d[lockableList(d = arcontes.selectOne)][lockableList(divinoequip)]
+  , druida devoto d[lockableList(d = druidas.selectOne)] das escolas de [lockableList(escolas.selectUnique(3).joinItems(", "))][lockableList(druidaequip)]
+  , guerreiro[lockableList(devoto)][lockableList(combatequip)]
+  , inventor[lockableList(devoto)][(inventequip)]
+  , ladino[lockableList(devoto)][lockableList(ladinoequip)]
+  , lutador[lockableList(devoto)][lockableList(lutadorequip)]
+  , místico do elemento [lockableList(elementos)][lockableList(devoto)][lockableList(mistequip)]
+  , nobre[lockableList(devoto)][lockableList(combatequip)]
+  , paladino devoto d[lockableList(d = arcontes.selectOne)][lockableList(divinoequip)]
+  , samurai[lockableList(devoto)][lockableList(samuraiequip)]
+
+focado_atributos
+  , focado no atributo de [atributos]
+  , focado nos atributos de [atributos.selectUnique(2).joinItems(" e ")]
+
+inventario
+  . Carrega [backpack] com [ramdomitems.selectUnique(4).joinItems(", ")] e [dinheiro]
+  
+//Classes
+
+//Arcanista
+
+tipoarcanista
+  bruxo
+  favorecido
+  feiticeiro de linhagem [lockableList(linhagens)]
+  mago
+
+//---------------------
+
+//---------------------
+
+//Origens
+
+origens
+  acólito
+  amigo dos animais
+  amnésico
+  aristocrata
+  artesão
+  artista
+  assistente de laboratório
+  batedor
+  capanga
+  charlatão
+  circense
+  criminoso
+  curandeiro
+  eremita
+  escravo
+  estudioso
+  fazendeiro
+  forasteiro
+  gladiador
+  guarda
+  herdeiro
+  herói camponês
+  marujo
+  mateiro
+  membro d[guilda] ^5
+  mercador
+  minerador
+  nômade
+  pivete
+  refugiado
+  seguidor
+  selvagem
+  soldado
+  taverneiro
+  trabalhador
+  
+guilda
+  a Adaga da Montanha
+  a Armada do Tridente Sagrado
+  o Clarim da Manhã
+  a Guilda do Aço Dracônico
+  a Guilda do Caixeiro Viajante
+  a Horda do Mar
+  a Igreja do Fim
+  o Irmão Renegado
+  os Olhos da Noite
+  a Ordem de Athar
+  a Ordem dos Draconautas
+  a Ordem Postal
+  a Pequena Família
+  a Rosa Azul
+
+//---------------------
+  
+//Devoções
+
+devoto
+  , sem devoções ^4
+  , devoto d[d = arcontes.selectOne]
+	
+arcontes
+  o Acesso
+  a Arcanista
+  e Arrebol
+  o Artífice
+  a Coletora
+  e Farol
+  o Flagelador
+  a Indomável
+  a Jardineira
+  a Magistrada
+  o Menestrel
+  a Navegante
+  o Negociador
+  a Ocultista
+  o Pastor
+  o Pelegrino
+  a Superiora
+  o Trapaceiro
+  o Usurpador
+  a Zelosa
+  o Panteão
+  
+druidas
+  a Imdomável
+  a Jardineira
+  a Navegante
+  o Pastor
+  
+//---------------------
+  
+//Atributos
+
+atributos
+  força
+  destreza
+  constituição
+  inteligência
+  sabedoria
+  carisma
+  
+//---------------------
+  
+//Desvantagens
+defeito
+  . Tem como complicação [desvantagem]
+  
+desvantagem
+  ter um alter-ego
+  ter um formato anômalo
+  estar apaixonado
+  ser assombrado
+  ser azarado
+  ser baixinho
+  ser cabeça quente
+  ser caolho
+  ser chato
+  ser cleptomaníaco
+  ser juramentado ao Código do Anonimato
+  ser juramentado ao Código de Caçador
+  ser juramentado ao Código do Golem
+  ser juramentado ao Código do Herói
+  ser juramentado ao Código de Honra
+  ser juramentado ao Código da Honestidade
+  ser juramentado ao Código de Redenção
+  ser juramentado ao Código da Vassalagem
+  ser combalido
+  ser covarde
+  ser distraído
+  ter dupla personalidade
+  ser duro de ouvido
+  estar endividado
+  ser um expurgo do Pastor
+  ser um expurgo da Ocultista
+  ser um expurgo da Navegante
+  ter um fetiche
+  ser filho do Caos
+  ter uma fobia
+  ser fracote
+  ser franzino
+  ser hedonista
+  ser hiperfocado
+  ser honesto demais
+  ser iconoclasta
+  ser impulsivo
+  ser inculto
+  ser indefeso
+  ser indolente
+  ser ingênuo
+  ser matuto
+  ser mentiroso
+  ser míope
+  ser mutilado
+  ser paranoico
+  ter um ponto fraco
+  ser preguiçoso
+  ser procurado
+  ter um rival
+  ser temeroso
+  ser tolo
+  precisar ser auxiliado por um utensílio
+  ser vagaroso
+//---------------------
+
+//Equipamento por classe
+
+arcanistaequip
+  , usando [magiaequip] ^8
+  , usando [armas]
+  
+barbequip
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas]
+  , usando [armas_exoticas]
+  , usando [armas] e [escudos]
+  
+bardoequip
+  , usando [instrumentos.selectUnique(2).joinItems(" e ")]
+  , usando [instrumentos] e [armas]
+  , usando [instrumentos] e uma Espada Canora
+  , usando [instrumentos] e [magiaequip]
+  
+bucaneiroequip
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas_fogo]
+  , usando [armas]
+  , usando [armas_exoticas]
+  , usando [armas_fogo] e [armas]
+  
+cacequip
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas_distancia]
+  , usando [armas]
+  , usando [armas_exoticas]
+  , usando [armas] e [escudos]
+  
+cavequip
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas]
+  , usando [armas] e [escudos]
+  , usando uma Lança de Justa e [escudos]
+  , usando uma Lança Montada e [escudos]
+  
+combatequip
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas]
+  , usando [armas] e [escudos]
+  
+divinoequip
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas]
+  , usando [armas] e [escudos]
+  , usando um Símbolo Sagrado e [armas]
+  , usando a arma da favorita do seu Arconte
+
+druidaequip
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas]
+  , usando [armas] e [escudos]
+  , usando [magiaequip]
+  , não usando nenhuma arma
+  , usando armas naturais
+  , usando a arma da favorita do seu Arconte
+  , usando um Kit de Medicamentos e [magiaequip]
+  
+inventequip
+  , usando um kit de [oficios]
+  , usando um kit de [oficios] e [armas]
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas]
+  , usando [armas_fogo]
+  , usando [armas] e [escudos]
+  , usando [armas_fogo] e [armas]
+  
+ladinoequip
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas]
+  , usando uma Adaga e [armas]
+  , usando uma Cinquedea e [armas]
+  , usando uma Shuriken e [armas]
+  , usando um Kit de Ladrão e [armas]
+  , usando um Kit de Ladrão e [armas_leve]
+  
+lutadorequip
+  , usando Manoplas
+  , usando armas improvisadas
+  , não usando nenhuma arma
+  
+mistequip
+  , usando [magiaequip]
+  , usando [armas_leve] em cada mão
+  , usando [armas_leve.selectUnique(2).joinItems(" e ")]
+  , usando [armas.selectUnique(2).joinItems(" e ")]
+  , usando [armas]
+  , usando [armas] e [escudos]
+  , não usando nenhuma arma
+  
+samuraiequip
+  , usando uma Katana
+  , usando uma Katana em cada mão
+  , usando uma Katana e uma Wakizashi
+  , usando uma Katana e [armas]
+  , usando uma Katana e [escudos]
+// Poderes, magias e características
+
+//Aasimar
+
+caido
+  Arma Mágica
+  Compreensão
+  Enfeitiçar
+  Perdição
+  
+protetor
+  Arma Mágica
+  Comando
+  Orientação
+  Santuário
+  
+apalien
+  quatro olhos
+  escleras negras ou de outro tom exótico
+  tom de pele diferente da usual
+  inscritos em uma língua exótica
+  chifres
+  dois polegares em cada mão
+  porte físico largo
+  pupilas que mostram estrelas e as nebulosas do céu
+  uma cauda
+  chamas incandescentes parecem queimar entre seus cabelos
+  asas vestigiais ^0.5
+  cicatrizes profundas nas costas ^0.5
+  uma leve auréola de [luz]
+  
+luz
+  luz
+  escuridão
+  
+tipoaasimar
+  Caído, com as magias Escuridão, [lockableList(caido.selectUnique(2).joinItems(" e "))]
+  Protetor, com as magias Luz, [lockableList(protetor.selectUnique(2).joinItems(" e "))]
+
+//---------------------
+
+//Anão
+  
+//Dampiro
+
+dampiro
+  Dampiro
+
+tipodampiro
+  Amedrontar
+  Comando
+  Enfeitiçar
+  Escuridão
+  Infligir Ferimentos
+  Hipnotismo
+
+//---------------------
+  
+draco
+  azul
+  de cobre
+  branco
+  de prata
+  negro
+  de ouro
+  verde
+  de mercúrio
+  vermelho
+  de bronze
+  
+draconato
+  Draconato
+  
+//Duplo
+
+disfarceesp
+  Aasimar {Protetor|Caído}
+  Anão
+  Bugbear
+  Dahllan
+  Dampiro
+  Draconato [draco]
+  Elfo [tipoelfo]
+  Gnoll
+  Gnomo
+  Goblin
+  Golem de [chassi]
+  Halfling
+  Harpia
+  Hobgoblin
+  Humano
+  Kaijin
+  Kappa
+  Kliren
+  Kobold [draco]
+  Lefou
+  Medusa
+  Meio-Elfo
+  Meio-Orc
+  Minauro
+  Minotauro
+  Tabrachi
+  Moreau d[ancestral]
+  Nezumi
+  Ogro
+  Osteon
+  Quareen de [elementos]
+  Sifílde
+  Tabrachi
+  Tengu
+  Trog [tipotrog]
+  Tritão
+  Yokai
+  
+duplo
+  Duplo
+  
+//---------------------
+  
+elementos
+  água
+  fogo
+  terra
+  ar
+  luz
+  trevas
+  
+//Elfo
+
+elfo
+  Elfo
+
+tipoelfo
+  do Eclipse
+  das Estrelas
+  da Lua
+  do Mar
+  do Sol
+
+//---------------------
+
+escolas
+  abjuração
+  adivinhação
+  convocação
+  encantamento
+  evocação
+  ilusão
+  necromancia
+  transmutação
+  
+gnoll
+  Gnoll
+
+gnomo
+  Gnomo
+  
+goblin
+  Goblin
+  
+//Golens
+
+chassi
+  de Barro
+  de Bronze
+  de Carne
+  de Espelhos
+  de Ferro
+  de Gelo Eterno
+  Mashin, treinado em {[pericias.selectUnique(2).joinItems(" e ")]|[pericias] e com a maravilha mecânica [maravilhas]}
+  de Pedra
+  de Sucata
+  
+fonte
+  Alquímica
+  Elemental de [elementos]
+  Sagrada
+  de Vapor
+  
+golem
+  Golem
+  
+maravilhas
+  Adaptação Elemental
+  Arma Acoplada
+  Arma Elemental
+  Auxílio de Mira
+  Caminho da Perfeição
+  Canalizar Reparos
+  Dínamo de Mana
+  Pernas Aprimoradas
+  Reservatório Alquímico
+  
+tipogolem
+  Um golem com Chassi [lockableList(chassi)], Fonte [lockableList(fonte)], [lockableList(tamanho)],
+  
+tamanho
+  pequeno
+  médio
+  grande
+  
+//---------------------
+
+halfling
+  Halfling
+
+harpia
+  Harpia
+  
+hobgoblin
+  Hobgoblin
+
+//Humano
+
+humano
+  Humano
+  
+versatil
+  as perícias [pericias.selectUnique(2).joinItems(" e ")]
+  a perícia [pericias] e o poder geral [PodGeral]
+
+//---------------------
+
+// Linhagens Sobrenaturais
+
+linhagens
+  dracônica do tipo [eldraco]
+  feérica com a magia [feeri]
+  rubra com o poder da Tormenta [PodTormenta]
+  
+eldraco
+  ácido
+  eletricidade
+  fogo
+  frio
+  
+feeri
+  adaga mental
+  enfeitiçar
+  hipnotismo
+  sono
+  criar ilusão
+  disfarce ilusório
+  imagem espelhada
+  leque cromático
+  acalmar animal
+  bênção
+  comando
+  tranquilidade
+
+//---------------------
+
+kaijin
+  Kaijin
+  
+kappa
+  Kappa
+  
+kliren
+  Kliren
+  
+kobold
+  Kobold
+  
+//Lefou
+
+lefou
+  Lefou
+  
+deformidade
+  +2 nas perícias [pericias.selectUnique(2).joinItems(" e ")]
+  +2 na perícia [pericias] e o poder da Tormenta [PodTormenta]
+  
+//---------------------
+
+magia1c
+  Alarme
+  Armadura Arcana
+  Aviso
+  Área Escorregadia
+  Adaga Mental
+  Arma Mágica
+  Amedrontar
+  Resistência a Energia
+  Tranca Arcana
+  Compreensão
+  Concentração de Combate
+  Visão Mística
+  Conjurar Monstro
+  Névoa
+  Teia
+  Enfeitiçar
+  Hipnotismo
+  Sono
+  Explosão de Chamas
+  Luz
+  Seta Infalível de Talude
+  Toque Chocante
+  Criar Ilusão
+  Disfarce Ilusório
+  Imagem Espelhada
+  Leque Cromático
+  Escuridão
+  Raio de Enfraquecimento
+  Vitalidade Fantasma
+  Primor Atlético
+  Queda Suave
+  Transmutar Objetos
+  Escudo da Fé
+  Proteção Divina
+  Santuário
+  Suporte Ambiental
+  Detectar Ameaça 
+  Orientação
+  Arma Espiritual
+  Caminhos da Natureza
+  Criar Elementos
+  Acalmar Animal
+  Benção
+  Comando
+  Tranquilidade
+  Consagrar
+  Curar Ferimentos
+  Despedaçar
+  Infligir Ferimentos
+  Perdição
+  Profanar
+  Abençoar Alimentos
+  Armamento da Natureza
+  Controlar Plantas
+
+medusa
+  Medusa
+
+meioelfo
+  Meio-Elfo
+ 
+meioorc
+  Meio-Orc
+  
+minauro
+  Minauro
+
+minotauro
+  Minotauro
+  
+//Moreau
+
+ancestral
+  o Búfalo
+  o Camundongo
+  o Coelho
+  a Coruja
+  o Crocodilo
+  o Gato
+  a Hiena
+  o Leão
+  o Lobo
+  o Macaco
+  o Morcego
+  o Pato
+  a Raposa
+  a Serpente
+  a Tartaruga
+  o Urso
+  
+//---------------------
+  
+//Perícias
+  
+pericias
+  Acrobacia
+  Adestramento
+  Atletismo
+  Atuação
+  Cavalgar
+  Conhecimento
+  Cura
+  Diplomacia
+  Enganação
+  Fortitude
+  Furtividade
+  Guerra
+  Iniciativa
+  Intimidação
+  Intuição
+  Investigação
+  Jogatina
+  Ladinagem
+  Luta
+  Misticismo
+  Nobreza
+  Ofício de [oficios]^2
+  Percepção
+  Pilotagem
+  Pontaria
+  Reflexos
+  Religião
+  Sobrevivência
+  Vontade
+  
+comercial
+  Jogatina
+  Ofício de [oficios] ^11
+  Pilotagem
+
+oficios
+  Armeiro
+  Artesanato
+  Alquimia
+  Alvenaria
+  Alfaiate
+  Caligrafia
+  Carpintaria
+  Cartografia
+  Culinária
+  Engenhoqueiro
+  Joalheria
+  Pintura
+
+//---------------------
+  
+//Poderes
+  
+PodTormenta
+  anatomia insana
+  antenas
+  articulações flexíveis
+  carapaça
+  dentes afiados
+  empunhadura rubra
+  mãos membranosas
+  olhos vermelhos
+  pele corrompida
+  sangue ácido
+  visco rubro
+  
+PodGeral
+  Acuidade com Arma
+  Ataque Poderoso
+  Combate Defensivo
+  Empunhadura Poderosa
+  Esquiva
+  Estilo Desarmado
+  Estilo de Arma e Escudo
+  Encouraçado
+  Estilo de Uma Arma
+  Estilo de Duas Armas
+  Estilo de Duas Mãos
+  Estilo de Arremesso
+  Estilo de Disparo
+  Finta Aprimorada
+  Foco em Arma
+  Ginete
+  Presença Aterradora
+  Reflexos de Combate
+  Saque Rápido
+  Vitalidade
+  Acrobático
+  Aparência Inofensiva
+  Atlético
+  Atraente
+  Comandar
+  Investigador
+  Lobo Solitário
+  Medicina
+  Sentidos Aguçados
+  Sortudo
+  Surto Heroico
+  Torcida
+  Venefício
+  Vontade de Ferro
+  
+PodRaça
+  humano "versátil", ganhando [versatil]
+  aasimar "Herança Divina"
+  aasimar "Benção dos Céus", ganhando Luz, [protetor.selectUnique(2).joinItems(" e ")]
+  aasimar "Corpo Profanado", ganhando Escuridão, [caido.selectUnique(2).joinItems(" e ")]
+  enânico "conhecimento das rochas"
+  enânico "devagar e sempre"
+  enânico "duro como pedra"
+  enânico "tradição de Heredrimm"
+  dahllan "amiga das plantas"
+  dahllan "armadura de Allihanna"
+  dahllan "empatia selvagem"
+  dampírico "Herança Vampírica"
+  dampírico "Olhar Hipnótico", ganhando [dampiro.selectUnique(2).joinItems(" e ")]
+  dampírico "Presas da Morte"
+  de draconato "Ressonância dos Dragões Ancestrais", ganhando ascedência dracônica [draco]
+  de draconato "Silhueta Aterradora"
+  de draconato "Sopro Dracônico", ganhando ascedência dracônica [draco]
+  élfico "graça de Glórienn"
+  élfico "herança feérica"
+  élfico "Sentidos Élficos"
+  gnomês "Engenhosidade"
+  gnomês "Vanguardista"
+  goblin "Engenhoso"
+  goblin "Espelunqueiro"
+  goblin "Peste Esguia"
+  goblin "Rato das Ruas"
+  minotáurico "Chifres"
+  minotáurico "Couro Rígido"
+  minotáurico "Faro"
+  minotáurico "Medo de Altura"
+  qareen "Desejos"
+  qareen "Resistência Elemental"
+  qareen "Tatuagem Mística" de [magia1c]
+  pequenino "Arremessador"
+  pequenino "Pequeno e Rechonchudo"
+  pequenino "Sorte Salvadora"
+  hárpico "Olhos de Rapina"
+  hárpico "Asas"
+  hárpico "Garras Afiadas"
+  kliren "Híbrido", ganhando treinamento em [pericias]
+  kliren "Lógica Gnômica"
+  kliren "Ossos Frágeis"
+  kobold "Um Oitavo Dragão", ganhando ascedência dracônica [draco]
+  kobold "Abaixo da Linha de Visão"
+  kobold "Técnicas de Guerrilha"
+  de medusa "Cria de Megalokk"
+  de medusa "Natureza Venenosa"
+  de medusa "Olhar Atordoante"
+  de meio-elfo "Versatilidade Comercial", ganhando [comercial]
+  de meio-elfo "Ancestralidade Élfica"
+  orc "Olhar da Horda"
+  orc "Chamado às Armas"
+  tritônico "Canção dos Mares", ganhando [cançao.selectUnique(2).joinItems(" e ")]
+  tritônico "Mestre do Tridente"
+  tritônico "Transformação Anfíbia"
+  sílfide "Asas de Borboleta"
+  sílfide "Magia das Fadas", ganhando [fadas.selectUnique(2).joinItems(" e ")]
+  troglodita "Mau Cheiro"
+  troglodita "Mordida"
+  troglodita "Reptiliano"
+  troglodita "Sangue Frio"
+  yokai "Herança do Além"
+  yokai "Canalização Sobrenatural"
+
+//---------------------
+
+//Osteon
+
+postuma
+  a pericia [pericias]
+  o poder geral [PodGeral]
+  o poder [PodRaça]
+  
+//---------------------
+
+//Sílfide
+
+fadas
+  Criar Ilusão
+  Enfeitiçar
+  Luz
+  Sono
+  
+//---------------------
+
+//Tritão
+  
+cançao
+  Amedrontar
+  Comando
+  Despedaçar
+  Enfeitiçar
+  Hipnotismo
+  Sono
+  
+//Troglodita
+
+tipotrog
+  comum ^9
+  Anão
+  
+//---------------------
+  
+// Yokai
+
+tipoyokai
+  Amedrontar
+  Concentração de Combate
+  Enfeitiçar
+  Orientação
+  Visão Mística
+  
+toque
+  orelhas de animal
+  escleras negras ou de outro tom exótico
+  tom de pele diferente da usual
+  tatuagens e padrões estranhos por todo corpo
+  chifres
+  unhas em forma de garras
+  porte físico largo
+  caninos proeminentes
+  {1-9} caudas
+  cabelos e roupa sempre ao vento
+  pele fria ao toque
+  sua sombra sempre projetando uma imagem diferente da sua forma aparente
+  
+//---------------------
+  
+//Equipamentos e Inventário
+
+ramdomitems
+  [instrumentos]
+  [items]
+  [items]
+  [items]
+  [kit]
+  [traje]
+  [comida]
+  [comida]
+  [jogos]
+  [bugigangas]
+
+//Armas
+
+armas
+  um Açoite
+  uma Adaga
+  uma Adaga Oposta
+  uma Alabarda
+  um Alfange
+  um Arcabuz
+  um Arco Curto
+  um Arco de Guerra
+  um Arco Longo
+  um Arpão
+  uma Azagaia
+  um Bacamarte
+  uma Baioneta
+  uma Balestra
+  uma Bazuca
+  uma Besta Dupla
+  uma Besta Leve
+  uma Besta Pesada
+  uma Besta de Repetição
+  um Bico de Corvo
+  um Bo
+  uma Boleadeira
+  um Bordão
+  um Broquel
+  um Bumerangue
+  um Cassetete
+  um Canhão Portátil
+  um Chakram
+  um Chicote
+  uma Cimitarra
+  uma Cinquedea
+  uma Clava
+  uma Corrente de Espinhos
+  um Dardo e Corda
+  um Escudo Leve
+  um Escudo Pesado
+  uma Espada Bastarda
+  uma Espada Canora
+  uma Espada Curta
+  uma Espada de Execução
+  uma Espada Longa
+  um Espadim
+  um Estilingue
+  um Florete
+  uma Foice
+  uma Funda
+  um Gadanho
+  um Gancho
+  uma Garrucha
+  um Gládio
+  uma Katana
+  um Khanjar
+  uma Kopesh
+  uma Lança
+  um Lança-Chamas
+  uma Lança de Falange
+  uma Lança de Justa
+  uma Lança Montada
+  uma Maça
+  uma Maça-Estrela
+  uma Maça de Guerra
+  uma Machadinha
+  um Machado Anão
+  um Machado de Batalha
+  um Machado de Guerra
+  um Machado de Haste
+  um Machado de Lenha
+  um Machado Táurico
+  um Malho
+  um Mangual
+  uma Manopla
+  um Marrão
+  uma Marreta
+  um Martelo de Guerra
+  um Martelo Longo
+  um Martelo Meteoro
+  uma Montante
+  um Mosquete
+  uma Neko-te
+  uma Picareta
+  um Pique
+  uma Pistola
+  uma Pistola-Punhal
+  uma Pistola-Tambor
+  um Porrete
+  um Punhal
+  um Punho de Macaco
+  uma Rapieira
+  uma Rede
+  um Sabre Élfico
+  uma Shuriken
+  um Tacape
+  um Tetsubo
+  um Traque
+  uma Wakizashi
+  uma Zarabatana
+  
+armas_leve
+  um Açoite
+  uma Adaga
+  uma Adaga Oposta
+  uma Azagaia
+  uma Besta Leve
+  uma Besta Pesada
+  um Bordão
+  uma Boleadeira
+  um Broquel
+  um Bumerangue
+  um Cassetete
+  um Chakram
+  um Chicote
+  uma Cimitarra
+  uma Cinquedea
+  uma Clava
+  um Escudo Leve
+  uma Espada Canora
+  uma Espada Curta
+  uma Espada Longa
+  um Espadim
+  um Florete
+  uma Foice
+  uma Funda
+  um Gancho
+  uma Garrucha
+  um Gládio
+  uma Katana
+  uma Katar
+  um Khanjar
+  uma Kopesh
+  uma Lança
+  uma Maça
+  uma Maça-Estrela
+  uma Maça de Guerra
+  uma Machadinha
+  um Machado de Batalha
+  um Machado de Lenha
+  um Mangual
+  uma Manopla
+  uma Neko-te
+  uma Picareta
+  uma Pistola
+  uma Pistola-Punhal
+  uma Pistola-Tambor
+  um Porrete
+  um Punhal
+  um Punho de Macaco
+  uma Rapieira
+  um Sabre Élfico
+  uma Soqueira
+  uma Shuriken
+  uma Wakizashi
+  um Traque
+  
+armas_distancia
+  uma Adaga
+  um Arcabuz
+  um Arco Curto
+  um Arco de Guerra
+  um Arco Longo
+  um Arpão
+  uma Azagaia
+  um Bacamarte
+  uma Baioneta
+  uma Balestra
+  uma Bazuca
+  uma Besta Dupla
+  uma Besta Leve
+  uma Besta Pesada
+  uma Besta de Repetição
+  uma Boleadeira
+  um Bumerangue
+  um Canhão Portátil
+  um Chakram
+  um Estilingue
+  uma Garrucha
+  um Lança-Chamas
+  uma Machadinha
+  uma Pistola
+  uma Pistola-Punhal
+  uma Pistola-Tambor
+  uma Shuriken
+  um Traque
+  uma Zarabatana
+  
+armas_exoticas
+  um Açoite
+  um Arpão
+  uma Balestra
+  uma Corrente de Espinhos
+  um Chakram
+  um Chicote
+  um Dardo e Corda
+  uma Espada Bastarda
+  uma Espada Canora
+  uma Espada de Execução
+  uma Lança de Falange
+  uma Katana
+  uma Kopesh
+  uma Maça de Guerra
+  um Machado Anão
+  um Machado de Haste
+  um Machado Táurico
+  um Marrão
+  um Martelo Meteoro
+  uma Rapieira
+  uma Rede
+  um Sabre Élfico
+  uma Wakizashi
+  
+armas_fogo
+  um Arcabuz
+  um Bacamarte
+  uma Baioneta
+  uma Bazuca
+  um Canhão Portátil
+  uma Garrucha
+  um Lança-Chamas
+  um Mosquete
+  uma Pistola
+  uma Pistola-Punhal
+  uma Pistola-Tambor
+  um Traque
+  
+//---------------------
+  
+backpack
+  uma algibeira
+  um baú
+  uma bolsa
+  um bornal
+  uma cesta
+  uma maleta
+  uma mochila
+  um saco
+  
+bebidas
+  aguardente
+  cerveja
+  cerveja preta
+  conhaque
+  hidromel
+  licor de frutas
+  rum
+  vinho
+  
+bugigangas
+  uma agulha
+  um anel de [metal]
+  um apito
+  um pequeno autômato quebrado
+  um par de brincos
+  um brinquedo velho
+  um broche
+  um caleidoscópio
+  uma caixinha de madeira
+  uma caixinha de música
+  um camafeu
+  uma carta antiga
+  uma carta de baralho
+  uma chave
+  um chapéu
+  um colar de joias
+  um convite
+  um pequenino crânio de [metal]
+  um cristal
+  um dente de uma fera desconhecida
+  um desenho velho
+  um diário
+  um disco de [metal]
+  um distintivo
+  um documento velho
+  uma empunhadura de espada quebrada
+  engrenagens soltas
+  uma escama de uma fera desconhecida
+  um escaravelho de [metal]
+  uma esfera de [metal]
+  um velho estandarte
+  uma estatueta
+  uma flecha
+  um fragmento de pedra
+  um frasco de bolhinhas de sabão
+  um frasco com um estranho pó colorido
+  um frasco de perfume
+  uma gema brilhante
+  uma gema elemental de [elementos]
+  um lenço
+  um leque
+  um par de luvas
+  uma maçaneta quebrada
+  uma máscara
+  um mapa
+  moedas antigas
+  uma mola
+  um monóculo
+  um par de óculos com lentes coloridas
+  um olho de vidro
+  um pé de coelho
+  uma peça de arquixadrez
+  uma pena de uma fera desconhecida
+  uma pistola quebrada
+  um talher de [metal]
+  um trevo de quatro folhas
+  
+comida
+  um frasco de azeite
+  bacon
+  biscoito velho
+  biscoitos
+  bolinhos
+  carne seca
+  castanhas
+  chips de batata
+  chips de cenoura
+  um pote de farinha
+  frutas secas
+  geleia
+  legumes em conserva
+  pão
+  pão duro
+  peixe enlatado
+  presunto
+  queijo
+  tempeiros
+  um frasco de vinagre
+
+dinheiro
+  {12-24} Florins de Prata ^4
+  {2-4} Dobrões de Ouro
+
+escudos
+  um Broquel
+  um Escudo de Couro
+  um Escudo Leve
+  um Escudo Pesado
+  um Escudo Torre
+  um Escudo Prancha
+  
+items
+  um ábaco
+  um frasco de água benta
+  algemas
+  uma ampulheta
+  uma balaclava
+  uma barraca
+  um pequeno barril de [bebidas]
+  um bloco de notas
+  uma bússola
+  um cadeado
+  uma caneca
+  uma caneta tinteiro
+  um canivete
+  cera de lacre
+  um cobertor
+  corda
+  uma corrente
+  uma escada retrátil
+  um saco com esferas de metal
+  um espelho
+  estacas de ferro
+  estrepes
+  frascos de vidro vazios
+  garfo, faca e colher
+  uma garrafa de [bebidas]
+  giz
+  grilhões
+  incenso
+  um lampião
+  uma lanterna coberta
+  livros
+  uma luneta
+  uma lupa
+  um martelo
+  uma marreta
+  um odre
+  um frasco de óleo
+  uma pá
+  um pé de cabra
+  uma pederneira
+  uma pena
+  folhas de pergaminho
+  pitóns de escalada
+  um pote
+  uma barra de sabão
+  um saco de dormir
+  sacos de lona
+  sino
+  tinta
+  tochas
+  uma vara de madeira
+  velas
+  
+instrumentos
+  um Alaúde
+  um Asalato
+  um Banjo
+  um Berimbau
+  um Bongô
+  uma Caixa
+  um Cajón
+  um Cavaquinho
+  Castanholas
+  uma Cigar Box Guitar
+  um Clarinete
+  um Contrabaixo
+  uma Corneta
+  uma Cuíca
+  um Diapasão
+  uma Escaleta
+  uma Flauta
+  uma Gaita
+  uma Gaita de Fole
+  Gizos
+  uma Harpa
+  uma Harpa de Boca
+  um Hurdy Gurdy
+  um Kazoo
+  uma Lira
+  Maracas
+  uma Matraca
+  um Oboé
+  um Pandeiro
+  uma Sanfona
+  um Tambor
+  um Tamborim
+  um Triângulo
+  uma Trombeta
+  uma Trompa
+  um Trompete
+  uma Viola
+  um Violino
+  um Violoncelo
+  uma Washboard
+  um Xilófone
+  uma Zabumba
+  
+jogos
+  um conjunto de peças de dominó
+  um deck de cartas
+  um conjunto de dados
+  um par de dados
+  uma moeda de pôquer
+  um conjunto de peças de arquixadrez
+  
+kit
+  kit de [oficios] ^12
+  kit de disfarce
+  kit de ladrão
+  kit de medicamentos
+  equipamento de pesca
+  
+magiaequip
+  um Amuleto
+  um Cajado Mágico
+  Componentes Mágicos
+  um Cristal
+  um Grimório
+  um Orbe
+  um Pingente Mágico
+  um Relicário
+  um Tomo
+  um Totem
+  uma Varinha Mágica
+  
+metal
+  aço
+  bronze
+  cobre
+  estanho
+  ferro
+  ouro
+  platina
+  prata
+
+traje
+  roupas camufladas
+  roupas da corte
+  avental de cozinheiro
+  kit de fantasias
+  roupas de plebeu
+  roupas de viajante
+  túnicas de sacerdote
+  uniforme militar
+
+// Tips:
+//  - Highlight multiple lines and press Tab or Shift+Tab to indent and un-indent them all an once
+//  - You can change the URL of your generator by clicking the "settings" button in the top-right
+//  - Use this template if you want your generator to be vertically centered on the page:  perchance.org/centered-minimal#edit
+//  - Add background images, fonts, and other stuff with plugins: perchance.org/plugins
+//  - Here are some templates that you can use to create nice-looking generators without learning HTML and CSS:  perchance.org/templates
+//  - Use the "layout maker" plugin to create complex layouts without learning how to code:  perchance.org/layout-maker-plugin
+//  - Here are some generators you might like to import:  perchance.org/useful-generators
+//  - Read this page after reading the tutorial:  perchance.org/examples
+//  - There's a "wrap" button in the top-right if your lines are really long. If you add   $output=[this.joinItems(" ")]   as the first item in your list, then writing [yourListName] will magically output all of the items joined together, rather than a random item from the "yourListName" list.
+//  - Ask our friendly community members if you need help:  reddit.com/r/perchance
+// \( ﾟヮﾟ)/

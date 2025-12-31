@@ -1,5 +1,5 @@
 # Elfo da Lua
 
-\#Myra #Raças 
+Subtipo de [Elfos](elfos.md).
 
-Subtipo de [Elfos](elfos.md)
+Elfos da Lua são o clássico esteriótipo de elfos que você normalmente imagina: peles pálidas, corpos esguios e andróginos, longas pernas, cabelos brilhantes. Eram os moradores de Isin'dor, a terra da lua, antes do mundo de Myra ter sido esmiralhado e rearranjado pelo "Estilhaçar". Hoje as chamadas [Cortes Élficas da Lua](../../nacoes-e-estados/cortes-elficas-da-lua/cortes-elficas-da-lua.md) estão em terras de Sincordia e do sul de Nessan'dor e se espalham também por antigos territórios de [Elfos do Sol](elfo-do-sol.md) em Dexordia. Elfos da Lua possuem uma estrutura nobiliárquica e matriarcal, onde linhagens nobres governam suas próprias cortes liderados por matriarcas. Os membros dessa nobreza são chamados de príncipes e princesas e mesmo sendo completamente independentes umas das outras, as Cortes Élficas tendem a negociar, fazer diplomacia ou legislar através das Assembleias Élficas onde cada Matriarca se faz presente ou envia representantes conhecidos como elfines, pois tradicionalmente se usam de personas femininas.

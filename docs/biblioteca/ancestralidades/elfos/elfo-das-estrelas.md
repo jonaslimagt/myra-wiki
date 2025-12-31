@@ -1,7 +1,5 @@
 # Elfo das Estrelas
 
-\#Myra #Raças 
-
 Subtipo de [Elfos](elfos.md).
 
-Elfos das Estrelas são descendentes daqueles que fugiram do plano material para escaparem da tragédia élfica do "Esvaecer" séculos atrás ou mesmo daqueles elfos que atravessaram para o Éter Cósmico ainda antes.
+Elfos das Estrelas são descendentes daqueles que fugiram do plano material para escaparem da tragédia élfica do "Esvaecimento Élfico" séculos atrás ou mesmo daqueles elfos que atravessaram para o Éter Cósmico ainda antes. São então moradores desse plano entre os planos, intocados pela maldição de seus pares no Plano Material, vivendo em cidades flutuantes ou navegando nesse espaço sideral. Quando os Rasgos começaram a despedaçar a barreira entre as diferentes dimensões, alguns desses elfos retornaram para Plano Material para ajudar na batalha contra o Caos, outros também vieram nos anos que se seguiram. Terminaram viraram aventureiros, cientistas, estudiosos ou apenas pessoas comums. Porém, mesmo não sendo afetados pelo "Esvaecimento", elfos das estrelas encontraram outro problema: seus corpos não estavam acostumados com a forma que o Plano Material funciona, ficando mais frágeis e envelhecendo mais rapidamente – Elfos das Estrelas vivem cerca de 200 a 300 anos no Plano Material ou tantos anos quanto um Elfo Pleno no Éter Cósmico.

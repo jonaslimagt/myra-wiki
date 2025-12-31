@@ -6,6 +6,8 @@ A mais antiga civilização deste mundo, os Elfos estão divididos em três gran
 
 A maior parte dos Elfos de Myra está marcado com a maldição do Esvaecimento Élfico. Um Elfo Esvaído não consegue mais entrar em transe e em comunhão com seus ancestrais, estando cada vez mais distante da magia élfica original. Poucos elfos, porém, foram capazes de manter ou recuperar sua plenitude através de notáveis feitos e pesquisas profundas. Essa busca faz muitos se tornarem aventureiros, ou tomar ações questionáveis sem se importar com outras pessoas ou ancestralidades.
 
+---
+
    1. [Elfo da Lua](elfo-da-lua.md)
    2. [Elfo das Estrelas](elfo-das-estrelas.md)
    3. [Elfo do Eclipse](elfo-do-eclipse.md)
