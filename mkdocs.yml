@@ -300,6 +300,10 @@ nav:
               - Kit de Jogos: biblioteca/tabelas/itens/kit-de-jogos.md
               - Trajes: biblioteca/tabelas/itens/trajes.md
 
+  - Geradores: 
+      - Visão Geral: generator/index.md
+      - Gerador de Aventureiros: generator/gerador-de-aventureiros.md
+
   - Literatura:
       - Visão Geral: literatura/literatura.md
       - Harpia, Marujo, Kobold e Golem:
@@ -328,9 +332,10 @@ nav:
 
 extra_css:
   - assets/styles.css
+  - assets/generator-styles.css
 
 extra_javascript:
-  - assets/generator.js
+  - assets/generator-bundle.js
 
 markdown_extensions:
   - toc:

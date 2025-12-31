@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generator Test</title>
+</head>
+<body>
+    <h1>Generator Script Test</h1>
+    <div id="test-results"></div>
+    
+    <script>
+        // Test if scripts are loaded
+        const tests = {
+            'CharacterData': typeof CharacterData !== 'undefined',
+            'GeneratorStorage': typeof GeneratorStorage !== 'undefined',
+            'GeneratorUI': typeof GeneratorUI !== 'undefined',
+            'GeneratorUtils': typeof GeneratorUtils !== 'undefined',
+            'CharacterGenerator': typeof CharacterGenerator !== 'undefined'
+        };
+        
+        const results = document.getElementById('test-results');
+        let allPassed = true;
+        
+        for (const [name, passed] of Object.entries(tests)) {
+            const div = document.createElement('div');
+            div.textContent = `${name}: ${passed ? '✅ Loaded' : '❌ Not found'}`;
+            div.style.color = passed ? 'green' : 'red';
+            results.appendChild(div);
+            
+            if (!passed) allPassed = false;
+        }
+        
+        if (allPassed) {
+            const success = document.createElement('div');
+            success.textContent = '✅ All scripts loaded successfully!';
+            success.style.color = 'green';
+            success.style.fontWeight = 'bold';
+            results.appendChild(success);
+        } else {
+            const error = document.createElement('div');
+            error.textContent = '❌ Some scripts failed to load';
+            error.style.color = 'red';
+            error.style.fontWeight = 'bold';
+            results.appendChild(error);
+        }
+    </script>
+</body>
+</html>

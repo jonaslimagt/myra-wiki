@@ -82,3 +82,53 @@
 .md-typeset__table th {
   padding: 0.6em 0.8em;
 }
+
+/* Generator specific styles */
+.myra-generator {
+  --mg-primary: #4051b5;
+  --mg-primary-dark: #303f9f;
+  --mg-accent: #f50057;
+  --mg-bg: #ffffff;
+  --mg-bg-alt: #f5f5f5;
+  --mg-text: #333333;
+  --mg-text-light: #666666;
+  --mg-border: #e0e0e0;
+  --mg-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  --mg-radius: 8px;
+}
+
+[data-md-color-scheme="slate"] .myra-generator {
+  --mg-primary: #8bb9dd;
+  --mg-primary-dark: #6a9bc4;
+  --mg-accent: #ff6b6b;
+  --mg-bg: #1e1e1e;
+  --mg-bg-alt: #2d2d2d;
+  --mg-text: #e0e0e0;
+  --mg-text-light: #a0a0a0;
+  --mg-border: #404040;
+  --mg-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+/* Generator container spacing */
+.md-content .myra-generator {
+  margin: 2rem 0;
+}
+
+/* Fix for generator inside markdown content */
+.md-content .myra-generator * {
+  box-sizing: border-box;
+}
+
+/* Ensure generator doesn't inherit unwanted styles */
+.myra-generator h1,
+.myra-generator h2,
+.myra-generator h3,
+.myra-generator h4 {
+  font-family: "Open Sans", sans-serif !important;
+  letter-spacing: normal !important;
+}
+
+.myra-generator code,
+.myra-generator pre {
+  font-family: "Fira Code", monospace !important;
+}
