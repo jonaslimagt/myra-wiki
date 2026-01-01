@@ -303,6 +303,7 @@ nav:
   - Geradores: 
       - Visão Geral: generator/index.md
       - Gerador de Aventureiros: generator/gerador-de-aventureiros.md
+      - Gerador de Equipamentos: generator/gerador-de-equipamentos.md
 
   - Literatura:
       - Visão Geral: literatura/literatura.md
@@ -336,6 +337,7 @@ extra_css:
 
 extra_javascript:
   - assets/generator-bundle.js
+  - assets/equipment-generator.js
 
 markdown_extensions:
   - toc:

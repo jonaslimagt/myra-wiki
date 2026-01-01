@@ -800,7 +800,7 @@ class GeneratorUI {
         </div>
         
         <div class="control-group">
-            <h3>🎯 Foco de Atributo(s)</h3>
+            <h3>🎯 Foco em Atributo(s)</h3>
             <div class="dual-attribute-selector">
                 <div class="attribute-row">
                     <div class="attribute-field">
@@ -901,7 +901,7 @@ class GeneratorUI {
                     </div>
                     
                     <div class="character-field">
-                        <span class="field-label">🎯 Foco:</span>
+                        <span class="field-label">🎯 Foco em Atributo(s):</span>
                         <span class="field-value">${focusDisplay}</span>
                     </div>
                     
@@ -1883,7 +1883,7 @@ class CharacterGenerator {
                 </div>
                 <div class="history-card-body">
                     <p><strong>Origem:</strong> ${char.origin}</p>
-                    <p><strong>Foco:</strong> ${char.focus}</p>
+                    <p><strong>Foco em Atributo(s):</strong> ${char.focus}</p>
                     <p><strong>Complicação:</strong> ${char.complication}</p>
                 </div>
                 <div class="history-card-footer">
