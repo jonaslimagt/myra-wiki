@@ -33,6 +33,46 @@ class GeneratorUtils {
         if (!text) return '';
         return text.charAt(0).toUpperCase() + text.slice(1);
     }
+
+    // NEW: Get random attributes (1 or 2)
+    getRandomAttributes(attributeData, count = null) {
+        const attributes = Object.keys(attributeData);
+        if (attributes.length === 0) return [];
+
+        // If count not specified, randomly choose 1 or 2
+        const attributeCount = count || (Math.random() > 0.5 ? 1 : 2);
+
+        const shuffled = [...attributes].sort(() => 0.5 - Math.random());
+        return shuffled.slice(0, Math.min(attributeCount, attributes.length));
+    }
+
+    // NEW: Format attributes for display
+    formatAttributesForCard(attributeKeys, attributeData) {
+        if (!Array.isArray(attributeKeys) || attributeKeys.length === 0) return '';
+
+        const abbreviations = attributeKeys.map(key => {
+            return attributeData[key]?.abbrev || key.toUpperCase().substr(0, 3);
+        });
+
+        return abbreviations.join(' + ');
+    }
+
+    // NEW: Format attributes for description
+    formatAttributesForDescription(attributeKeys, attributeData) {
+        if (!Array.isArray(attributeKeys) || attributeKeys.length === 0) return '';
+
+        const fullNames = attributeKeys.map(key => {
+            return attributeData[key]?.full || key;
+        });
+
+        if (fullNames.length === 1) {
+            return fullNames[0];
+        } else if (fullNames.length === 2) {
+            return `${fullNames[0]} e ${fullNames[1]}`;
+        }
+
+        return fullNames.join(', ');
+    }
 }
 
 console.log('✅ GeneratorUtils loaded');
@@ -197,7 +237,14 @@ const CharacterData = {
         'Pivete', 'Refugiado', 'Seguidor', 'Selvagem', 'Soldado', 'Taverneiro', 'Trabalhador'
     ],
 
-    attributes: ['Força', 'Destreza', 'Constituição', 'Inteligência', 'Sabedoria', 'Carisma'],
+    attributes: {
+        'força': { full: 'Força', abbrev: 'FOR' },
+        'destreza': { full: 'Destreza', abbrev: 'DES' },
+        'constituição': { full: 'Constituição', abbrev: 'CON' },
+        'inteligência': { full: 'Inteligência', abbrev: 'INT' },
+        'sabedoria': { full: 'Sabedoria', abbrev: 'SAB' },
+        'carisma': { full: 'Carisma', abbrev: 'CHA' }
+    },
 
     complications: [
         'ter um Alter-Ego', 'estar Apaixonado', 'ser Assombrado', 'ser Azarado',
@@ -257,7 +304,12 @@ console.log('✅ GeneratorStorage loaded');
 console.log('🎨 Loading GeneratorUI...');
 
 class GeneratorUI {
+    constructor(data) {
+        this.data = data; // Store data reference
+    }
+
     render(data, state) {
+        this.data = data; // Update data reference
         const container = document.getElementById('character-generator');
         if (!container) return;
 
@@ -308,91 +360,113 @@ class GeneratorUI {
 
     getControlsHTML(data) {
         return `
-            <div class="control-group">
-                <h3>🧬 Raça</h3>
-                <div class="control-row">
-                    <select id="race-select" class="form-select">
-                        <option value="random">🎲 Aleatório</option>
-                        ${Object.values(data.races).map(race =>
+        <div class="control-group">
+            <h3>🧬 Raça</h3>
+            <div class="control-row">
+                <select id="race-select" class="form-select">
+                    <option value="random">🎲 Aleatório</option>
+                    ${Object.values(data.races).map(race =>
             `<option value="${race.id}">${race.name}</option>`
         ).join('')}
-                    </select>
-                    <button class="lock-btn" data-field="race" title="Travar/Desbloquear raça">🔓</button>
-                </div>
-                
-                <div id="subtype-container" class="subtype-container" style="display: none;">
-                    <label for="subtype-select">Sub-tipo:</label>
-                    <div class="control-row">
-                        <select id="subtype-select" class="form-select">
-                            <option value="random">🎲 Aleatório</option>
-                        </select>
-                        <button class="lock-btn" data-field="subtype" title="Travar/Desbloquear sub-tipo">🔓</button>
-                    </div>
-                </div>
+                </select>
+                <button class="lock-btn" data-field="race" title="Travar/Desbloquear raça">🔓</button>
             </div>
             
-            <div class="control-group">
-                <h3>⚔️ Classe</h3>
+            <div id="subtype-container" class="subtype-container" style="display: none;">
+                <label for="subtype-select">Sub-tipo:</label>
                 <div class="control-row">
-                    <select id="class-select" class="form-select">
+                    <select id="subtype-select" class="form-select">
                         <option value="random">🎲 Aleatório</option>
-                        ${Object.values(data.classes).map(cls =>
+                    </select>
+                    <button class="lock-btn" data-field="subtype" title="Travar/Desbloquear sub-tipo">🔓</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <h3>⚔️ Classe</h3>
+            <div class="control-row">
+                <select id="class-select" class="form-select">
+                    <option value="random">🎲 Aleatório</option>
+                    ${Object.values(data.classes).map(cls =>
             `<option value="${cls.id}">${cls.name}</option>`
         ).join('')}
-                    </select>
-                    <button class="lock-btn" data-field="class" title="Travar/Desbloquear classe">🔓</button>
-                </div>
-                
-                <div id="archetype-container" class="archetype-container" style="display: block;">
-                    <label for="archetype-select">Arquétipo:</label>
-                    <div class="control-row">
-                        <select id="archetype-select" class="form-select">
-                            <option value="random">🎲 Aleatório</option>
-                        </select>
-                        <button class="lock-btn" data-field="archetype" title="Travar/Desbloquear arquétipo">🔓</button>
-                    </div>
-                </div>
+                </select>
+                <button class="lock-btn" data-field="class" title="Travar/Desbloquear classe">🔓</button>
             </div>
             
-            <div class="control-group">
-                <h3>🎭 Origem</h3>
+            <div id="archetype-container" class="archetype-container" style="display: block;">
+                <label for="archetype-select">Arquétipo:</label>
                 <div class="control-row">
-                    <select id="origin-select" class="form-select">
+                    <select id="archetype-select" class="form-select">
                         <option value="random">🎲 Aleatório</option>
-                        ${data.origins.map(origin =>
+                    </select>
+                    <button class="lock-btn" data-field="archetype" title="Travar/Desbloquear arquétipo">🔓</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <h3>🎭 Origem</h3>
+            <div class="control-row">
+                <select id="origin-select" class="form-select">
+                    <option value="random">🎲 Aleatório</option>
+                    ${data.origins.map(origin =>
             `<option value="${origin}">${origin.charAt(0).toUpperCase() + origin.slice(1)}</option>`
         ).join('')}
-                    </select>
-                    <button class="lock-btn" data-field="origin" title="Travar/Desbloquear origem">🔓</button>
-                </div>
+                </select>
+                <button class="lock-btn" data-field="origin" title="Travar/Desbloquear origem">🔓</button>
             </div>
-            
-            <div class="control-group">
-                <h3>🎯 Foco de Atributo</h3>
-                <div class="control-row">
-                    <select id="focus-select" class="form-select">
-                        <option value="random">🎲 Aleatório</option>
-                        ${data.attributes.map(attr =>
-            `<option value="${attr}">${attr.charAt(0).toUpperCase() + attr.slice(1)}</option>`
-        ).join('')}
-                    </select>
-                    <button class="lock-btn" data-field="focus" title="Travar/Desbloquear foco">🔓</button>
-                </div>
-            </div>
-            
-            <div class="control-group">
-                <h3>⚠️ Complicação</h3>
-                <div class="control-row">
-                    <select id="complication-select" class="form-select">
-                        <option value="random">🎲 Aleatório</option>
-                        ${data.complications.map(comp =>
+        </div>
+
+        <div class="control-group">
+            <h3>⚠️ Complicação</h3>
+            <div class="control-row">
+                <select id="complication-select" class="form-select">
+                    <option value="random">🎲 Aleatório</option>
+                    ${data.complications.map(comp =>
             `<option value="${comp}">${comp.charAt(0).toUpperCase() + comp.slice(1)}</option>`
         ).join('')}
-                    </select>
-                    <button class="lock-btn" data-field="complication" title="Travar/Desbloquear complicação">🔓</button>
-                </div>
+                </select>
+                <button class="lock-btn" data-field="complication" title="Travar/Desbloquear complicação">🔓</button>
             </div>
-        `;
+        </div>
+        
+        <div class="control-group">
+            <h3>🎯 Foco de Atributo(s)</h3>
+            <div class="dual-attribute-selector">
+                <div class="attribute-row">
+                    <div class="attribute-field">
+                        <label class="attribute-label" for="primary-attribute-select">Atributo Primário:</label>
+                        <div class="control-row">
+                            <select id="primary-attribute-select" class="attribute-select">
+                                <option value="random">🎲 Aleatório</option>
+                                ${Object.entries(data.attributes).map(([key, attr]) =>
+            `<option value="${key}">${attr.abbrev} - ${attr.full}</option>`
+        ).join('')}
+                            </select>
+                            <button class="attribute-lock-btn" data-field="primary-attribute" title="Travar/Desbloquear atributo primário">🔓</button>
+                        </div>
+                    </div>
+                    
+                    <div class="attribute-field">
+                        <label class="attribute-label" for="secondary-attribute-select">Atributo Secundário:</label>
+                        <div class="control-row">
+                            <select id="secondary-attribute-select" class="attribute-select">
+                            <option value="random">🎲 Aleatório</option>   
+                            <option value="none">Nenhum</option>
+                                ${Object.entries(data.attributes).map(([key, attr]) =>
+            `<option value="${key}">${attr.abbrev} - ${attr.full}</option>`
+        ).join('')}
+                            </select>
+                            <button class="attribute-lock-btn" data-field="secondary-attribute" title="Travar/Desbloquear atributo secundário">🔓</button>
+                        </div>
+                    </div>
+                </div>
+                <span class="attribute-helper-text">Escolha até 2 atributos diferentes. O secundário pode ser "Nenhum".</span>
+            </div>
+        </div>
+    `;
     }
 
     getActionButtonsHTML() {
@@ -419,6 +493,20 @@ class GeneratorUI {
     }
 
     getCharacterCardHTML(character) {
+        // Format attributes for card display
+        let focusDisplay = '';
+        if (Array.isArray(character.focus) && character.focus.length > 0) {
+            const abbreviations = character.focus.map(attrKey => {
+                const attr = this.data.attributes[attrKey];
+                return attr ? attr.abbrev : attrKey.toUpperCase().substr(0, 3);
+            });
+            focusDisplay = abbreviations.join(' + ');
+        } else if (character.focus) {
+            // Handle legacy format (single string)
+            const attr = this.data.attributes[character.focus];
+            focusDisplay = attr ? attr.abbrev : character.focus.toUpperCase().substr(0, 3);
+        }
+
         return `
             <div class="character-card">
                 <div class="character-card-header">
@@ -433,8 +521,8 @@ class GeneratorUI {
                     </div>
                     
                     <div class="character-field">
-                        <span class="field-label">🎯 Foco Principal:</span>
-                        <span class="field-value">${character.focus}</span>
+                        <span class="field-label">🎯 Foco:</span>
+                        <span class="field-value">${focusDisplay}</span>
                     </div>
                     
                     <div class="character-field">
@@ -479,7 +567,7 @@ console.log('🚀 Loading CharacterGenerator...');
 class CharacterGenerator {
     constructor() {
         this.data = CharacterData;
-        this.ui = new GeneratorUI();
+        this.ui = new GeneratorUI(this.data); // Pass data to UI
         this.storage = new GeneratorStorage();
         this.utils = new GeneratorUtils();
 
@@ -493,7 +581,9 @@ class CharacterGenerator {
                 focus: false,
                 complication: false,
                 subtype: false,
-                archetype: false
+                archetype: false,
+                'primary-attribute': false,
+                'secondary-attribute': false
             },
             lockedValues: {},
             config: {
@@ -521,9 +611,15 @@ class CharacterGenerator {
             this.setupEventListeners();
             this.updateHistoryDisplay();
 
-            // Initialize dropdowns
+            // Initialize dropdowns with a slight delay to ensure DOM is ready
             setTimeout(() => {
-                // Initialize archetype dropdown for the current class
+                // Initialize race dropdown
+                const raceSelect = document.getElementById('race-select');
+                if (raceSelect) {
+                    this.handleRaceChange(raceSelect.value);
+                }
+
+                // Initialize class dropdown
                 const classSelect = document.getElementById('class-select');
                 if (classSelect) {
                     this.handleClassChange(classSelect.value);
@@ -531,6 +627,12 @@ class CharacterGenerator {
 
                 // Apply any locked values
                 this.applyLockedValues();
+
+                // Initialize attribute dependencies
+                this.setupAttributeDependencies();
+
+                // Initialize attribute dropdowns based on saved state
+                this.initializeAttributeDropdowns();
 
                 this.toggleControls();
             }, 100);
@@ -541,16 +643,41 @@ class CharacterGenerator {
         }
     }
 
+    initializeAttributeDropdowns() {
+        // If we have saved focus values, apply them
+        if (this.state.lockedValues['primary-attribute'] || this.state.lockedValues['secondary-attribute']) {
+            const primarySelect = document.getElementById('primary-attribute-select');
+            const secondarySelect = document.getElementById('secondary-attribute-select');
+
+            if (primarySelect && this.state.lockedValues['primary-attribute']) {
+                primarySelect.value = this.state.lockedValues['primary-attribute'];
+            }
+
+            if (secondarySelect && this.state.lockedValues['secondary-attribute']) {
+                secondarySelect.value = this.state.lockedValues['secondary-attribute'];
+            }
+
+            this.updateAttributeDependencies();
+        }
+    }
+
     setupEventListeners() {
         // Generate button
         document.addEventListener('click', (e) => {
             if (e.target.matches('#generate-btn, .generate-btn')) {
                 e.preventDefault();
+                console.log('Generate button clicked');
                 this.generate();
             }
 
             // Lock buttons
             if (e.target.matches('.lock-btn')) {
+                const field = e.target.dataset.field;
+                if (field) this.toggleLock(field);
+            }
+
+            // Attribute lock buttons
+            if (e.target.matches('.attribute-lock-btn')) {
                 const field = e.target.dataset.field;
                 if (field) this.toggleLock(field);
             }
@@ -582,6 +709,111 @@ class CharacterGenerator {
             if (e.target.id === 'class-select') {
                 this.handleClassChange(e.target.value);
             }
+            if (e.target.id === 'primary-attribute-select') {
+                this.handlePrimaryAttributeChange(e.target.value);
+            }
+            if (e.target.id === 'secondary-attribute-select') {
+                this.handleSecondaryAttributeChange(e.target.value);
+            }
+        });
+    }
+
+    setupAttributeSelection() {
+        // Handle attribute button clicks
+        document.addEventListener('click', (e) => {
+            if (e.target.matches('.attr-btn')) {
+                this.toggleAttribute(e.target.dataset.attr);
+            }
+
+            // Remove attribute button
+            if (e.target.matches('.remove-attr')) {
+                const attr = e.target.dataset.attr;
+                this.removeAttribute(attr);
+            }
+        });
+
+        // Update attribute buttons based on locked state
+        this.updateAttributeButtons();
+    }
+
+    toggleAttribute(attrKey) {
+        const focusInput = document.getElementById('focus-input');
+        const selectedAttrsContainer = document.getElementById('selected-attributes');
+
+        if (!focusInput || !selectedAttrsContainer) return;
+
+        let currentAttrs = JSON.parse(focusInput.value || '[]');
+
+        // If attribute is already selected, remove it
+        if (currentAttrs.includes(attrKey)) {
+            currentAttrs = currentAttrs.filter(a => a !== attrKey);
+        } else {
+            // If not selected, add it (max 2)
+            if (currentAttrs.length < 2) {
+                currentAttrs.push(attrKey);
+            } else {
+                // If already have 2, replace the first one
+                currentAttrs.shift();
+                currentAttrs.push(attrKey);
+            }
+        }
+
+        // Update hidden input
+        focusInput.value = JSON.stringify(currentAttrs);
+
+        // Update display
+        this.updateAttributeDisplay(currentAttrs);
+    }
+
+    removeAttribute(attrKey) {
+        const focusInput = document.getElementById('focus-input');
+        if (!focusInput) return;
+
+        let currentAttrs = JSON.parse(focusInput.value || '[]');
+        currentAttrs = currentAttrs.filter(a => a !== attrKey);
+
+        focusInput.value = JSON.stringify(currentAttrs);
+        this.updateAttributeDisplay(currentAttrs);
+    }
+
+    updateAttributeDisplay(attributeKeys) {
+        const container = document.getElementById('selected-attributes');
+        if (!container) return;
+
+        if (!Array.isArray(attributeKeys) || attributeKeys.length === 0) {
+            container.innerHTML = '<span class="placeholder">Nenhum atributo selecionado</span>';
+            return;
+        }
+
+        container.innerHTML = attributeKeys.map(attrKey => {
+            const attrData = this.data.attributes[attrKey];
+            if (!attrData) return '';
+
+            return `
+                <span class="selected-attribute">
+                    ${attrData.abbrev}
+                    <button type="button" class="remove-attr" data-attr="${attrKey}" title="Remover">×</button>
+                </span>
+            `;
+        }).join('');
+    }
+
+    updateAttributeButtons() {
+        // Update button states based on locked status
+        const attrButtons = document.querySelectorAll('.attr-btn');
+        const focusInput = document.getElementById('focus-input');
+
+        if (!attrButtons.length || !focusInput) return;
+
+        const isLocked = this.state.locks.focus;
+        const currentAttrs = JSON.parse(focusInput.value || '[]');
+
+        attrButtons.forEach(button => {
+            const attrKey = button.dataset.attr;
+            const isSelected = currentAttrs.includes(attrKey);
+
+            button.disabled = isLocked;
+            button.classList.toggle('selected', isSelected);
         });
     }
 
@@ -594,11 +826,13 @@ class CharacterGenerator {
                     select.value = this.state.lockedValues[field];
                     select.disabled = true;
                     select.classList.add('locked');
-                    
+
                     // Update lock button state
-                    const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`);
+                    const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`) || 
+                                   document.querySelector(`.attribute-lock-btn[data-field="${field}"]`);
                     if (lockBtn) {
                         lockBtn.textContent = '🔒';
+                        lockBtn.classList.add('locked');
                     }
                 }
             }
@@ -706,9 +940,9 @@ class CharacterGenerator {
         const raceData = this.data.races[race];
         const classData = this.data.classes[charClass];
 
-        // Handle subtype (same as before)
+        // Handle subtype
         let finalSubtype = null;
-        if (raceData.hasSubtype && raceData.subtypes && raceData.subtypes.length > 0) {
+        if (raceData && raceData.hasSubtype && raceData.subtypes && raceData.subtypes.length > 0) {
             if (subtype && subtype !== 'random') {
                 finalSubtype = subtype;
             } else {
@@ -718,7 +952,7 @@ class CharacterGenerator {
             finalSubtype = null;
         }
 
-        // Handle archetype - ALWAYS get one since all classes have archetypes
+        // Handle archetype
         let finalArchetype = null;
         if (classData && classData.archetypes && classData.archetypes.length > 0) {
             if (archetype && archetype !== 'random') {
@@ -728,7 +962,20 @@ class CharacterGenerator {
             }
         }
 
-        // Generate description
+        // Handle focus - ensure it's an array
+        let focusArray = [];
+        if (Array.isArray(focus)) {
+            focusArray = focus.filter(attr => attr && attr !== 'random' && attr !== 'none');
+        } else if (focus) {
+            focusArray = [focus];
+        }
+
+        // If no focus selected, get random
+        if (focusArray.length === 0) {
+            focusArray = this.getRandomValue('focus');
+        }
+
+        // Generate description with full attribute names
         let description = raceData.description;
         if (finalSubtype) {
             description += ` ${finalSubtype}`;
@@ -737,7 +984,23 @@ class CharacterGenerator {
         if (finalArchetype) {
             description += ` ${finalArchetype}`;
         }
-        description += `, origem ${origin}, focado no atributo de ${focus}. Tem como complicação ${complication}.`;
+        description += `, origem ${origin}`;
+
+        // Add focus to description with full names
+        if (focusArray.length > 0) {
+            const focusNames = focusArray.map(attr => {
+                const attrData = this.data.attributes[attr];
+                return attrData ? attrData.full : attr;
+            });
+
+            if (focusArray.length === 1) {
+                description += `, focado no atributo de ${focusNames[0]}`;
+            } else {
+                description += `, focado nos atributos de ${focusNames[0]} e ${focusNames[1]}`;
+            }
+        }
+
+        description += `. Tem como complicação ${complication}.`;
 
         // Generate equipment
         const equipment = classData.equipment || ['equipamento básico'];
@@ -756,7 +1019,7 @@ class CharacterGenerator {
                 archetype: finalArchetype
             },
             origin: origin,
-            focus: focus,
+            focus: focusArray, // Store as array
             complication: complication,
             equipment: equipment,
             description: description
@@ -764,6 +1027,53 @@ class CharacterGenerator {
     }
 
     getSelectedValue(field) {
+        // Handle focus as an array of primary and secondary attributes
+        if (field === 'focus') {
+            const primaryAttr = this.getSelectedValue('primary-attribute');
+            const secondaryAttr = this.getSelectedValue('secondary-attribute');
+
+            // Build focus array
+            const focusArray = [];
+
+            if (primaryAttr && primaryAttr !== 'random') {
+                focusArray.push(primaryAttr);
+            }
+
+            if (secondaryAttr && secondaryAttr !== 'random' && secondaryAttr !== 'none') {
+                focusArray.push(secondaryAttr);
+            }
+
+            // If no attributes selected and not locked, get random
+            if (focusArray.length === 0 && !(this.state.locks['primary-attribute'] || this.state.locks['secondary-attribute'])) {
+                return this.getRandomValue(field);
+            }
+
+            return focusArray;
+        }
+
+        // Handle primary and secondary attribute fields
+        if (field === 'primary-attribute' || field === 'secondary-attribute') {
+            const select = document.getElementById(`${field}-select`);
+            if (!select) {
+                return field === 'secondary-attribute' ? 'none' : 'random';
+            }
+
+            // If field is locked, use locked value
+            if (this.state.locks[field] && this.state.lockedValues[field]) {
+                return this.state.lockedValues[field];
+            }
+
+            const value = select.value;
+
+            // If random, get random value
+            if (value === 'random') {
+                return this.getRandomValue(field);
+            }
+
+            return value;
+        }
+
+        // Handle other fields (race, class, origin, etc.)
         const select = document.getElementById(`${field}-select`);
         if (!select) return null;
 
@@ -814,7 +1124,35 @@ class CharacterGenerator {
             case 'origin':
                 return this.utils.getRandomItem(this.data.origins);
             case 'focus':
-                return this.utils.getRandomItem(this.data.attributes);
+                // Return array with 1 or 2 random attributes
+                const attributeKeys = Object.keys(this.data.attributes);
+                if (attributeKeys.length === 0) return [];
+
+                // Randomly decide if we want 1 or 2 attributes (50% chance each)
+                const count = Math.random() > 0.5 ? 1 : 2;
+
+                if (count === 1) {
+                    return [this.utils.getRandomItem(attributeKeys)];
+                } else {
+                    // Get two different attributes
+                    const shuffled = [...attributeKeys].sort(() => 0.5 - Math.random());
+                    return shuffled.slice(0, 2);
+                }
+            case 'primary-attribute':
+                // Random primary attribute
+                const allAttributes = Object.keys(this.data.attributes);
+                return this.utils.getRandomItem(allAttributes);
+            case 'secondary-attribute':
+                // Random secondary attribute with "none" option
+                // 50% chance of having a secondary attribute
+                if (Math.random() > 0.5) {
+                    const primaryAttr = this.getSelectedValue('primary-attribute');
+                    const availableAttrs = Object.keys(this.data.attributes).filter(
+                        attr => attr !== primaryAttr && attr !== 'random'
+                    );
+                    return availableAttrs.length > 0 ? this.utils.getRandomItem(availableAttrs) : 'none';
+                }
+                return 'none';
             case 'complication':
                 return this.utils.getRandomItem(this.data.complications);
             case 'subtype':
@@ -825,7 +1163,6 @@ class CharacterGenerator {
                 }
                 return null;
             case 'archetype':
-                // ALWAYS return an archetype since all classes have them
                 const charClass = this.getSelectedValue('class');
                 const classData = this.data.classes[charClass];
                 if (classData && classData.archetypes && classData.archetypes.length > 0) {
@@ -868,28 +1205,29 @@ class CharacterGenerator {
 
         if (archetypeSelect && classData && classData.archetypes) {
             console.log('Populating archetypes for:', classData.name, classData.archetypes);
-            
+
             archetypeSelect.innerHTML = `
                 <option value="random">🎲 Aleatório</option>
                 ${classData.archetypes.map(archetype =>
-                    `<option value="${archetype}">${archetype}</option>`
-                ).join('')}
+                `<option value="${archetype}">${archetype}</option>`
+            ).join('')}
             `;
 
             // Check if we have a locked archetype for this class
             if (this.state.locks.archetype && this.state.lockedValues.archetype) {
                 const lockedArchetype = this.state.lockedValues.archetype;
-                
+
                 // Check if the locked archetype exists in the new class's archetypes
                 if (classData.archetypes.includes(lockedArchetype)) {
                     archetypeSelect.value = lockedArchetype;
                     archetypeSelect.disabled = true;
                     archetypeSelect.classList.add('locked');
-                    
+
                     // Update lock button
                     const lockBtn = document.querySelector('[data-field="archetype"]');
                     if (lockBtn) {
                         lockBtn.textContent = '🔒';
+                        lockBtn.classList.add('locked');
                     }
                 } else {
                     // Archetype not valid for this class, unlock it
@@ -897,11 +1235,12 @@ class CharacterGenerator {
                     delete this.state.lockedValues.archetype;
                     archetypeSelect.disabled = false;
                     archetypeSelect.classList.remove('locked');
-                    
+
                     // Update lock button
                     const lockBtn = document.querySelector('[data-field="archetype"]');
                     if (lockBtn) {
                         lockBtn.textContent = '🔓';
+                        lockBtn.classList.remove('locked');
                     }
                 }
             }
@@ -910,22 +1249,216 @@ class CharacterGenerator {
         }
     }
 
-    toggleLock(field) {
-        const select = document.getElementById(`${field}-select`);
-        if (!select) return;
+    handlePrimaryAttributeChange(value) {
+        const secondarySelect = document.getElementById('secondary-attribute-select');
+        if (!secondarySelect) return;
 
-        if (this.state.locks[field]) {
-            // Unlock
-            this.state.locks[field] = false;
-            delete this.state.lockedValues[field];
-            select.disabled = false;
-            select.classList.remove('locked');
+        // Disable the selected primary attribute in secondary dropdown
+        Array.from(secondarySelect.options).forEach(option => {
+            if (option.value === value && value !== 'random' && value !== 'none') {
+                option.disabled = true;
+                option.style.color = '#999';
+            } else if (option.value !== 'random' && option.value !== 'none') {
+                option.disabled = false;
+                option.style.color = '';
+            }
+        });
+
+        // If secondary was the same as primary, reset it to "none"
+        if (secondarySelect.value === value && value !== 'random' && value !== 'none') {
+            secondarySelect.value = 'none';
+        }
+
+        // Update duplicate class for visual feedback
+        if (value === secondarySelect.value && value !== 'random' && value !== 'none') {
+            secondarySelect.classList.add('duplicate');
         } else {
-            // Lock
-            this.state.locks[field] = true;
-            this.state.lockedValues[field] = select.value;
-            select.disabled = true;
-            select.classList.add('locked');
+            secondarySelect.classList.remove('duplicate');
+        }
+    }
+
+    handleSecondaryAttributeChange(value) {
+        const primarySelect = document.getElementById('primary-attribute-select');
+        if (!primarySelect) return;
+
+        // Disable the selected secondary attribute in primary dropdown
+        Array.from(primarySelect.options).forEach(option => {
+            if (option.value === value && value !== 'random' && value !== 'none') {
+                option.disabled = true;
+                option.style.color = '#999';
+            } else if (option.value !== 'random') {
+                option.disabled = false;
+                option.style.color = '';
+            }
+        });
+
+        // If primary was the same as secondary, reset it to "random"
+        if (primarySelect.value === value && value !== 'random' && value !== 'none') {
+            primarySelect.value = 'random';
+        }
+
+        // Update duplicate class for visual feedback
+        if (value === primarySelect.value && value !== 'random' && value !== 'none') {
+            primarySelect.classList.add('duplicate');
+        } else {
+            primarySelect.classList.remove('duplicate');
+        }
+    }
+
+    setupAttributeDependencies() {
+        // Initialize attribute dropdowns
+        const primarySelect = document.getElementById('primary-attribute-select');
+        const secondarySelect = document.getElementById('secondary-attribute-select');
+
+        if (primarySelect && secondarySelect) {
+            // Set up initial state
+            this.updateAttributeDependencies();
+
+            // Add event listeners for changes
+            primarySelect.addEventListener('change', () => {
+                this.updateAttributeDependencies();
+            });
+
+            secondarySelect.addEventListener('change', () => {
+                this.updateAttributeDependencies();
+            });
+        }
+    }
+
+    updateAttributeDependencies() {
+        const primarySelect = document.getElementById('primary-attribute-select');
+        const secondarySelect = document.getElementById('secondary-attribute-select');
+
+        if (!primarySelect || !secondarySelect) return;
+
+        const primaryValue = primarySelect.value;
+        const secondaryValue = secondarySelect.value;
+
+        // Enable all options first
+        Array.from(primarySelect.options).forEach(option => {
+            option.disabled = false;
+            option.style.color = '';
+        });
+
+        Array.from(secondarySelect.options).forEach(option => {
+            option.disabled = false;
+            option.style.color = '';
+        });
+
+        // Disable "none" and "random" from being disabled
+        const specialValues = ['random', 'none'];
+
+        // Disable primary value in secondary dropdown (if it's not a special value)
+        if (!specialValues.includes(primaryValue)) {
+            Array.from(secondarySelect.options).forEach(option => {
+                if (option.value === primaryValue) {
+                    option.disabled = true;
+                    option.style.color = '#999';
+                }
+            });
+        }
+
+        // Disable secondary value in primary dropdown (if it's not a special value)
+        if (!specialValues.includes(secondaryValue)) {
+            Array.from(primarySelect.options).forEach(option => {
+                if (option.value === secondaryValue) {
+                    option.disabled = true;
+                    option.style.color = '#999';
+                }
+            });
+        }
+
+        // Add duplicate warning class if they're the same (non-special values)
+        if (primaryValue === secondaryValue && !specialValues.includes(primaryValue)) {
+            primarySelect.classList.add('duplicate');
+            secondarySelect.classList.add('duplicate');
+        } else {
+            primarySelect.classList.remove('duplicate');
+            secondarySelect.classList.remove('duplicate');
+        }
+    }
+
+    toggleLock(field) {
+        if (field === 'primary-attribute' || field === 'secondary-attribute') {
+            const select = document.getElementById(`${field}-select`);
+            if (!select) return;
+
+            if (this.state.locks[field]) {
+                // Unlock
+                this.state.locks[field] = false;
+                delete this.state.lockedValues[field];
+                select.disabled = false;
+                select.classList.remove('locked');
+
+                // Update lock button text
+                const lockBtn = document.querySelector(`.attribute-lock-btn[data-field="${field}"]`);
+                if (lockBtn) {
+                    lockBtn.textContent = '🔓';
+                    lockBtn.classList.remove('locked');
+                }
+            } else {
+                // Lock
+                this.state.locks[field] = true;
+                this.state.lockedValues[field] = select.value;
+                select.disabled = true;
+                select.classList.add('locked');
+
+                // Update lock button text
+                const lockBtn = document.querySelector(`.attribute-lock-btn[data-field="${field}"]`);
+                if (lockBtn) {
+                    lockBtn.textContent = '🔒';
+                    lockBtn.classList.add('locked');
+                }
+            }
+
+            // Update dependencies even when locked
+            this.updateAttributeDependencies();
+        } else if (field === 'focus') {
+            // Handle focus locking (locks both primary and secondary)
+            const primaryLocked = this.state.locks['primary-attribute'];
+            const secondaryLocked = this.state.locks['secondary-attribute'];
+
+            if (primaryLocked && secondaryLocked) {
+                // Unlock both
+                this.toggleLock('primary-attribute');
+                this.toggleLock('secondary-attribute');
+            } else {
+                // Lock both
+                if (!primaryLocked) this.toggleLock('primary-attribute');
+                if (!secondaryLocked) this.toggleLock('secondary-attribute');
+            }
+        } else {
+            // Original lock logic for other fields
+            const select = document.getElementById(`${field}-select`);
+            if (!select) return;
+
+            if (this.state.locks[field]) {
+                // Unlock
+                this.state.locks[field] = false;
+                delete this.state.lockedValues[field];
+                select.disabled = false;
+                select.classList.remove('locked');
+                
+                // Update lock button
+                const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`);
+                if (lockBtn) {
+                    lockBtn.textContent = '🔓';
+                    lockBtn.classList.remove('locked');
+                }
+            } else {
+                // Lock
+                this.state.locks[field] = true;
+                this.state.lockedValues[field] = select.value;
+                select.disabled = true;
+                select.classList.add('locked');
+                
+                // Update lock button
+                const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`);
+                if (lockBtn) {
+                    lockBtn.textContent = '🔒';
+                    lockBtn.classList.add('locked');
+                }
+            }
         }
 
         this.saveState();
@@ -992,13 +1525,18 @@ class CharacterGenerator {
         document.getElementById('race-select').value = character.race.id;
         document.getElementById('class-select').value = character.class.id;
         document.getElementById('origin-select').value = character.origin;
-        document.getElementById('focus-select').value = character.focus;
         document.getElementById('complication-select').value = character.complication;
 
         // Handle race subtypes
         this.handleRaceChange(character.race.id);
         if (character.race.subtype) {
             document.getElementById('subtype-select').value = character.race.subtype;
+        }
+
+        // Handle class archetype
+        this.handleClassChange(character.class.id);
+        if (character.class.archetype) {
+            document.getElementById('archetype-select').value = character.class.archetype;
         }
 
         this.ui.showMessage('Personagem carregado!', 'success');
@@ -1022,7 +1560,9 @@ class CharacterGenerator {
                 focus: false,
                 complication: false,
                 subtype: false,
-                archetype: false
+                archetype: false,
+                'primary-attribute': false,
+                'secondary-attribute': false
             };
             this.state.lockedValues = {};
 

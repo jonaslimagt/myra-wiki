@@ -1,4 +1,5 @@
 /* Myra T20 Character Generator Styles - Compact Default Layout */
+/* Myra T20 Character Generator Styles - Compact Default Layout */
 /* Designed for MkDocs Material theme */
 
 .myra-generator {
@@ -334,6 +335,92 @@
   color: var(--mg-text-light);
 }
 
+/* NEW: Dual Attribute Selector */
+.myra-generator .dual-attribute-selector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.myra-generator .attribute-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.myra-generator .attribute-label {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-size: 0.7rem;
+  color: var(--mg-text-light);
+  font-weight: 500;
+}
+
+.myra-generator .attribute-select {
+  flex: 1;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--mg-border);
+  border-radius: 4px;
+  background: var(--mg-bg);
+  color: var(--mg-text);
+  font-family: inherit;
+  font-size: 0.75rem !important;
+  height: 1.75rem;
+  min-height: 1.75rem;
+  line-height: 1.2;
+}
+
+.myra-generator .attribute-select option {
+  font-size: 0.75rem;
+  padding: 0.25rem;
+}
+
+.myra-generator .attribute-select:disabled {
+  background-color: var(--mg-bg-alt);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.myra-generator .attribute-select.duplicate {
+  border-color: #dc3545;
+  background-color: #fff5f5;
+}
+
+.myra-generator .attribute-lock-btn {
+  padding: 0.2rem;
+  background: transparent;
+  border: 1px solid var(--mg-border);
+  border-radius: 4px;
+  color: var(--mg-text);
+  cursor: pointer;
+  font-size: 0.65rem;
+  min-width: 1.75rem;
+  height: 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.myra-generator .attribute-lock-btn:hover {
+  background: var(--mg-primary);
+  color: white;
+  border-color: var(--mg-primary);
+}
+
+.myra-generator .attribute-lock-btn.locked {
+  background: var(--mg-primary);
+  color: white;
+  border-color: var(--mg-primary);
+}
+
+.myra-generator .attribute-helper-text {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--mg-text-light);
+  font-size: 0.65rem;
+  font-style: italic;
+}
+
 .myra-generator .character-card-body {
   padding: 0.6rem;
 }
@@ -489,6 +576,16 @@
     margin-top: 0.25rem;
   }
   
+  /* Dual attribute selector on tablet */
+  .myra-generator .dual-attribute-selector {
+    flex-direction: row;
+    gap: 1rem;
+  }
+  
+  .myra-generator .attribute-row {
+    flex: 1;
+  }
+  
   /* Adjust history cards for tablet */
   .myra-generator-history .history-list {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
@@ -520,6 +617,11 @@
   /* Make buttons a bit larger on desktop */
   .myra-generator .btn {
     min-width: 120px;
+  }
+  
+  /* Dual attribute selector on desktop */
+  .myra-generator .dual-attribute-selector {
+    gap: 1.25rem;
   }
   
   /* Adjust history cards for desktop */
@@ -554,6 +656,21 @@
     font-size: 0.7rem !important;
     height: 1.5rem;
     min-width: 90px;
+  }
+  
+  /* Dual attribute selector on mobile */
+  .myra-generator .dual-attribute-selector {
+    gap: 0.75rem;
+  }
+  
+  .myra-generator .attribute-select {
+    font-size: 0.7rem !important;
+    height: 1.5rem;
+  }
+  
+  .myra-generator .attribute-lock-btn {
+    height: 1.5rem;
+    min-width: 1.5rem;
   }
   
   .myra-generator-history .history-list {
