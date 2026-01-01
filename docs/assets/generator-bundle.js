@@ -85,76 +85,293 @@ const CharacterData = {
     author: 'Jonas "Saint Lemon" Lima',
 
     races: {
+        'aberrante': {
+            id: 'aberrante',
+            name: 'Aberrante',
+            description: 'Um Aberrante',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Uma criatura deformada pela corrupção de forças além da compreensão'
+        },
         'anão': {
             id: 'anão',
             name: 'Anão',
             description: 'Um Anão',
             hasSubtype: false,
-            subtypes: []
+            subtypes: [],
+            lore: 'Um resiliente habitante das montanhas e cavernas'
         },
-        'animorfo': {
-            id: 'animorfo',
-            name: 'Animorfo',
-            description: 'Um Animorfo',
+        'centauro': {
+            id: 'centauro',
+            name: 'Centauro',
+            description: 'Um Centauro',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um ser metade humano, metade cavalo das planícies'
+        },
+        'dampiro': {
+            id: 'dampiro',
+            name: 'Dampiro',
+            description: 'Um Dampiro',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um meio-vampiro com sede de vida e sombras'
+        },
+        'deva': {
+            id: 'deva',
+            name: 'Deva',
+            description: 'Um Deva',
+            hasSubtype: true,
+            subtypes: ['Protetor', 'Caído'],
+            lore: 'Um ser celestial com propósito divino'
+        },
+        'draconato': {
+            id: 'draconato',
+            name: 'Draconato',
+            description: 'Um Draconato',
             hasSubtype: true,
             subtypes: [
-                'Adaro [Tubarão]',
-                'Anatino [Pato]',
-                'Alarim [Canguru]',
-                'Anuro [Sapo]',
-                'Cerato [Rinoceronte]',
-                'Elefantino [Loxodonte]',
-                'Felinato [Gato]',
-                'Gnoll [Hiena]',
-                'Leporim [Coelho]',
-                'Lupino [Lobo]',
-                'Kaiman [Crocodilo]',
-                'Kappa [Tartaruga]',
-                'Minotauro [Touro]',
-                'Naga [Serpente]',
-                'Panterino [Leão]',
-                'Rapinante [Raposa]',
-                'Sauriano [Lagarto]',
-                'Silurim [Peixe]',
-                'Topolino [Camundongo]',
-                'Ursino [Urso]',
-                'Vanara [Macaco]',
-                'Vulpino [Raposa]'
-            ]
+                'Azul', 'de Cobre', 'Branco', 'de Prata', 'Negro',
+                'de Ouro', 'Verde', 'de Mercúrio', 'Vermelho', 'de Bronze'
+            ],
+            lore: 'Um descendente dos dragões com orgulho ancestral'
         },
-        'elfo': {
-            id: 'elfo',
-            name: 'Elfo',
-            description: 'Um Elfo',
-            hasSubtype: true,
-            subtypes: [
-                'da Lua',
-                'das Estrelas',
-                'do Eclipse',
-                'do Mar',
-                'do Sol'
-            ]
+        'gnomo': {
+            id: 'gnomo',
+            name: 'Gnomo',
+            description: 'Um Gnomo',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um pequeno inventor curioso e engenhoso'
+        },
+        'golem': {
+            id: 'golem',
+            name: 'Golem',
+            description: 'Um Golem',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Uma construção animada por magia ou ciência'
+        },
+        'harpia': {
+            id: 'harpia',
+            name: 'Harpia',
+            description: 'Uma Harpia',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Uma criatura alada com garras afiadas'
         },
         'humano': {
             id: 'humano',
             name: 'Humano',
             description: 'Um Humano',
             hasSubtype: false,
-            subtypes: []
+            subtypes: [],
+            lore: 'Um ser versátil e adaptável de Myra'
+        },
+        'jotum': {
+            id: 'jotum',
+            name: 'Jotum',
+            description: 'Um Jotum',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um gigante das terras geladas'
         },
         'kobold': {
             id: 'kobold',
             name: 'Kobold',
             description: 'Um Kobold',
-            hasSubtype: false,
-            subtypes: []
+            hasSubtype: true,
+            subtypes: [
+                'Azul', 'de Cobre', 'Branco', 'de Prata', 'Negro',
+                'de Ouro', 'Verde', 'de Mercúrio', 'Vermelho', 'de Bronze'
+            ],
+            lore: 'Um pequeno reptiliano astuto e trabalhador'
         },
+        'miconideo': {
+            id: 'miconideo',
+            name: 'Miconídeo',
+            description: 'Um Miconídeo',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um ser fúngico da floresta profunda'
+        },
+        'mirmidone': {
+            id: 'mirmidone',
+            name: 'Mirmidone',
+            description: 'Um Mirmidone',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um guerreiro formiga com disciplina férrea'
+        },
+        'oni': {
+            id: 'oni',
+            name: 'Oni',
+            description: 'Um Oni',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Povo adotado pela Magistrada, guardião dos oásis e conhecimentos perdidos'
+        },
+        'orque': {
+            id: 'orque',
+            name: 'Orque',
+            description: 'Um Orque',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um guerreiro robusto das terras áridas'
+        },
+        'paramorfo': {
+            id: 'paramorfo',
+            name: 'Paramorfo',
+            description: 'Um Paramorfo',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um ser que pode mudar de forma'
+        },
+        'pequenino': {
+            id: 'pequenino',
+            name: 'Pequenino',
+            description: 'Um Pequenino',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um ser minúsculo com grande coragem'
+        },
+        'plasmoide': {
+            id: 'plasmoide',
+            name: 'Plasmoide',
+            description: 'Um Plasmoide',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Uma massa amorfa e gelatinosa que pode se moldar em várias formas'
+        },
+        'revivido': {
+            id: 'revivido',
+            name: 'Revivido',
+            description: 'Um Revivido',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um ser que retornou da morte'
+        },
+        'satiro': {
+            id: 'satiro',
+            name: 'Sátiro',
+            description: 'Um Sátiro',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um festivo ser com pernas de cabra'
+        },
+        'sílfide': {
+            id: 'sílfide',
+            name: 'Sílfide',
+            description: 'Uma Sílfide',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um ser pequeno e mágico das florestas'
+        },
+        'tritao': {
+            id: 'tritao',
+            name: 'Tritão',
+            description: 'Um Tritão',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um habitante dos mares com afinidade aquática'
+        },
+        'yokai': {
+            id: 'yokai',
+            name: 'Yokai',
+            description: 'Um Yokai',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um espírito ou criatura sobrenatural'
+        },
+
+        // Animorfos (como categoria)
+        'animorfo': {
+            id: 'animorfo',
+            name: 'Animorfo',
+            description: 'Um Animorfo',
+            hasSubtype: true,
+            subtypes: [
+                'Adaro [Tubarão]', 'Anatino [Pato]', 'Alarim [Canguru]', 'Anuro [Sapo]',
+                'Cerato [Rinoceronte]', 'Elefantino [Loxodonte]', 'Felinato [Gato]',
+                'Gnoll [Hiena]', 'Leporim [Coelho]', 'Lupino [Lobo]', 'Kaiman [Crocodilo]',
+                'Kappa [Tartaruga]', 'Minotauro [Touro]', 'Naga [Serpente]',
+                'Panterino [Leão]', 'Rapinante [Raposa]', 'Sauriano [Lagarto]',
+                'Silurim [Peixe]', 'Topolino [Camundongo]', 'Ursino [Urso]',
+                'Vanara [Macaco]', 'Vulpino [Raposa]', 'Moreau [Misto]'
+            ],
+            lore: 'Um ser com características animais'
+        },
+
+        // Elfos (como categoria)
+        'elfo': {
+            id: 'elfo',
+            name: 'Elfo',
+            description: 'Um Elfo',
+            hasSubtype: true,
+            subtypes: [
+                'da Lua', 'das Estrelas', 'do Eclipse', 'do Mar', 'do Sol'
+            ],
+            lore: 'Um ser gracioso e longevo da natureza'
+        },
+
+        // Goblinoides (raças independentes)
+        'gobelim': {
+            id: 'gobelim',
+            name: 'Gobelim',
+            description: 'Um Gobelim',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um goblinoide grande e feroz'
+        },
+        'hobelim': {
+            id: 'hobelim',
+            name: 'Hobelim',
+            description: 'Um Hobelim',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um goblinoide militarista e disciplinado'
+        },
+        'manjaléu': {
+            id: 'manjaléu',
+            name: 'Manjaléu',
+            description: 'Um Manjaléu',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um goblinoide grande e sorrateiro'
+        },
+        'troll': {
+            id: 'troll',
+            name: 'Troll',
+            description: 'Um Troll',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um goblinoide grande com capacidade regenerativa'
+        },
+
+        // Híbridos (raças independentes)
         'meio-elfo': {
             id: 'meio-elfo',
             name: 'Meio-Elfo',
             description: 'Um Meio-Elfo',
             hasSubtype: false,
-            subtypes: []
+            subtypes: [],
+            lore: 'Um descendente de humano e elfo'
+        },
+        'meio-genio': {
+            id: 'meio-genio',
+            name: 'Meio-Gênio',
+            description: 'Um Meio-Gênio',
+            hasSubtype: true,
+            subtypes: ['da Água', 'do Ar', 'do Fogo', 'da Terra'],
+            lore: 'Um descendente de humano e elemental'
+        },
+        'meio-orque': {
+            id: 'meio-orque',
+            name: 'Meio-Orque',
+            description: 'Um Meio-Orque',
+            hasSubtype: false,
+            subtypes: [],
+            lore: 'Um descendente de humano e orque'
         }
     },
 
@@ -169,6 +386,31 @@ const CharacterData = {
                 'Invocador',
                 'Mago',
                 'Pactuado'
+            ]
+        },
+        'artífice': {
+            id: 'artífice',
+            name: 'Artífice',
+            equipment: ['kit de ferramentas', 'engrenagens mágicas', 'óculos de aumento'],
+            archetypes: [
+                'Alquimista',
+                'Canhoneiro',
+                'Engenheiro',
+                'Ferreiro de Batalha',
+                'Médico',
+                'Piloto'
+            ]
+        },
+        'atirador': {
+            id: 'atirador',
+            name: 'Atirador',
+            equipment: ['arma de fogo', 'munição mágica', 'colete à prova de balas'],
+            archetypes: [
+                'Bucaneiro',
+                'Franco-Atirador',
+                'Magiatirador',
+                'Mosqueteiro',
+                'Pistoleiro'
             ]
         },
         'bárbaro': {
@@ -198,6 +440,44 @@ const CharacterData = {
                 'Trovador'
             ]
         },
+        'cavaleiro': {
+            id: 'cavaleiro',
+            name: 'Cavaleiro',
+            equipment: ['espada longa', 'escudo', 'armadura pesada'],
+            archetypes: [
+                'Campeão',
+                'Carrasco',
+                'Ginete',
+                'Paladino',
+                'Quebrador de Votos',
+                'Samurai',
+                'Sentinela'
+            ]
+        },
+        'clérigo': {
+            id: 'clérigo',
+            name: 'Clérigo',
+            equipment: ['símbolo sagrado', 'traje religioso', 'kit de primeiros socorros'],
+            archetypes: [
+                'Capelão',
+                'Frade',
+                'Inquisidor',
+                'Mártir',
+                'Oráculo'
+            ]
+        },
+        'druida': {
+            id: 'druida',
+            name: 'Druida',
+            equipment: ['bastão de madeira', 'bolsa de ervas', 'totem ancestral'],
+            archetypes: [
+                'Animalista',
+                'Elementalista',
+                'Fungimante',
+                'Herbalista',
+                'Xamã'
+            ]
+        },
         'guerreiro': {
             id: 'guerreiro',
             name: 'Guerreiro',
@@ -225,6 +505,57 @@ const CharacterData = {
                 'Partisano',
                 'Trapaceiro'
             ]
+        },
+        'lutador': {
+            id: 'lutador',
+            name: 'Lutador',
+            equipment: ['luvas de combate', 'faixa de honra', 'manoplas'],
+            archetypes: [
+                'Brigão',
+                'Dobrador',
+                'Imobilizador',
+                'Mestre Bêbado',
+                'Monge',
+                'Pugilista'
+            ]
+        },
+        'místico': {
+            id: 'místico',
+            name: 'Místico',
+            equipment: ['arma encantada', 'medalhão místico', 'mantos rituais'],
+            archetypes: [
+                'Avatar',
+                'Eco',
+                'Lâmina Arcana',
+                'Lâmina Amaldiçoada',
+                'Psiônico',
+                'Rúnico'
+            ]
+        },
+        'nobre': {
+            id: 'nobre',
+            name: 'Nobre',
+            equipment: ['roupas finas', 'anel de selo', 'kit de diplomacia'],
+            archetypes: [
+                'Aristocrata',
+                'Carteador',
+                'Comandante',
+                'Mafioso',
+                'Mercador'
+            ]
+        },
+        'patrulheiro': {
+            id: 'patrulheiro',
+            name: 'Patrulheiro',
+            equipment: ['arco composto', 'mochila de sobrevivência', 'capa de camuflagem'],
+            archetypes: [
+                'Anátema',
+                'Caçador',
+                'Caçador de Recompensas',
+                'Falcoeiro',
+                'Guardião',
+                'Treinador'
+            ]
         }
     },
 
@@ -247,11 +578,60 @@ const CharacterData = {
     },
 
     complications: [
-        'ter um Alter-Ego', 'estar Apaixonado', 'ser Assombrado', 'ser Azarado',
-        'ser Cabeça Quente', 'ser Chato', 'ser Cleptomaníaco', 'ser Covarde',
-        'ser Distraído', 'ter Dupla Personalidade', 'estar Endividado', 'ter uma Fobia',
-        'ser Hedonista', 'ser Hiperfocado', 'ser Honesto demais', 'ser Impulsivo',
-        'ser Inculto', 'ser Mentiroso', 'ser Paranoico', 'ter um Rival'
+        'ter um Alter-Ego',
+        'ter um Formato Anômalo',
+        'estar Apaixonado',
+        'ser Assombrado',
+        'ser Azarado',
+        'ser Baixinho',
+        'ser Cabeça Quente',
+        'ser Caolho',
+        'ser Chato',
+        'ser Cleptomaníaco',
+        'seguir o Código do Anonimato',
+        'seguir o Código de Caçador',
+        'seguir o Código do Golem',
+        'seguir o Código do Herói',
+        'seguir o Código de Honra',
+        'seguir o Código da Honestidade',
+        'seguir o Código de Redenção',
+        'seguir o Código da Vassalagem',
+        'ser Combalido',
+        'ser Covarde',
+        'ser Distraído',
+        'ter Dupla Personalidade',
+        'ser Duro de Ouvido',
+        'estar Endividado',
+        'ser um Expurgo do Pastor',
+        'ser um Expurgo da Ocultista',
+        'ser um Expurgo da Navegante',
+        'ter um Fetiche',
+        'ser Filho do Caos',
+        'ter uma Fobia',
+        'ser Fracote',
+        'ser Franzino',
+        'ser Hedonista',
+        'ser Hiperfocado',
+        'ser Honesto demais',
+        'ser Iconoclasta',
+        'ser Impulsivo',
+        'ser Inculto',
+        'ser Indefeso',
+        'ser Indolente',
+        'ser Ingênuo',
+        'ser Matuto',
+        'ser Mentiroso',
+        'ser Míope',
+        'ser Mutilado',
+        'ser Paranoico',
+        'ter um Ponto Fraco',
+        'ser Preguiçoso',
+        'ser Procurado',
+        'ter um Rival',
+        'ser Temeroso',
+        'ser Tolo',
+        'ser Auxiliado por um Utensílio',
+        'ser Vagaro'
     ]
 };
 
@@ -418,19 +798,6 @@ class GeneratorUI {
                 <button class="lock-btn" data-field="origin" title="Travar/Desbloquear origem">🔓</button>
             </div>
         </div>
-
-        <div class="control-group">
-            <h3>⚠️ Complicação</h3>
-            <div class="control-row">
-                <select id="complication-select" class="form-select">
-                    <option value="random">🎲 Aleatório</option>
-                    ${data.complications.map(comp =>
-            `<option value="${comp}">${comp.charAt(0).toUpperCase() + comp.slice(1)}</option>`
-        ).join('')}
-                </select>
-                <button class="lock-btn" data-field="complication" title="Travar/Desbloquear complicação">🔓</button>
-            </div>
-        </div>
         
         <div class="control-group">
             <h3>🎯 Foco de Atributo(s)</h3>
@@ -442,7 +809,7 @@ class GeneratorUI {
                             <select id="primary-attribute-select" class="attribute-select">
                                 <option value="random">🎲 Aleatório</option>
                                 ${Object.entries(data.attributes).map(([key, attr]) =>
-            `<option value="${key}">${attr.abbrev} - ${attr.full}</option>`
+            `<option value="${key}">${attr.abbrev}</option>`
         ).join('')}
                             </select>
                             <button class="attribute-lock-btn" data-field="primary-attribute" title="Travar/Desbloquear atributo primário">🔓</button>
@@ -456,7 +823,7 @@ class GeneratorUI {
                             <option value="random">🎲 Aleatório</option>   
                             <option value="none">Nenhum</option>
                                 ${Object.entries(data.attributes).map(([key, attr]) =>
-            `<option value="${key}">${attr.abbrev} - ${attr.full}</option>`
+            `<option value="${key}">${attr.abbrev}</option>`
         ).join('')}
                             </select>
                             <button class="attribute-lock-btn" data-field="secondary-attribute" title="Travar/Desbloquear atributo secundário">🔓</button>
@@ -464,6 +831,19 @@ class GeneratorUI {
                     </div>
                 </div>
                 <span class="attribute-helper-text">Escolha até 2 atributos diferentes. O secundário pode ser "Nenhum".</span>
+            </div>
+        </div>
+
+        <div class="control-group">
+            <h3>⚠️ Complicação</h3>
+            <div class="control-row">
+                <select id="complication-select" class="form-select">
+                    <option value="random">🎲 Aleatório</option>
+                    ${data.complications.map(comp =>
+            `<option value="${comp}">${comp.charAt(0).toUpperCase() + comp.slice(1)}</option>`
+        ).join('')}
+                </select>
+                <button class="lock-btn" data-field="complication" title="Travar/Desbloquear complicação">🔓</button>
             </div>
         </div>
     `;
@@ -828,8 +1208,8 @@ class CharacterGenerator {
                     select.classList.add('locked');
 
                     // Update lock button state
-                    const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`) || 
-                                   document.querySelector(`.attribute-lock-btn[data-field="${field}"]`);
+                    const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`) ||
+                        document.querySelector(`.attribute-lock-btn[data-field="${field}"]`);
                     if (lockBtn) {
                         lockBtn.textContent = '🔒';
                         lockBtn.classList.add('locked');
@@ -1438,7 +1818,7 @@ class CharacterGenerator {
                 delete this.state.lockedValues[field];
                 select.disabled = false;
                 select.classList.remove('locked');
-                
+
                 // Update lock button
                 const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`);
                 if (lockBtn) {
@@ -1451,7 +1831,7 @@ class CharacterGenerator {
                 this.state.lockedValues[field] = select.value;
                 select.disabled = true;
                 select.classList.add('locked');
-                
+
                 // Update lock button
                 const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`);
                 if (lockBtn) {

@@ -340,12 +340,22 @@
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
+  width: 100%;
 }
 
 .myra-generator .attribute-row {
   display: flex;
+  flex-direction: column;
   gap: 0.5rem;
-  align-items: center;
+  width: 100%;
+}
+
+.myra-generator .attribute-field {
+  width: 100%;
+}
+
+.myra-generator .attribute-field .control-row {
+  width: 100%;
 }
 
 .myra-generator .attribute-label {
@@ -576,14 +586,24 @@
     margin-top: 0.25rem;
   }
   
-  /* Dual attribute selector on tablet */
+  /* Keep dual attribute selector as single column */
   .myra-generator .dual-attribute-selector {
-    flex-direction: row;
-    gap: 1rem;
+    gap: 0.75rem;
   }
   
-  .myra-generator .attribute-row {
-    flex: 1;
+  .myra-generator .attribute-field .control-row {
+    gap: 0.3rem;
+  }
+  
+  .myra-generator .attribute-select {
+    font-size: 0.7rem !important;
+    height: 1.5rem;
+    width: 100%;
+  }
+  
+  .myra-generator .attribute-lock-btn {
+    height: 1.5rem;
+    min-width: 1.5rem;
   }
   
   /* Adjust history cards for tablet */
@@ -619,62 +639,15 @@
     min-width: 120px;
   }
   
-  /* Dual attribute selector on desktop */
+  /* Keep dual attribute selector as single column */
   .myra-generator .dual-attribute-selector {
-    gap: 1.25rem;
+    gap: 0.5rem;
   }
   
   /* Adjust history cards for desktop */
   .myra-generator-history .history-list {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
     gap: 0.75rem;
-  }
-}
-
-/* Small mobile adjustments */
-@media screen and (max-width: 480px) {
-  .myra-generator {
-    padding: 0.6rem;
-    font-size: 0.7rem !important;
-  }
-  
-  .myra-generator .generator-header h2 {
-    font-size: 0.85rem;
-  }
-  
-  .myra-generator .toggle-controls-btn {
-    font-size: 0.65rem;
-    padding: 0.2rem 0.4rem;
-  }
-  
-  .myra-generator .form-select {
-    font-size: 0.7rem !important;
-    height: 1.5rem;
-  }
-  
-  .myra-generator .btn {
-    font-size: 0.7rem !important;
-    height: 1.5rem;
-    min-width: 90px;
-  }
-  
-  /* Dual attribute selector on mobile */
-  .myra-generator .dual-attribute-selector {
-    gap: 0.75rem;
-  }
-  
-  .myra-generator .attribute-select {
-    font-size: 0.7rem !important;
-    height: 1.5rem;
-  }
-  
-  .myra-generator .attribute-lock-btn {
-    height: 1.5rem;
-    min-width: 1.5rem;
-  }
-  
-  .myra-generator-history .history-list {
-    grid-template-columns: 1fr;
   }
 }
 
