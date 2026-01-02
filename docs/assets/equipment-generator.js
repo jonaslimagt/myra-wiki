@@ -185,14 +185,13 @@ const EquipmentData = {
     
     shields: [
         'Broquel', 'Escudo de Couro', 'Escudo Leve', 'Escudo Pesado',
-        'Escudo Torre', 'Escudo Prancha', 'Escudo de Metal', 'Escudo de Madeira Reforçada'
+        'Escudo Torre', 'Escudo Prancha'
     ],
     
     magicEquipment: [
         'Amuleto', 'Cajado Mágico', 'Componentes Mágicos', 'Cristal',
         'Grimório', 'Orbe', 'Pingente Mágico', 'Relicário', 'Tomo',
-        'Totem', 'Varinha Mágico', 'Anel Mágico', 'Bracelete Mágico',
-        'Coroa Mágico', 'Manto Mágico', 'Espelho Mágico', 'Pó Mágico'
+        'Totem', 'Varinha Mágica'
     ],
     
     instruments: [
@@ -228,12 +227,10 @@ const EquipmentData = {
     
     clothing: [
         'Roupas Camufladas', 'Roupas da Corte', 'Avental de Cozinheiro',
-        'Kit de Fantasias', 'Roupas de Plebeu', 'Roupas de Viajante',
-        'Túnicas de Sacerdote', 'Uniforme Militar', 'Traje de Nobre',
-        'Roupas de Mercador', 'Traje de Aventureiro', 'Traje de Gala',
-        'Roupas de Trabalho', 'Traje Cerimonial', 'Roupas de Festeiro',
-        'Traje de Caçador', 'Roupas de Mago', 'Traje de Assassino',
-        'Roupas de Marinheiro', 'Traje de Estudioso'
+        'Kit de Fantasias', 'Traje Furtivo', 'Roupas de Marinheiro', 'Roupas de Plebeu', 
+        'Roupas de Viajante', 'Túnicas de Sacerdote', 'Uniforme Militar', 
+        'Traje de Aventureiro', 'Traje Cerimonial', 'Roupas de Mago',
+        'Traje de Estudioso'
     ],
     
     accessories: [
@@ -254,10 +251,9 @@ const EquipmentData = {
     ],
     
     containers: [
-        'Algibeira', 'Baú', 'Bolsa', 'Bornal', 'Cesta', 'Maleta',
-        'Mochila', 'Saco', 'Odre', 'Estojo', 'Cofre', 'Caixa',
-        'Bolsa de Couro', 'Mochila de Aventura', 'Saco de Dormir',
-        'Cantil', 'Bolsa de Componentes', 'Bolsa de Munição'
+        'Algibeira', 'Baú', 'Bolsa', 'Bornal', 'Caixa', 'Cesta', 
+        'Cofre', 'Maleta', 'Mochila', 'Saco', 'Odre', 
+        'Saco de Dormir', 'Cantil', 'Bolsa de Componentes', 'Bolsa de Munição'
     ],
     
     materials: [
@@ -301,52 +297,344 @@ const EquipmentData = {
 class EquipmentGenerator {
     constructor(data) {
         this.data = data;
+        this.setupWeaponCategories();
+        this.setupClassEquipmentPatterns();
     }
 
+    setupWeaponCategories() {
+        this.weaponCategories = {
+            'armas': this.getAllWeapons(),
+            'armas_leve': this.data.weapons.simple,
+            'armas_exoticas': this.data.weapons.exotic,
+            'armas_distancia': this.data.weapons.ranged,
+            'armas_fogo': this.data.weapons.firearm,
+            'escudos': this.data.shields,
+            'magiaequip': this.data.magicEquipment,
+            'instrumentos': this.data.instruments,
+            'oficios': Object.values(this.data.tools)
+        };
+    }
+
+    setupClassEquipmentPatterns() {
+        // Padrões de equipamento por classe - simplificados e diretos
+        this.classPatterns = {
+            // Arcanista: foco em magia
+            'arcanista': () => {
+                const patterns = [
+                    () => [this.getRandomItem(this.weaponCategories.magiaequip)],
+                    () => [this.getRandomItem(this.weaponCategories.armas)],
+                    () => [this.getRandomItem(this.weaponCategories.magiaequip), 
+                          this.getRandomItem(this.weaponCategories.armas_leve)]
+                ];
+                return this.getRandomItem(patterns)();
+            },
+
+            // Bárbaro: foco em armas pesadas/exóticas
+            'bárbaro': () => {
+                const patterns = [
+                    () => [this.getRandomItem(this.weaponCategories.armas_leve), 
+                          this.getRandomItem(this.weaponCategories.armas_leve)],
+                    () => [this.getRandomItem(this.weaponCategories.armas)],
+                    () => [this.getRandomItem(this.weaponCategories.armas_exoticas)],
+                    () => [this.getRandomItem(this.weaponCategories.armas), 
+                          this.getRandomItem(this.weaponCategories.escudos)],
+                    () => this.getRandomItems(this.weaponCategories.armas, 2, true)
+                ];
+                return this.getRandomItem(patterns)();
+            },
+
+            // Bardo: foco em instrumentos
+            'bardo': () => {
+                const patterns = [
+                    () => this.getRandomItems(this.weaponCategories.instrumentos, 2, true),
+                    () => [this.getRandomItem(this.weaponCategories.instrumentos), 
+                          this.getRandomItem(this.weaponCategories.armas)],
+                    () => [this.getRandomItem(this.weaponCategories.instrumentos), 'Espada Canora'],
+                    () => [this.getRandomItem(this.weaponCategories.instrumentos), 
+                          this.getRandomItem(this.weaponCategories.magiaequip)]
+                ];
+                return this.getRandomItem(patterns)();
+            },
+
+            // Cavaleiro e Guerreiro: combate tradicional
+            'cavaleiro': this.createCombatPattern(),
+            'guerreiro': this.createCombatPattern(),
+            'nobre': this.createCombatPattern(),
+
+            // Clérigo: combate com símbolos sagrados
+            'clérigo': this.createDivinePattern(),
+
+            // Druida: natureza e magia
+            'druida': () => {
+                const patterns = [
+                    () => [this.getRandomItem(this.weaponCategories.armas)],
+                    () => [this.getRandomItem(this.weaponCategories.magiaequip)],
+                    () => ['Armas Naturais'],
+                    () => ['Kit de Medicamentos', this.getRandomItem(this.weaponCategories.magiaequip)],
+                    () => [this.getRandomItem(['Bastão de Madeira', 'Foice', 'Machado de Lenha'])]
+                ];
+                return this.getRandomItem(patterns)();
+            },
+
+            // Ladino: armas leves e kits
+            'ladino': () => {
+                const patterns = [
+                    () => [this.getRandomItem(this.weaponCategories.armas_leve), 
+                          this.getRandomItem(this.weaponCategories.armas_leve)],
+                    () => ['Adaga', this.getRandomItem(this.weaponCategories.armas)],
+                    () => ['Kit de Ladrão', this.getRandomItem(this.weaponCategories.armas_leve)],
+                    () => [this.getRandomItem(this.weaponCategories.armas)]
+                ];
+                return this.getRandomItem(patterns)();
+            },
+
+            // Lutador: combate desarmado
+            'lutador': () => {
+                const patterns = [
+                    () => ['Manoplas'],
+                    () => ['Punho de Macaco'],
+                    () => ['Soqueira'],
+                    () => ['Armas Improvisadas'],
+                    () => ['Mãos Vazias']
+                ];
+                return this.getRandomItem(patterns)();
+            },
+
+            // Místico: magia e armas
+            'místico': () => {
+                const patterns = [
+                    () => [this.getRandomItem(this.weaponCategories.armas)],
+                    () => [this.getRandomItem(this.weaponCategories.armas), 
+                          this.getRandomItem(this.weaponCategories.magiaequip)],
+                    () => [this.getRandomItem(this.weaponCategories.magiaequip)],
+                    () => ['Manoplas']
+                ];
+                return this.getRandomItem(patterns)();
+            },
+
+            // Patrulheiro: armas à distância
+            'patrulheiro': () => {
+                const patterns = [
+                    () => [this.getRandomItem(this.weaponCategories.armas_distancia)],
+                    () => [this.getRandomItem(this.weaponCategories.armas)],
+                    () => [this.getRandomItem(this.weaponCategories.armas_exoticas)],
+                    () => [this.getRandomItem(this.weaponCategories.armas), 
+                          this.getRandomItem(this.weaponCategories.escudos)]
+                ];
+                return this.getRandomItem(patterns)();
+            },
+
+            // Artífice: ferramentas e engenhocas
+            'artífice': () => {
+                const patterns = [
+                    () => [this.getRandomItem(this.weaponCategories.oficios)],
+                    () => [this.getRandomItem(this.weaponCategories.oficios), 
+                          this.getRandomItem(this.weaponCategories.armas)],
+                    () => [this.getRandomItem(this.weaponCategories.armas_fogo)],
+                    () => [this.getRandomItem(this.weaponCategories.armas_fogo), 
+                          this.getRandomItem(this.weaponCategories.armas)]
+                ];
+                return this.getRandomItem(patterns)();
+            },
+
+            // Atirador: armas de fogo (implementação básica)
+            'atirador': () => {
+                const patterns = [
+                    () => [this.getRandomItem(this.weaponCategories.armas_fogo)],
+                    () => [this.getRandomItem(this.weaponCategories.armas_fogo), 
+                          this.getRandomItem(this.weaponCategories.armas)],
+                    () => [this.getRandomItem(this.weaponCategories.armas)]
+                ];
+                return this.getRandomItem(patterns)();
+            }
+        };
+    }
+
+    // Padrão compartilhado para classes de combate tradicional
+    createCombatPattern() {
+        return () => {
+            const patterns = [
+                () => [this.getRandomItem(this.weaponCategories.armas)],
+                () => [this.getRandomItem(this.weaponCategories.armas), 
+                      this.getRandomItem(this.weaponCategories.escudos)],
+                () => this.getRandomItems(this.weaponCategories.armas, 2, true),
+                () => [this.getRandomItem(this.weaponCategories.armas_leve), 
+                      this.getRandomItem(this.weaponCategories.armas_leve)]
+            ];
+            return this.getRandomItem(patterns)();
+        };
+    }
+
+    createDivinePattern() {
+        const patterns = [
+                    () => [this.getRandomItem(this.weaponCategories.armas_leve), 
+                          this.getRandomItem(this.weaponCategories.armas_leve)],
+                    () => [this.getRandomItem(this.weaponCategories.armas)],
+                    () => [this.getRandomItem(this.weaponCategories.armas), 
+                          this.getRandomItem(this.weaponCategories.escudos)],
+                    () => ['Símbolo Sagrado', this.getRandomItem(this.weaponCategories.armas)],
+                    () => ['Arma Favorita de sua devoção']
+                ];
+                return this.getRandomItem(patterns)();
+    }
+
+    // Métodos auxiliares
     getRandomItem(array) {
         if (!array || array.length === 0) return null;
         return array[Math.floor(Math.random() * array.length)];
     }
 
-    getRandomItems(array, count) {
+    getRandomItems(array, count, unique = false) {
         if (!array || array.length === 0 || count <= 0) return [];
-        const shuffled = [...array].sort(() => 0.5 - Math.random());
-        return shuffled.slice(0, Math.min(count, array.length));
+        
+        if (unique && count <= array.length) {
+            const shuffled = [...array].sort(() => 0.5 - Math.random());
+            return shuffled.slice(0, count);
+        }
+        
+        let items = [];
+        for (let i = 0; i < count; i++) {
+            items.push(this.getRandomItem(array));
+        }
+        return items;
     }
 
+    // Geração principal
     generateForClass(className, count) {
         const classInfo = this.data.classEquipmentPreferences[className];
         if (!classInfo) return this.generateRandomSet(count);
 
-        const primaryTypes = classInfo.primary || [];
-        const secondaryTypes = classInfo.secondary || [];
-        let equipment = [];
-
-        for (let i = 0; i < count; i++) {
+        // Gera equipamentos específicos da classe
+        const classPattern = this.classPatterns[className];
+        let equipment = classPattern ? classPattern() : [];
+        
+        // Preenche com itens adicionais se necessário
+        while (equipment.length < count) {
             const usePrimary = Math.random() < 0.6;
-            const types = usePrimary ? primaryTypes : secondaryTypes;
+            const types = usePrimary ? classInfo.primary : classInfo.secondary;
             
-            if (types.length === 0) {
-                const allTypes = Object.keys(this.data.equipmentTypes);
-                const randomType = this.getRandomItem(allTypes);
-                equipment.push(this.generateItemOfType(randomType));
+            if (types.length > 0) {
+                const type = this.getRandomItem(types);
+                equipment.push(this.generateItemOfType(type));
             } else {
-                const randomType = this.getRandomItem(types);
-                equipment.push(this.generateItemOfType(randomType));
+                equipment.push(this.generateRandomItem());
             }
         }
+        
+        // Formata e retorna
+        return equipment.slice(0, count).map(item => 
+            this.formatItem(item, 'equipment', true)
+        );
+    }
 
-        return equipment;
+    // Gera um item aleatório de qualquer tipo
+    generateRandomItem() {
+        const types = Object.keys(this.data.equipmentTypes);
+        const type = this.getRandomItem(types);
+        return this.generateItemOfType(type);
+    }
+
+    // Gera item de tipo específico
+    generateItemOfType(type) {
+        const generators = {
+            'weapon': () => this.getRandomItem(this.getAllWeapons()),
+            'armor': () => this.getRandomItem(this.getAllArmors()),
+            'shield': () => this.getRandomItem(this.data.shields),
+            'magic': () => this.getRandomItem(this.data.magicEquipment),
+            'tool': () => this.getRandomItem(Object.values(this.data.tools)),
+            'instrument': () => this.getRandomItem(this.data.instruments),
+            'clothing': () => this.getRandomItem(this.data.clothing),
+            'accessory': () => this.getRandomItem(this.data.accessories),
+            'consumable': () => this.getRandomItem(this.data.consumables),
+            'container': () => this.getRandomItem(this.data.containers)
+        };
+        
+        return generators[type] ? generators[type]() : 'Item Desconhecido';
+    }
+
+    // Formata item com detalhes
+    formatItem(item, itemType, includeDetails) {
+        if (!includeDetails || !item) return item || 'Item';
+        
+        // Itens especiais não recebem formatação extra
+        const specialItems = [
+            'Símbolo Sagrado', 'Espada Canora', 'Manoplas', 
+            'Armas Naturais', 'Armas Improvisadas', 'Mãos Vazias',
+            'Kit de Medicamentos', 'Kit de Ladrão', 'Adaga', 
+            'Cinquedea', 'Shuriken'
+        ];
+        
+        if (specialItems.includes(item)) {
+            return item;
+        }
+        
+        let formatted = item;
+        
+        // Adiciona material (70% das vezes)
+        if (Math.random() < 0.7) {
+            const material = this.getRandomItem(this.data.materials);
+            formatted = `${formatted} de ${material}`;
+        }
+        
+        // Adiciona condição (50% das vezes)
+        if (Math.random() < 0.5) {
+            const condition = this.getRandomItem(this.data.conditions);
+            formatted = `${formatted} (${condition})`;
+        }
+        
+        // Adiciona qualidade (30% das vezes)
+        if (Math.random() < 0.3) {
+            const quality = this.getRandomItem(this.data.qualities);
+            formatted = `${quality} ${formatted}`;
+        }
+        
+        return formatted;
+    }
+
+    // Métodos auxiliares para listas completas
+    getAllWeapons() {
+        return [
+            ...this.data.weapons.simple,
+            ...this.data.weapons.martial,
+            ...this.data.weapons.twoHanded,
+            ...this.data.weapons.ranged,
+            ...this.data.weapons.exotic,
+            ...this.data.weapons.firearm
+        ];
+    }
+
+    getAllArmors() {
+        return [
+            ...this.data.armors.light,
+            ...this.data.armors.medium,
+            ...this.data.armors.heavy
+        ];
+    }
+
+    // Métodos existentes mantidos para compatibilidade
+    generateRandomSet(count) {
+        let equipment = [];
+        for (let i = 0; i < count; i++) {
+            equipment.push(this.generateRandomItem());
+        }
+        return equipment.map(item => this.formatItem(item, 'item', true));
     }
 
     generateFullInventory(className) {
         const classInfo = this.data.classEquipmentPreferences[className];
         if (!classInfo) return this.generateRandomInventory();
 
-        const mainCount = 3 + Math.floor(Math.random() * 3);
+        // Equipamento principal (4-6 itens)
+        const mainCount = 4 + Math.floor(Math.random() * 3);
         const mainEquipment = this.generateForClass(className, mainCount);
+        
+        // Bolsa com itens diversos
         const backpack = this.generateBackpack();
+        
+        // Dinheiro baseado na classe
         const money = this.generateMoney(className);
+        
+        // Descrição e valor
         const description = this.generateInventoryDescription(className, mainEquipment, backpack, money);
         const value = this.calculateInventoryValue(mainEquipment, backpack, money);
 
@@ -359,198 +647,37 @@ class EquipmentGenerator {
         };
     }
 
-    generateRandomSet(count) {
-        const types = Object.keys(this.data.equipmentTypes);
-        let equipment = [];
-
-        for (let i = 0; i < count; i++) {
-            const randomType = this.getRandomItem(types);
-            equipment.push(this.generateItemOfType(randomType));
-        }
-
-        return equipment;
-    }
-
-    filterByType(type, count) {
-        let items = [];
-
-        switch (type) {
-            case 'weapon':
-                const allWeapons = [
-                    ...this.data.weapons.simple,
-                    ...this.data.weapons.martial,
-                    ...this.data.weapons.twoHanded,
-                    ...this.data.weapons.ranged,
-                    ...this.data.weapons.exotic,
-                    ...this.data.weapons.firearm,
-                    ...this.data.weapons.melee
-                ];
-                items = this.getRandomItems(allWeapons, count);
-                break;
-
-            case 'armor':
-                const allArmors = [
-                    ...this.data.armors.light,
-                    ...this.data.armors.medium,
-                    ...this.data.armors.heavy
-                ];
-                items = this.getRandomItems(allArmors, count);
-                break;
-
-            case 'magic':
-                items = this.getRandomItems(this.data.magicEquipment, count);
-                break;
-
-            case 'tool':
-                const toolValues = Object.values(this.data.tools);
-                items = this.getRandomItems(toolValues, count);
-                break;
-
-            case 'all':
-                const allItems = [
-                    ...this.getAllWeapons(),
-                    ...this.getAllArmors(),
-                    ...this.data.shields,
-                    ...this.data.magicEquipment,
-                    ...this.data.instruments,
-                    ...Object.values(this.data.tools),
-                    ...this.data.clothing,
-                    ...this.data.accessories,
-                    ...this.data.consumables,
-                    ...this.data.containers
-                ];
-                items = this.getRandomItems(allItems, count);
-                break;
-
-            default:
-                items = this.generateRandomSet(count);
-        }
-
-        return items.map(item => this.formatItem(item, type, true));
-    }
-
-    generateItemOfType(type) {
-        let baseItem = '';
-
-        switch (type) {
-            case 'weapon':
-                baseItem = this.getRandomItem(this.getAllWeapons());
-                break;
-            case 'armor':
-                baseItem = this.getRandomItem(this.getAllArmors());
-                break;
-            case 'shield':
-                baseItem = this.getRandomItem(this.data.shields);
-                break;
-            case 'magic':
-                baseItem = this.getRandomItem(this.data.magicEquipment);
-                break;
-            case 'tool':
-                const toolValues = Object.values(this.data.tools);
-                baseItem = this.getRandomItem(toolValues);
-                break;
-            case 'instrument':
-                baseItem = this.getRandomItem(this.data.instruments);
-                break;
-            case 'clothing':
-                baseItem = this.getRandomItem(this.data.clothing);
-                break;
-            case 'accessory':
-                baseItem = this.getRandomItem(this.data.accessories);
-                break;
-            case 'consumable':
-                baseItem = this.getRandomItem(this.data.consumables);
-                break;
-            case 'container':
-                baseItem = this.getRandomItem(this.data.containers);
-                break;
-            default:
-                baseItem = 'Item Aleatório';
-        }
-
-        return this.formatItem(baseItem, type, true);
-    }
-
-    formatItem(item, itemType, includeDetails) {
-        if (!includeDetails) return item;
-
-        let formatted = item;
-
-        if (Math.random() < 0.7) {
-            const material = this.getRandomItem(this.data.materials);
-            formatted = `${formatted} de ${material}`;
-        }
-
-        if (Math.random() < 0.5) {
-            const condition = this.getRandomItem(this.data.conditions);
-            formatted = `${formatted} (${condition})`;
-        }
-
-        if (Math.random() < 0.3) {
-            const quality = this.getRandomItem(this.data.qualities);
-            formatted = `${quality} ${formatted}`;
-        }
-
-        return formatted;
-    }
-
-    getAllWeapons() {
-        return [
-            ...this.data.weapons.simple,
-            ...this.data.weapons.martial,
-            ...this.data.weapons.twoHanded,
-            ...this.data.weapons.ranged,
-            ...this.data.weapons.exotic,
-            ...this.data.weapons.firearm,
-            ...this.data.weapons.melee
-        ];
-    }
-
-    getAllArmors() {
-        return [
-            ...this.data.armors.light,
-            ...this.data.armors.medium,
-            ...this.data.armors.heavy
-        ];
-    }
-
     generateBackpack() {
         const container = this.getRandomItem(this.data.containers);
         const itemCount = 3 + Math.floor(Math.random() * 5);
         const items = this.generateRandomSet(itemCount);
-
         return { container, items };
     }
 
     generateMoney(className) {
-        const baseMoney = {
-            'nobre': { gold: 50, silver: 100, copper: 500 },
-            'arcanista': { gold: 20, silver: 50, copper: 200 },
-            'clérigo': { gold: 15, silver: 75, copper: 300 },
+        const baseValues = {
+            'nobre': { gold: 50, silver: 100, copper: 200 },
+            'cavaleiro': { gold: 30, silver: 75, copper: 150 },
+            'arcanista': { gold: 20, silver: 50, copper: 100 },
+            'clérigo': { gold: 15, silver: 75, copper: 150 },
             'guerreiro': { gold: 10, silver: 50, copper: 100 },
-            'ladino': { gold: 5, silver: 25, copper: 100 },
-            'bárbaro': { gold: 2, silver: 10, copper: 50 },
-            'default': { gold: 10, silver: 25, copper: 100 }
+            'ladino': { gold: 5, silver: 25, copper: 50 },
+            'bárbaro': { gold: 2, silver: 10, copper: 25 },
+            'default': { gold: 10, silver: 25, copper: 50 }
         };
 
-        const money = baseMoney[className] || baseMoney.default;
+        const money = baseValues[className] || baseValues.default;
         const vary = (value) => {
-            const variation = 0.3;
-            const min = Math.floor(value * (1 - variation));
-            const max = Math.ceil(value * (1 + variation));
+            const min = Math.floor(value * 0.7);
+            const max = Math.ceil(value * 1.3);
             return min + Math.floor(Math.random() * (max - min + 1));
         };
 
-        const gold = vary(money.gold);
-        const silver = vary(money.silver);
-        const copper = vary(money.copper);
-        const platinum = Math.random() < 0.1 ? Math.floor(Math.random() * 5) + 1 : 0;
-
         return {
-            gold,
-            silver,
-            copper,
-            platinum,
+            gold: vary(money.gold),
+            silver: vary(money.silver),
+            copper: vary(money.copper),
+            platinum: Math.random() < 0.2 ? Math.floor(Math.random() * 3) + 1 : 0,
             formatted() {
                 let parts = [];
                 if (this.platinum > 0) parts.push(`${this.platinum} platina`);
@@ -566,13 +693,12 @@ class EquipmentGenerator {
         const classInfo = this.data.classEquipmentPreferences[className];
         const classNameFormatted = classInfo ? classInfo.name : className;
 
-        let desc = `Um inventário típico para um ${classNameFormatted}. Inclui `;
-
+        let desc = `Inventário para ${classNameFormatted}. Inclui: `;
+        
         if (mainEquipment.length > 0) {
-            const firstItems = mainEquipment.slice(0, 2).map(item => {
-                if (typeof item === 'string') return item.split('(')[0].trim();
-                return item;
-            });
+            const firstItems = mainEquipment.slice(0, 2).map(item => 
+                typeof item === 'string' ? item.split('(')[0].trim() : item
+            );
             desc += firstItems.join(', ');
             if (mainEquipment.length > 2) {
                 desc += ` e mais ${mainEquipment.length - 2} itens`;
@@ -580,15 +706,14 @@ class EquipmentGenerator {
         }
 
         if (backpack) {
-            desc += `. Na ${backpack.container.toLowerCase()} há ${backpack.items.length} itens variados`;
+            desc += `. Na ${backpack.container.toLowerCase()} há ${backpack.items.length} itens diversos`;
         }
 
         if (money) {
-            desc += `. A quantia em moedas totaliza aproximadamente ${money.formatted()}`;
+            desc += `. Possui ${money.formatted()}`;
         }
 
-        desc += '.';
-        return desc;
+        return desc + '.';
     }
 
     calculateInventoryValue(mainEquipment, backpack, money) {
@@ -608,16 +733,53 @@ class EquipmentGenerator {
         const mainEquipment = this.generateRandomSet(5);
         const backpack = this.generateBackpack();
         const money = this.generateMoney('default');
-        const description = 'Um inventário aleatório para um aventureiro.';
-        const value = this.calculateInventoryValue(mainEquipment, backpack, money);
-
+        
         return {
             mainEquipment,
             backpack,
             money,
-            description,
-            value
+            description: 'Inventário aleatório para um aventureiro.',
+            value: this.calculateInventoryValue(mainEquipment, backpack, money)
         };
+    }
+
+    // Filtro por tipo (para as opções rápidas)
+    filterByType(type, count) {
+        let items = [];
+        
+        switch (type) {
+            case 'weapon':
+                items = this.getRandomItems(this.getAllWeapons(), count);
+                break;
+            case 'armor':
+                items = this.getRandomItems(this.getAllArmors(), count);
+                break;
+            case 'magic':
+                items = this.getRandomItems(this.data.magicEquipment, count);
+                break;
+            case 'tool':
+                items = this.getRandomItems(Object.values(this.data.tools), count);
+                break;
+            case 'all':
+                const allItems = [
+                    ...this.getAllWeapons(),
+                    ...this.getAllArmors(),
+                    ...this.data.shields,
+                    ...this.data.magicEquipment,
+                    ...this.data.instruments,
+                    ...Object.values(this.data.tools),
+                    ...this.data.clothing,
+                    ...this.data.accessories,
+                    ...this.data.consumables,
+                    ...this.data.containers
+                ];
+                items = this.getRandomItems(allItems, count);
+                break;
+            default:
+                items = this.generateRandomSet(count);
+        }
+        
+        return items.map(item => this.formatItem(item, type, true));
     }
 }
 
