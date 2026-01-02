@@ -426,6 +426,7 @@ class UnifiedGenerator {
 
             'lutador': [
                 () => `usando Manoplas`,
+                () => `usando um Punho de Macaco`,
                 () => `usando Soqueiras`,
                 () => `usando armas improvisadas`,
                 () => `não usando nenhuma arma`

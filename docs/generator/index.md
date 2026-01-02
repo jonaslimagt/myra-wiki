@@ -7,6 +7,7 @@ Bem-vindo à seção de geradores da wiki de Myra! Aqui você encontrará ferram
 ## 🎭 Geradores Disponíveis
 
 1. [Gerador de Aventureiros](gerador-de-aventureiros.md)
+2. [Gerador de Equipamentos](gerador-de-equipamentos.md)
 
 ---
 
