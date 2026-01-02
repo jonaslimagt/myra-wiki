@@ -30,51 +30,57 @@ const UnifiedEquipmentData = {
     // Categorias de armas para equipamento
     weaponCategories: {
         'armas_leve': [
-            'Adaga', 'Adaga Oposta', 'Azagaia', 'Cimitarra', 'Cinquedea', 'Clava',
-            'Espada Curta', 'Espada Canora', 'Espadim', 'Florete', 'Foice',
-            'Gládio', 'Katar', 'Khanjar', 'Kopesh', 'Lança', 'Maça',
-            'Maça-Estrela', 'Maça de Guerra', 'Machado de Batalha', 'Machado de Lenha',
-            'Mangual', 'Manopla', 'Neko-te', 'Picareta', 'Porrete', 'Punhal',
-            'Rapieira', 'Sabre Élfico', 'Shuriken', 'Wakizashi', 'Soqueira'
+            'Açoite', 'Adaga', 'Azagaia', 'Besta Leve', 'Besta Pesada', 'Bordão',
+            'Boleadeira', 'Broquel', 'Bumerangue', 'Cassetete', 'Chakram', 'Chicote',
+            'Cimitarra', 'Clava', 'Escudo Leve', 'Espada Canora', 'Espada Curta',
+            'Espada Longa', 'Florete', 'Foice', 'Funda', 'Gancho', 'Garrucha',
+            'Gládio', 'Katana', 'Katar', 'Kopesh', 'Lança', 'Maça', 'Maça-Estrela',
+            'Maça de Guerra', 'Machadinha', 'Machado de Batalha', 'Machado de Lenha',
+            'Mangual', 'Manopla', 'Neko-te', 'Picareta', 'Pistola', 'Pistola-Punhal',
+            'Pistola-Tambor', 'Porrete', 'Punhal', 'Punho de Macaco', 'Rapieira',
+            'Sabre', 'Soqueira', 'Shuriken', 'Wakizashi'
         ],
 
         'armas': [
-            'Adaga', 'Alabarda', 'Alfange', 'Açoite', 'Bordão', 'Cassetete',
-            'Chicote', 'Cimitarra', 'Cinquedea', 'Clava', 'Corrente de Espinhos',
-            'Espada Bastarda', 'Espada Canora', 'Espada Curta', 'Espada de Execução',
-            'Espada Longa', 'Espadim', 'Florete', 'Foice', 'Gadanho', 'Gancho',
-            'Gládio', 'Katana', 'Khopesh', 'Lança', 'Lança de Falange',
-            'Lança de Justa', 'Lança Montada', 'Maça', 'Maça-Estrela', 'Maça de Guerra',
-            'Machado Anão', 'Machado de Batalha', 'Machado de Guerra', 'Machado de Haste',
-            'Machado de Lenha', 'Machado Táurico', 'Malho', 'Mangual', 'Manopla',
-            'Marrão', 'Marreta', 'Martelo de Guerra', 'Martelo Longo', 'Martelo Meteoro',
-            'Montante', 'Neko-te', 'Picareta', 'Pique', 'Porrete', 'Punhal',
-            'Punho de Macaco', 'Rapieira', 'Sabre Élfico', 'Tacape', 'Tetsubo', 'Wakizashi',
-            'Arco Curto', 'Arco de Guerra', 'Arco Longo', 'Arpão', 'Azagaia',
-            'Besta Leve', 'Besta Pesada', 'Besta de Repetição', 'Boleadeira',
-            'Bumerangue', 'Chakram', 'Estilingue', 'Machadinha', 'Shuriken',
-            'Zarabatana', 'Dardo e Corda'
+            'Açoite', 'Adaga', 'Alabarda', 'Alfange', 'Arcabuz', 'Arco Curto',
+            'Arco Longo', 'Arpão', 'Azagaia', 'Bacamarte', 'Baioneta', 'Balestra',
+            'Bazuca', 'Besta Dupla', 'Besta Leve', 'Besta Pesada', 'Besta de Repetição',
+            'Bico de Corvo', 'Bo', 'Boleadeira', 'Bordão', 'Broquel', 'Bumerangue',
+            'Cassetete', 'Canhão Portátil', 'Chakram', 'Chicote', 'Cimitarra', 'Clava',
+            'Corrente de Espinhos', 'Dardo e Corda', 'Escudo Leve', 'Escudo Pesado',
+            'Espada Bastarda', 'Espada Canora', 'Espada Curta', 'Espada Longa',
+            'Estilingue', 'Florete', 'Foice', 'Funda', 'Gadanho', 'Gancho', 'Garrucha',
+            'Gládio', 'Katana', 'Katar', 'Kopesh', 'Lança', 'Lança-Chamas',
+            'Lança de Cavalaria', 'Maça', 'Maça-Estrela', 'Maça de Guerra', 'Machadinha',
+            'Machado de Batalha', 'Machado de Guerra', 'Machado de Haste', 'Machado de Lenha',
+            'Malho', 'Mangual', 'Manopla', 'Marrão', 'Marreta', 'Martelo de Guerra',
+            'Martelo Longo', 'Martelo Meteoro', 'Montante', 'Mosquete', 'Neko-te',
+            'Picareta', 'Pique', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor',
+            'Porrete', 'Punhal', 'Punho de Macaco', 'Rapieira', 'Rede', 'Sabre',
+            'Shuriken', 'Tacape', 'Tetsubo', 'Wakizashi', 'Zarabatana'
         ],
 
         'armas_exoticas': [
-            'Açoite', 'Arpão', 'Corrente de Espinhos', 'Dardo e Corda',
-            'Espada Bastarda', 'Espada de Execução', 'Katana',
-            'Lança de Falange', 'Maça de Guerra', 'Machado Anão',
-            'Machado de Haste', 'Machado Táurico', 'Marrão',
-            'Martelo Meteoro', 'Rapieira', 'Rede', 'Sabre Élfico', 'Wakizashi'
+            'Açoite', 'Arpão', 'Balestra', 'Corrente de Espinhos', 'Chakram',
+            'Chicote', 'Dardo e Corda', 'Espada Bastarda', 'Espada Canora',
+            'Espada de Execução', 'Lança de Falange', 'Katana', 'Kopesh',
+            'Maça de Guerra', 'Machado de Haste', 'Marrão', 'Martelo Meteoro',
+            'Rapieira', 'Rede', 'Sabre', 'Wakizashi'
         ],
 
         'armas_distancia': [
-            'Arco Curto', 'Arco de Guerra', 'Arco Longo', 'Arpão', 'Azagaia',
-            'Besta Leve', 'Besta Pesada', 'Besta de Repetição', 'Boleadeira',
-            'Bumerangue', 'Chakram', 'Estilingue', 'Machadinha', 'Shuriken',
-            'Zarabatana', 'Dardo e Corda'
+            'Adaga', 'Arcabuz', 'Arco Curto', 'Arco de Guerra', 'Arco Longo',
+            'Arpão', 'Azagaia', 'Bacamarte', 'Baioneta', 'Balestra', 'Bazuca',
+            'Besta Dupla', 'Besta Leve', 'Besta Pesada', 'Besta de Repetição',
+            'Boleadeira', 'Bumerangue', 'Canhão Portátil', 'Chakram', 'Estilingue',
+            'Garrucha', 'Lança-Chamas', 'Machadinha', 'Pistola', 'Pistola-Punhal',
+            'Pistola-Tambor', 'Shuriken', 'Zarabatana'
         ],
 
         'armas_fogo': [
-            'Arcabuz', 'Bacamarte', 'Canhão Portátil', 'Garrucha',
-            'Lança-Chamas', 'Mosquete', 'Pistola', 'Pistola-Punhal',
-            'Pistola-Tambor', 'Traque'
+            'Arcabuz', 'Bacamarte', 'Baioneta', 'Bazuca', 'Canhão Portátil',
+            'Garrucha', 'Lança-Chamas', 'Mosquete', 'Pistola', 'Pistola-Punhal',
+            'Pistola-Tambor'
         ],
 
         'escudos': [
@@ -99,72 +105,87 @@ const UnifiedEquipmentData = {
         ],
 
         'oficios': [
-            'Kit de Ladrão', 'Kit de Medicamentos', 'Kit de Disfarce',
-            'Equipamento de Pesca', 'Kit de Ferreiro', 'Kit de Alquimia',
-            'Kit de Artesanato', 'Kit de Carpinteiro', 'Kit de Culinária',
-            'Kit de Joalheria', 'Kit de Cartografia', 'Kit de Cervejeiro',
-            'Kit de Venenos', 'Kit de Herbalismo', 'Kit de Gravura',
-            'Kit de Pintura', 'Kit de Escriba', 'Kit de Engenhoqueiro'
+            'Kit de Artesão', 'Kit de Alquimia', 'Kit de Alvenaria', 'Kit de Alfaiate',
+            'Kit de Caligrafia', 'Kit de Carpinteiro', 'Kit de Cartografia', 'Kit de Culinária',
+            'Caixa de Ferramentas', 'Kit de Ferreiro', 'Kit de Herbalismo', 'Kit de Joalheiro',
+            'Kit de Pintura', 'Kit de Disfarce', 'Kit de Ladrão', 'Kit de Medicamentos',
+            'Equipamento de Pesca', 'Kit de Venenos'
         ]
     },
 
     // Dados para inventário
     containers: [
-        'Algibeira', 'Bolsa', 'Mochila', 'Bornal', 'Saco', 'Odre',
-        'Caixa', 'Cesta', 'Maleta', 'Baú Pequeno', 'Alforje', 'Cartucheira'
+        'Algibeira', 'Baú', 'Bolsa', 'Bornal', 'Caixa', 'Cesta', 'Maleta',
+        'Mochila', 'Saco'
     ],
 
     inventoryItems: {
-        highWeight: [
-            'Corda (15m)', 'Lanterna', 'Óleo para Lâmpada', 'Saco de Dormir',
-            'Cantil', 'Rações de Viagem', 'Tocha', 'Pederneira e Aço',
-            'Tinta e Pincel', 'Pergaminho em Branco', 'Tinta Negra',
-            'Lápis de Carvão', 'Cera para Selar', 'Agulha e Linha',
-            'Botão de Reposição', 'Espelho Pequeno', 'Giz', 'Vela',
-            'Incenso', 'Sabonete', 'Toalha', 'Pente', 'Navalha',
-            'Luneta', 'Bússola', 'Mapa Simples', 'Diário em Branco',
-            'Caneta Tinteiro', 'Tinteiro', 'Papel Carta', 'Selos',
-            'Pederneira', 'Estopa', 'Pavio', 'Óleo para Arma'
+        basicItems: [
+            'um ábaco', 'um frasco de água benta', 'agulha e linha', 'algemas', 'uma ampulheta', 
+            'uma balaclava', 'uma barraca', 'um pequeno barril de [bebidas]', 
+            'um bloco de notas', 'uma bússola', 'um cadeado', 'uma caneca', 
+            'uma caneta tinteiro', 'um canivete', 'um cantil', 'cera de lacre', 'um cobertor', 
+            'corda', 'uma corrente', 'uma escada retrátil', 'um saco com esferas de metal', 
+            'um espelho', 'estacas de ferro', 'estrepes', 'frascos de vidro vazios', 
+            'garfo, faca e colher', 'uma garrafa de [bebidas]', 'giz', 'grilhões', 
+            'incenso', 'um lampião', 'uma lanterna coberta', 'lápis de carvão', 'livros', 
+            'uma luneta', 'uma lupa', 'um martelo', 'uma marreta', 'uma navalha', 'um odre', 
+            'um frasco de óleo', 'uma pá', 'um pé de cabra', 'uma pederneira', 'uma pena', 
+            'folhas de pergaminho', 'pitóns de escalada', 'um pote', 'uma barra de sabão', 
+            'um saco de dormir', 'sacos de lona', 'sino', 'tinta', 'uma toalha', 'tochas', 
+            'uma vara de madeira', 'velas'
         ],
 
-        mediumWeight: [
-            'Geleia', 'Pão', 'Queijo', 'Maçã', 'Pêra', 'Uvas',
-            'Carne Seca', 'Biscoitos', 'Fruta Seca', 'Nozes',
-            'Mel', 'Azeite', 'Vinagre', 'Sal', 'Temperos',
-            'Chá', 'Café', 'Cacau', 'Bolacha', 'Presunto',
-            'Salsicha', 'Ovos Cozidos', 'Peixe Seco', 'Arroz',
-            'Feijão', 'Farinha', 'Açúcar', 'Leite em Pó',
-            'Bolsa de Moedas', 'Carteira', 'Estojo', 'Coldre'
+        food: [
+            'um frasco de azeite', 'bacon', 'biscoito velho', 'biscoitos', 
+            'bolinhos', 'carne seca', 'castanhas', 'chips de batata', 
+            'chips de cenoura', 'um pote de farinha', 'frutas secas', 'geleia', 
+            'legumes em conserva', 'pão', 'pão duro', 'peixe enlatado', 
+            'presunto', 'queijo', 'tempeiros', 'um frasco de vinagre'
         ],
 
-        lowWeight: [
-            'Colar de Contas', 'Pingente Estranho', 'Moeda Antiga',
-            'Frasco com Areia Colorida', 'Pena Exótica', 'Pedaço de Cristal',
-            'Miniatura de Animal', 'Anel Quebrado', 'Carta Envelhecida',
-            'Chave Ornamentada', 'Estatueta de Madeira', 'Concha Marinha',
-            'Folha Pressada', 'Fóssil Pequeno', 'Pena de Corvo',
-            'Botão Prateado', 'Cálice de Estanho', 'Sino Miniatura',
-            'Carretel de Linha', 'Cápsula do Tempo', 'Medalha Desconhecida',
-            'Pingente de Olho', 'Dente de Animal', 'Garra Petrificada',
-            'Baralho de Cartas', 'Dados de Jogo', 'Tabuleiro de Xadrez',
-            'Dominó', 'Jogo de Gamão', 'Cartas de Tarô', 'Puzzle'
-        ]
+        games: [
+            'um conjunto de peças de dominó', 'um baralho de cartas comum', 
+            'um baralho de cartas de tarô', 'um conjunto de dados', 'um par de dados', 
+            'uma moeda de pôquer', 'um jogo de xadrez', 'um jogo de gamão', 
+            'um conjunto de peças de arquixadrez'
+        ],
+
+        trickets: [
+            'uma agulha', 'um anel de [metal]', 'um apito', 'um pequeno autômato quebrado', 
+            'um par de brincos', 'um brinquedo velho', 'um broche', 'um caleidoscópio', 
+            'uma caixinha de madeira', 'uma caixinha de música', 'um camafeu', 
+            'uma carta antiga', 'uma carta de baralho', 'uma chave', 'um chapéu', 
+            'um colar de joias', 'uma concha marinha', 'um convite', 'um pequenino crânio de [metal]', 
+            'um cristal', 'um dado de osso', 'um dente de uma fera desconhecida', 'um desenho velho', 
+            'um diário', 'um disco de [metal]', 'um distintivo', 'um documento velho', 
+            'uma empunhadura de espada quebrada', 'engrenagens soltas', 
+            'uma escama de uma fera desconhecida', 'um escaravelho de [metal]', 
+            'uma esfera de [metal]', 'um velho estandarte', 'uma estatueta', 
+            'uma flecha', 'um fragmento de pedra', 'um frasco de bolhinhas de sabão', 
+            'um frasco com um estranho pó colorido', 'um frasco de perfume', 
+            'uma gema brilhante', 'uma gema elemental de [elementos]', 'um lenço', 
+            'um leque', 'um par de luvas', 'uma maçaneta quebrada', 'uma máscara', 
+            'um mapa', 'uma medalha desconhecida', 'moedas antigas', 'uma mola', 'um monóculo', 
+            'um par de óculos com lentes coloridas', 'um olho de vidro', 
+            'um pé de coelho', 'uma peça de arquixadrez', 'uma pena de uma fera desconhecida', 
+            'uma pistola quebrada', 'um sinete', 'um talher de [metal]', 'um trevo de quatro folhas'
+        ],
     },
 
     clothing: [
-        'Roupas Camufladas', 'Roupas da Corte', 'Traje Furtivo',
-        'Roupas de Marinheiro', 'Roupas de Plebeu', 'Roupas de Viajante',
-        'Túnicas de Sacerdote', 'Uniforme Militar', 'Traje de Aventureiro',
-        'Traje Cerimonial', 'Roupas de Mago', 'Traje de Estudioso',
-        'Gibão de Couro', 'Vestes Elegantes', 'Traje de Caçador'
+        'Robe de Arcanista', 'Roupas Camufladas', 'Roupas da Corte', 'Avental de Cozinheiro', 
+        'Kit de Fantasias', 'Roupas de Frio', 'Traje Furtivo', 'Roupas de Marinheiro',
+        'Roupas de Plebeu', 'Pijamas', 'Roupas de Viajante', 'Túnicas de Sacerdote', 'Trapos', 
+        'Uniforme Militar'
     ],
 
     tools: [
-        'Kit de Ladrão', 'Kit de Medicamentos', 'Kit de Disfarce',
-        'Kit de Ferreiro', 'Kit de Alquimia', 'Kit de Carpinteiro',
-        'Kit de Culinária', 'Kit de Cartografia', 'Kit de Venenos',
-        'Kit de Herbalismo', 'Kit de Pintura', 'Kit de Escriba',
-        'Ferramentas de Escalada', 'Equipamento de Pesca', 'Caixa de Ferramentas'
+        'Kit de Artesão', 'Kit de Alquimia', 'Kit de Alvenaria', 'Kit de Alfaiate',
+        'Kit de Caligrafia', 'Kit de Carpinteiro', 'Kit de Cartografia', 'Kit de Culinária',
+        'Caixa de Ferramentas', 'Kit de Ferreiro', 'Kit de Herbalismo', 'Kit de Joalheiro',
+        'Kit de Pintura', 'Kit de Disfarce', 'Kit de Ladrão', 'Kit de Medicamentos',
+        'Equipamento de Pesca', 'Kit de Venenos'
     ],
 
     // Materiais para enriquecer descrições
@@ -260,6 +281,34 @@ class UnifiedGenerator {
         }
 
         return `${article} ${item}`;
+    }
+
+    // Substitui placeholders nos itens
+    replacePlaceholders(item) {
+        const replacements = {
+            '\\[metal\\]': this.getRandomItem([
+                'aço', 'adamante', 'bronze', 'cobre', 'estanho', 'ferro', 'latão', 'mithril',
+                'oricalco', 'ouro', 'platina', 'prata'
+            ]),
+            '\\[elementos\\]': this.getRandomItem(['fogo', 'água', 'terra', 'ar', 'luz', 'trevas']),
+            '\\[bebidas\\]': this.getRandomItem([
+                'aguardente', 'cerveja', 'cerveja preta', 'conhaque', 'hidromel', 'licor de frutas', 
+                'rum', 'vinho'
+            ]),
+        };
+
+        let newItem = item;
+        for (const [key, value] of Object.entries(replacements)) {
+            const regex = new RegExp(key, 'g');
+            newItem = newItem.replace(regex, value);
+        }
+        return newItem;
+    }
+
+    // Obtém item aleatório com placeholders substituídos
+    getRandomItemWithPlaceholders(array) {
+        const item = this.getRandomItem(array);
+        return this.replacePlaceholders(item);
     }
 
     setupPatterns() {
@@ -498,15 +547,19 @@ class UnifiedGenerator {
 
         const weightedItems = [];
 
-        this.data.inventoryItems.highWeight.forEach(item => {
-            for (let i = 0; i < 3; i++) weightedItems.push(item);
+        this.data.inventoryItems.basicItems.forEach(item => {
+            for (let i = 0; i < 4; i++) weightedItems.push(item);
         });
 
-        this.data.inventoryItems.mediumWeight.forEach(item => {
+        this.data.inventoryItems.food.forEach(item => {
             for (let i = 0; i < 2; i++) weightedItems.push(item);
         });
 
-        this.data.inventoryItems.lowWeight.forEach(item => {
+        this.data.inventoryItems.games.forEach(item => {
+            weightedItems.push(item);
+        });
+
+        this.data.inventoryItems.trickets.forEach(item => {
             weightedItems.push(item);
         });
 
@@ -523,8 +576,9 @@ class UnifiedGenerator {
             const selectedItem = weightedItems[randomIndex];
 
             if (!usedItems.has(selectedItem)) {
-                items.push(selectedItem);
-                usedItems.add(selectedItem);
+                const processedItem = this.replacePlaceholders(selectedItem);
+                items.push(processedItem);
+                usedItems.add(processedItem);
 
                 const filteredItems = weightedItems.filter(item => item !== selectedItem);
                 weightedItems.length = 0;
