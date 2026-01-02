@@ -87,7 +87,7 @@ focado_atributos
   , focado nos atributos de [atributos.selectUnique(2).joinItems(" e ")]
 
 inventario
-  . Carrega [backpack] com [ramdomitems.selectUnique(4).joinItems(", ")] e [dinheiro]
+  . Carrega [backpack] com [randomitems.selectUnique(4).joinItems(", ")] e [dinheiro]
   
 //Classes
 
@@ -331,7 +331,7 @@ divinoequip
   , usando [armas]
   , usando [armas] e [escudos]
   , usando um Símbolo Sagrado e [armas]
-  , usando a arma da favorita do seu Arconte
+  , usando a arma favorita do seu Arconte
 
 druidaequip
   , usando [armas_leve] em cada mão
@@ -991,7 +991,7 @@ toque
   
 //Equipamentos e Inventário
 
-ramdomitems
+randomitems
   [instrumentos]
   [items]
   [items]
@@ -1008,12 +1008,10 @@ ramdomitems
 armas
   um Açoite
   uma Adaga
-  uma Adaga Oposta
   uma Alabarda
   um Alfange
   um Arcabuz
   um Arco Curto
-  um Arco de Guerra
   um Arco Longo
   um Arpão
   uma Azagaia
@@ -1036,7 +1034,6 @@ armas
   um Chakram
   um Chicote
   uma Cimitarra
-  uma Cinquedea
   uma Clava
   uma Corrente de Espinhos
   um Dardo e Corda
@@ -1045,9 +1042,7 @@ armas
   uma Espada Bastarda
   uma Espada Canora
   uma Espada Curta
-  uma Espada de Execução
   uma Espada Longa
-  um Espadim
   um Estilingue
   um Florete
   uma Foice
@@ -1057,23 +1052,19 @@ armas
   uma Garrucha
   um Gládio
   uma Katana
-  um Khanjar
+  uma Katar
   uma Kopesh
   uma Lança
   um Lança-Chamas
-  uma Lança de Falange
-  uma Lança de Justa
-  uma Lança Montada
+  uma Lança de Cavalaria
   uma Maça
   uma Maça-Estrela
   uma Maça de Guerra
   uma Machadinha
-  um Machado Anão
   um Machado de Batalha
   um Machado de Guerra
   um Machado de Haste
   um Machado de Lenha
-  um Machado Táurico
   um Malho
   um Mangual
   uma Manopla
@@ -1095,18 +1086,16 @@ armas
   um Punho de Macaco
   uma Rapieira
   uma Rede
-  um Sabre Élfico
+  um Sabre
   uma Shuriken
   um Tacape
   um Tetsubo
-  um Traque
   uma Wakizashi
   uma Zarabatana
   
 armas_leve
   um Açoite
   uma Adaga
-  uma Adaga Oposta
   uma Azagaia
   uma Besta Leve
   uma Besta Pesada
@@ -1118,13 +1107,11 @@ armas_leve
   um Chakram
   um Chicote
   uma Cimitarra
-  uma Cinquedea
   uma Clava
   um Escudo Leve
   uma Espada Canora
   uma Espada Curta
   uma Espada Longa
-  um Espadim
   um Florete
   uma Foice
   uma Funda
@@ -1133,7 +1120,6 @@ armas_leve
   um Gládio
   uma Katana
   uma Katar
-  um Khanjar
   uma Kopesh
   uma Lança
   uma Maça
@@ -1153,11 +1139,10 @@ armas_leve
   um Punhal
   um Punho de Macaco
   uma Rapieira
-  um Sabre Élfico
+  um Sabre
   uma Soqueira
   uma Shuriken
   uma Wakizashi
-  um Traque
   
 armas_distancia
   uma Adaga
@@ -1187,7 +1172,6 @@ armas_distancia
   uma Pistola-Punhal
   uma Pistola-Tambor
   uma Shuriken
-  um Traque
   uma Zarabatana
   
 armas_exoticas
@@ -1205,14 +1189,12 @@ armas_exoticas
   uma Katana
   uma Kopesh
   uma Maça de Guerra
-  um Machado Anão
   um Machado de Haste
-  um Machado Táurico
   um Marrão
   um Martelo Meteoro
   uma Rapieira
   uma Rede
-  um Sabre Élfico
+  um Sabre
   uma Wakizashi
   
 armas_fogo
@@ -1227,7 +1209,6 @@ armas_fogo
   uma Pistola
   uma Pistola-Punhal
   uma Pistola-Tambor
-  um Traque
   
 //---------------------
   

@@ -30,7 +30,7 @@
 
 ---
 
-<script src="../assets/equipment-generator-bundle.js"></script>
+<script src="../../assets/equipment-generator.js"></script>
 
 <style>
 /* Estilos específicos do gerador de equipamentos */
