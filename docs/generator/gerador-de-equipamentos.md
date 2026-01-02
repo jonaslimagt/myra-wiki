@@ -30,119 +30,10 @@
 
 ---
 
-## 🔧 Funcionalidades
-
-### 🎯 Sistema Inteligente
-- Equipamentos gerados consideram a classe do personagem
-- Arcanistas recebem itens mágicos, guerreiros recebem armas pesadas, etc.
-
-### 📊 Histórico Local
-- Todos os resultados são salvos no seu navegador
-- Capaz de armazenar até 20 gerações
-- Recupere resultados anteriores com um clique
-
-### 🎨 Detalhes Realistas
-- Materiais variados (aço, madeira, mithril, etc.)
-- Condições de uso (novo, usado, antigo, etc.)
-- Qualidades especiais (mágico, abençoado, amaldiçoado)
-
-### 💰 Sistema de Valor
-- Cada inventário tem um valor aproximado em moedas
-- Dinheiro gerado proporcional ao nível e classe
-
-### 📱 Responsivo
-- Funciona perfeitamente em desktop, tablet e celular
-- Interface adaptável ao tema claro/escuro do MkDocs
-
----
-
-## 🎮 Modo Rápido
-
-Use os botões de geração rápida para:
-
-- **🗡️ 5 Armas** - Gera 5 armas aleatórias instantaneamente
-- **🛡️ 3 Armaduras** - Gera 3 armaduras de diferentes tipos
-
----
-
-## 📚 Compatibilidade
-
-Este gerador é compatível com:
-
-- **Tormenta20** - Sistema de regras base
-- **Myra** - Cenário de campanha
-- **Gerador de Aventureiros** - Integração futura
-
----
-
-*Gerador desenvolvido por Jonas "Saint Lemon" Lima - Versão 1.0*
-
-*Baseado nas tabelas oficiais de Tormenta20 adaptadas para Myra*
-
-<script>
-// Carregar os scripts necessários
-const loadEquipmentScripts = async () => {
-    try {
-        // Carregar dados
-        const dataScript = document.createElement('script');
-        dataScript.src = '../assets/equipment-data.js';
-        
-        // Carregar gerador
-        const generatorScript = document.createElement('script');
-        generatorScript.src = '../assets/equipment-generator.js';
-        
-        // Carregar UI
-        const uiScript = document.createElement('script');
-        uiScript.src = '../assets/equipment-ui.js';
-        
-        // Carregar em sequência
-        await new Promise((resolve, reject) => {
-            dataScript.onload = () => {
-                document.head.appendChild(generatorScript);
-                generatorScript.onload = () => {
-                    document.head.appendChild(uiScript);
-                    uiScript.onload = resolve;
-                    uiScript.onerror = reject;
-                };
-                generatorScript.onerror = reject;
-            };
-            dataScript.onerror = reject;
-            document.head.appendChild(dataScript);
-        });
-        
-        // Inicializar
-        const generator = new EquipmentGenerator(EquipmentData);
-        const ui = new EquipmentUI(generator, 'equipment-generator');
-        ui.renderMainInterface({
-            showTitle: true,
-            showHistory: true,
-            compactMode: false
-        });
-        
-        console.log('✅ Gerador de Equipamentos carregado!');
-        
-    } catch (error) {
-        console.error('❌ Erro ao carregar gerador:', error);
-        document.getElementById('equipment-generator').innerHTML = `
-            <div class="error-message">
-                <h3>Erro ao carregar o gerador</h3>
-                <p>${error.message}</p>
-                <p>Por favor, recarregue a página ou tente novamente mais tarde.</p>
-            </div>
-        `;
-    }
-};
-
-// Iniciar quando o DOM estiver pronto
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', loadEquipmentScripts);
-} else {
-    loadEquipmentScripts();
-}
-</script>
+<script src="../assets/equipment-generator-bundle.js"></script>
 
 <style>
-/* Estilos específicos para o gerador de equipamentos */
+/* Estilos específicos do gerador de equipamentos */
 .equipment-list {
     list-style: none;
     padding: 0;
@@ -350,10 +241,6 @@ if (document.readyState === 'loading') {
     gap: 0.5rem;
     font-size: 0.8rem;
     cursor: pointer;
-}
-
-.checkbox-label input[type="checkbox"] {
-    margin: 0;
 }
 
 .section-icon {
