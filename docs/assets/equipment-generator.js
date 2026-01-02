@@ -15,7 +15,7 @@ const UnifiedEquipmentData = {
         'atirador': { name: 'Atirador', pattern: 'atirador' },
         'bardo': { name: 'Bardo', pattern: 'bardo' },
         'bárbaro': { name: 'Bárbaro', pattern: 'barbaro' },
-        'cavaleiro': { name: 'Cavaleiro', pattern: 'combat' },
+        'cavaleiro': { name: 'Cavaleiro', pattern: 'cavaleiro' },
         'clérigo': { name: 'Clérigo', pattern: 'divino' },
         'druida': { name: 'Druida', pattern: 'druida' },
         'guerreiro': { name: 'Guerreiro', pattern: 'combat' },
@@ -33,10 +33,10 @@ const UnifiedEquipmentData = {
             'Açoite', 'Adaga', 'Azagaia', 'Besta Leve', 'Besta Pesada', 'Bordão',
             'Boleadeira', 'Broquel', 'Bumerangue', 'Cassetete', 'Chakram', 'Chicote',
             'Cimitarra', 'Clava', 'Escudo Leve', 'Espada Canora', 'Espada Curta',
-            'Espada Longa', 'Florete', 'Foice', 'Funda', 'Gancho', 'Garrucha',
-            'Gládio', 'Katana', 'Katar', 'Kopesh', 'Lança', 'Maça', 'Maça-Estrela',
-            'Maça de Guerra', 'Machadinha', 'Machado de Batalha', 'Machado de Lenha',
-            'Mangual', 'Manopla', 'Neko-te', 'Picareta', 'Pistola', 'Pistola-Punhal',
+            'Espada Longa', 'Foice', 'Funda', 'Gancho', 'Garrucha', 'Gládio', 'Katana',
+            'Katar', 'Kopesh', 'Lança', 'Maça', 'Maça-Estrela', 'Maça de Guerra',
+            'Machadinha', 'Machado de Batalha', 'Machado de Lenha', 'Mangual',
+            'Manopla', 'Neko-te', 'Picareta', 'Pistola', 'Pistola-Punhal',
             'Pistola-Tambor', 'Porrete', 'Punhal', 'Punho de Macaco', 'Rapieira',
             'Sabre', 'Soqueira', 'Shuriken', 'Wakizashi'
         ],
@@ -49,7 +49,7 @@ const UnifiedEquipmentData = {
             'Cassetete', 'Canhão Portátil', 'Chakram', 'Chicote', 'Cimitarra', 'Clava',
             'Corrente de Espinhos', 'Dardo e Corda', 'Escudo Leve', 'Escudo Pesado',
             'Espada Bastarda', 'Espada Canora', 'Espada Curta', 'Espada Longa',
-            'Estilingue', 'Florete', 'Foice', 'Funda', 'Gadanho', 'Gancho', 'Garrucha',
+            'Estilingue', 'Foice', 'Funda', 'Gadanho', 'Gancho', 'Garrucha',
             'Gládio', 'Katana', 'Katar', 'Kopesh', 'Lança', 'Lança-Chamas',
             'Lança de Cavalaria', 'Maça', 'Maça-Estrela', 'Maça de Guerra', 'Machadinha',
             'Machado de Batalha', 'Machado de Guerra', 'Machado de Haste', 'Machado de Lenha',
@@ -61,11 +61,30 @@ const UnifiedEquipmentData = {
         ],
 
         'armas_exoticas': [
-            'Açoite', 'Arpão', 'Balestra', 'Corrente de Espinhos', 'Chakram',
-            'Chicote', 'Dardo e Corda', 'Espada Bastarda', 'Espada Canora',
-            'Espada de Execução', 'Lança de Falange', 'Katana', 'Kopesh',
-            'Maça de Guerra', 'Machado de Haste', 'Marrão', 'Martelo Meteoro',
-            'Rapieira', 'Rede', 'Sabre', 'Wakizashi'
+            'Açoite', 'Arpão', 'Balestra', 'Corrente de Espinhos', 'Chakram', 'Chicote',
+            'Dardo e Corda', 'Espada Bastarda', 'Espada Canora', 'Lança de Falange',
+            'Katana', 'Katar', 'Kopesh', 'Maça de Guerra', 'Machado de Haste',
+            'Marrão', 'Martelo Meteoro', 'Rede', 'Sabre', 'Wakizashi'
+        ],
+
+        'armas_melee': [
+            'Açoite', 'Adaga', 'Alabarda', 'Alfange', 'Baioneta', 'Bico de Corvo',
+            'Bo', 'Bordão', 'Broquel', 'Cassetete', 'Chicote', 'Cimitarra', 'Clava',
+            'Corrente de Espinhos', 'Escudo Leve', 'Escudo Pesado', 'Espada Bastarda',
+            'Espada Canora', 'Espada Curta', 'Espada Longa', 'Foice', 'Gadanho',
+            'Gancho', 'Gládio', 'Katana', 'Katar', 'Kopesh', 'Lança',
+            'Lança de Cavalaria', 'Maça', 'Maça-Estrela', 'Maça de Guerra', 'Machadinha',
+            'Machado de Batalha', 'Machado de Guerra', 'Machado de Haste', 'Machado de Lenha',
+            'Malho', 'Mangual', 'Manopla', 'Marrão', 'Marreta', 'Martelo de Guerra',
+            'Martelo Longo', 'Martelo Meteoro', 'Montante', 'Neko-te', 'Picareta',
+            'Pique', 'Porrete', 'Punhal', 'Punho de Macaco', 'Rapieira', 'Sabre',
+            'Tacape', 'Tetsubo', 'Wakizashi'
+        ],
+
+        'laminas': [
+            'Adaga', 'Alfange', 'Cimitarra', 'Espada Bastarda', 'Espada Canora', 
+            'Espada Curta', 'Espada Longa', 'Foice', 'Gládio', 'Katana', 'Katar',
+            'Kopesh', 'Montante', 'Punhal','Rapieira', 'Sabre', 'Wakizashi'
         ],
 
         'armas_distancia': [
@@ -121,62 +140,62 @@ const UnifiedEquipmentData = {
 
     inventoryItems: {
         basicItems: [
-            'um ábaco', 'um frasco de água benta', 'agulha e linha', 'algemas', 'uma ampulheta', 
-            'uma balaclava', 'uma barraca', 'um pequeno barril de [bebidas]', 
-            'um bloco de notas', 'uma bússola', 'um cadeado', 'uma caneca', 
-            'uma caneta tinteiro', 'um canivete', 'um cantil', 'cera de lacre', 'um cobertor', 
-            'corda', 'uma corrente', 'uma escada retrátil', 'um saco com esferas de metal', 
-            'um espelho', 'estacas de ferro', 'estrepes', 'frascos de vidro vazios', 
-            'garfo, faca e colher', 'uma garrafa de [bebidas]', 'giz', 'grilhões', 
-            'incenso', 'um lampião', 'uma lanterna coberta', 'lápis de carvão', 'livros', 
-            'uma luneta', 'uma lupa', 'um martelo', 'uma marreta', 'uma navalha', 'um odre', 
-            'um frasco de óleo', 'uma pá', 'um pé de cabra', 'uma pederneira', 'uma pena', 
-            'folhas de pergaminho', 'pitóns de escalada', 'um pote', 'uma barra de sabão', 
-            'um saco de dormir', 'sacos de lona', 'sino', 'tinta', 'uma toalha', 'tochas', 
+            'um ábaco', 'um frasco de água benta', 'agulha e linha', 'algemas', 'uma ampulheta',
+            'uma balaclava', 'uma barraca', 'um pequeno barril de [bebidas]',
+            'um bloco de notas', 'uma bússola', 'um cadeado', 'uma caneca',
+            'uma caneta tinteiro', 'um canivete', 'um cantil', 'cera de lacre', 'um cobertor',
+            'corda', 'uma corrente', 'uma escada retrátil', 'um saco com esferas de metal',
+            'um espelho', 'estacas de ferro', 'estrepes', 'frascos de vidro vazios',
+            'garfo, faca e colher', 'uma garrafa de [bebidas]', 'giz', 'grilhões',
+            'incenso', 'um lampião', 'uma lanterna coberta', 'lápis de carvão', 'livros',
+            'uma luneta', 'uma lupa', 'um martelo', 'uma marreta', 'uma navalha', 'um odre',
+            'um frasco de óleo', 'uma pá', 'um pé de cabra', 'uma pederneira', 'uma pena',
+            'folhas de pergaminho', 'pitóns de escalada', 'um pote', 'uma barra de sabão',
+            'um saco de dormir', 'sacos de lona', 'sino', 'tinta', 'uma toalha', 'tochas',
             'uma vara de madeira', 'velas'
         ],
 
         food: [
-            'um frasco de azeite', 'bacon', 'biscoito velho', 'biscoitos', 
-            'bolinhos', 'carne seca', 'castanhas', 'chips de batata', 
-            'chips de cenoura', 'um pote de farinha', 'frutas secas', 'geleia', 
-            'legumes em conserva', 'pão', 'pão duro', 'peixe enlatado', 
+            'um frasco de azeite', 'bacon', 'biscoito velho', 'biscoitos',
+            'bolinhos', 'carne seca', 'castanhas', 'chips de batata',
+            'chips de cenoura', 'um pote de farinha', 'frutas secas', 'geleia',
+            'legumes em conserva', 'pão', 'pão duro', 'peixe enlatado',
             'presunto', 'queijo', 'tempeiros', 'um frasco de vinagre'
         ],
 
         games: [
-            'um conjunto de peças de dominó', 'um baralho de cartas comum', 
-            'um baralho de cartas de tarô', 'um conjunto de dados', 'um par de dados', 
-            'uma moeda de pôquer', 'um jogo de xadrez', 'um jogo de gamão', 
+            'um conjunto de peças de dominó', 'um baralho de cartas comum',
+            'um baralho de cartas de tarô', 'um conjunto de dados', 'um par de dados',
+            'uma moeda de pôquer', 'um jogo de xadrez', 'um jogo de gamão',
             'um conjunto de peças de arquixadrez'
         ],
 
         trickets: [
-            'uma agulha', 'um anel de [metal]', 'um apito', 'um pequeno autômato quebrado', 
-            'um par de brincos', 'um brinquedo velho', 'um broche', 'um caleidoscópio', 
-            'uma caixinha de madeira', 'uma caixinha de música', 'um camafeu', 
-            'uma carta antiga', 'uma carta de baralho', 'uma chave', 'um chapéu', 
-            'um colar de joias', 'uma concha marinha', 'um convite', 'um pequenino crânio de [metal]', 
-            'um cristal', 'um dado de osso', 'um dente de uma fera desconhecida', 'um desenho velho', 
-            'um diário', 'um disco de [metal]', 'um distintivo', 'um documento velho', 
-            'uma empunhadura de espada quebrada', 'engrenagens soltas', 
-            'uma escama de uma fera desconhecida', 'um escaravelho de [metal]', 
-            'uma esfera de [metal]', 'um velho estandarte', 'uma estatueta', 
-            'uma flecha', 'um fragmento de pedra', 'um frasco de bolhinhas de sabão', 
-            'um frasco com um estranho pó colorido', 'um frasco de perfume', 
-            'uma gema brilhante', 'uma gema elemental de [elementos]', 'um lenço', 
-            'um leque', 'um par de luvas', 'uma maçaneta quebrada', 'uma máscara', 
-            'um mapa', 'uma medalha desconhecida', 'moedas antigas', 'uma mola', 'um monóculo', 
-            'um par de óculos com lentes coloridas', 'um olho de vidro', 
-            'um pé de coelho', 'uma peça de arquixadrez', 'uma pena de uma fera desconhecida', 
+            'uma agulha', 'um anel de [metal]', 'um apito', 'um pequeno autômato quebrado',
+            'um par de brincos', 'um brinquedo velho', 'um broche', 'um caleidoscópio',
+            'uma caixinha de madeira', 'uma caixinha de música', 'um camafeu',
+            'uma carta antiga', 'uma carta de baralho', 'uma chave', 'um chapéu',
+            'um colar de joias', 'uma concha marinha', 'um convite', 'um pequenino crânio de [metal]',
+            'um cristal', 'um dado de osso', 'um dente de uma fera desconhecida', 'um desenho velho',
+            'um diário', 'um disco de [metal]', 'um distintivo', 'um documento velho',
+            'uma empunhadura de espada quebrada', 'engrenagens soltas',
+            'uma escama de uma fera desconhecida', 'um escaravelho de [metal]',
+            'uma esfera de [metal]', 'um velho estandarte', 'uma estatueta',
+            'uma flecha', 'um fragmento de pedra', 'um frasco de bolhinhas de sabão',
+            'um frasco com um estranho pó colorido', 'um frasco de perfume',
+            'uma gema brilhante', 'uma gema elemental de [elementos]', 'um lenço',
+            'um leque', 'um par de luvas', 'uma maçaneta quebrada', 'uma máscara',
+            'um mapa', 'uma medalha desconhecida', 'moedas antigas', 'uma mola', 'um monóculo',
+            'um par de óculos com lentes coloridas', 'um olho de vidro',
+            'um pé de coelho', 'uma peça de arquixadrez', 'uma pena de uma fera desconhecida',
             'uma pistola quebrada', 'um sinete', 'um talher de [metal]', 'um trevo de quatro folhas'
         ],
     },
 
     clothing: [
-        'Robe de Arcanista', 'Roupas Camufladas', 'Roupas da Corte', 'Avental de Cozinheiro', 
+        'Robe de Arcanista', 'Roupas Camufladas', 'Roupas da Corte', 'Avental de Cozinheiro',
         'Kit de Fantasias', 'Roupas de Frio', 'Traje Furtivo', 'Roupas de Marinheiro',
-        'Roupas de Plebeu', 'Pijamas', 'Roupas de Viajante', 'Túnicas de Sacerdote', 'Trapos', 
+        'Roupas de Plebeu', 'Pijamas', 'Roupas de Viajante', 'Túnicas de Sacerdote', 'Trapos',
         'Uniforme Militar'
     ],
 
@@ -292,7 +311,7 @@ class UnifiedGenerator {
             ]),
             '\\[elementos\\]': this.getRandomItem(['fogo', 'água', 'terra', 'ar', 'luz', 'trevas']),
             '\\[bebidas\\]': this.getRandomItem([
-                'aguardente', 'cerveja', 'cerveja preta', 'conhaque', 'hidromel', 'licor de frutas', 
+                'aguardente', 'cerveja', 'cerveja preta', 'conhaque', 'hidromel', 'licor de frutas',
                 'rum', 'vinho'
             ]),
         };
@@ -318,6 +337,28 @@ class UnifiedGenerator {
                 () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`
             ],
 
+            'artifice': [
+                () => `usando um ${this.selectFrom('oficios')}`,
+                () => `usando um ${this.selectFrom('oficios')} e ${this.getWithArticle(this.selectFrom('armas'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_leve'))} em cada mão`,
+                () => `usando ${this.selectUnique('armas_leve', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
+                () => `usando ${this.selectUnique('armas', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas'))} e ${this.getWithArticle(this.selectFrom('escudos'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))} e ${this.getWithArticle(this.selectFrom('armas'))}`
+            ],
+
+            'atirador': [
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_leve'))} em cada mão`,
+                () => `usando ${this.selectUnique('armas_leve', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
+                () => `usando ${this.selectUnique('armas', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_exoticas'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))} e ${this.getWithArticle(this.selectFrom('armas'))}`
+            ],
+
             'barbaro': [
                 () => `usando ${this.getWithArticle(this.selectFrom('armas_leve'))} em cada mão`,
                 () => `usando ${this.selectUnique('armas_leve', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
@@ -334,24 +375,11 @@ class UnifiedGenerator {
                 () => `usando ${this.getWithArticle(this.selectFrom('instrumentos'))} e ${this.getWithArticle(this.selectFrom('magiaequip'))}`
             ],
 
-            'atirador': [
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_leve'))} em cada mão`,
-                () => `usando ${this.selectUnique('armas_leve', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
-                () => `usando ${this.selectUnique('armas', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_exoticas'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))} e ${this.getWithArticle(this.selectFrom('armas'))}`
-            ],
-
-            'patrulheiro': [
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_leve'))} em cada mão`,
-                () => `usando ${this.selectUnique('armas_leve', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
-                () => `usando ${this.selectUnique('armas', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_distancia'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_exoticas'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas'))} e ${this.getWithArticle(this.selectFrom('escudos'))}`
+            'cavaleiro': [
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_melee'))}`,
+                () => `usando ${this.selectUnique('armas_melee', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_melee'))} e ${this.getWithArticle(this.selectFrom('armas'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_melee'))} e ${this.getWithArticle(this.selectFrom('escudos'))}`
             ],
 
             'combat': [
@@ -384,18 +412,6 @@ class UnifiedGenerator {
                 () => `usando um Kit de Medicamentos e ${this.getWithArticle(this.selectFrom('magiaequip'))}`
             ],
 
-            'artifice': [
-                () => `usando um ${this.selectFrom('oficios')}`,
-                () => `usando um ${this.selectFrom('oficios')} e ${this.getWithArticle(this.selectFrom('armas'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_leve'))} em cada mão`,
-                () => `usando ${this.selectUnique('armas_leve', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
-                () => `usando ${this.selectUnique('armas', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas'))} e ${this.getWithArticle(this.selectFrom('escudos'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))} e ${this.getWithArticle(this.selectFrom('armas'))}`
-            ],
-
             'ladino': [
                 () => `usando ${this.getWithArticle(this.selectFrom('armas_leve'))} em cada mão`,
                 () => `usando ${this.selectUnique('armas_leve', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
@@ -422,7 +438,17 @@ class UnifiedGenerator {
                 () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`,
                 () => `usando ${this.getWithArticle(this.selectFrom('armas'))} e ${this.getWithArticle(this.selectFrom('magiaequip'))}`,
                 () => `usando ${this.getWithArticle(this.selectFrom('armas'))} e ${this.getWithArticle(this.selectFrom('escudos'))}`,
-                () => `não usando Manoplas`
+                () => `usando Manoplas`
+            ],
+
+            'patrulheiro': [
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_leve'))} em cada mão`,
+                () => `usando ${this.selectUnique('armas_leve', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
+                () => `usando ${this.selectUnique('armas', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_distancia'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_exoticas'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('armas'))} e ${this.getWithArticle(this.selectFrom('escudos'))}`
             ],
 
             'generic': [
