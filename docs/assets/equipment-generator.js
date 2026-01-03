@@ -777,99 +777,98 @@ class UnifiedEquipmentUI {
         if (!container) return;
 
         container.innerHTML = `
-            <div class="myra-generator">
-                <div class="generator-header">
-                    <h2>🎒⚔️ Equipamento & Inventário</h2>
-                    <button class="toggle-controls-btn">
-                        <span class="icon">▼</span>
-                        <span class="text">Mostrar Controles</span>
-                    </button>
-                </div>
+            <div class="generator-header">
+                <h2>🎒⚔️ Equipamento & Inventário</h2>
+                <button class="toggle-controls-btn">
+                    <span class="icon">▼</span>
+                    <span class="text">Mostrar Controles</span>
+                </button>
+            </div>
                 
-                <div class="generator-controls">
-                    <div class="controls-grid">
-                        <div class="control-group">
-                            <h3>🎭 Tipo de Geração</h3>
-                            <div class="control-row">
-                                <label class="checkbox-label">
-                                    <input type="checkbox" id="include-equipment" checked>
-                                    Incluir equipamento de classe
-                                </label>
-                            </div>
-                            <div class="control-row">
-                                <select id="class-select" class="form-select">
-                                    <option value="random">🎲 Classe Aleatória</option>
-                                    <option value="inventory-only">🎒 Apenas Inventário</option>
-                                    ${Object.entries(this.generator.data.classes)
-                .filter(([id]) => id !== 'aventureiro')
-                .map(([id, data]) =>
-                    `<option value="${id}">${data.name}</option>`
-                ).join('')}
-                                </select>
-                            </div>
+            <div class="generator-controls">
+                <div class="controls-grid">
+                    <div class="control-group">
+                        <h3>🎭 Tipo de Geração</h3>
+                        <div class="control-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="include-equipment" checked>
+                                Incluir equipamento de classe
+                            </label>
                         </div>
+                        <div class="control-row">
+                            <select id="class-select" class="form-select">
+                                <option value="random">🎲 Classe Aleatória</option>
+                                <option value="inventory-only">🎒 Apenas Inventário</option>
+                                ${Object.entries(this.generator.data.classes)
+            .filter(([id]) => id !== 'aventureiro')
+            .map(([id, data]) =>
+                `<option value="${id}">${data.name}</option>`
+            ).join('')}
+                            </select>
+                        </div>
+                    </div>
                         
-                        <div class="control-group">
-                            <h3>⚙️ Opções</h3>
-                            <div class="control-row">
-                                <label class="checkbox-label">
-                                    <input type="checkbox" id="enrich-equipment" checked>
-                                    Enriquecer equipamento
-                                </label>
-                            </div>
-                            <div class="control-row">
-                                <label class="checkbox-label">
-                                    <input type="checkbox" id="show-details" checked>
-                                    Mostrar detalhes completos
-                                </label>
-                            </div>
+                    <div class="control-group">
+                        <h3>⚙️ Opções</h3>
+                        <div class="control-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="enrich-equipment" checked>
+                                Enriquecer equipamento
+                            </label>
+                        </div>
+                        <div class="control-row">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="show-details" checked>
+                                Mostrar detalhes completos
+                            </label>
                         </div>
                     </div>
                 </div>
+            </div>
+            
                 
-                <div class="action-buttons">
-                    <button id="generate-btn" class="btn btn-primary">
-                        🎲 Gerar
-                    </button>
-                    <button id="save-btn" class="btn btn-secondary">
-                        💾 Salvar
-                    </button>
-                    <button id="quick-btn" class="btn btn-small">
+            <div class="action-buttons">
+                <button id="generate-btn" class="btn btn-primary">
+                    🎲 Gerar
+                </button>
+                <button id="save-btn" class="btn btn-secondary">
+                    💾 Salvar
+                </button>
+                <button id="quick-btn" class="btn btn-small">
                         ⚡ Gerar Rápido
-                    </button>
-                </div>
+                </button>
+            </div>
                 
-                <div class="generator-output">
-                    <div class="output-header">
-                        <h2>📋 Resultado Completo</h2>
-                        <div class="output-actions">
-                            <button id="copy-output-btn" class="btn btn-small">📋 Copiar</button>
-                        </div>
-                    </div>
-                    <div class="output-content" id="output-content">
-                        <p class="placeholder">Clique em "Gerar Tudo" para começar!</p>
+            <div class="generator-output">
+                <div class="output-header">
+                    <h2>📋 Resultado Completo</h2>
+                     <div class="output-actions">
+                        <button id="copy-output-btn" class="btn btn-small">📋 Copiar</button>
                     </div>
                 </div>
+                <div class="output-content" id="output-content">
+                    <p class="placeholder">Clique em "Gerar Tudo" para começar!</p>
+                </div>
+            </div>
                 
-                <div class="generator-history">
-                    <div class="history-header">
-                        <h3>📜 Histórico</h3>
-                        <button id="clear-history-btn" class="btn btn-danger clear-btn">🗑️ Limpar</button>
-                    </div>
-                    <div id="equipment-history-list" class="history-list">
-                        <p class="empty-history">Nenhum resultado salvo ainda.</p>
-                    </div>
+            <div class="generator-history">
+                <div class="history-header">
+                    <h3>📜 Histórico</h3>
+                    <button id="clear-history-btn" class="btn btn-danger clear-btn">🗑️ Limpar</button>
                 </div>
+                <div id="equipment-history-list" class="history-list">
+                    <p class="empty-history">Nenhum resultado salvo ainda.</p>
+                </div>
+            </div>
                 
-                <div class="generator-info">
-                    <h4>📝 Sobre este Gerador</h4>
-                    <p>Este gerador cria descrições completas no formato:</p>
-                    <ul>
-                        <li><strong>Com classe:</strong> "Um [Classe] usando [equipamento]. Carrega [container] com [4 itens] e [X] Florins de Prata."</li>
-                        <li><strong>Apenas inventário:</strong> "Um aventureiro que carrega [container] com [4 itens] e [X] Florins de Prata."</li>
-                    </ul>
-                    <p>Exemplo: <em>"Um Ladino usando uma Adaga e uma Espada Curta. Carrega uma mochila com um conjunto de dados, kit de fantasias, uma pá, um frasco de água benta e 12 Florins de Prata."</em></p>
-                </div>
+            <div class="generator-info">
+                <h4>📝 Sobre este Gerador</h4>
+                <p>Este gerador cria descrições completas no formato:</p>
+                <ul>
+                    <li><strong>Com classe:</strong> "Um [Classe] usando [equipamento]. Carrega [container] com [4 itens] e [X] Florins de Prata."</li>
+                    <li><strong>Apenas inventário:</strong> "Um aventureiro que carrega [container] com [4 itens] e [X] Florins de Prata."</li>
+                </ul>
+                <p>Exemplo: <em>"Um Ladino usando uma Adaga e uma Espada Curta. Carrega uma mochila com um conjunto de dados, kit de fantasias, uma pá, um frasco de água benta e 12 Florins de Prata."</em></p>
             </div>
         `;
 
