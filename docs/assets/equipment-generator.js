@@ -96,10 +96,18 @@ const UnifiedEquipmentData = {
             'Pistola-Tambor', 'Shuriken', 'Zarabatana'
         ],
 
+        'bestas': [
+            'Besta Dupla', 'Besta Leve', 'Besta Pesada', 'Besta de Repetição'
+        ],
+
         'armas_fogo': [
             'Arcabuz', 'Bacamarte', 'Baioneta', 'Bazuca', 'Canhão Portátil',
             'Garrucha', 'Lança-Chamas', 'Mosquete', 'Pistola', 'Pistola-Punhal',
             'Pistola-Tambor'
+        ],
+
+        'pistolas': [
+            'Garrucha', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor'
         ],
 
         'escudos': [
@@ -206,19 +214,6 @@ const UnifiedEquipmentData = {
         'Kit de Pintura', 'Kit de Disfarce', 'Kit de Ladrão', 'Kit de Medicamentos',
         'Equipamento de Pesca', 'Kit de Venenos'
     ],
-
-    // Materiais para enriquecer descrições
-    materials: [
-        'Aço', 'Bronze', 'Cobre', 'Couro', 'Ébano', 'Ferro',
-        'Mithril', 'Ouro', 'Platina', 'Prata', 'Madeira', 'Osso',
-        'Pele', 'Seda', 'Lã', 'Algodão', 'Linho', 'Veludo',
-        'Adamante', 'Cristal', 'Jade', 'Marfim', 'Obsidiana'
-    ],
-
-    conditions: [
-        'Novo', 'Usado', 'Bem Conservado', 'Desgastado', 'Antigo',
-        'Rústico', 'Elegante', 'Simples', 'Luxuoso', 'Comum'
-    ]
 };
 
 // ================ GERADOR UNIFICADO ================
@@ -333,7 +328,7 @@ class UnifiedGenerator {
     setupPatterns() {
         this.patterns = {
             'arcanista': [
-                () => `usando ${this.getWithArticle(this.selectFrom('magiaequip'))}`,
+                ...Array(9).fill(() => `usando ${this.getWithArticle(this.selectFrom('magiaequip'))}`),
                 () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`
             ],
 
@@ -350,13 +345,11 @@ class UnifiedGenerator {
             ],
 
             'atirador': [
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_leve'))} em cada mão`,
-                () => `usando ${this.selectUnique('armas_leve', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
-                () => `usando ${this.selectUnique('armas', 2).map(i => this.getWithArticle(i)).join(' e ')}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('pistolas'))} em cada mão`,
+                () => `usando ${this.getWithArticle(this.selectFrom('pistolas'))} e ${this.getWithArticle(this.selectFrom('laminas'))}`,
                 () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_exoticas'))}`,
-                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))} e ${this.getWithArticle(this.selectFrom('armas'))}`
+                () => `usando ${this.getWithArticle(this.selectFrom('armas_fogo'))} e ${this.getWithArticle(this.selectFrom('armas'))}`,
+                () => `usando ${this.getWithArticle(this.selectFrom('bestas'))} e ${this.getWithArticle(this.selectFrom('armas'))}`
             ],
 
             'barbaro': [
@@ -428,6 +421,7 @@ class UnifiedGenerator {
                 () => `usando Manoplas`,
                 () => `usando um Punho de Macaco`,
                 () => `usando Soqueiras`,
+                () => `usando Tatuagens Místicas`,
                 () => `usando armas improvisadas`,
                 () => `não usando nenhuma arma`
             ],
@@ -722,7 +716,7 @@ class UnifiedGenerator {
 
     // Gera tudo combinado
     generateComplete(className, options = {}) {
-        const { includeEquipment = true, enrichEquipment = true } = options;
+        const { includeEquipment = true} = options;
 
         let equipment = null;
         let classNameDisplay = 'Aventureiro';
@@ -730,17 +724,6 @@ class UnifiedGenerator {
         if (includeEquipment && className !== 'inventory-only') {
             equipment = this.generateEquipment(className);
             classNameDisplay = equipment.className;
-
-            if (enrichEquipment) {
-                // Enriquecer descrição do equipamento
-                const material = this.getRandomItem(this.data.materials);
-                const condition = this.getRandomItem(this.data.conditions);
-                if (Math.random() > 0.5) {
-                    equipment.description = equipment.description.replace(/(usando\s+)(.+)/, (match, p1, p2) => {
-                        return `${p1}${p2} de ${material} (${condition})`;
-                    });
-                }
-            }
         }
 
         const inventory = this.generateInventory(classNameDisplay);
@@ -810,12 +793,6 @@ class UnifiedEquipmentUI {
                         
                     <div class="control-group">
                         <h3>⚙️ Opções</h3>
-                        <div class="control-row">
-                            <label class="checkbox-label">
-                                <input type="checkbox" id="enrich-equipment" checked>
-                                Enriquecer equipamento
-                            </label>
-                        </div>
                         <div class="control-row">
                             <label class="checkbox-label">
                                 <input type="checkbox" id="show-details" checked>
