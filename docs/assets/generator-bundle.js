@@ -1079,6 +1079,18 @@ class CharacterGenerator {
                 e.preventDefault();
                 this.toggleControls();
             }
+
+            // Atalhos de teclado
+            document.addEventListener('keydown', (e) => {
+                if (e.ctrlKey && e.key === 'g') {
+                    e.preventDefault();
+                    this.generate();
+                }
+                if (e.ctrlKey && e.key === 's') {
+                    e.preventDefault();
+                    this.saveCurrent();
+                }
+            });
         });
 
         // Dropdown change handlers

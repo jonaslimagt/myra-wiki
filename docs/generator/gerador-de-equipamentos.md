@@ -26,7 +26,6 @@
 
 - `Ctrl + G` - Gerar novos equipamentos
 - `Ctrl + S` - Salvar no histórico
-- `Ctrl + C` - Copiar resultado (quando focado no output)
 
 ---
 
