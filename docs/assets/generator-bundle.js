@@ -708,12 +708,12 @@ class GeneratorUI {
             
             <div class="generator-layout">
                 <div class="generator-controls">
-                    <div class="controls-grid">
+                    <div class="controls-grid generator-bundle-controls">
                         ${this.getControlsHTML(data)}
                     </div>
                 </div>
                 
-                <div class="action-buttons">
+                <div class="action-buttons generator-bundle-actions">
                     <button id="generate-btn" class="btn btn-primary generate-btn">
                         ✨ Gerar Personagem
                     </button>
@@ -725,14 +725,8 @@ class GeneratorUI {
                     </button>
                 </div>
                 
-                <div class="generator-output">
-                    <div class="output-header">
-                        <h2>🎭 Personagem Gerado</h2>
-                        <div class="locks-display" id="locks-display"></div>
-                    </div>
-                    <div class="output-content" id="output-content">
-                        <p class="placeholder">Clique em "Gerar Personagem" para começar!</p>
-                    </div>
+                <div class="output-content" id="output-content">
+                    <p class="placeholder">Clique em "Gerar Personagem" para começar!</p>
                 </div>
             </div>
         `;
@@ -740,113 +734,113 @@ class GeneratorUI {
 
     getControlsHTML(data) {
         return `
-        <div class="control-group">
-            <h3>🧬 Raça</h3>
-            <div class="control-row">
-                <select id="race-select" class="form-select">
-                    <option value="random">🎲 Aleatório</option>
-                    ${Object.values(data.races).map(race =>
-            `<option value="${race.id}">${race.name}</option>`
-        ).join('')}
-                </select>
-                <button class="lock-btn" data-field="race" title="Travar/Desbloquear raça">🔓</button>
-            </div>
-            
-            <div id="subtype-container" class="subtype-container" style="display: none;">
-                <label for="subtype-select">Sub-tipo:</label>
+            <div class="control-group race-group">
+                <h3>🧬 Raça</h3>
                 <div class="control-row">
-                    <select id="subtype-select" class="form-select">
+                    <select id="race-select" class="form-select">
                         <option value="random">🎲 Aleatório</option>
+                        ${Object.values(data.races).map(race =>
+                `<option value="${race.id}">${race.name}</option>`
+            ).join('')}
                     </select>
-                    <button class="lock-btn" data-field="subtype" title="Travar/Desbloquear sub-tipo">🔓</button>
+                    <button class="lock-btn" data-field="race" title="Travar/Desbloquear raça">🔓</button>
                 </div>
-            </div>
-        </div>
-        
-        <div class="control-group">
-            <h3>⚔️ Classe</h3>
-            <div class="control-row">
-                <select id="class-select" class="form-select">
-                    <option value="random">🎲 Aleatório</option>
-                    ${Object.values(data.classes).map(cls =>
-            `<option value="${cls.id}">${cls.name}</option>`
-        ).join('')}
-                </select>
-                <button class="lock-btn" data-field="class" title="Travar/Desbloquear classe">🔓</button>
-            </div>
-            
-            <div id="archetype-container" class="archetype-container" style="display: block;">
-                <label for="archetype-select">Arquétipo:</label>
-                <div class="control-row">
-                    <select id="archetype-select" class="form-select">
-                        <option value="random">🎲 Aleatório</option>
-                    </select>
-                    <button class="lock-btn" data-field="archetype" title="Travar/Desbloquear arquétipo">🔓</button>
-                </div>
-            </div>
-        </div>
-        
-        <div class="control-group">
-            <h3>🎭 Origem</h3>
-            <div class="control-row">
-                <select id="origin-select" class="form-select">
-                    <option value="random">🎲 Aleatório</option>
-                    ${data.origins.map(origin =>
-            `<option value="${origin}">${origin.charAt(0).toUpperCase() + origin.slice(1)}</option>`
-        ).join('')}
-                </select>
-                <button class="lock-btn" data-field="origin" title="Travar/Desbloquear origem">🔓</button>
-            </div>
-        </div>
-        
-        <div class="control-group">
-            <h3>🎯 Foco em Atributo(s)</h3>
-            <div class="dual-attribute-selector">
-                <div class="attribute-row">
-                    <div class="attribute-field">
-                        <label class="attribute-label" for="primary-attribute-select">Atributo Primário:</label>
-                        <div class="control-row">
-                            <select id="primary-attribute-select" class="attribute-select">
-                                <option value="random">🎲 Aleatório</option>
-                                ${Object.entries(data.attributes).map(([key, attr]) =>
-            `<option value="${key}">${attr.abbrev}</option>`
-        ).join('')}
-                            </select>
-                            <button class="attribute-lock-btn" data-field="primary-attribute" title="Travar/Desbloquear atributo primário">🔓</button>
-                        </div>
-                    </div>
-                    
-                    <div class="attribute-field">
-                        <label class="attribute-label" for="secondary-attribute-select">Atributo Secundário:</label>
-                        <div class="control-row">
-                            <select id="secondary-attribute-select" class="attribute-select">
-                            <option value="random">🎲 Aleatório</option>   
-                            <option value="none">Nenhum</option>
-                                ${Object.entries(data.attributes).map(([key, attr]) =>
-            `<option value="${key}">${attr.abbrev}</option>`
-        ).join('')}
-                            </select>
-                            <button class="attribute-lock-btn" data-field="secondary-attribute" title="Travar/Desbloquear atributo secundário">🔓</button>
-                        </div>
+                
+                <div id="subtype-container" class="subtype-container" style="display: none;">
+                    <label for="subtype-select">Sub-tipo:</label>
+                    <div class="control-row">
+                        <select id="subtype-select" class="form-select">
+                            <option value="random">🎲 Aleatório</option>
+                        </select>
+                        <button class="lock-btn" data-field="subtype" title="Travar/Desbloquear sub-tipo">🔓</button>
                     </div>
                 </div>
-                <span class="attribute-helper-text">Escolha até 2 atributos diferentes. O secundário pode ser "Nenhum".</span>
             </div>
-        </div>
+            
+            <div class="control-group class-group">
+                <h3>⚔️ Classe</h3>
+                <div class="control-row">
+                    <select id="class-select" class="form-select">
+                        <option value="random">🎲 Aleatório</option>
+                        ${Object.values(data.classes).map(cls =>
+                `<option value="${cls.id}">${cls.name}</option>`
+            ).join('')}
+                    </select>
+                    <button class="lock-btn" data-field="class" title="Travar/Desbloquear classe">🔓</button>
+                </div>
+                
+                <div id="archetype-container" class="archetype-container" style="display: block;">
+                    <label for="archetype-select">Arquétipo:</label>
+                    <div class="control-row">
+                        <select id="archetype-select" class="form-select">
+                            <option value="random">🎲 Aleatório</option>
+                        </select>
+                        <button class="lock-btn" data-field="archetype" title="Travar/Desbloquear arquétipo">🔓</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="control-group origin-group">
+                <h3>🎭 Origem</h3>
+                <div class="control-row">
+                    <select id="origin-select" class="form-select">
+                        <option value="random">🎲 Aleatório</option>
+                        ${data.origins.map(origin =>
+                `<option value="${origin}">${origin.charAt(0).toUpperCase() + origin.slice(1)}</option>`
+            ).join('')}
+                    </select>
+                    <button class="lock-btn" data-field="origin" title="Travar/Desbloquear origem">🔓</button>
+                </div>
+            </div>
+            
+            <div class="control-group attribute-group">
+                <h3>🎯 Foco em Atributo(s)</h3>
+                <div class="dual-attribute-selector">
+                    <div class="attribute-row">
+                        <div class="attribute-field">
+                            <label class="attribute-label" for="primary-attribute-select">Atributo Primário:</label>
+                            <div class="control-row">
+                                <select id="primary-attribute-select" class="attribute-select">
+                                    <option value="random">🎲 Aleatório</option>
+                                    ${Object.entries(data.attributes).map(([key, attr]) =>
+                `<option value="${key}">${attr.abbrev}</option>`
+            ).join('')}
+                                </select>
+                                <button class="attribute-lock-btn" data-field="primary-attribute" title="Travar/Desbloquear atributo primário">🔓</button>
+                            </div>
+                        </div>
+                        
+                        <div class="attribute-field">
+                            <label class="attribute-label" for="secondary-attribute-select">Atributo Secundário:</label>
+                            <div class="control-row">
+                                <select id="secondary-attribute-select" class="attribute-select">
+                                <option value="random">🎲 Aleatório</option>   
+                                <option value="none">Nenhum</option>
+                                    ${Object.entries(data.attributes).map(([key, attr]) =>
+                `<option value="${key}">${attr.abbrev}</option>`
+            ).join('')}
+                                </select>
+                                <button class="attribute-lock-btn" data-field="secondary-attribute" title="Travar/Desbloquear atributo secundário">🔓</button>
+                            </div>
+                        </div>
+                    </div>
+                    <span class="attribute-helper-text">Escolha até 2 atributos diferentes. O secundário pode ser "Nenhum".</span>
+                </div>
+            </div>
 
-        <div class="control-group">
-            <h3>⚠️ Complicação</h3>
-            <div class="control-row">
-                <select id="complication-select" class="form-select">
-                    <option value="random">🎲 Aleatório</option>
-                    ${data.complications.map(comp =>
-            `<option value="${comp}">${comp.charAt(0).toUpperCase() + comp.slice(1)}</option>`
-        ).join('')}
-                </select>
-                <button class="lock-btn" data-field="complication" title="Travar/Desbloquear complicação">🔓</button>
+            <div class="control-group complication-group">
+                <h3>⚠️ Complicação</h3>
+                <div class="control-row">
+                    <select id="complication-select" class="form-select">
+                        <option value="random">🎲 Aleatório</option>
+                        ${data.complications.map(comp =>
+                `<option value="${comp}">${comp.charAt(0).toUpperCase() + comp.slice(1)}</option>`
+            ).join('')}
+                    </select>
+                    <button class="lock-btn" data-field="complication" title="Travar/Desbloquear complicação">🔓</button>
+                </div>
             </div>
-        </div>
-    `;
+        `;
     }
 
     getActionButtonsHTML() {

@@ -96,8 +96,8 @@
 
 /* Mobile first: single column */
 .myra-generator .control-group {
-  margin-bottom: 0.75rem;
-  padding-bottom: 0.75rem;
+  margin-bottom: none !important;
+  padding-bottom: none !important;
   border-bottom: 1px solid var(--mg-border);
   break-inside: avoid;
 }
@@ -232,23 +232,6 @@
   border-radius: var(--mg-radius);
   padding: 0.75rem;
   margin-top: 0.5rem;
-}
-
-.myra-generator .output-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 0.6rem;
-  padding-bottom: 0.4rem;
-  border-bottom: 1px solid var(--mg-border);
-}
-
-.myra-generator .output-header h2 {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--mg-primary);
-  font-family: inherit;
 }
 
 /* Locks display - compact */
@@ -555,65 +538,97 @@
 
 /* Mobile first: single column (already defined above) */
 
-/* Tablet: 2 columns for controls */
-@media screen and (min-width: 600px) {
+/* Tablet and Desktop: Two columns with specific arrangement */
+@media screen and (min-width: 768px) {
   .myra-generator .controls-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    gap: 1rem !important;
   }
-  
+
+  .myra-generator .generator-bundle-controls {
+    display: grid !important;
+  }
+
+  /* Reset mobile styles */
   .myra-generator .control-group {
-    margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
-    border-right: 1px solid var(--mg-border);
-    padding-right: 1rem;
-  }
-  
-  .myra-generator .control-group:nth-child(even) {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+    border-bottom: none !important;
     border-right: none;
     padding-right: 0;
-    padding-left: 1rem;
+  }
+
+  /* Posicionamento dos elementos baseado na ordem que aparecem no HTML */
+  /* Raça (primeiro elemento) -> Coluna 1, Linha 1 */
+  .myra-generator .control-group:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
   }
   
-  .myra-generator .control-group:last-child:nth-child(odd) {
-    grid-column: span 2;
-    border-right: none;
-    padding: 0;
-    border-top: 1px solid var(--mg-border);
+  /* Classe (segundo elemento) -> Coluna 1, Linha 2 */
+  .myra-generator .control-group:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+  }
+  
+  /* Origem (terceiro elemento) -> Coluna 2, Linha 1 */
+  .myra-generator .control-group:nth-child(3) {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  
+  /* Atributo (quarto elemento) -> Coluna 2, Linha 2 */
+  .myra-generator .control-group:nth-child(4) {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  
+  /* Complicação (quinto elemento) -> Ocupa ambas as colunas, Linha 3 */
+  .myra-generator .control-group:nth-child(5) {
+    grid-column: 1 / span 2;
+    grid-row: 3;
     padding-top: 0.75rem;
-    margin-top: 0.25rem;
+    border-top: 1px solid var(--mg-border);
   }
-  
-  /* Keep dual attribute selector as single column */
+
+  /* Adjust dual attribute selector for grid */
   .myra-generator .dual-attribute-selector {
     gap: 0.75rem;
   }
-  
-  .myra-generator .attribute-field .control-row {
-    gap: 0.3rem;
+
+  .myra-generator .attribute-row {
+    flex-direction: column;
+    gap: 0.5rem;
   }
-  
+
+  .myra-generator .attribute-field {
+    width: 100%;
+  }
+
+  .myra-generator .control-row {
+    width: 100%;
+  }
+
   .myra-generator .attribute-select {
     font-size: 0.7rem !important;
     height: 1.5rem;
     width: 100%;
   }
-  
+
   .myra-generator .attribute-lock-btn {
     height: 1.5rem;
     min-width: 1.5rem;
   }
-  
+
   /* Adjust history cards for tablet */
   .myra-generator-history .history-list {
     grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   }
 }
 
-/* Desktop/Laptop: 2 columns with better spacing */
-@media screen and (min-width: 900px) {
+/* Desktop/Laptop: Better spacing and adjustments */
+@media screen and (min-width: 1024px) {
   .myra-generator {
     padding: 1rem;
   }
@@ -623,15 +638,7 @@
   }
   
   .myra-generator .controls-grid {
-    gap: 1.25rem;
-  }
-  
-  .myra-generator .control-group {
-    padding-right: 1.25rem;
-  }
-  
-  .myra-generator .control-group:nth-child(even) {
-    padding-left: 1.25rem;
+    gap: 1.25rem !important;
   }
   
   /* Make buttons a bit larger on desktop */
@@ -639,8 +646,8 @@
     min-width: 120px;
   }
   
-  /* Keep dual attribute selector as single column */
-  .myra-generator .dual-attribute-selector {
+  /* Adjust attribute selector spacing */
+  .myra-generator .attribute-group .dual-attribute-selector {
     gap: 0.5rem;
   }
   

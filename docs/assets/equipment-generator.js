@@ -1066,7 +1066,7 @@ class UnifiedEquipmentUI {
             </div>
             
             <div class="generator-controls">
-                <div class="controls-grid">
+                <div class="controls-grid equipment-controls">
                     <div class="control-group side-by-side">
                         <div class="side-by-side-container">
                             <!-- CLASSE -->
@@ -1140,7 +1140,7 @@ class UnifiedEquipmentUI {
             <div class="generator-history">
                 <div class="history-header">
                     <h3>📜 Histórico</h3>
-                    <button id="clear-history-btn" class="btn btn-danger clear-btn">🗑️ Limpar</button>
+                    <button id="clear-history-btn" class="btn btn-danger equip-clear-btn">🗑️ Limpar</button>
                 </div>
                 <div id="equipment-history-list" class="history-list">
                     <p class="empty-history">Nenhum resultado salvo ainda.</p>
@@ -1653,14 +1653,15 @@ const addUpdatedUnifiedStyles = () => {
 
         /* Controls grid - idêntico */
         .myra-generator .controls-grid {
-            display: flex;
             flex-direction: column;
             gap: 0.75rem;
         }
 
+        .myra-generator .equipment-controls {
+            display: flex;
+        }
+
         .myra-generator .control-group {
-            margin-bottom: 0.75rem;
-            padding-bottom: 0.75rem;
             border-bottom: 1px solid var(--mg-border);
             break-inside: avoid;
         }
@@ -2191,14 +2192,14 @@ const addUpdatedUnifiedStyles = () => {
         }
 
         /* Ajustes específicos para o botão Limpar */
-        .myra-generator .clear-btn {
-            min-width: 100px;
+        .myra-generator .equip-clear-btn {
+            min-width: 80px;
             flex: none !important;
             margin-left: auto;
         }
 
         @media screen and (min-width: 600px) {
-            .myra-generator .clear-btn {
+            .myra-generator .equip-clear-btn {
                 min-width: 120px;
             }
         }
