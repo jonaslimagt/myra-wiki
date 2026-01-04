@@ -2193,7 +2193,8 @@ const addUpdatedUnifiedStyles = () => {
 
         /* Ajustes específicos para o botão Limpar */
         .myra-generator .equip-clear-btn {
-            min-width: 80px;
+            width: 80px !important;
+            min-width: 80px !important;
             flex: none !important;
             margin-left: auto;
         }
