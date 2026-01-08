@@ -634,7 +634,7 @@ const CharacterData = {
         'ser Vagaro'
     ],
 
-     // NOVO: Sistema de Devoções
+    // Sistema de Devoções
     devotions: {
         'none': {
             id: 'none',
@@ -670,7 +670,8 @@ const CharacterData = {
         { id: 'trapaceiro', name: 'Trapaceiro', gender: 'o' },
         { id: 'usurpador', name: 'Usurpador', gender: 'o' },
         { id: 'zelosa', name: 'Zelosa', gender: 'a' },
-        { id: 'panteao', name: 'Panteão', gender: 'o' }
+        { id: 'panteao', name: 'Panteão', gender: 'o' },
+        { id: 'natureza', name: 'Natureza', gender: 'a' }
     ]
 };
 
@@ -867,6 +868,21 @@ class GeneratorUI {
                 </div>
             </div>
 
+            <div class="control-group devotion-group">
+                <h3>🙏 Devoção</h3>
+                <div class="control-row">
+                    <select id="devotion-select" class="form-select">
+                        <option value="random">🎲 Aleatório</option>
+                        <option value="none">Sem devoções</option>
+                        ${data.arcontes.map(arconte =>
+            `<option value="${arconte.id}">${arconte.gender} ${arconte.name}</option>`
+        ).join('')}
+                    </select>
+                    <button class="lock-btn" data-field="devotion" title="Travar/Desbloquear devoção">🔓</button>
+                </div>
+                <span class="attribute-helper-text">Proporção 4:1: 80% sem devoções, 20% com devoção aleatória</span>
+            </div>
+
             <div class="control-group complication-group">
                 <h3>⚠️ Complicação</h3>
                 <div class="control-row">
@@ -971,6 +987,11 @@ class GeneratorUI {
                     <span class="field-value">${focusDisplay}</span>
                 </div>
                 
+                <div class="character-field">
+                    <span class="field-label">🙏 Devoção:</span>
+                    <span class="field-value">${character.devotionDisplay || 'Sem devoções'}</span>
+                </div>
+
                 <div class="character-field">
                     <span class="field-label">⚠️ Complicação:</span>
                     <span class="field-value">${character.complication}</span>
@@ -1103,7 +1124,8 @@ class CharacterGenerator {
                 subtype: false,
                 archetype: false,
                 'primary-attribute': false,
-                'secondary-attribute': false
+                'secondary-attribute': false,
+                devotion: false
             },
             lockedValues: {},
             config: {
@@ -1385,6 +1407,57 @@ class CharacterGenerator {
         });
     }
 
+    getSelectedDevotion() {
+        const select = document.getElementById('devotion-select');
+        if (!select) return 'random';
+
+        // Se a devoção está bloqueada, retorna o valor bloqueado
+        if (this.state.locks.devotion && this.state.lockedValues.devotion) {
+            return this.state.lockedValues.devotion;
+        }
+
+        const value = select.value;
+
+        // Se for aleatório, processa a proporção 4:1
+        if (value === 'random') {
+            return this.getRandomDevotion();
+        }
+
+        return value;
+    }
+
+    getRandomDevotion() {
+        // Proporção 4:1 - 80% chance sem devoções, 20% chance com um arconte aleatório
+        const random = Math.random();
+
+        if (random < 0.8) { // 80% de chance
+            return 'none';
+        } else { // 20% de chance
+            const randomIndex = Math.floor(Math.random() * this.data.arcontes.length);
+            return this.data.arcontes[randomIndex].id;
+        }
+    }
+
+    formatDevotionForDisplay(devotionId) {
+        if (devotionId === 'none') {
+            return 'Sem devoções';
+        }
+
+        const arconte = this.data.arcontes.find(a => a.id === devotionId);
+        if (!arconte) return 'Devoção desconhecida';
+
+        // Formata com artigo correto: "do Acesso", "da Arcanista", "de Arrebol"
+        if (arconte.gender === 'o') {
+            return `devoto do ${arconte.name}`;
+        } else if (arconte.gender === 'a') {
+            return `devoto da ${arconte.name}`;
+        } else if (arconte.gender === 'e') {
+            return `devoto de ${arconte.name}`;
+        }
+
+        return `devoto de ${arconte.name}`;
+    }
+
     toggleControls() {
         const controls = document.querySelector('.generator-controls');
         const toggleBtn = document.querySelector('.toggle-controls-btn');
@@ -1394,10 +1467,10 @@ class CharacterGenerator {
             const text = toggleBtn.querySelector('.text');
             if (controls.classList.contains('show')) {
                 icon.textContent = '▲';
-                text.textContent = 'Ocultar Controles';
+                text.textContent = 'Ocultar';
             } else {
                 icon.textContent = '▼';
-                text.textContent = 'Mostrar Controles';
+                text.textContent = 'Mostrar';
             }
         }
     }
@@ -1411,8 +1484,9 @@ class CharacterGenerator {
         const origin = this.getSelectedValue('origin');
         const focus = this.getSelectedValue('focus');
         const complication = this.getSelectedValue('complication');
+        const devotion = this.getSelectedDevotion();
 
-        console.log('Selected values:', { race, charClass, origin, focus, complication });
+        console.log('Selected values:', { race, charClass, origin, focus, complication, devotion });
 
         // Handle subtype
         let subtype = null;
@@ -1470,7 +1544,7 @@ class CharacterGenerator {
         console.log('Archetype selected:', archetype);
 
         // Generate character object
-        const character = this.generateCharacter(race, subtype, charClass, archetype, origin, focus, complication);
+        const character = this.generateCharacter(race, subtype, charClass, archetype, origin, focus, complication, devotion);
 
         // Update state
         this.state.currentCharacter = character;
@@ -1482,7 +1556,7 @@ class CharacterGenerator {
         this.saveState();
     }
 
-    generateCharacter(race, subtype, charClass, archetype, origin, focus, complication) {
+    generateCharacter(race, subtype, charClass, archetype, origin, focus, complication, devotion) {
         const raceData = this.data.races[race];
         const classData = this.data.classes[charClass];
 
@@ -1521,6 +1595,21 @@ class CharacterGenerator {
             focusArray = this.getRandomValue('focus');
         }
 
+        // Processa a devoção
+        let devotionDisplay = '';
+        let devotionData = null;
+
+        if (devotion === 'none') {
+            devotionDisplay = 'Sem devoções';
+            devotionData = { id: 'none', name: 'Sem devoções' };
+        } else {
+            const arconte = this.data.arcontes.find(a => a.id === devotion);
+            if (arconte) {
+                devotionDisplay = `devoto ${arconte.gender === 'o' ? 'do' : arconte.gender === 'a' ? 'da' : 'de'} ${arconte.name}`;
+                devotionData = arconte;
+            }
+        }
+
         // ================ GERAR EQUIPAMENTO E INVENTÁRIO ================
         let equipmentData = null;
         let inventoryData = null;
@@ -1550,6 +1639,7 @@ class CharacterGenerator {
                     origin,
                     focusArray,
                     complication,
+                    devotionDisplay,
                     completeResult
                 );
 
@@ -1597,11 +1687,13 @@ class CharacterGenerator {
             },
             origin: origin,
             focus: focusArray,
+            devotion: devotionData,
+            devotionDisplay: devotionDisplay,
             complication: complication,
             equipment: equipment,
-            equipmentData: equipmentData,     // ← NOVO: Dados completos do equipamento
-            inventoryData: inventoryData,     // ← NOVO: Dados do inventário
-            description: fullDescription      // ← Atualizado: Descrição completa
+            equipmentData: equipmentData,     // ← Dados completos do equipamento
+            inventoryData: inventoryData,     // ← Dados do inventário
+            description: fullDescription      // ← Descrição completa
         };
     }
 
@@ -1629,7 +1721,7 @@ class CharacterGenerator {
         return classMap[classId] || 'aventureiro';
     }
 
-    buildBasicDescription(raceData, subtype, classData, archetype, origin, focusArray, complication) {
+    buildBasicDescription(raceData, subtype, classData, archetype, origin, focusArray, complication, devotionDisplay) {
         let description = raceData.description;
         if (subtype) {
             description += ` ${subtype}`;
@@ -1639,6 +1731,11 @@ class CharacterGenerator {
             description += ` ${archetype}`;
         }
         description += `, origem ${origin}`;
+
+        // Adiciona devoção se houver
+        if (devotionDisplay && devotionDisplay !== 'Sem devoções') {
+            description += `, ${devotionDisplay}`;
+        }
 
         // Add focus to description with full names
         if (focusArray.length > 0) {
@@ -1659,7 +1756,7 @@ class CharacterGenerator {
         return description;
     }
 
-    buildCompleteDescription(raceData, subtype, classData, archetype, origin, focusArray, complication, equipmentResult) {
+    buildCompleteDescription(raceData, subtype, classData, archetype, origin, focusArray, complication, devotionDisplay, equipmentResult) {
         // Construir descrição completa com equipamento e inventário
         let description = `Um ${raceData.name}`;
 
@@ -1674,6 +1771,13 @@ class CharacterGenerator {
         }
 
         description += `, origem ${origin}`;
+
+        // Adiciona devoção se houver
+        if (devotionDisplay && devotionDisplay !== 'Sem devoções') {
+            description += `, ${devotionDisplay}`;
+        } else {
+            description += `, sem devoções`;
+        }
 
         // Add focus
         if (focusArray.length > 0) {
@@ -1729,6 +1833,10 @@ class CharacterGenerator {
     }
 
     getSelectedValue(field) {
+        if (field === 'devotion') {
+            return this.getSelectedDevotion();
+        }
+
         // Handle focus as an array of primary and secondary attributes
         if (field === 'focus') {
             const primaryAttr = this.getSelectedValue('primary-attribute');
@@ -2128,6 +2236,37 @@ class CharacterGenerator {
                 // Lock both
                 if (!primaryLocked) this.toggleLock('primary-attribute');
                 if (!secondaryLocked) this.toggleLock('secondary-attribute');
+            }
+        } else if (field === 'devotion') {
+            const select = document.getElementById('devotion-select');
+            if (!select) return;
+
+            if (this.state.locks[field]) {
+                // Unlock
+                this.state.locks[field] = false;
+                delete this.state.lockedValues[field];
+                select.disabled = false;
+                select.classList.remove('locked');
+
+                // Update lock button
+                const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`);
+                if (lockBtn) {
+                    lockBtn.textContent = '🔓';
+                    lockBtn.classList.remove('locked');
+                }
+            } else {
+                // Lock
+                this.state.locks[field] = true;
+                this.state.lockedValues[field] = select.value;
+                select.disabled = true;
+                select.classList.add('locked');
+
+                // Update lock button
+                const lockBtn = document.querySelector(`.lock-btn[data-field="${field}"]`);
+                if (lockBtn) {
+                    lockBtn.textContent = '🔒';
+                    lockBtn.classList.add('locked');
+                }
             }
         } else {
             // Original lock logic for other fields
