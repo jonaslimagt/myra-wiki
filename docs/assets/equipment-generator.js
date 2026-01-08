@@ -39,7 +39,7 @@ const UnifiedEquipmentData = {
         'guerreiro': ['Arqueiro', 'Duelista', 'Encouraçado', 'Homem de Armas', 'Lanceiro', 'Mestre de Batalha', 'Virtuoso'],
         'ladino': ['Assassino', 'Detetive', 'Envenenador', 'Espião', 'Ladrão', 'Partisano', 'Trapaceiro'],
         'lutador': ['Brigão', 'Dobrador', 'Imobilizador', 'Mestre Bêbado', 'Monge', 'Pugilista'],
-        'míSstico': ['Avatar', 'Eco', 'Lâmina Arcana', 'Lâmina Amaldiçoada', 'Psiônico', 'Rúnico'],
+        'místico': ['Avatar', 'Eco', 'Lâmina Arcana', 'Lâmina Amaldiçoada', 'Psiônico', 'Rúnico'],
         'nobre': ['Aristocrata', 'Carteador', 'Comandante', 'Mafioso', 'Mercador'],
         'patrulheiro': ['Anátema', 'Caçador', 'Caçador de Recompensas', 'Falcoeiro', 'Guardião', 'Treinador']
     },
@@ -1384,7 +1384,7 @@ class UnifiedEquipmentUI {
                             </div>
                         </div>
                         
-                        <div class="character-field money-section">
+                        <div class="character-field money-section equip-money">
                             <span class="field-label">💰 Dinheiro</span>
                             <div class="field-value money-breakdown">
                                 <div><strong>${result.inventory.money.formatted}</strong></div>
@@ -2019,7 +2019,7 @@ const addUpdatedUnifiedStyles = () => {
         }
 
         /* Seção de dinheiro */
-        .myra-generator .money-section {
+        .myra-generator .money-section .equip-money {
             margin-top: 0.5rem;
             padding-top: 0.5rem;
             border-top: 1px solid var(--mg-border);
@@ -2193,8 +2193,8 @@ const addUpdatedUnifiedStyles = () => {
 
         /* Ajustes específicos para o botão Limpar */
         .myra-generator .equip-clear-btn {
-            width: 80px !important;
-            min-width: 80px !important;
+            width: 100px;
+            min-width: 100px;
             flex: none !important;
             margin-left: auto;
         }
@@ -2256,6 +2256,14 @@ const addUpdatedUnifiedStyles = () => {
     `;
     document.head.appendChild(style);
 };
+
+// ================ EXPORTAÇÃO GLOBAL ================
+window.UnifiedEquipmentGenerator = UnifiedGenerator;
+window.UnifiedEquipmentData = UnifiedEquipmentData;
+window.UnifiedEquipmentUI = UnifiedEquipmentUI;
+
+console.log('✅ Unified Equipment Generator ready for integration');
+
 // ================ INICIALIZAÇÃO ATUALIZADA ================
 document.addEventListener('DOMContentLoaded', function () {
     console.log('📄 DOM ready, initializing Updated Unified Equipment & Inventory Generator...');

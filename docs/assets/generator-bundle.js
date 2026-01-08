@@ -295,7 +295,7 @@ const CharacterData = {
                 'Cerato [Rinoceronte]', 'Elefantino [Loxodonte]', 'Felinato [Gato]',
                 'Gnoll [Hiena]', 'Leporim [Coelho]', 'Lupino [Lobo]', 'Kaiman [Crocodilo]',
                 'Kappa [Tartaruga]', 'Minotauro [Touro]', 'Naga [Serpente]',
-                'Panterino [Leão]', 'Rapinante [Raposa]', 'Sauriano [Lagarto]',
+                'Panterino [Leão]', 'Rapinante [Coruja]', 'Sauriano [Lagarto]',
                 'Silurim [Peixe]', 'Topolino [Camundongo]', 'Ursino [Urso]',
                 'Vanara [Macaco]', 'Vulpino [Raposa]', 'Moreau [Misto]'
             ],
@@ -632,6 +632,45 @@ const CharacterData = {
         'ser Tolo',
         'ser Auxiliado por um Utensílio',
         'ser Vagaro'
+    ],
+
+     // NOVO: Sistema de Devoções
+    devotions: {
+        'none': {
+            id: 'none',
+            name: 'Sem devoções',
+            description: 'não possui devoções',
+            weight: 4 // Maior peso para "nenhuma devoção"
+        },
+        'random': {
+            id: 'random',
+            name: 'Devoção Aleatória',
+            description: 'com devoção aleatória'
+        }
+    },
+
+    arcontes: [
+        { id: 'acesso', name: 'Acesso', gender: 'o' },
+        { id: 'arcanista', name: 'Arcanista', gender: 'a' },
+        { id: 'arrebol', name: 'Arrebol', gender: 'e' },
+        { id: 'artifice', name: 'Artífice', gender: 'o' },
+        { id: 'coletora', name: 'Coletora', gender: 'a' },
+        { id: 'farol', name: 'Farol', gender: 'e' },
+        { id: 'flagelador', name: 'Flagelador', gender: 'o' },
+        { id: 'indomavel', name: 'Indomável', gender: 'a' },
+        { id: 'jardineira', name: 'Jardineira', gender: 'a' },
+        { id: 'magistrada', name: 'Magistrada', gender: 'a' },
+        { id: 'menestrel', name: 'Menestrel', gender: 'o' },
+        { id: 'navegante', name: 'Navegante', gender: 'a' },
+        { id: 'negociador', name: 'Negociador', gender: 'o' },
+        { id: 'ocultista', name: 'Ocultista', gender: 'a' },
+        { id: 'pastor', name: 'Pastor', gender: 'o' },
+        { id: 'pelegrino', name: 'Pelegrino', gender: 'o' },
+        { id: 'superiora', name: 'Superiora', gender: 'a' },
+        { id: 'trapaceiro', name: 'Trapaceiro', gender: 'o' },
+        { id: 'usurpador', name: 'Usurpador', gender: 'o' },
+        { id: 'zelosa', name: 'Zelosa', gender: 'a' },
+        { id: 'panteao', name: 'Panteão', gender: 'o' }
     ]
 };
 
@@ -740,8 +779,8 @@ class GeneratorUI {
                     <select id="race-select" class="form-select">
                         <option value="random">🎲 Aleatório</option>
                         ${Object.values(data.races).map(race =>
-                `<option value="${race.id}">${race.name}</option>`
-            ).join('')}
+            `<option value="${race.id}">${race.name}</option>`
+        ).join('')}
                     </select>
                     <button class="lock-btn" data-field="race" title="Travar/Desbloquear raça">🔓</button>
                 </div>
@@ -763,8 +802,8 @@ class GeneratorUI {
                     <select id="class-select" class="form-select">
                         <option value="random">🎲 Aleatório</option>
                         ${Object.values(data.classes).map(cls =>
-                `<option value="${cls.id}">${cls.name}</option>`
-            ).join('')}
+            `<option value="${cls.id}">${cls.name}</option>`
+        ).join('')}
                     </select>
                     <button class="lock-btn" data-field="class" title="Travar/Desbloquear classe">🔓</button>
                 </div>
@@ -786,8 +825,8 @@ class GeneratorUI {
                     <select id="origin-select" class="form-select">
                         <option value="random">🎲 Aleatório</option>
                         ${data.origins.map(origin =>
-                `<option value="${origin}">${origin.charAt(0).toUpperCase() + origin.slice(1)}</option>`
-            ).join('')}
+            `<option value="${origin}">${origin.charAt(0).toUpperCase() + origin.slice(1)}</option>`
+        ).join('')}
                     </select>
                     <button class="lock-btn" data-field="origin" title="Travar/Desbloquear origem">🔓</button>
                 </div>
@@ -803,8 +842,8 @@ class GeneratorUI {
                                 <select id="primary-attribute-select" class="attribute-select">
                                     <option value="random">🎲 Aleatório</option>
                                     ${Object.entries(data.attributes).map(([key, attr]) =>
-                `<option value="${key}">${attr.abbrev}</option>`
-            ).join('')}
+            `<option value="${key}">${attr.abbrev}</option>`
+        ).join('')}
                                 </select>
                                 <button class="attribute-lock-btn" data-field="primary-attribute" title="Travar/Desbloquear atributo primário">🔓</button>
                             </div>
@@ -817,8 +856,8 @@ class GeneratorUI {
                                 <option value="random">🎲 Aleatório</option>   
                                 <option value="none">Nenhum</option>
                                     ${Object.entries(data.attributes).map(([key, attr]) =>
-                `<option value="${key}">${attr.abbrev}</option>`
-            ).join('')}
+            `<option value="${key}">${attr.abbrev}</option>`
+        ).join('')}
                                 </select>
                                 <button class="attribute-lock-btn" data-field="secondary-attribute" title="Travar/Desbloquear atributo secundário">🔓</button>
                             </div>
@@ -834,8 +873,8 @@ class GeneratorUI {
                     <select id="complication-select" class="form-select">
                         <option value="random">🎲 Aleatório</option>
                         ${data.complications.map(comp =>
-                `<option value="${comp}">${comp.charAt(0).toUpperCase() + comp.slice(1)}</option>`
-            ).join('')}
+            `<option value="${comp}">${comp.charAt(0).toUpperCase() + comp.slice(1)}</option>`
+        ).join('')}
                     </select>
                     <button class="lock-btn" data-field="complication" title="Travar/Desbloquear complicação">🔓</button>
                 </div>
@@ -876,56 +915,160 @@ class GeneratorUI {
             });
             focusDisplay = abbreviations.join(' + ');
         } else if (character.focus) {
-            // Handle legacy format (single string)
             const attr = this.data.attributes[character.focus];
             focusDisplay = attr ? attr.abbrev : character.focus.toUpperCase().substr(0, 3);
         }
 
+        // Extrair itens de equipamento se disponível
+        let equipmentItems = [];
+        let inventoryItems = [];
+        let moneyDisplay = '';
+        let containerName = '';
+
+        // IMPORTANTE: Garantir que temos acesso ao equipmentGenerator
+        // Método 1: Verificar se está disponível globalmente
+        if (character.equipmentData && character.equipmentData.description) {
+            if (window.unifiedGenerator && typeof window.unifiedGenerator.extractEquipmentFromDescription === 'function') {
+                // Usar o método global se disponível
+                equipmentItems = window.unifiedGenerator.extractEquipmentFromDescription(
+                    character.equipmentData.description
+                );
+            }
+            // Método 2: Se não tiver o método global, usar fallback manual
+            else if (equipmentItems.length === 0 && character.equipmentData.description) {
+                equipmentItems = this.extractEquipmentItemsManually(character.equipmentData.description);
+            }
+        }
+
+        if (character.inventoryData) {
+            inventoryItems = character.inventoryData.items || [];
+            moneyDisplay = character.inventoryData.money?.formatted || '';
+            containerName = character.inventoryData.container || '';
+        }
+
         return `
-            <div class="character-card">
-                <div class="character-card-header">
-                    <h3>${character.race.name}${character.race.subtype ? ` ${character.race.subtype}` : ''}</h3>
-                    <span class="character-class">${character.class.name}${character.class.archetype ? ` • ${character.class.archetype}` : ''}</span>
-                </div>
-                
-                <div class="character-card-body">
-                    <div class="character-field">
-                        <span class="field-label">🎭 Origem:</span>
-                        <span class="field-value">${character.origin}</span>
-                    </div>
-                    
-                    <div class="character-field">
-                        <span class="field-label">🎯 Foco em Atributo(s):</span>
-                        <span class="field-value">${focusDisplay}</span>
-                    </div>
-                    
-                    <div class="character-field">
-                        <span class="field-label">⚠️ Complicação:</span>
-                        <span class="field-value">${character.complication}</span>
-                    </div>
-                    
-                    <div class="character-field">
-                        <span class="field-label">🎒 Equipamento:</span>
-                        <span class="field-value">${Array.isArray(character.equipment) ? character.equipment.join(', ') : character.equipment}</span>
-                    </div>
-                </div>
-                
-                <div class="character-card-footer">
-                    <div class="character-description">
-                        <strong>📝 Descrição:</strong>
-                        <p>${character.description}</p>
-                    </div>
-                    
-                    <div class="character-actions">
-                        <button onclick="navigator.clipboard.writeText('${character.description.replace(/'/g, "\\'")}')" 
-                                class="btn btn-small">
-                            📋 Copiar
-                        </button>
-                        <small class="character-id">ID: ${character.id}</small>
-                    </div>
+        <div class="character-card">
+            <div class="character-card-header">
+                <h3>${character.race.name}${character.race.subtype ? ` ${character.race.subtype}` : ''}</h3>
+                <span class="character-class">${character.class.name}${character.class.archetype ? ` • ${character.class.archetype}` : ''}</span>
+            </div>
+
+            <div class="character-description">
+                <strong>📝 Descrição Completa:</strong>
+                <div class="description-text">
+                    <p>${character.description}</p>
                 </div>
             </div>
-        `;
+            
+            <div class="character-card-body">
+                <div class="character-field">
+                    <span class="field-label">🎭 Origem:</span>
+                    <span class="field-value">${character.origin}</span>
+                </div>
+                
+                <div class="character-field">
+                    <span class="field-label">🎯 Foco em Atributo(s):</span>
+                    <span class="field-value">${focusDisplay}</span>
+                </div>
+                
+                <div class="character-field">
+                    <span class="field-label">⚠️ Complicação:</span>
+                    <span class="field-value">${character.complication}</span>
+                </div>
+                
+                <!-- EQUIPAMENTO -->
+                ${equipmentItems.length > 0 ? `
+                <div class="character-field">
+                    <span class="field-label">⚔️ Equipamento (${equipmentItems.length}):</span>
+                    <span class="field-value">
+                        <ul class="equipment-list">
+                            ${equipmentItems.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </span>
+                </div>
+                ` : ''}
+                
+                <!-- INVENTÁRIO -->
+                ${inventoryItems.length > 0 ? `
+                <div class="character-field">
+                    <span class="field-label">🎒 Inventário (${inventoryItems.length}):</span>
+                    <span class="field-value">
+                        ${containerName ? `<div><strong>Container:</strong> ${containerName}</div>` : ''}
+                        <ul class="inventory-list">
+                            ${inventoryItems.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    </span>
+                </div>
+                ` : ''}
+                
+                <!-- DINHEIRO -->
+                ${moneyDisplay ? `
+                <div class="character-field money-section adventurer-money">
+                    <span class="field-label">💰 Dinheiro</span>
+                    <div class="field-value money-breakdown">
+                        <div><strong>${moneyDisplay}</strong></div>
+                        <div>Total em prata: ${character.inventoryData.money.totalFlorins.toFixed(1)} Florins</div>
+                    </div>
+                </div>
+                ` : ''}
+            </div>
+
+            <div class="character-card-footer">
+                <div class="character-actions">
+                    <button onclick="navigator.clipboard.writeText('${character.description.replace(/'/g, "\\'")}')" 
+                            class="btn btn-small">
+                        📋 Copiar Descrição
+                    </button>
+                    <small class="character-id">ID: ${character.id}</small>
+                </div>
+            </div>
+        </div>
+    `;
+    }
+
+    extractEquipmentItemsManually(description) {
+        if (!description) return [];
+
+        // Casos especiais primeiro
+        if (description.includes('armas naturais')) return ['Armas naturais'];
+        if (description.includes('armas improvisadas')) return ['Armas improvisadas'];
+        if (description.includes('nenhuma arma')) return ['Nenhuma arma'];
+        if (description.includes('Manoplas')) return ['Manoplas'];
+        if (description.includes('Soqueiras')) return ['Soqueiras'];
+        if (description.includes('Tatuagens Místicas')) return ['Tatuagens Místicas'];
+
+        // Remove "usando" ou "usa" do início
+        let cleanDesc = description.replace(/^(usando|usa)\s+/i, '').trim();
+
+        // Remove "Um [Classe]" se ainda estiver no começo
+        cleanDesc = cleanDesc.replace(/^Um\s+[^\s]+\s+/, '').trim();
+
+        // Se for "em cada mão", trata como item duplicado
+        if (cleanDesc.includes(' em cada mão')) {
+            const item = cleanDesc.replace(' em cada mão', '').trim();
+            // Remove artigo se houver
+            const cleanItem = item.replace(/^(um|uma)\s+/i, '').trim();
+            const capitalized = cleanItem.charAt(0).toUpperCase() + cleanItem.slice(1);
+            return [`${capitalized} 2x`];
+        }
+
+        // Divide por " e " para múltiplos itens
+        const parts = cleanDesc.split(' e ');
+        const items = [];
+
+        for (let part of parts) {
+            // Remove artigo "um/uma" se presente
+            let item = part.replace(/^(um|uma)\s+/i, '').trim();
+
+            if (!item || item === '') continue;
+
+            // Capitalizar primeira letra
+            item = item.charAt(0).toUpperCase() + item.slice(1);
+
+            items.push(item);
+        }
+
+        return items;
     }
 
     showMessage(text, type = 'info') {
@@ -944,6 +1087,9 @@ class CharacterGenerator {
         this.ui = new GeneratorUI(this.data); // Pass data to UI
         this.storage = new GeneratorStorage();
         this.utils = new GeneratorUtils();
+
+        this.equipmentGenerator = null;
+        this.initializeEquipmentGenerator();
 
         this.state = {
             currentCharacter: null,
@@ -965,6 +1111,20 @@ class CharacterGenerator {
                 author: 'Jonas "Saint Lemon" Lima'
             }
         };
+    }
+
+    initializeEquipmentGenerator() {
+        try {
+            // Verificar se o UnifiedGenerator está disponível
+            if (typeof window.UnifiedEquipmentGenerator !== 'undefined') {
+                this.equipmentGenerator = new window.UnifiedEquipmentGenerator(window.UnifiedEquipmentData);
+                console.log('✅ Equipment generator integrated successfully');
+            } else {
+                console.warn('⚠️ Equipment generator not available - equipment will not be generated');
+            }
+        } catch (error) {
+            console.error('❌ Error initializing equipment generator:', error);
+        }
     }
 
     init() {
@@ -1361,14 +1521,122 @@ class CharacterGenerator {
             focusArray = this.getRandomValue('focus');
         }
 
-        // Generate description with full attribute names
+        // ================ GERAR EQUIPAMENTO E INVENTÁRIO ================
+        let equipmentData = null;
+        let inventoryData = null;
+        let fullDescription = '';
+
+        if (this.equipmentGenerator) {
+            try {
+                // Mapear classe para o formato do equipment-generator
+                const equipmentClassId = this.mapClassToEquipmentId(charClass);
+
+                // Gerar equipamento completo
+                const completeResult = this.equipmentGenerator.generateComplete(
+                    equipmentClassId,
+                    { includeEquipment: true },
+                    finalArchetype
+                );
+
+                equipmentData = completeResult.equipment;
+                inventoryData = completeResult.inventory;
+
+                // Construir descrição completa combinada
+                fullDescription = this.buildCompleteDescription(
+                    raceData,
+                    finalSubtype,
+                    classData,
+                    finalArchetype,
+                    origin,
+                    focusArray,
+                    complication,
+                    completeResult
+                );
+
+            } catch (error) {
+                console.error('❌ Error generating equipment:', error);
+                // Fallback para descrição sem equipamento
+                fullDescription = this.buildBasicDescription(
+                    raceData,
+                    finalSubtype,
+                    classData,
+                    finalArchetype,
+                    origin,
+                    focusArray,
+                    complication
+                );
+            }
+        } else {
+            // Se não tiver gerador de equipamento, use apenas a descrição básica
+            fullDescription = this.buildBasicDescription(
+                raceData,
+                finalSubtype,
+                classData,
+                finalArchetype,
+                origin,
+                focusArray,
+                complication
+            );
+        }
+
+        // Generate equipment fallback
+        const equipment = classData.equipment || ['equipamento básico'];
+
+        return {
+            id: this.utils.generateId(),
+            timestamp: new Date().toISOString(),
+            race: {
+                id: race,
+                name: raceData.name,
+                subtype: finalSubtype
+            },
+            class: {
+                id: charClass,
+                name: classData.name,
+                archetype: finalArchetype
+            },
+            origin: origin,
+            focus: focusArray,
+            complication: complication,
+            equipment: equipment,
+            equipmentData: equipmentData,     // ← NOVO: Dados completos do equipamento
+            inventoryData: inventoryData,     // ← NOVO: Dados do inventário
+            description: fullDescription      // ← Atualizado: Descrição completa
+        };
+    }
+
+    // ================ MÉTODOS AUXILIARES PARA EQUIPAMENTO ================
+
+    mapClassToEquipmentId(classId) {
+        // Mapeia IDs do character-generator para IDs do equipment-generator
+        const classMap = {
+            'arcanista': 'arcanista',
+            'artífice': 'artifice',
+            'atirador': 'atirador',
+            'bárbaro': 'bárbaro',
+            'bardo': 'bardo',
+            'cavaleiro': 'cavaleiro',
+            'clérigo': 'clérigo', // Note: no equipment-generator é pattern 'divino'
+            'druida': 'druida',
+            'guerreiro': 'guerreiro',
+            'ladino': 'ladino',
+            'lutador': 'lutador',
+            'místico': 'místico',
+            'nobre': 'nobre',
+            'patrulheiro': 'patrulheiro'
+        };
+
+        return classMap[classId] || 'aventureiro';
+    }
+
+    buildBasicDescription(raceData, subtype, classData, archetype, origin, focusArray, complication) {
         let description = raceData.description;
-        if (finalSubtype) {
-            description += ` ${finalSubtype}`;
+        if (subtype) {
+            description += ` ${subtype}`;
         }
         description += `, ${classData.name}`;
-        if (finalArchetype) {
-            description += ` ${finalArchetype}`;
+        if (archetype) {
+            description += ` ${archetype}`;
         }
         description += `, origem ${origin}`;
 
@@ -1388,28 +1656,76 @@ class CharacterGenerator {
 
         description += `. Tem como complicação ${complication}.`;
 
-        // Generate equipment
-        const equipment = classData.equipment || ['equipamento básico'];
+        return description;
+    }
 
-        return {
-            id: this.utils.generateId(),
-            timestamp: new Date().toISOString(),
-            race: {
-                id: race,
-                name: raceData.name,
-                subtype: finalSubtype
-            },
-            class: {
-                id: charClass,
-                name: classData.name,
-                archetype: finalArchetype
-            },
-            origin: origin,
-            focus: focusArray, // Store as array
-            complication: complication,
-            equipment: equipment,
-            description: description
-        };
+    buildCompleteDescription(raceData, subtype, classData, archetype, origin, focusArray, complication, equipmentResult) {
+        // Construir descrição completa com equipamento e inventário
+        let description = `Um ${raceData.name}`;
+
+        if (subtype) {
+            description += ` ${subtype}`;
+        }
+
+        description += `, ${classData.name}`;
+
+        if (archetype) {
+            description += ` ${archetype}`;
+        }
+
+        description += `, origem ${origin}`;
+
+        // Add focus
+        if (focusArray.length > 0) {
+            const focusNames = focusArray.map(attr => {
+                const attrData = this.data.attributes[attr];
+                return attrData ? attrData.full : attr;
+            });
+
+            if (focusArray.length === 1) {
+                description += `, focado no atributo de ${focusNames[0]}`;
+            } else {
+                description += `, focado nos atributos de ${focusNames[0]} e ${focusNames[1]}`;
+            }
+        }
+
+        description += `. Tem como complicação ${complication}. `;
+
+        // Adicionar descrição do equipamento e inventário - REMOVER REPETIÇÃO DA CLASSE
+        if (equipmentResult && equipmentResult.description) {
+            // Extrair apenas a parte do "usando" e "carrega" da descrição do equipamento
+            const equipmentDesc = this.extractEquipmentDescription(
+                equipmentResult.description,
+                equipmentResult.className
+            );
+
+            description += equipmentDesc;
+        }
+
+        return description;
+    }
+
+    // Método auxiliar para extrair apenas a parte do equipamento da descrição
+    extractEquipmentDescription(fullEquipmentDesc, className) {
+        if (!fullEquipmentDesc || !className) return '';
+
+        // Remove "Um [Classe] " do início da descrição
+        const prefixToRemove = `Um ${className} `;
+        let cleanedDesc = fullEquipmentDesc;
+
+        if (cleanedDesc.startsWith(prefixToRemove)) {
+            cleanedDesc = cleanedDesc.substring(prefixToRemove.length);
+        }
+
+        // Capitaliza a primeira letra se necessário
+        if (cleanedDesc.length > 0) {
+            const firstChar = cleanedDesc.charAt(0);
+            if (firstChar === firstChar.toLowerCase()) {
+                cleanedDesc = cleanedDesc.charAt(0).toUpperCase() + cleanedDesc.slice(1);
+            }
+        }
+
+        return cleanedDesc;
     }
 
     getSelectedValue(field) {

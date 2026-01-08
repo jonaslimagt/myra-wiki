@@ -33,6 +33,18 @@
 
 ## 🔧 Funcionalidades
 
+### 🎒 Geração Completa com Equipamento e Inventário
+**NOVO!** O gerador agora cria automaticamente:
+- **Equipamento apropriado** para a classe e arquétipo escolhidos
+- **Inventário realista** com 4 itens aleatórios e um container
+- **Dinheiro** baseado na classe do personagem
+- **Descrição completa** no formato pronto para usar:
+
+> "Um [Raça] [Classe] [Arquétipo] usando [equipamento]. Carrega [container] com [4 itens] e [X] Florins de Prata."
+
+**Exemplo completo:**  
+*"Um Humano Cavaleiro Paladino usando uma Espada Longa e um Escudo Leve. Carrega uma mochila com um ábaco, um frasco de água benta, uma caneta tinteiro, um kit de fantasias e 15 Florins de Prata."*
+
 ### 🔒 Sistema de Travamento
 Mantenha suas escolhas favoritas enquanto experimenta variações aleatórias em outros aspectos.
 
@@ -58,6 +70,13 @@ Este gerador está completamente integrado com a estrutura da wiki:
 - **Classes**: Referência às páginas de classes do sistema
 - **Origens**: Baseado no sistema de Tormenta20 adaptado para Myra
 - **Equipamentos**: Gerados conforme as tabelas disponíveis
+- **Equipamentos**: Gerados automaticamente pelo [Gerador de Equipamentos](gerador-de-equipamentos.md)
+- **Inventário**: Itens realistas baseados nas tabelas da Wiki
+
+## 🎮 Atalhos de Teclado
+
+- `Ctrl + G` - Gerar novo personagem
+- `Ctrl + S` - Salvar personagem atual
 
 ---
 

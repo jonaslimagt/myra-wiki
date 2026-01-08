@@ -5,7 +5,8 @@ Das densas florestas em Pindoria às Muralhas de Shaoshu, este é um mundo onde 
 ---
 
 1. [Biblioteca](biblioteca/biblioteca.md)
-2. [Literatura](literatura/literatura.md)
+2. [Geradores](generator/index.md)
+3. [Literatura](literatura/literatura.md)
 
 ---
 
