@@ -1187,7 +1187,7 @@ class GeneratorUI {
             </div>
 
             <div class="character-description">
-                <strong>📝 Descrição Completa:</strong>
+                <strong>📝 Descrição Completa</strong>
                 <div class="description-text">
                     <p>${character.description}</p>
                 </div>
@@ -1195,29 +1195,29 @@ class GeneratorUI {
             
             <div class="character-card-body">
                 <div class="character-field">
-                    <span class="field-label">🎭 Origem:</span>
+                    <span class="field-label">🎭 Origem</span>
                     <span class="field-value">${character.origin}</span>
                 </div>
                 
                 <div class="character-field">
-                    <span class="field-label">🎯 Foco em Atributo(s):</span>
+                    <span class="field-label">🎯 Foco em Atributo(s)</span>
                     <span class="field-value">${focusDisplay}</span>
                 </div>
                 
                 <div class="character-field">
-                    <span class="field-label">🙏 Devoção:</span>
+                    <span class="field-label">🙏 Devoção</span>
                     <span class="field-value">${character.devotionDisplay || 'Sem devoções'}</span>
                 </div>
 
                 <div class="character-field">
-                    <span class="field-label">⚠️ Complicação:</span>
+                    <span class="field-label">⚠️ Complicação</span>
                     <span class="field-value">${character.complication}</span>
                 </div>
                 
                 <!-- EQUIPAMENTO -->
                 ${equipmentItems.length > 0 ? `
                 <div class="character-field">
-                    <span class="field-label">⚔️ Equipamento (${equipmentItems.length}):</span>
+                    <span class="field-label">⚔️ Equipamento (${equipmentItems.length})</span>
                     <span class="field-value">
                         <ul class="equipment-list">
                             ${equipmentItems.map(item => `<li>${item}</li>`).join('')}
@@ -1229,7 +1229,7 @@ class GeneratorUI {
                 <!-- INVENTÁRIO -->
                 ${inventoryItems.length > 0 ? `
                 <div class="character-field">
-                    <span class="field-label">🎒 Inventário (${inventoryItems.length}):</span>
+                    <span class="field-label">🎒 Inventário (${inventoryItems.length})</span>
                     <span class="field-value">
                         ${containerName ? `<div><strong>Container:</strong> ${containerName}</div>` : ''}
                         <ul class="inventory-list">
@@ -1422,9 +1422,8 @@ class CharacterGenerator {
     // Função auxiliar para verificar se uma classe precisa de devoção obrigatória
     isDivineClass(classId, archetypeId = null) {
         const isCleric = classId === 'clérigo';
-        const isPaladin =
-            classId === 'cavaleiro' &&
-            ['Paladino', 'Carrasco'].includes(archetypeId);
+        const isPaladin = classId === 'cavaleiro' && archetypeId &&
+            (archetypeId === 'Paladino' || archetypeId === 'Carrasco');
 
         const isDruid = classId === 'druida';
 
@@ -1811,7 +1810,8 @@ class CharacterGenerator {
 
         // Para classes que requerem devoção, escolher aleatoriamente entre as opções permitidas
         if (options.length === 0) {
-            return 'none';
+            const randomIndex = Math.floor(Math.random() * this.data.arcontes.length);
+            return this.data.arcontes[randomIndex].id;
         }
 
         const randomIndex = Math.floor(Math.random() * options.length);
@@ -1874,6 +1874,7 @@ class CharacterGenerator {
         const archetypeSelect = document.getElementById('archetype-select');
         if (archetypeSelect) {
             const archetypeValue = archetypeSelect.value;
+            console.log('Archetype select value:', archetypeValue);
             if (this.state.locks.archetype && this.state.lockedValues.archetype) {
                 archetype = this.state.lockedValues.archetype;
             } else if (archetypeValue === 'random') {
@@ -1886,14 +1887,24 @@ class CharacterGenerator {
             }
         }
 
+        console.log('Archetype select value:', archetype);
+
         // Verificar se a classe exige devoção ANTES de obter a devoção
         const { requiresDevotion } = this.isDivineClass(charClass, archetype);
         let devotion = this.getSelectedDevotion();
 
-        // Se for classe divina e a devoção for "none", substituir
-        if (requiresDevotion && devotion === 'none') {
-            console.log('Classe divina detectada, substituindo "none" por devoção aleatória');
+        // E a devoção for "none" ou "random", substituir por devoção apropriada
+        if (requiresDevotion && (devotion === 'none' || devotion === 'random')) {
+            console.log(`Classe divina detectada (${charClass} ${archetype}), garantindo devoção...`);
             devotion = this.getRandomDevotionForClass(charClass, archetype);
+
+            // Verificação extra: garantir que não seja 'none'
+            if (devotion === 'none') {
+                // Forçar um arconte aleatório da lista completa
+                const randomIndex = Math.floor(Math.random() * this.data.arcontes.length);
+                devotion = this.data.arcontes[randomIndex].id;
+                console.log(`Devoção corrigida de 'none' para: ${devotion}`);
+            }
         }
 
         console.log('Selected values:', { race, charClass, archetype, origin, focus, complication, devotion });
@@ -1929,25 +1940,6 @@ class CharacterGenerator {
         } else {
             subtype = this.getSelectedValue('subtype');
         }
-
-        if (archetypeSelect) {
-            const archetypeValue = archetypeSelect.value;
-            console.log('Archetype select value:', archetypeValue);
-
-            if (this.state.locks.archetype && this.state.lockedValues.archetype) {
-                archetype = this.state.lockedValues.archetype;
-            } else if (archetypeValue === 'random') {
-                // Get random archetype for the selected class
-                const classData = this.data.classes[charClass];
-                if (classData && classData.archetypes && classData.archetypes.length > 0) {
-                    archetype = this.utils.getRandomItem(classData.archetypes);
-                }
-            } else {
-                archetype = archetypeValue;
-            }
-        }
-
-        console.log('Archetype selected:', archetype);
 
         // Generate character object
         const character = this.generateCharacter(race, subtype, charClass, archetype, origin, focus, complication, devotion);
@@ -2518,49 +2510,91 @@ class CharacterGenerator {
         const classData = this.data.classes[classId];
         const archetypeSelect = document.getElementById('archetype-select');
 
-        if (archetypeSelect && classData && classData.archetypes) {
-            console.log('Populating archetypes for:', classData.name, classData.archetypes);
+        if (archetypeSelect) {
+            console.log('Current archetype select value before change:', archetypeSelect.value);
 
-            archetypeSelect.innerHTML = `
-                <option value="random">🎲 Aleatório</option>
-                ${classData.archetypes.map(archetype =>
-                `<option value="${archetype}">${archetype}</option>`
-            ).join('')}
-            `;
+            // Resetar o dropdown de arquétipos
+            if (classId === 'random') {
+                // Se a classe é aleatória, mostrar apenas "Aleatório" no dropdown de arquétipos
+                archetypeSelect.innerHTML = '<option value="random">🎲 Aleatório</option>';
+                archetypeSelect.value = 'random';
 
-            // Check if we have a locked archetype for this class
-            if (this.state.locks.archetype && this.state.lockedValues.archetype) {
-                const lockedArchetype = this.state.lockedValues.archetype;
-
-                // Check if the locked archetype exists in the new class's archetypes
-                if (classData.archetypes.includes(lockedArchetype)) {
-                    archetypeSelect.value = lockedArchetype;
-                    archetypeSelect.disabled = true;
-                    archetypeSelect.classList.add('locked');
-
-                    // Update lock button
-                    const lockBtn = document.querySelector('[data-field="archetype"]');
-                    if (lockBtn) {
-                        lockBtn.textContent = '🔒';
-                        lockBtn.classList.add('locked');
-                    }
-                } else {
-                    // Archetype not valid for this class, unlock it
+                // Se o arquétipo estava travado, desbloquear
+                if (this.state.locks.archetype) {
                     this.state.locks.archetype = false;
                     delete this.state.lockedValues.archetype;
                     archetypeSelect.disabled = false;
                     archetypeSelect.classList.remove('locked');
 
-                    // Update lock button
+                    // Atualizar botão de lock
                     const lockBtn = document.querySelector('[data-field="archetype"]');
                     if (lockBtn) {
                         lockBtn.textContent = '🔓';
                         lockBtn.classList.remove('locked');
                     }
                 }
+            } else if (classData && classData.archetypes) {
+                console.log('Populating archetypes for:', classData.name, classData.archetypes);
+
+                // Salvar o valor atual para tentar manter se possível
+                const currentValue = archetypeSelect.value;
+
+                // Preencher com os arquétipos da classe
+                archetypeSelect.innerHTML = `
+                <option value="random">🎲 Aleatório</option>
+                ${classData.archetypes.map(archetype =>
+                    `<option value="${archetype}">${archetype}</option>`
+                ).join('')}
+            `;
+
+                // Tentar manter o valor anterior se ainda for válido
+                if (currentValue && currentValue !== 'random' &&
+                    classData.archetypes.includes(currentValue)) {
+                    archetypeSelect.value = currentValue;
+                } else {
+                    archetypeSelect.value = 'random';
+                }
+
+                // Verificar se temos um arquétipo travado para esta classe
+                if (this.state.locks.archetype && this.state.lockedValues.archetype) {
+                    const lockedArchetype = this.state.lockedValues.archetype;
+
+                    // Verificar se o arquétipo travado existe nos novos arquétipos da classe
+                    if (classData.archetypes.includes(lockedArchetype)) {
+                        archetypeSelect.value = lockedArchetype;
+                        archetypeSelect.disabled = true;
+                        archetypeSelect.classList.add('locked');
+
+                        // Atualizar botão de lock
+                        const lockBtn = document.querySelector('[data-field="archetype"]');
+                        if (lockBtn) {
+                            lockBtn.textContent = '🔒';
+                            lockBtn.classList.add('locked');
+                        }
+                    } else {
+                        // Arquétipo não válido para esta classe, desbloquear
+                        this.state.locks.archetype = false;
+                        delete this.state.lockedValues.archetype;
+                        archetypeSelect.disabled = false;
+                        archetypeSelect.classList.remove('locked');
+
+                        // Atualizar botão de lock
+                        const lockBtn = document.querySelector('[data-field="archetype"]');
+                        if (lockBtn) {
+                            lockBtn.textContent = '🔓';
+                            lockBtn.classList.remove('locked');
+                        }
+                    }
+                }
+            } else {
+                // Se não houver dados da classe, resetar para aleatório
+                archetypeSelect.innerHTML = '<option value="random">🎲 Aleatório</option>';
+                archetypeSelect.value = 'random';
             }
+
+            console.log('Archetype select value after change:', archetypeSelect.value);
         } else {
-            console.warn('Archetype select not found or class data missing');
+            console.warn('Archetype select not found');
         }
 
         this.updateDevotionSelect();

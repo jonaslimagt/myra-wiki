@@ -468,7 +468,8 @@
   color: var(--mg-text);
   font-size: 0.75rem;
   line-height: 1.4;
-  padding: 0.5rem 0;
+  padding: 0.5rem;
+  border-left: 3px solid var(--mg-primary);
 }
 
 .myra-generator .description-text p {
@@ -1085,19 +1086,6 @@
   background: rgba(0, 0, 0, 0.03);
   border-radius: 3px;
   font-size: 0.7rem;
-}
-
-/* Ajustes específicos para o botão Limpar */
-.myra-generator .clear-btn {
-  min-width: 100px;
-  flex: none !important;
-  margin-left: auto;
-}
-
-@media screen and (min-width: 600px) {
-  .myra-generator .clear-btn {
-    min-width: 120px;
-  }
 }
 
 /* Flash messages */
