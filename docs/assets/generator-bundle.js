@@ -671,7 +671,10 @@ const CharacterData = {
         { id: 'usurpador', name: 'Usurpador', gender: 'o' },
         { id: 'zelosa', name: 'Zelosa', gender: 'a' },
         { id: 'panteao', name: 'Panteão', gender: 'o' },
-        { id: 'natureza', name: 'Natureza', gender: 'a' }
+    ],
+
+    druidArcontes: [
+        'arrebol', 'coletora', 'farol', 'indomavel', 'jardineira', 'navegante', 'pastor', 'panteao'
     ]
 };
 
@@ -1190,12 +1193,89 @@ class CharacterGenerator {
                 // Initialize attribute dropdowns based on saved state
                 this.initializeAttributeDropdowns();
 
+                // Inicializar seletor de devoções
+                this.updateDevotionSelect();
+
                 this.toggleControls();
             }, 100);
 
             console.log('✅ Generator initialized successfully');
         } else {
             console.log('ℹ️ No generator container found on this page');
+        }
+    }
+
+    // Função auxiliar para verificar se uma classe precisa de devoção obrigatória
+    isDivineClass(classId, archetypeId = null) {
+        const isCleric = classId === 'clérigo';
+        const isPaladin =
+            classId === 'cavaleiro' &&
+            ['Paladino', 'Carrasco'].includes(archetypeId);
+
+        const isDruid = classId === 'druida';
+
+        // Base: tudo liberado
+        let options = [...this.data.arcontes];
+
+        // Druida
+        if (isDruid) {
+            options = options.filter(a =>
+                this.data.druidArcontes.includes(a.id)
+            );
+        }
+
+        // Classes que exigem devoção
+        const requiresDevotion = isCleric || isPaladin || isDruid;
+
+        return {
+            requiresDevotion,
+            options
+        };
+    }
+
+    updateDevotionSelect() {
+        const classSelect = document.getElementById('class-select');
+        const archetypeSelect = document.getElementById('archetype-select');
+        const devotionSelect = document.getElementById('devotion-select');
+
+        if (!classSelect || !devotionSelect) return;
+
+        const classId = classSelect.value;
+        const archetypeId = archetypeSelect?.value;
+
+        const { requiresDevotion, options } =
+            this.isDivineClass(classId, archetypeId);
+
+        devotionSelect.innerHTML = '';
+
+        // Sempre permitir aleatório
+        devotionSelect.innerHTML += `
+    <option value="random">🎲 Aleatório</option>
+  `;
+
+        // Só mostra "Sem devoções" se permitido
+        if (!requiresDevotion) {
+            devotionSelect.innerHTML += `
+      <option value="none">Sem devoções</option>
+    `;
+        }
+
+        options.forEach(arconte => {
+            const name =
+                classId === 'druida' && arconte.id === 'panteao'
+                    ? 'Natureza'
+                    : arconte.name;
+
+            devotionSelect.innerHTML += `
+      <option value="${arconte.id}">
+        ${name}
+      </option>
+    `;
+        });
+
+        // Segurança: se algo inválido estava selecionado
+        if (requiresDevotion && devotionSelect.value === 'none') {
+            devotionSelect.value = 'random';
         }
     }
 
@@ -1276,6 +1356,9 @@ class CharacterGenerator {
             }
             if (e.target.id === 'class-select') {
                 this.handleClassChange(e.target.value);
+            }
+            if (e.target.id === 'archetype-select') {
+                this.updateDevotionSelect();
             }
             if (e.target.id === 'primary-attribute-select') {
                 this.handlePrimaryAttributeChange(e.target.value);
@@ -1418,9 +1501,13 @@ class CharacterGenerator {
 
         const value = select.value;
 
-        // Se for aleatório, processa a proporção 4:1
+        // Se for aleatório, processa de acordo com a classe e arquétipo
         if (value === 'random') {
-            return this.getRandomDevotion();
+            const classSelect = document.getElementById('class-select');
+            const archetypeSelect = document.getElementById('archetype-select');
+            const classId = classSelect ? classSelect.value : '';
+            const archetypeId = archetypeSelect ? archetypeSelect.value : null;
+            return this.getRandomDevotionForClass(classId, archetypeId);
         }
 
         return value;
@@ -1438,13 +1525,41 @@ class CharacterGenerator {
         }
     }
 
-    formatDevotionForDisplay(devotionId) {
+    getRandomDevotionForClass(classId, archetypeId) {
+        const { requiresDevotion, options } = this.isDivineClass(classId, archetypeId);
+
+        // Se não requer devoção, usar proporção 4:1
+        if (!requiresDevotion) {
+            const random = Math.random();
+            if (random < 0.8) {
+                return 'none';
+            } else {
+                // Escolher um arconte aleatório da lista completa
+                const randomIndex = Math.floor(Math.random() * this.data.arcontes.length);
+                return this.data.arcontes[randomIndex].id;
+            }
+        }
+
+        // Para classes que requerem devoção, escolher aleatoriamente entre as opções permitidas
+        if (options.length === 0) {
+            return 'none';
+        }
+
+        const randomIndex = Math.floor(Math.random() * options.length);
+        return options[randomIndex].id;
+    }
+
+    formatDevotionForDisplay(devotionId, classId) {
         if (devotionId === 'none') {
             return 'Sem devoções';
         }
 
         const arconte = this.data.arcontes.find(a => a.id === devotionId);
         if (!arconte) return 'Devoção desconhecida';
+
+        if (classId === 'druida' && devotionId === 'panteao') {
+            return 'devoto da Natureza';
+        }
 
         // Formata com artigo correto: "do Acesso", "da Arcanista", "de Arrebol"
         if (arconte.gender === 'o') {
@@ -1484,9 +1599,35 @@ class CharacterGenerator {
         const origin = this.getSelectedValue('origin');
         const focus = this.getSelectedValue('focus');
         const complication = this.getSelectedValue('complication');
-        const devotion = this.getSelectedDevotion();
 
-        console.log('Selected values:', { race, charClass, origin, focus, complication, devotion });
+        // Handle archetype
+        let archetype = null;
+        const archetypeSelect = document.getElementById('archetype-select');
+        if (archetypeSelect) {
+            const archetypeValue = archetypeSelect.value;
+            if (this.state.locks.archetype && this.state.lockedValues.archetype) {
+                archetype = this.state.lockedValues.archetype;
+            } else if (archetypeValue === 'random') {
+                const classData = this.data.classes[charClass];
+                if (classData && classData.archetypes && classData.archetypes.length > 0) {
+                    archetype = this.utils.getRandomItem(classData.archetypes);
+                }
+            } else {
+                archetype = archetypeValue;
+            }
+        }
+
+        // Verificar se a classe exige devoção ANTES de obter a devoção
+        const { requiresDevotion } = this.isDivineClass(charClass, archetype);
+        let devotion = this.getSelectedDevotion();
+
+        // Se for classe divina e a devoção for "none", substituir
+        if (requiresDevotion && devotion === 'none') {
+            console.log('Classe divina detectada, substituindo "none" por devoção aleatória');
+            devotion = this.getRandomDevotionForClass(charClass, archetype);
+        }
+
+        console.log('Selected values:', { race, charClass, archetype, origin, focus, complication, devotion });
 
         // Handle subtype
         let subtype = null;
@@ -1519,10 +1660,6 @@ class CharacterGenerator {
         } else {
             subtype = this.getSelectedValue('subtype');
         }
-
-        // Handle archetype
-        let archetype = null;
-        const archetypeSelect = document.getElementById('archetype-select');
 
         if (archetypeSelect) {
             const archetypeValue = archetypeSelect.value;
@@ -1605,7 +1742,7 @@ class CharacterGenerator {
         } else {
             const arconte = this.data.arcontes.find(a => a.id === devotion);
             if (arconte) {
-                devotionDisplay = `devoto ${arconte.gender === 'o' ? 'do' : arconte.gender === 'a' ? 'da' : 'de'} ${arconte.name}`;
+                devotionDisplay = this.formatDevotionForDisplay(devotion, charClass, archetype);
                 devotionData = arconte;
             }
         }
@@ -2057,6 +2194,8 @@ class CharacterGenerator {
         } else {
             console.warn('Archetype select not found or class data missing');
         }
+
+        this.updateDevotionSelect();
     }
 
     handlePrimaryAttributeChange(value) {
