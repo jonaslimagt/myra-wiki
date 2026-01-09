@@ -678,6 +678,220 @@ const CharacterData = {
     ]
 };
 
+// ================ ARQUÉTIPO ATRIBUTE WEIGHTING ================
+
+// Mapeamento de atributos preferenciais por arquétipo (ATUALIZADO)
+const ArchetypeAttributePreferences = {
+    // Arcanista
+    'Bruxo': ['inteligência', 'destreza'],
+    'Feiticeiro': ['carisma', 'constituição'],
+    'Invocador': ['inteligência', 'constituição'],
+    'Mago': ['inteligência', 'sabedoria'],
+    'Pactuado': ['carisma', 'constituição'],
+
+    // Artífice
+    'Alquimista': ['inteligência', 'sabedoria'],
+    'Canhoneiro': ['inteligência', 'destreza'],
+    'Engenheiro': ['inteligência', 'constituição'],
+    'Ferreiro de Batalha': ['inteligência', 'força', 'constituição'],
+    'Médico': ['inteligência', 'sabedoria'],
+    'Piloto': ['inteligência', 'destreza', 'constituição'],
+
+    // Atirador
+    'Magiatirador': ['destreza', 'inteligência', 'carisma'],
+    'Bucaneiro': ['destreza', 'força', 'carisma'],
+    'Franco-Atirador': ['destreza', 'sabedoria'],
+    'Mosqueteiro': ['destreza', 'carisma'],
+    'Pistoleiro': ['destreza', 'sabedoria'],
+
+    // Bárbaro
+    'Abominação': ['força', 'constituição'],
+    'Berserker': ['força', 'constituição'],
+    'Colosso': ['força', 'constituição'],
+    'Conquistador': ['força', 'carisma'],
+    'Gladiador': ['força', 'destreza', 'carisma'],
+    'Tempestuoso': ['força', 'sabedoria'],
+    'Totêmico': ['força', 'sabedoria'],
+
+    // Bardo
+    'Apostador': ['carisma', 'destreza'],
+    'Bailarino': ['carisma', 'destreza'],
+    'Bufão': ['carisma', 'destreza'],
+    'Ilusionista': ['carisma', 'inteligência'],
+    'Menestrel': ['carisma', 'sabedoria'],
+    'Trovador': ['carisma', 'força'],
+
+    // Cavaleiro
+    'Campeão': ['força', 'constituição', 'carisma'],
+    'Carrasco': ['força', 'constituição', 'carisma'],
+    'Ginete': ['força', 'constituição', 'destreza'],
+    'Paladino': ['força', 'constituição', 'carisma'],
+    'Quebrador de Votos': ['força', 'constituição', 'inteligência'],
+    'Samurai': ['força', 'destreza', 'sabedoria'],
+    'Sentinela': ['força', 'constituição'],
+
+    // Clérigo
+    'Capelão': ['sabedoria', 'constituição'],
+    'Frade': ['sabedoria', 'carisma'],
+    'Inquisidor': ['sabedoria', 'força'],
+    'Mártir': ['sabedoria', 'constituição'],
+    'Oráculo': ['sabedoria', 'carisma'],
+
+    // Druida
+    'Animalista': ['sabedoria', 'constituição'],
+    'Elementalista': ['sabedoria', 'inteligência'],
+    'Herbalista': ['sabedoria', 'inteligência'],
+    'Fungimante': ['sabedoria', 'inteligência'],
+    'Xamã': ['sabedoria', 'carisma'],
+
+    // Guerreiro
+    'Arqueiro': ['destreza', 'constituição'],
+    'Duelista': ['destreza', 'carisma'],
+    'Encouraçado': ['força', 'constituição'],
+    'Homem de Armas': ['força', 'constituição', 'inteligência'],
+    'Lanceiro': ['força', 'destreza'],
+    'Mestre de Batalha': ['força', 'destreza', 'inteligência'],
+    'Virtuoso': ['força', 'destreza', 'constituição'], // ATUALIZADO: força E destreza
+
+    // Ladino
+    'Assassino': ['destreza', 'inteligência'],
+    'Detetive': ['inteligência', 'sabedoria'],
+    'Envenenador': ['destreza', 'inteligência'],
+    'Espião': ['destreza', 'carisma'],
+    'Ladrão': ['destreza', 'inteligência'],
+    'Partisano': ['destreza', 'carisma'],
+    'Trapaceiro': ['destreza', 'carisma', 'inteligência'],
+
+    // Lutador
+    'Brigão': ['força', 'constituição'],
+    'Dobrador': ['destreza', 'sabedoria'],
+    'Imobilizador': ['força', 'constituição'],
+    'Mestre Bêbado': ['destreza', 'constituição'],
+    'Monge': ['destreza', 'sabedoria'],
+    'Pugilista': ['força', 'constituição'],
+
+    // Místico
+    'Avatar': ['constituição', 'carisma'],
+    'Eco': ['força', 'sabedoria'],
+    'Lâmina Arcana': ['destreza', 'inteligência'],
+    'Lâmina Amaldiçoada': ['força', 'carisma'],
+    'Psiônico': ['força', 'inteligência'],
+    'Rúnico': ['força', 'sabedoria'],
+
+    // Nobre
+    'Aristocrata': ['carisma', 'inteligência'],
+    'Carteador': ['inteligência', 'destreza'],
+    'Comandante': ['carisma', 'força'],
+    'Mafioso': ['inteligência', 'carisma'],
+    'Mercador': ['carisma', 'inteligência'],
+
+    // Patrulheiro
+    'Anátema': ['destreza', 'sabedoria', 'carisma'],
+    'Caçador': ['destreza', 'sabedoria'],
+    'Caçador de Recompensas': ['destreza', 'sabedoria', 'inteligência'],
+    'Falcoeiro': ['destreza', 'sabedoria'],
+    'Guardião': ['destreza', 'sabedoria', 'constituição'],
+    'Treinador': ['destreza', 'sabedoria']
+};
+
+// Função auxiliar para obter atributos preferenciais do arquétipo
+function getPreferredAttributes(archetypeName) {
+    return ArchetypeAttributePreferences[archetypeName] || [];
+}
+
+// Função para marcar atributos preferenciais no dropdown
+function markPreferredAttributesInDropdown(selectId, archetypeName) {
+    const select = document.getElementById(selectId);
+    if (!select) return;
+
+    const preferredAttrs = getPreferredAttributes(archetypeName);
+
+    // Para cada opção no dropdown
+    for (let option of select.options) {
+        // Remover marcação anterior
+        option.classList.remove('preferred-attr');
+
+        // Verificar se este atributo está na lista de preferidos
+        const isPreferred = preferredAttrs.includes(option.value);
+
+        if (isPreferred && option.value !== 'random' && option.value !== 'none') {
+            // Adicionar estrela ao texto
+            const attrData = CharacterData.attributes[option.value];
+            if (attrData) {
+                option.textContent = `${attrData.abbrev} ✦`;
+            }
+            option.classList.add('preferred-attr');
+        } else {
+            // Restaurar texto original
+            if (option.value === 'random') {
+                option.textContent = '🎲 Aleatório';
+            } else if (option.value === 'none') {
+                option.textContent = 'Nenhum';
+            } else {
+                const attrData = CharacterData.attributes[option.value];
+                if (attrData) {
+                    option.textContent = attrData.abbrev;
+                }
+            }
+        }
+    }
+}
+
+// Função para selecionar atributos aleatórios com ponderação
+function getWeightedRandomAttributes(archetypeName, count = 2) {
+    const preferredAttrs = getPreferredAttributes(archetypeName);
+    const allAttrs = Object.keys(CharacterData.attributes);
+
+    // Se não houver preferências definidas, retorna aleatório normal
+    if (preferredAttrs.length === 0) {
+        const utils = new GeneratorUtils();
+        return utils.getRandomItems(allAttrs, count);
+    }
+
+    // Criar array com pesos: atributos preferenciais têm peso 3, outros peso 1
+    let weightedAttrs = [];
+
+    allAttrs.forEach(attr => {
+        const isPreferred = preferredAttrs.includes(attr);
+
+        // Adicionar o atributo múltiplas vezes baseado no peso
+        const weight = isPreferred ? 3 : 1;
+        for (let i = 0; i < weight; i++) {
+            weightedAttrs.push(attr);
+        }
+    });
+
+    // Selecionar atributos únicos aleatoriamente
+    const selected = [];
+    const utils = new GeneratorUtils();
+
+    while (selected.length < count && weightedAttrs.length > 0) {
+        // Embaralhar array ponderado
+        weightedAttrs = [...weightedAttrs].sort(() => Math.random() - 0.5);
+
+        // Pegar o primeiro item
+        const attr = weightedAttrs[0];
+
+        // Adicionar se ainda não estiver na lista
+        if (!selected.includes(attr)) {
+            selected.push(attr);
+        }
+
+        // Remover todas as instâncias desse atributo para não repetir
+        weightedAttrs = weightedAttrs.filter(a => a !== attr);
+    }
+
+    // Garantir que temos exatamente 'count' atributos únicos
+    if (selected.length < count) {
+        // Adicionar atributos restantes aleatoriamente (garantindo unicidade)
+        const remainingAttrs = allAttrs.filter(attr => !selected.includes(attr));
+        const additional = utils.getRandomItems(remainingAttrs, count - selected.length);
+        selected.push(...additional);
+    }
+
+    return selected;
+}
+
 console.log('✅ CharacterData loaded');
 
 // ================ generator-storage.js ================
@@ -1279,6 +1493,59 @@ class CharacterGenerator {
         }
     }
 
+    // Adicionar este método à classe CharacterGenerator
+    updateAttributeMarkings() {
+        const archetypeSelect = document.getElementById('archetype-select');
+        if (!archetypeSelect) return;
+
+        const archetype = archetypeSelect.value;
+
+        // Limpar marcações anteriores
+        const primarySelect = document.getElementById('primary-attribute-select');
+        const secondarySelect = document.getElementById('secondary-attribute-select');
+
+        if (archetype !== 'random') {
+            // Marcar atributos preferenciais nos dropdowns
+            markPreferredAttributesInDropdown('primary-attribute-select', archetype);
+            markPreferredAttributesInDropdown('secondary-attribute-select', archetype);
+        } else {
+            // Limpar marcações quando arquétipo é aleatório
+            if (primarySelect) {
+                for (let option of primarySelect.options) {
+                    option.classList.remove('preferred-attr');
+                    // Restaurar texto original
+                    if (option.value === 'random') {
+                        option.textContent = '🎲 Aleatório';
+                    } else if (option.value === 'none') {
+                        option.textContent = 'Nenhum';
+                    } else {
+                        const attrData = this.data.attributes[option.value];
+                        if (attrData) {
+                            option.textContent = attrData.abbrev;
+                        }
+                    }
+                }
+            }
+
+            if (secondarySelect) {
+                for (let option of secondarySelect.options) {
+                    option.classList.remove('preferred-attr');
+                    // Restaurar texto original
+                    if (option.value === 'random') {
+                        option.textContent = '🎲 Aleatório';
+                    } else if (option.value === 'none') {
+                        option.textContent = 'Nenhum';
+                    } else {
+                        const attrData = this.data.attributes[option.value];
+                        if (attrData) {
+                            option.textContent = attrData.abbrev;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     initializeAttributeDropdowns() {
         // If we have saved focus values, apply them
         if (this.state.lockedValues['primary-attribute'] || this.state.lockedValues['secondary-attribute']) {
@@ -1356,9 +1623,11 @@ class CharacterGenerator {
             }
             if (e.target.id === 'class-select') {
                 this.handleClassChange(e.target.value);
+                this.updateAttributeMarkings();
             }
             if (e.target.id === 'archetype-select') {
                 this.updateDevotionSelect();
+                this.updateAttributeMarkings();
             }
             if (e.target.id === 'primary-attribute-select') {
                 this.handlePrimaryAttributeChange(e.target.value);
@@ -1987,7 +2256,10 @@ class CharacterGenerator {
             }
 
             if (secondaryAttr && secondaryAttr !== 'random' && secondaryAttr !== 'none') {
-                focusArray.push(secondaryAttr);
+                // VERIFICAÇÃO CRÍTICA: garantir que não seja duplicado
+                if (!focusArray.includes(secondaryAttr)) {
+                    focusArray.push(secondaryAttr);
+                }
             }
 
             // If no attributes selected and not locked, get random
@@ -2066,12 +2338,44 @@ class CharacterGenerator {
         switch (field) {
             case 'race':
                 return this.utils.getRandomKey(this.data.races);
+            case 'subtype':
+                const race = this.getSelectedValue('race');
+                const raceData = this.data.races[race];
+                if (raceData && raceData.hasSubtype && raceData.subtypes && raceData.subtypes.length > 0) {
+                    return this.utils.getRandomItem(raceData.subtypes);
+                }
+                return null;
             case 'class':
                 return this.utils.getRandomKey(this.data.classes);
+            case 'archetype':
+                const charClass = this.getSelectedValue('class');
+                const classData = this.data.classes[charClass];
+                if (classData && classData.archetypes && classData.archetypes.length > 0) {
+                    return this.utils.getRandomItem(classData.archetypes);
+                }
+                return null;
             case 'origin':
                 return this.utils.getRandomItem(this.data.origins);
             case 'focus':
-                // Return array with 1 or 2 random attributes
+                // Verificar se temos um arquétipo para ponderar
+                const archetypeSelect = document.getElementById('archetype-select');
+                let archetype = null;
+
+                if (archetypeSelect) {
+                    archetype = archetypeSelect.value !== 'random' ? archetypeSelect.value : null;
+
+                    // Se o arquétipo está travado, usar o valor travado
+                    if (this.state.locks.archetype && this.state.lockedValues.archetype) {
+                        archetype = this.state.lockedValues.archetype;
+                    }
+                }
+
+                // Se temos um arquétipo específico, usar ponderação
+                if (archetype && archetype !== 'random') {
+                    return getWeightedRandomAttributes(archetype, 2);
+                }
+
+                // Caso contrário, retornar aleatório normal (1 ou 2 atributos DIFERENTES)
                 const attributeKeys = Object.keys(this.data.attributes);
                 if (attributeKeys.length === 0) return [];
 
@@ -2081,19 +2385,97 @@ class CharacterGenerator {
                 if (count === 1) {
                     return [this.utils.getRandomItem(attributeKeys)];
                 } else {
-                    // Get two different attributes
-                    const shuffled = [...attributeKeys].sort(() => 0.5 - Math.random());
-                    return shuffled.slice(0, 2);
-                }
+                    // Garantir que os 2 atributos sejam diferentes
+                    const firstAttr = this.utils.getRandomItem(attributeKeys);
+                    const remainingAttrs = attributeKeys.filter(attr => attr !== firstAttr);
+                    const secondAttr = this.utils.getRandomItem(remainingAttrs);
+                    return [firstAttr, secondAttr];
+                };
             case 'primary-attribute':
-                // Random primary attribute
+                // Verificar se temos arquétipo para ponderar
+                const archSelect = document.getElementById('archetype-select');
+                let arch = null;
+
+                if (archSelect) {
+                    arch = archSelect.value !== 'random' ? archSelect.value : null;
+                    if (this.state.locks.archetype && this.state.lockedValues.archetype) {
+                        arch = this.state.lockedValues.archetype;
+                    }
+                }
+
+                if (arch && arch !== 'random') {
+                    const preferred = getPreferredAttributes(arch);
+                    if (preferred.length > 0) {
+                        // Escolher aleatoriamente entre os preferenciais com ponderação
+                        const weightedAttrs = [];
+                        preferred.forEach(attr => {
+                            // Atributos preferenciais têm peso 3
+                            for (let i = 0; i < 3; i++) {
+                                weightedAttrs.push(attr);
+                            }
+                        });
+
+                        if (weightedAttrs.length > 0) {
+                            return this.utils.getRandomItem(weightedAttrs);
+                        }
+                    }
+                }
+
+                // Fallback para aleatório normal
                 const allAttributes = Object.keys(this.data.attributes);
                 return this.utils.getRandomItem(allAttributes);
+
             case 'secondary-attribute':
-                // Random secondary attribute with "none" option
-                // 50% chance of having a secondary attribute
+                // Para secundário, considerar arquétipo também
+                const archSelect2 = document.getElementById('archetype-select');
+                let arch2 = null;
+
+                if (archSelect2) {
+                    arch2 = archSelect2.value !== 'random' ? archSelect2.value : null;
+                    if (this.state.locks.archetype && this.state.lockedValues.archetype) {
+                        arch2 = this.state.lockedValues.archetype;
+                    }
+                }
+
+                // 50% chance de ter um atributo secundário
                 if (Math.random() > 0.5) {
                     const primaryAttr = this.getSelectedValue('primary-attribute');
+
+                    if (arch2 && arch2 !== 'random') {
+                        const preferred = getPreferredAttributes(arch2);
+                        if (preferred.length > 0) {
+                            // Filtrar atributos preferenciais diferentes do primário
+                            const availablePrefs = preferred.filter(attr => attr !== primaryAttr);
+
+                            if (availablePrefs.length > 0) {
+                                // Usar ponderação para os preferenciais disponíveis
+                                const weightedAttrs = [];
+                                availablePrefs.forEach(attr => {
+                                    for (let i = 0; i < 3; i++) {
+                                        weightedAttrs.push(attr);
+                                    }
+                                });
+
+                                // Adicionar outros atributos não preferenciais com peso 1
+                                const otherAttrs = Object.keys(this.data.attributes)
+                                    .filter(attr =>
+                                        attr !== primaryAttr &&
+                                        attr !== 'random' &&
+                                        !availablePrefs.includes(attr)
+                                    );
+
+                                otherAttrs.forEach(attr => {
+                                    weightedAttrs.push(attr);
+                                });
+
+                                if (weightedAttrs.length > 0) {
+                                    return this.utils.getRandomItem(weightedAttrs);
+                                }
+                            }
+                        }
+                    }
+
+                    // Fallback: escolher qualquer atributo DIFERENTE do primário
                     const availableAttrs = Object.keys(this.data.attributes).filter(
                         attr => attr !== primaryAttr && attr !== 'random'
                     );
@@ -2102,20 +2484,6 @@ class CharacterGenerator {
                 return 'none';
             case 'complication':
                 return this.utils.getRandomItem(this.data.complications);
-            case 'subtype':
-                const race = this.getSelectedValue('race');
-                const raceData = this.data.races[race];
-                if (raceData && raceData.hasSubtype && raceData.subtypes && raceData.subtypes.length > 0) {
-                    return this.utils.getRandomItem(raceData.subtypes);
-                }
-                return null;
-            case 'archetype':
-                const charClass = this.getSelectedValue('class');
-                const classData = this.data.classes[charClass];
-                if (classData && classData.archetypes && classData.archetypes.length > 0) {
-                    return this.utils.getRandomItem(classData.archetypes);
-                }
-                return null;
             default:
                 return null;
         }
@@ -2196,6 +2564,7 @@ class CharacterGenerator {
         }
 
         this.updateDevotionSelect();
+        this.updateAttributeMarkings();
     }
 
     handlePrimaryAttributeChange(value) {

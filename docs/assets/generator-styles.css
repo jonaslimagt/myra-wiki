@@ -10,9 +10,9 @@
   --mg-text: var(--md-default-fg-color, #333333);
   --mg-text-light: var(--md-default-fg-color--light, #666666);
   --mg-border: var(--md-default-fg-color--lightest, #e0e0e0);
-  --mg-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  --mg-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
   --mg-radius: 6px;
-  
+
   font-family: inherit !important;
   font-size: 0.75rem !important;
   line-height: 1.4 !important;
@@ -173,7 +173,7 @@
 .myra-generator .subtype-container {
   margin-top: 0.35rem;
   padding: 0.35rem;
-  background: rgba(0,0,0,0.03);
+  background: rgba(0, 0, 0, 0.03);
   border-radius: 4px;
   border: 1px dashed var(--mg-border);
 }
@@ -305,7 +305,7 @@
 .myra-generator .archetype-container {
   margin-top: 0.35rem;
   padding: 0.35rem;
-  background: rgba(0,0,0,0.03);
+  background: rgba(0, 0, 0, 0.03);
   border-radius: 4px;
   border: 1px dashed var(--mg-border);
 }
@@ -445,7 +445,7 @@
 
 .myra-generator .character-card-footer {
   padding: 0.6rem;
-  background: rgba(0,0,0,0.02);
+  background: rgba(0, 0, 0, 0.02);
   border-top: 1px solid var(--mg-border);
 }
 
@@ -548,7 +548,8 @@
 @media screen and (min-width: 768px) {
   .myra-generator .controls-grid {
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto auto; /* 3 linhas */
+    grid-template-rows: auto auto auto;
+    /* 3 linhas */
     gap: 1rem !important;
   }
 
@@ -571,25 +572,25 @@
     grid-column: 1;
     grid-row: 1;
   }
-  
+
   /* Origem (terceiro elemento) -> Coluna 2, Linha 1 */
   .myra-generator .control-group:nth-child(3) {
     grid-column: 2;
     grid-row: 1;
   }
-  
+
   /* Classe (segundo elemento) -> Coluna 1, Linha 2 */
   .myra-generator .control-group:nth-child(2) {
     grid-column: 1;
     grid-row: 2;
   }
-  
+
   /* Atributo (quarto elemento) -> Coluna 2, Linha 2 */
   .myra-generator .control-group:nth-child(4) {
     grid-column: 2;
     grid-row: 2;
   }
-  
+
   /* Devoções (quinto elemento) -> Coluna 1, Linha 3 */
   .myra-generator .control-group:nth-child(5) {
     grid-column: 1;
@@ -597,7 +598,7 @@
     padding-top: 0.75rem;
     border-top: 1px solid var(--mg-border);
   }
-  
+
   /* Complicação (sexto elemento) -> Coluna 2, Linha 3 */
   .myra-generator .control-group:nth-child(6) {
     grid-column: 2;
@@ -635,14 +636,33 @@
     min-width: 1.5rem;
   }
 
+  .attribute-select option.preferred-attr {
+    font-weight: bold;
+    color: #2E7D32;
+    background-color: rgba(46, 125, 50, 0.1);
+  }
+
+  .attribute-select option.preferred-attr::before {
+    content: "✦ ";
+    color: #FFD700;
+    font-weight: bold;
+  }
+
+  .attribute-select.has-preferred {
+    border-color: #4CAF50;
+    box-shadow: 0 0 0 1px rgba(76, 175, 80, 0.2);
+  }
+
   /* Ajustes para o dropdown de complicações */
   .myra-generator #complication-select {
-    white-space: nowrap; /* Impede quebra de linha no mostrador */
+    white-space: nowrap;
+    /* Impede quebra de linha no mostrador */
     overflow: hidden;
-    text-overflow: ellipsis; /* Adiciona "..." se o texto for muito longo */
+    text-overflow: ellipsis;
+    /* Adiciona "..." se o texto for muito longo */
     max-width: 100%;
   }
-  
+
   /* Permite quebra de linha nas opções dentro do dropdown */
   .myra-generator #complication-select option {
     white-space: normal;
@@ -662,20 +682,20 @@
   .myra-generator {
     padding: 1rem;
   }
-  
+
   .myra-generator .generator-controls.show {
     padding: 1rem;
   }
-  
+
   .myra-generator .controls-grid {
     gap: 1.25rem !important;
   }
-  
+
   /* Make buttons a bit larger on desktop */
   .myra-generator .btn {
     min-width: 120px;
   }
-  
+
   /* Adjust attribute selector spacing */
   .myra-generator .attribute-group .dual-attribute-selector {
     gap: 0.5rem;
@@ -683,13 +703,15 @@
 
   /* Ajustes específicos para o dropdown de complicações em desktop */
   .myra-generator #complication-select {
-    max-width: 250px; /* Limita a largura máxima do mostrador */
+    max-width: 250px;
+    /* Limita a largura máxima do mostrador */
   }
-  
+
   .myra-generator #complication-select option {
-    max-width: 300px; /* Limita a largura das opções no dropdown */
+    max-width: 300px;
+    /* Limita a largura das opções no dropdown */
   }
-  
+
   /* Adjust history cards for desktop */
   .myra-generator-history .history-list {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -702,72 +724,72 @@
 /* Listas de equipamento e inventário */
 .myra-generator .equipment-list,
 .myra-generator .inventory-list {
-    list-style: none;
-    padding: 0;
-    margin: 0.25rem 0;
+  list-style: none;
+  padding: 0;
+  margin: 0.25rem 0;
 }
 
 .myra-generator .equipment-list li,
 .myra-generator .inventory-list li {
-    padding: 0.2rem 0;
-    border-bottom: 1px dashed rgba(0,0,0,0.1);
-    font-size: 0.75rem;
-    line-height: 1.3;
+  padding: 0.2rem 0;
+  border-bottom: 1px dashed rgba(0, 0, 0, 0.1);
+  font-size: 0.75rem;
+  line-height: 1.3;
 }
 
 .myra-generator .equipment-list li:before {
-    content: "🗡️";
-    margin-right: 0.5rem;
-    font-size: 0.8em;
-    opacity: 0.8;
+  content: "🗡️";
+  margin-right: 0.5rem;
+  font-size: 0.8em;
+  opacity: 0.8;
 }
 
 .myra-generator .inventory-list li:before {
-    content: "📦";
-    margin-right: 0.5rem;
-    font-size: 0.8em;
-    opacity: 0.8;
+  content: "📦";
+  margin-right: 0.5rem;
+  font-size: 0.8em;
+  opacity: 0.8;
 }
 
 .myra-generator .equipment-list li:last-child,
 .myra-generator .inventory-list li:last-child {
-    border-bottom: none;
+  border-bottom: none;
 }
 
 /* Seção de dinheiro integrada */
 .myra-generator .money-section .adventurer-money {
-    margin-top: 0.5rem;
-    padding-top: 0.5rem;
-    border-top: none !important;
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+  border-top: none !important;
 }
 
 .myra-generator .money-breakdown {
-    font-size: 0.75rem;
-    color: var(--mg-text-light);
+  font-size: 0.75rem;
+  color: var(--mg-text-light);
 }
 
 .myra-generator .money-breakdown div {
-    margin: 0.1rem 0;
+  margin: 0.1rem 0;
 }
 
 /* Container do inventário */
-.myra-generator .character-field .field-value > div:first-child {
-    margin-bottom: 0.25rem;
-    font-size: 0.7rem;
-    color: var(--mg-text-light);
-    font-weight: 500;
+.myra-generator .character-field .field-value>div:first-child {
+  margin-bottom: 0.25rem;
+  font-size: 0.7rem;
+  color: var(--mg-text-light);
+  font-weight: 500;
 }
 
 /* Exibição de dinheiro */
 .myra-generator .money-display {
-    margin-top: 0.5rem;
-    padding: 0.35rem 0.5rem;
-/*    background: rgba(255, 215, 0, 0.1); */
-    border-radius: 4px;
-    font-size: 0.75rem;
-    font-weight: bold;
-    color: #b8860b;
-    text-align: center;
+  margin-top: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  /*    background: rgba(255, 215, 0, 0.1); */
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  color: #b8860b;
+  text-align: center;
 }
 
 /* ========== CORREÇÕES PARA O LAYOUT DO CONTROLE DE ATRIBUTOS ========== */
@@ -778,12 +800,12 @@
     flex-direction: row !important;
     gap: 1rem;
   }
-  
+
   .myra-generator .attribute-field {
     flex: 1;
     width: auto;
   }
-  
+
   .myra-generator .attribute-field .control-row {
     width: 100%;
   }
@@ -811,7 +833,7 @@
   font-style: italic;
   color: var(--mg-text);
   padding: 0.5rem;
-  background: rgba(0,0,0,0.03);
+  background: rgba(0, 0, 0, 0.03);
   border-radius: 4px;
   border-left: 3px solid var(--mg-primary);
   margin: 0.4rem 0;
@@ -843,7 +865,7 @@
 }
 
 .myra-generator .column-content {
-  background: rgba(0,0,0,0.02);
+  background: rgba(0, 0, 0, 0.02);
   border: 1px solid var(--mg-border);
   border-radius: 4px;
   padding: 0.6rem;
@@ -859,16 +881,16 @@
   .myra-generator .action-buttons {
     flex-direction: column;
   }
-  
+
   .myra-generator .btn {
     width: 100%;
     min-width: auto;
   }
-  
+
   .myra-generator .two-column-layout {
     flex-direction: column;
   }
-  
+
   .myra-generator .attribute-row {
     flex-direction: column;
   }
@@ -886,6 +908,7 @@
 #equipment-generator .unified-items-list li {
   padding: 0.3rem 0;
   border-bottom: 1px dashed var(--mg-border);
+  font-size: 0.7rem;
   padding-left: 1.5rem;
   line-height: 1.3;
 }
@@ -905,44 +928,6 @@
   border-radius: 3px;
   font-size: 0.65rem;
   margin-top: 0.5rem;
-}
-
-/* ========== ESTILOS UNIFICADOS PARA ITENS ========== */
-
-/* Listas de equipamento e inventário - versão unificada */
-.myra-generator .unified-items-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.myra-generator .unified-items-list li {
-  padding: 0.3rem 0;
-  border-bottom: 1px dashed rgba(0,0,0,0.1);
-  font-size: 0.7rem;
-  line-height: 1.3;
-}
-
-.myra-generator .unified-items-list li:before {
-  content: "📦";
-  margin-right: 0.5rem;
-  font-size: 0.8em;
-}
-
-/* Seção de dinheiro integrada */
-.myra-generator .money-section {
-  margin-top: 0.5rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--mg-border);
-}
-
-.myra-generator .money-breakdown {
-  font-size: 0.75rem;
-  color: var(--mg-text-light);
-}
-
-.myra-generator .money-breakdown div {
-  margin: 0.1rem 0;
 }
 
 /* Type tag para identificar o tipo de equipamento */
@@ -1055,7 +1040,7 @@
 .myra-generator .generator-info {
   margin-top: 0.75rem;
   padding: 0.6rem;
-  background: rgba(0,0,0,0.02);
+  background: rgba(0, 0, 0, 0.02);
   border-radius: 4px;
   border: 1px solid var(--mg-border);
   font-size: 0.75rem;
@@ -1097,7 +1082,7 @@
   display: block;
   margin-top: 0.25rem;
   padding: 0.35rem;
-  background: rgba(0,0,0,0.03);
+  background: rgba(0, 0, 0, 0.03);
   border-radius: 3px;
   font-size: 0.7rem;
 }
@@ -1117,13 +1102,27 @@
 
 /* Flash messages */
 @keyframes slideIn {
-  from { transform: translateX(100%); opacity: 0; }
-  to { transform: translateX(0); opacity: 1; }
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
 }
 
 @keyframes slideOut {
-  from { transform: translateX(0); opacity: 1; }
-  to { transform: translateX(100%); opacity: 0; }
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
 }
 
 /* Fix para Material theme */
