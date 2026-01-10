@@ -1180,88 +1180,96 @@ class GeneratorUI {
         }
 
         return `
-        <div class="character-card">
-            <div class="character-card-header">
-                <h3>${character.race.name}${character.race.subtype ? ` ${character.race.subtype}` : ''}</h3>
-                <span class="character-class">${character.class.name}${character.class.archetype ? ` • ${character.class.archetype}` : ''}</span>
-            </div>
-
-            <div class="character-description">
-                <strong>📝 Descrição Completa</strong>
-                <div class="description-text">
-                    <p>${character.description}</p>
-                </div>
-            </div>
-            
-            <div class="character-card-body">
-                <div class="character-field">
-                    <span class="field-label">🎭 Origem</span>
-                    <span class="field-value">${character.origin}</span>
-                </div>
-                
-                <div class="character-field">
-                    <span class="field-label">🎯 Foco em Atributo(s)</span>
-                    <span class="field-value">${focusDisplay}</span>
-                </div>
-                
-                <div class="character-field">
-                    <span class="field-label">🙏 Devoção</span>
-                    <span class="field-value">${character.devotionDisplay || 'Sem devoções'}</span>
+            <div class="character-card">
+                <div class="character-card-header">
+                    <h3>${character.race.name}${character.race.subtype ? ` ${character.race.subtype}` : ''}</h3>
+                    <span class="character-class">${character.class.name}${character.class.archetype ? ` • ${character.class.archetype}` : ''}</span>
                 </div>
 
-                <div class="character-field">
-                    <span class="field-label">⚠️ Complicação</span>
-                    <span class="field-value">${character.complication}</span>
-                </div>
-                
-                <!-- EQUIPAMENTO -->
-                ${equipmentItems.length > 0 ? `
-                <div class="character-field">
-                    <span class="field-label">⚔️ Equipamento (${equipmentItems.length})</span>
-                    <span class="field-value">
-                        <ul class="equipment-list">
-                            ${equipmentItems.map(item => `<li>${item}</li>`).join('')}
-                        </ul>
-                    </span>
-                </div>
-                ` : ''}
-                
-                <!-- INVENTÁRIO -->
-                ${inventoryItems.length > 0 ? `
-                <div class="character-field">
-                    <span class="field-label">🎒 Inventário (${inventoryItems.length})</span>
-                    <span class="field-value">
-                        ${containerName ? `<div><strong>Container:</strong> ${containerName}</div>` : ''}
-                        <ul class="inventory-list">
-                            ${inventoryItems.map(item => `<li>${item}</li>`).join('')}
-                        </ul>
-                    </span>
-                </div>
-                ` : ''}
-                
-                <!-- DINHEIRO -->
-                ${moneyDisplay ? `
-                <div class="character-field money-section adventurer-money">
-                    <span class="field-label">💰 Dinheiro</span>
-                    <div class="field-value money-breakdown">
-                        <div><strong>${moneyDisplay}</strong></div>
-                        <div>Total em prata: ${character.inventoryData.money.totalFlorins.toFixed(1)} Florins</div>
+                <div class="character-description">
+                    <strong>📝 Descrição Completa</strong>
+                    <div class="description-text">
+                        <p>${character.description}</p>
                     </div>
                 </div>
-                ` : ''}
-            </div>
+                
+                <div class="character-card-body two-column-layout">
+                    <div class="column left-column">
+                        <div class="column-content">
+                            <div class="character-field">
+                                <span class="field-label">🎭 Origem</span>
+                                <span class="field-value">${character.origin}</span>
+                            </div>
+                            
+                            <div class="character-field">
+                                <span class="field-label">🎯 Foco em Atributo(s)</span>
+                                <span class="field-value">${focusDisplay}</span>
+                            </div>
+                            
+                            <div class="character-field">
+                                <span class="field-label">🙏 Devoção</span>
+                                <span class="field-value">${character.devotionDisplay || 'Sem devoções'}</span>
+                            </div>
 
-            <div class="character-card-footer">
-                <div class="character-actions">
-                    <button onclick="navigator.clipboard.writeText('${character.description.replace(/'/g, "\\'")}')" 
-                            class="btn btn-small">
-                        📋 Copiar Descrição
-                    </button>
-                    <small class="character-id">ID: ${character.id}</small>
+                            <div class="character-field">
+                                <span class="field-label">⚠️ Complicação</span>
+                                <span class="field-value">${character.complication}</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="column right-column">
+                        <div class="column-content">
+                            <!-- EQUIPAMENTO -->
+                            ${equipmentItems.length > 0 ? `
+                            <div class="character-field">
+                                <span class="field-label">⚔️ Equipamento (${equipmentItems.length})</span>
+                                <span class="field-value">
+                                    <ul class="equipment-list">
+                                        ${equipmentItems.map(item => `<li>${item}</li>`).join('')}
+                                    </ul>
+                                </span>
+                            </div>
+                            ` : '<div class="character-field"><span class="field-label">⚔️ Equipamento</span><span class="field-value">Nenhum</span></div>'}
+                            
+                            <!-- INVENTÁRIO -->
+                            ${inventoryItems.length > 0 ? `
+                            <div class="character-field">
+                                <span class="field-label">🎒 Inventário (${inventoryItems.length})</span>
+                                <span class="field-value">
+                                    ${containerName ? `<div><strong>Container:</strong> ${containerName}</div>` : ''}
+                                    <ul class="inventory-list">
+                                        ${inventoryItems.map(item => `<li>${item}</li>`).join('')}
+                                    </ul>
+                                </span>
+                            </div>
+                            ` : '<div class="character-field"><span class="field-label">🎒 Inventário</span><span class="field-value">Vazio</span></div>'}
+                            
+                            <!-- DINHEIRO -->
+                            ${moneyDisplay ? `
+                            <div class="character-field money-section adventurer-money">
+                                <span class="field-label">💰 Dinheiro</span>
+                                <div class="field-value money-breakdown">
+                                    <div><strong>${moneyDisplay}</strong></div>
+                                    <div>Total em prata: ${character.inventoryData.money.totalFlorins.toFixed(1)} Florins</div>
+                                </div>
+                            </div>
+                            ` : '<div class="character-field"><span class="field-label">💰 Dinheiro</span><span class="field-value">Nenhum</span></div>'}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="character-card-footer">
+                    <div class="character-actions">
+                        <button onclick="navigator.clipboard.writeText('${character.description.replace(/'/g, "\\'")}')" 
+                                class="btn btn-small">
+                            📋 Copiar Descrição
+                        </button>
+                        <small class="character-id">ID: ${character.id}</small>
+                    </div>
                 </div>
             </div>
-        </div>
-    `;
+        `;
     }
 
     extractEquipmentItemsManually(description) {

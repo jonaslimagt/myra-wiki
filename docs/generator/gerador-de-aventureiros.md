@@ -40,10 +40,10 @@
 - **Dinheiro** baseado na classe do personagem
 - **Descrição completa** no formato pronto para usar:
 
-> "Um [Raça] [Classe] [Arquétipo] usando [equipamento]. Carrega [container] com [4 itens] e [X] Florins de Prata."
+> *"Um [Raça] [Classe] [Arquétipo] usando [equipamento]. Carrega [container] com [4 itens] e [X] Florins de Prata."*
 
 **Exemplo completo:**  
-*"Um Humano Cavaleiro Paladino usando uma Espada Longa e um Escudo Leve. Carrega uma mochila com um ábaco, um frasco de água benta, uma caneta tinteiro, um kit de fantasias e 15 Florins de Prata."*
+> *"Um Humano Cavaleiro Paladino usando uma Espada Longa e um Escudo Leve. Carrega uma mochila com um ábaco, um frasco de água benta, uma caneta tinteiro, um kit de fantasias e 15 Florins de Prata."*
 
 ### 🔒 Sistema de Travamento
 Mantenha suas escolhas favoritas enquanto experimenta variações aleatórias em outros aspectos.

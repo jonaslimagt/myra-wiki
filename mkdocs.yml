@@ -9,13 +9,13 @@ theme:
   palette:
     - scheme: slate
       primary: grey blue
-      accent: red
+      accent: deep orange
       toggle:
         icon: material/weather-sunny
         name: Modo Claro
     - scheme: default
       primary: grey blue
-      accent: red
+      accent: deep orange
       toggle:
         icon: material/weather-night
         name: Modo Escuro
