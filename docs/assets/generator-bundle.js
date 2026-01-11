@@ -1180,7 +1180,7 @@ class GeneratorUI {
         }
 
         return `
-            <div class="character-card">
+            <div class="character-card" id="character-sheet" data-export>
                 <div class="character-card-header">
                     <h3>${character.race.name}${character.race.subtype ? ` ${character.race.subtype}` : ''}</h3>
                     <span class="character-class">${character.class.name}${character.class.archetype ? ` • ${character.class.archetype}` : ''}</span>
@@ -1188,9 +1188,9 @@ class GeneratorUI {
 
                 <div class="character-description">
                     <strong>📝 Descrição Completa</strong>
-                    <div class="description-text">
+                    <blockquote class="description-text">
                         <p>${character.description}</p>
-                    </div>
+                    </blockquote>
                 </div>
                 
                 <div class="character-card-body two-column-layout">
@@ -1261,10 +1261,25 @@ class GeneratorUI {
 
                 <div class="character-card-footer">
                     <div class="character-actions">
-                        <button onclick="navigator.clipboard.writeText('${character.description.replace(/'/g, "\\'")}')" 
-                                class="btn btn-small">
-                            📋 Copiar Descrição
-                        </button>
+                        <div class="character-buttons">
+                            <!-- Copiar -->
+                            <button onclick="navigator.clipboard.writeText('${character.description.replace(/'/g, "\\'")}')" 
+                                    class="btn btn-small">
+                                📋 Copiar Descrição
+                            </button>
+                            
+                            <!-- Exportar -->
+                            <div class="export-menu">
+                                <button id="export-btn" class="btn btn-small">📤 Exportar</button>
+
+                                <div class="export-dropdown" id="export-dropdown">
+                                    <button data-export="pdf">📄 PDF</button>
+                                    <button data-export="png">🖼️ Imagem</button>
+                                    <button data-export="json">🧬 JSON</button>
+                                </div>
+                            </div>
+                        </div>
+
                         <small class="character-id">ID: ${character.id}</small>
                     </div>
                 </div>
@@ -1955,8 +1970,17 @@ class CharacterGenerator {
         // Update state
         this.state.currentCharacter = character;
 
+        // Expose current character globally for access
+        window.unifiedGenerator = window.unifiedGenerator || {};
+        window.unifiedGenerator.currentCharacter = character;
+
         // Display character
         this.ui.displayCharacter(character);
+
+        // Setup export menu
+        if (window.setupExportMenu) {
+            window.setupExportMenu();
+        }
 
         // Save state
         this.saveState();

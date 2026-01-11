@@ -1,6 +1,54 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300..700&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Serif:ital,opsz,wght@0,8..144,100..900;1,8..144,100..900&display=swap');
+
+@font-face {
+  font-family: "Fira Code";
+  src: url("fonts/Fira_Code/FiraCode-VariableFont_wght.ttf") format("truetype");
+  font-weight: 300 400 500 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("fonts/IBM_Plex_Serif/IBMPlexSerif-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("fonts/IBM_Plex_Serif/IBMPlexSerif-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("fonts/IBM_Plex_Serif/IBMPlexSerif-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "IBM Plex Serif";
+  src: url("fonts/IBM_Plex_Serif/IBMPlexSerif-BoldItalic.ttf") format("truetype");
+  font-weight: 700;
+  font-style: italic;
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("fonts//DM_Serif_Display/DMSerifDisplay-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "DM Serif Display";
+  src: url("fonts//DM_Serif_Display/DMSerifDisplay-Italic.ttf") format("truetype");
+  font-weight: 400;
+  font-style: italic;
+}
 
 .md-header__source,
 .md-header__title,
@@ -44,9 +92,9 @@
 
 /* Citation typography */
 .md-typeset blockquote {
-  font-family: "Roboto Serif", serif;
+  font-family: "IBM Plex Serif", serif;
   font-weight: 400;
-  font-size: 0.95em;
+  font-size: 1.05em;
 }
 
 /*Justify all paragraphs */
@@ -87,7 +135,7 @@
 .myra-generator {
   --mg-primary: #4051b5;
   --mg-primary-dark: #303f9f;
-  --mg-accent: #ff4b19;
+  --mg-accent: #ff6e42;
   --mg-bg: #ffffff;
   --mg-bg-alt: #f5f5f5;
   --mg-text: #333333;
