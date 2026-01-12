@@ -605,79 +605,311 @@
   font-family: inherit;
 }
 
+/* ========== ESTILOS PARA EXPORTAÇÃO PDF ========== */
+
+/* Classes para exportação PDF */
+.pdf-export {
+    /* Forçar fontes específicas */
+    font-family: 'Open Sans', sans-serif !important;
+}
+
+.pdf-export .description-text,
+.pdf-export blockquote,
+.pdf-export .description-text p {
+    font-family: 'IBM Plex Serif', serif !important;
+    font-style: italic !important;
+}
+
+/* Estilos para impressão (usados tanto para PDF quanto impressão direta) */
 @media print {
-
-  /* Esconde tudo por padrão */
-  body * {
-    visibility: hidden !important;
+  
+  /* 1. GARANTIR CORES EM IMPRESSÃO - método mais compatível */
+  /* Solução para forçar cores de fundo em todos os navegadores */
+  .character-card-header {
+    background-color: #4051b5 !important;
+    background-image: linear-gradient(to right, #4051b5, #4051b5) !important;
+    -webkit-print-color-adjust: exact !important; /* Chrome, Safari */
+    color-adjust: exact; /* Firefox (não-padrão, mas funciona) */
   }
-
-  /* Mostra SOMENTE o Character Card */
-  .character-card,
-  .character-card * {
+  
+  /* Garantir que cores de fundo sejam impressas */
+  * {
+    -webkit-print-color-adjust: economy !important; /* Padrão mais compatível */
+  }
+  
+  /* 2. RESET DE PÁGINA E CORPO */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  /* Configuração da página A4 */
+  @page {
+    size: A4 portrait;
+    margin: 15mm 15mm 15mm 15mm;
+    marks: none;
+    bleed: none;
+    padding: 0;
+  }
+  
+  /* 3. ESCONDER TUDO EXCETO O CARD */
+  /* Método mais compatível - esconder tudo primeiro */
+  body * {
+    visibility: hidden;
+    display: none;
+  }
+  
+  /* Mostrar apenas o container principal e seus filhos */
+  #character-generator,
+  #character-generator * {
+    display: block !important;
     visibility: visible !important;
   }
-
-  /* Posiciona o card corretamente na página */
+  
+  /* Esconder outros elementos dentro do gerador que não queremos */
+  #character-generator .generator-controls,
+  #character-generator .action-buttons,
+  #character-generator .toggle-controls-btn,
+  #character-generator .locks-display {
+    display: none !important;
+    visibility: hidden !important;
+  }
+  
+  /* 4. MOSTRAR APENAS O CHARACTER CARD */
+  .character-card,
+  .character-card * {
+    display: block !important;
+    visibility: visible !important;
+    max-height: none !important;
+    overflow: visible !important;
+    position: static !important;
+  }
+  
+  /* 5. POSICIONAMENTO E TAMANHO DO CARD */
   .character-card {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    max-width: none;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    page-break-inside: avoid !important;
+    page-break-before: avoid !important;
+    page-break-after: avoid !important;
+    break-inside: avoid !important;
   }
-
-  /* ------------------------------
-     FORÇAR LAYOUT DE TELA GRANDE
-  ------------------------------ */
-
+  
+  /* 6. FORÇAR LAYOUT DE TELA GRANDE - método otimizado */
   .character-card .two-column-layout {
+    display: flex !important;
     flex-direction: row !important;
-    gap: 1rem !important;
+    flex-wrap: nowrap !important;
+    gap: 20px !important;
+    margin: 20px 0 !important;
+    width: 100% !important;
   }
-
+  
   .character-card .column {
-    flex: 1 !important;
-    min-width: 0 !important;
+    flex: 1 1 50% !important;
+    min-width: 0 !important; /* Permite que as colunas encolham se necessário */
+    max-width: 50% !important;
+    display: block !important;
   }
-
+  
   .character-card .column.full-width {
     flex: 1 1 100% !important;
+    max-width: 100% !important;
   }
-
-  /* ------------------------------
-     AJUSTES VISUAIS PARA PDF
-  ------------------------------ */
-
-  .myra-generator {
-    --mg-primary: #4051b5;
-    --mg-primary-dark: #303f9f;
-    --mg-accent: #ff6e42;
-    --mg-bg: #ffffff;
-    --mg-bg-alt: #f5f5f5;
-    --mg-text: #333333;
-    --mg-text-light: #666666;
-    --mg-border: #e0e0e0;
-    --mg-shadow: none;
-  }
-
-  /* Garante fundo e texto corretos */
+  
+  /* 7. TEMA CLARO FIXO PARA PDF - definição explícita */
   .character-card {
-    background: var(--mg-bg) !important;
-    color: var(--mg-text) !important;
+    background: #ffffff !important;
+    color: #333333 !important;
+    border: 1px solid #e0e0e0 !important;
+    box-shadow: none !important;
   }
-
+  
   .character-card-header {
-    background: var(--mg-primary) !important;
-    color: #1E2129 !important;
+    background: #4051b5 !important;
+    background-image: none !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact !important;
   }
-
-  /* Remove ações */
-  .character-actions {
+  
+  .character-class {
+    background: #ffffff !important;
+    color: #4051b5 !important;
+    border: 1px solid #4051b5 !important;
+  }
+  
+  /* Ajustes de cores específicas */
+  .character-card .field-label {
+    color: #4051b5 !important;
+  }
+  
+  .character-card .description-text {
+    border-left-color: #4051b5 !important;
+    background-color: #f8f9fa !important;
+  }
+  
+  .character-card .column-content {
+    background-color: #f8f9fa !important;
+    border-color: #dee2e6 !important;
+  }
+  
+  /* 8. TIPOGRAFIA PARA IMPRESSÃO */
+  .character-card {
+    font-family: 'Open Sans', sans-serif !important;
+    font-size: 12pt !important;
+    line-height: 1.5 !important;
+  }
+  
+  .character-card h1,
+  .character-card h2,
+  .character-card h3,
+  .character-card h4,
+  .character-card .field-label,
+  .character-card-header h3 {
+    font-family: 'Open Sans', sans-serif !important;
+    font-weight: 600 !important;
+  }
+  
+  .character-card .description-text,
+  .character-card blockquote,
+  .character-card .description-text p {
+    font-family: 'IBM Plex Serif', serif !important;
+    font-style: italic !important;
+    font-size: 11pt !important;
+    line-height: 1.6 !important;
+  }
+  
+  /* 9. OTIMIZAÇÕES DE ESPAÇAMENTO */
+  .character-card-header {
+    padding: 15px 20px !important;
+    margin-bottom: 20px !important;
+  }
+  
+  .character-card-body {
+    padding: 20px !important;
+  }
+  
+  .character-card-footer {
+    padding: 15px 20px !important;
+    margin-top: 20px !important;
+  }
+  
+  .character-description {
+    padding: 15px !important;
+    margin: 15px 0 !important;
+  }
+  
+  .character-field {
+    margin-bottom: 12px !important;
+    padding-bottom: 8px !important;
+  }
+  
+  /* 10. REMOVER ELEMENTOS INTERATIVOS */
+  .character-actions,
+  .export-menu,
+  .lock-btn,
+  .attribute-lock-btn,
+  .toggle-controls-btn,
+  .btn,
+  button {
     display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+  
+  /* 11. GARANTIR QUE LISTAS SEJAM IMPRESSAS CORRETAMENTE */
+  .equipment-list,
+  .inventory-list {
+    list-style-position: inside !important;
+    padding-left: 0 !important;
+  }
+  
+  .equipment-list li,
+  .inventory-list li {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  
+  /* 12. EVITAR QUEBRAS DE PÁGINA INDESEJADAS */
+  .character-field,
+  .column-content,
+  .description-text {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+  
+  /* 13. MARGEM PARA O RODAPÉ DA PÁGINA */
+  .character-card {
+    margin-bottom: 30mm !important; /* Espaço para rodapé */
+  }
+  
+  /* 14. ESTILOS ESPECÍFICOS PARA DINHEIRO */
+  .money-section {
+    background-color: #fff8e1 !important;
+    border: 1px solid #ffd54f !important;
+    padding: 10px !important;
+    border-radius: 4px !important;
+  }
+  
+  /* 15. IMPEDIR QUE IMAGENS OU ÍCONES CAUSEM PROBLEMAS */
+  .character-card img,
+  .character-card .icon,
+  .character-card [class*="icon-"] {
+    max-width: 100% !important;
+    height: auto !important;
+    display: inline-block !important;
   }
 }
 
+/* 16. ESTILOS ADICIONAIS PARA O MODO "PDF-EXPORT" (html2canvas) */
+.pdf-export-mode .character-card {
+    /* Garantir que o card tenha tamanho fixo para html2canvas */
+    width: 794px !important; /* 210mm em pixels a 96 DPI */
+    max-width: 794px !important;
+    min-height: 1123px !important; /* 297mm */
+    margin: 0 auto !important;
+    padding: 56px !important; /* 15mm */
+    background: white !important;
+    color: #333 !important;
+    border: 1px solid #ddd !important;
+    box-sizing: border-box !important;
+}
+
+/* Forçar fontes no modo PDF */
+.pdf-export-mode .character-card {
+    font-family: 'Open Sans', sans-serif !important;
+}
+
+.pdf-export-mode .character-card .description-text,
+.pdf-export-mode .character-card blockquote,
+.pdf-export-mode .character-card .description-text p {
+    font-family: 'IBM Plex Serif', serif !important;
+    font-style: italic !important;
+}
+
+/* 17. CLASSE AUXILIAR PARA PREVENIR FLICKERING DURANTE EXPORTAÇÃO */
+.hide-for-export {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+}
 /* ========== RESPONSIVE LAYOUT ========== */
 
 /* Mobile first: single column (already defined above) */
