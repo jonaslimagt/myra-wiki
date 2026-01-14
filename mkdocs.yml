@@ -339,6 +339,7 @@ extra_javascript:
   - vendor/html2pdf.bundle.min.js
   - vendor/html2canvas.min.js
   - vendor/jspdf.umd.min.js
+  - vendor/html-to-image.min.js
   - assets/generator-export.js
   - assets/equipment-generator.js
   - assets/generator-bundle.js

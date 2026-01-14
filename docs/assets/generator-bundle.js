@@ -2933,25 +2933,80 @@ class CharacterGenerator {
         const character = this.state.history[index];
         if (!character) return;
 
+        // Atualizar o estado atual
         this.state.currentCharacter = character;
+
+        // CRÍTICO: Expor o personagem globalmente para o sistema de exportação
+        window.unifiedGenerator = window.unifiedGenerator || {};
+        window.unifiedGenerator.currentCharacter = character;
+
+        // Exibir o personagem
         this.ui.displayCharacter(character);
 
-        // Update form values
-        document.getElementById('race-select').value = character.race.id;
-        document.getElementById('class-select').value = character.class.id;
-        document.getElementById('origin-select').value = character.origin;
-        document.getElementById('complication-select').value = character.complication;
+        // IMPORTANTE: Reconfigurar o menu de exportação após renderizar
+        setTimeout(() => {
+            if (window.setupExportMenu) {
+                window.setupExportMenu();
+            }
+        }, 100);
+
+        // Atualizar valores do formulário
+        const raceSelect = document.getElementById('race-select');
+        const classSelect = document.getElementById('class-select');
+        const originSelect = document.getElementById('origin-select');
+        const complicationSelect = document.getElementById('complication-select');
+
+        if (raceSelect) raceSelect.value = character.race.id;
+        if (classSelect) classSelect.value = character.class.id;
+        if (originSelect) originSelect.value = character.origin;
+        if (complicationSelect) complicationSelect.value = character.complication;
 
         // Handle race subtypes
-        this.handleRaceChange(character.race.id);
-        if (character.race.subtype) {
-            document.getElementById('subtype-select').value = character.race.subtype;
+        if (character.race.id) {
+            this.handleRaceChange(character.race.id);
+            if (character.race.subtype) {
+                const subtypeSelect = document.getElementById('subtype-select');
+                if (subtypeSelect) {
+                    subtypeSelect.value = character.race.subtype;
+                }
+            }
         }
 
         // Handle class archetype
-        this.handleClassChange(character.class.id);
-        if (character.class.archetype) {
-            document.getElementById('archetype-select').value = character.class.archetype;
+        if (character.class.id) {
+            this.handleClassChange(character.class.id);
+            if (character.class.archetype) {
+                const archetypeSelect = document.getElementById('archetype-select');
+                if (archetypeSelect) {
+                    archetypeSelect.value = character.class.archetype;
+                }
+            }
+        }
+
+        // Handle focus attributes
+        if (Array.isArray(character.focus) && character.focus.length > 0) {
+            const primarySelect = document.getElementById('primary-attribute-select');
+            const secondarySelect = document.getElementById('secondary-attribute-select');
+
+            if (primarySelect && character.focus[0]) {
+                primarySelect.value = character.focus[0];
+            }
+
+            if (secondarySelect) {
+                if (character.focus[1]) {
+                    secondarySelect.value = character.focus[1];
+                } else {
+                    secondarySelect.value = 'none';
+                }
+            }
+        }
+
+        // Handle devotion
+        if (character.devotion) {
+            const devotionSelect = document.getElementById('devotion-select');
+            if (devotionSelect) {
+                devotionSelect.value = character.devotion.id || 'none';
+            }
         }
 
         this.ui.showMessage('Personagem carregado!', 'success');
