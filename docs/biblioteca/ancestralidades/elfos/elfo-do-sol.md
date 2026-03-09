@@ -1,3 +1,7 @@
 # Elfo do Sol
 
-Subtipo de [Elfos](elfos.md)
+Subtipo de [Elfos](elfos.md).
+
+Elfos do Sol são os antigos habitantes de Anan’dor. São elfos de pele avermelhada, cabelos lisos e, na maior parte das vezes, negros – mas também podem ser encontrados alguns com cabelos brancos, acinzentados, azulados ou avermelhados. São alguns dos mais corpulentos tipos de elfos do mundo de Myra e provavelmente os mais fisicamente diversos. Habitam atualmente áreas de Dexordia, Merandia e áreas no centro de Nessan'dor como Pindoria.
+
+Tem uma estrutura tradicionalmente patriarcal, mas apenas de forma cerimonial. Sua sociedade é organizada entre pequenas vilas e tribos independentes e grandes Cortes que governam grandes territórios sob uma mesma dinastia, funcionando como grandes impérios – historicamente as Cortes de Ouro, Prata e Bronze, mas a Corte de Bronze desapareceu misteriosamente a cerca de cinco séculos, dando espaço para a chamada Corte Verde de Pindoria possui uma organização híbrida entre pequenas regiões independentes e uma grande liderança central. Foram os últimos Elfos a serem afetados pelo Esvaecimento Élfico, a poucos séculos, – considerado recente para os elfos – trazendo um efeito devastador dentro de sua sociedade.
