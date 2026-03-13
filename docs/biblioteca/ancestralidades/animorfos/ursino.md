@@ -1,7 +1,7 @@
 # Ursino
 
-> *“Somente o necessário: um pote de mel e um bom peixe.”* - Trecho do livro "Como viver como um Ursino Sossegado"
+> *“Somente o necessário: um pote de mel e um bom peixe.”* - Trecho do livro "A Arte de Viver como um Ursino Sossegado"
 
-Ursinos são um tipo de animorfo com características de ursos. São humanoides medianos, mas tendem a ser maiores do que média, em sua maioria.
+Ursinos são um tipo de animorfo robusto com características de ursos — como pardos, pretos, pandas, polares, andinos entre outros. São classificados como humanoides de tamanho mediano,  embora tendam a ser maiores que a média geral dos humanoides.
 
 Em Myra, também é considerado um [Moreau](moreau.md).  

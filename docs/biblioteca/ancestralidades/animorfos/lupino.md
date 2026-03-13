@@ -1,7 +1,7 @@
 # Lupino
 
-> *“Todo o lupino tem dois lados: o bom garoto e lobo mau.”* - Reflexão filosófica Moreau
+> *“Todo lupino tem dois lados: o bom garoto e lobo mau.”* - Reflexão filosófica Moreau
 
-Lupinos são animorfos com características de caninos. São extremamente comuns por toda Arym, fisicamente mimicando a aparência de caninos selvagens existentes em sua região de origem ou de cães principalmente em regiões urbanas.
+Lupinos são animorfos com características de caninos, extremamente comuns por toda Myra. Sua aparência tende a mimetizar a de caninos selvagens nativos de sua região de origem — como lobos, coiotes, chacais e similares —, ou mesmo de cães domésticos, especialmente em regiões urbanas.
 
 Em Myra, também é considerado um [Moreau](moreau.md).  

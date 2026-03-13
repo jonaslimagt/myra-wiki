@@ -2,6 +2,6 @@
 
 > *“Quem dera ser um Silurim...”* - Canção de amor adorada pelos bardos de Myra
 
-Também conhecidos como povo-peixe, Silurins são um tipo de animorfo pisciano. São humanoides pequenos e costumam viver submersos, em ilhas ou baías afastadas ou em áreas de cavernas. É muito díficil vê-los vivendo junto com outras sociedades, preferindo o isolamento. Também são conhecidos por serem bastante religiosos, sendo devotos à Navegante, divindades menores, montros do mar ou até mesmo aventureiros que lhe prestam ajuda.
+Silurins — também conhecidos como povo-peixe — são um tipo de animorfo pisciano, normalmente com feições de bagres ou peixes pulmonados. São humanoides de pequeno porte e costumam viver submersos, em ilhas, baías afastadas ou cavernas. Raramente vivem junto a outras sociedades, preferindo o isolamento. São também conhecidos por sua forte religiosidade — devotos à Navegante, a divindades menores ou a entidades do mar, chegando a venerar até mesmo aventureiros que lhes prestam auxílio.
 
 Em Myra, também é considerado um [Moreau](moreau.md).  

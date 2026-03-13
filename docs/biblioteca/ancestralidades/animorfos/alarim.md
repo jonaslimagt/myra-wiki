@@ -1,7 +1,7 @@
 # Alarim
 
-> *“E o que você vai faz...”* - Um elfo engraçadinho tentando provocar um alarim, antes de levar um chute duplo na cara
+> *“E o que você vai faz...”* - Um engraçadinho tentando provocar um alarim, antes de levar um chute duplo na cara
 
-Alarins – originalmente Wallarins –  são animorformos marsupiais com traços de cangurus. São originários do continente perdido do Oceano Infindo, o que fazem deles bastante raros no mundo de Myra, porém alguns Alarins se tornaram aventureiros ou exploradores, sendo possível encontrá-los em outros locais.
+Alarins — originalmente Wallarins — são animorfos marsupiais com traços de canguru. São originários do continente perdido do Oceano Infindo, o que os torna bastante raros no mundo de Myra; porém, alguns Alarins se tornaram aventureiros ou exploradores, podendo ser encontrados em diversos cantos do mundo.
 
 Em Myra, também é considerado um [Moreau](moreau.md).  
