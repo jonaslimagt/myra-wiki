@@ -483,6 +483,23 @@ def atualizar_mkdocs(caminho, blocos):
     open(caminho, "w", encoding="utf-8", newline="\n").write(texto)
 
 
+def links_dos_geradores(docs, saidas):
+    """Confere os campos wiki: '...' dos dados dos geradores (docs/assets/geradores/dados)."""
+    pasta = os.path.join(docs, "assets", "geradores", "dados")
+    quebrados = []
+    if not os.path.isdir(pasta):
+        return quebrados
+    for nome in sorted(os.listdir(pasta)):
+        if not nome.endswith(".js"):
+            continue
+        texto = open(os.path.join(pasta, nome), encoding="utf-8").read()
+        for caminho in re.findall(r"wiki:\s*'([^']+)'", texto):
+            arquivo = caminho.split("#")[0]
+            if arquivo not in saidas and not os.path.exists(os.path.join(docs, *arquivo.split("/"))):
+                quebrados.append((nome, caminho))
+    return quebrados
+
+
 def main():
     ap = argparse.ArgumentParser(description="Publica o vault de Myra na Wiki.")
     ap.add_argument("--vault", default=VAULT)
@@ -520,6 +537,8 @@ def main():
             shutil.copy2(v.anexos[rel], os.path.join(docs, PASTA_IMAGENS, nome))
         atualizar_mkdocs(os.path.join(a.wiki, "mkdocs.yml"), blocos)
 
+    geradores = links_dos_geradores(docs, set(convertidas))
+
     # relatório
     rel = [f"# Relatório de publicação\n",
            f"- Notas publicadas: **{len(publicadas)}**",
@@ -534,6 +553,9 @@ def main():
         for nota, msgs in sorted(pub.avisos.items()):
             rel.append(f"### {nota}\n")
             rel += [f"- {m}" for m in msgs] + [""]
+    if geradores:
+        rel.append("## Links quebrados nos dados dos geradores\n")
+        rel += [f"- `{arq}`: `{cam}`" for arq, cam in geradores] + [""]
     rel.append("## Notas ocultas (não publicadas)\n")
     rel += [f"- `{x}`" for x in sorted(ocultas)]
     texto_rel = "\n".join(rel) + "\n"
@@ -542,6 +564,8 @@ def main():
         open(caminho_rel, "w", encoding="utf-8").write(texto_rel)
     print(f"{len(publicadas)} notas publicadas, {len(ocultas)} ocultas, {len(pub.imagens)} imagens, "
           f"{sum(len(x) for x in pub.avisos.values())} avisos.")
+    if geradores:
+        print(f"Atenção: {len(geradores)} link(s) quebrado(s) nos dados dos geradores (veja o relatório).")
     print(("Relatório: " + caminho_rel) if not a.simular else texto_rel)
 
     if a.build and not a.simular:

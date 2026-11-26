@@ -1,22 +1,13 @@
 # 🎭 Gerador de Aventureiros
 
-<div id="character-generator" class="myra-generator">
-    <!-- Generator will be loaded here -->
-</div>
-
-<div class="myra-generator-history">
-    <h2>📜 Histórico de Personagens</h2>
-    <div id="generator-history-list" class="history-list">
-        <p class="empty-history">Nenhum personagem salvo ainda.</p>
-    </div>
-</div>
+<div id="character-generator" class="myra-generator"></div>
 
 ---
 
 ## 🚀 Como Usar
 
 1. **Escolha suas preferências** nos menus suspensos:
-   - **Raça**: Selecione entre Anão, Animorfo, Elfo, Humano, Kobold ou Meio-Elfo
+   - **Espécie**: Selecione uma das espécies jogáveis (e o subtipo, quando houver)
    - **Classe**: Escolha uma das classes disponíveis
    - **Origem**: Defina o background do personagem
    - **Foco**: Determine o atributo principal
@@ -40,9 +31,9 @@
 - **Dinheiro** baseado na classe do personagem
 - **Descrição completa** no formato pronto para usar:
 
-> *"Um [Raça] [Classe] [Arquétipo] usando [equipamento]. Carrega [container] com [4 itens] e [X] Florins de Prata."*
+> *"Um [Espécie], [Classe] [Arquétipo], origem [Origem], [devoção], focado no atributo de [Atributo]. Tem como complicação [Complicação]. Usando [equipamento]. Carrega [recipiente] com [4 itens] e [dinheiro]."*
 
-**Exemplo completo:**  
+**Exemplo completo:**
 > *"Um Humano Cavaleiro Paladino usando uma Espada Longa e um Escudo Leve. Carrega uma mochila com um ábaco, um frasco de água benta, uma caneta tinteiro, um kit de fantasias e 15 Florins de Prata."*
 
 ### 🔒 Sistema de Travamento
@@ -52,7 +43,7 @@ Mantenha suas escolhas favoritas enquanto experimenta variações aleatórias em
 Todos os personagens gerados são salvos automaticamente no seu navegador.
 
 ### 🔗 Links para o Wiki
-Os personagens incluem referências diretas às páginas relevantes da wiki para fácil consulta.
+Na ficha, a espécie, a classe e o arconte levam direto para a página correspondente da Wiki.
 
 ### 📱 Responsivo
 Funciona perfeitamente em desktop, tablet e celular.
@@ -66,10 +57,9 @@ Compatível com os modos claro e escuro do MkDocs Material.
 
 Este gerador está completamente integrado com a estrutura da wiki:
 
-- **Raças**: Link direto para as páginas de [ancestralidades](../biblioteca/ancestralidades/ancestralidades.md)
+- **Espécies**: Link direto para as páginas de [ancestralidades](../biblioteca/ancestralidades/ancestralidades.md)
 - **Classes**: Referência às páginas de classes do sistema
 - **Origens**: Baseado no sistema de Tormenta20 adaptado para Myra
-- **Equipamentos**: Gerados conforme as tabelas disponíveis
 - **Equipamentos**: Gerados automaticamente pelo [Gerador de Equipamentos](gerador-de-equipamentos.md)
 - **Inventário**: Itens realistas baseados nas tabelas da Wiki
 
@@ -80,6 +70,6 @@ Este gerador está completamente integrado com a estrutura da wiki:
 
 ---
 
-*Gerador desenvolvido por Jonas "Saint Lemon" Lima - Versão 0.3*
+*Gerador desenvolvido por Jonas "Saint Lemon" Lima - Versão 0.4*
 
-*Baseado no sistema Tormenta20 e no mundo de Myra*
+*Baseado no sistema Tormenta20 e no mundo de Myra*

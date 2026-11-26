@@ -9,7 +9,7 @@ Cidade Livre fundada pelo próprio Dragão da Forja, que preside o Conselho da C
 - **Localização:** 
 - **Clima:** Mediterrâneo Seco;
 - **Fundação:**
-- **Padroeiro: [Artíficie](../../../divindades-e-entidades/panteao/artificie.md);
+- **Padroeiro: [Artífice](../../../divindades-e-entidades/panteao/artifice.md);
 - **Ave Símbolo:** Milhafre Real;
 - **Epítetos:**
 	- *Cidade da Forja;*

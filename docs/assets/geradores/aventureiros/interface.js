@@ -1,0 +1,483 @@
+// Tela do Gerador de Aventureiros: campos, travas, ficha, histórico e exportação.
+// As regras de sorteio ficam em aventureiros/gerador.js.
+
+import { CLASSES } from '../dados/classes.js';
+import { SPECIES } from '../dados/especies.js';
+import { ARCONTES, ATTRIBUTES, COMPLICATIONS, ORIGINS } from '../dados/personagem.js';
+import { createHistory, createStore } from '../nucleo/armazenamento.js';
+import { copyText, toast } from '../nucleo/avisos.js';
+import { exportCharacter } from '../nucleo/exportar.js';
+import { bindShortcuts } from '../nucleo/teclado.js';
+import { capitalize, escapeHtml as e } from '../nucleo/texto.js';
+import { wikiUrl } from '../nucleo/wiki.js';
+import {
+  NONE,
+  RANDOM,
+  arconteLabel,
+  devotionRules,
+  focusAbbrev,
+  generateAdventurer,
+  preferredAttributes
+} from './gerador.js';
+
+// As chaves de armazenamento são as mesmas da versão antiga, para manter o histórico.
+const settings = createStore('myraCharacterGenerator', { locks: {}, lockedValues: {} });
+const history = createHistory('myraCharacterHistory');
+
+// Campo da tela -> nome da escolha em generateAdventurer().
+const FIELDS = {
+  race: 'species',
+  subtype: 'subtype',
+  class: 'class',
+  archetype: 'archetype',
+  origin: 'origin',
+  'primary-attribute': 'primary',
+  'secondary-attribute': 'secondary',
+  devotion: 'devotion',
+  complication: 'complication'
+};
+
+const randomOption = '<option value="random">🎲 Aleatório</option>';
+const option = (value, label) => `<option value="${e(value)}">${e(label)}</option>`;
+const lockButton = (field, extraClass = 'lock-btn') =>
+  `<button type="button" class="${extraClass}" data-field="${field}" title="Travar/destravar">🔓</button>`;
+const link = (path, label) => {
+  const url = wikiUrl(path);
+  return url ? `<a href="${url}">${e(label)}</a>` : e(label);
+};
+
+function controlsHTML() {
+  const attributes = Object.entries(ATTRIBUTES).map(([key, a]) => option(key, a.abbrev)).join('');
+  return `
+    <div class="control-group race-group">
+      <h3>🧬 Espécie</h3>
+      <div class="control-row">
+        <select id="race-select" class="form-select">${randomOption}${Object.values(SPECIES)
+          .map((s) => option(s.id, s.name))
+          .join('')}</select>
+        ${lockButton('race')}
+      </div>
+      <div id="subtype-container" class="subtype-container" hidden>
+        <label for="subtype-select">Subtipo:</label>
+        <div class="control-row">
+          <select id="subtype-select" class="form-select">${randomOption}</select>
+          ${lockButton('subtype')}
+        </div>
+      </div>
+    </div>
+
+    <div class="control-group class-group">
+      <h3>⚔️ Classe</h3>
+      <div class="control-row">
+        <select id="class-select" class="form-select">${randomOption}${Object.values(CLASSES)
+          .map((c) => option(c.id, c.name))
+          .join('')}</select>
+        ${lockButton('class')}
+      </div>
+      <div class="archetype-container">
+        <label for="archetype-select">Arquétipo:</label>
+        <div class="control-row">
+          <select id="archetype-select" class="form-select">${randomOption}</select>
+          ${lockButton('archetype')}
+        </div>
+      </div>
+    </div>
+
+    <div class="control-group origin-group">
+      <h3>🎭 Origem</h3>
+      <div class="control-row">
+        <select id="origin-select" class="form-select">${randomOption}${ORIGINS.map((o) => option(o, capitalize(o))).join('')}</select>
+        ${lockButton('origin')}
+      </div>
+    </div>
+
+    <div class="control-group attribute-group">
+      <h3>🎯 Foco em Atributo(s)</h3>
+      <div class="dual-attribute-selector">
+        <div class="attribute-row">
+          <div class="attribute-field">
+            <label class="attribute-label" for="primary-attribute-select">Atributo Primário:</label>
+            <div class="control-row">
+              <select id="primary-attribute-select" class="attribute-select">${randomOption}${attributes}</select>
+              ${lockButton('primary-attribute', 'attribute-lock-btn')}
+            </div>
+          </div>
+          <div class="attribute-field">
+            <label class="attribute-label" for="secondary-attribute-select">Atributo Secundário:</label>
+            <div class="control-row">
+              <select id="secondary-attribute-select" class="attribute-select">${randomOption}${option(NONE, 'Nenhum')}${attributes}</select>
+              ${lockButton('secondary-attribute', 'attribute-lock-btn')}
+            </div>
+          </div>
+        </div>
+        <span class="attribute-helper-text">Escolha até 2 atributos diferentes. ✦ marca os preferidos do arquétipo.</span>
+      </div>
+    </div>
+
+    <div class="control-group devotion-group">
+      <h3>🙏 Devoção</h3>
+      <div class="control-row">
+        <select id="devotion-select" class="form-select">${randomOption}</select>
+        ${lockButton('devotion')}
+      </div>
+      <span class="attribute-helper-text">Em Aleatório: 80% sem devoção e 20% com um arconte. Clérigos, druidas, paladinos e carrascos sempre têm devoção.</span>
+    </div>
+
+    <div class="control-group complication-group">
+      <h3>⚠️ Complicação</h3>
+      <div class="control-row">
+        <select id="complication-select" class="form-select">${randomOption}${COMPLICATIONS.map((c) => option(c, capitalize(c))).join('')}</select>
+        ${lockButton('complication')}
+      </div>
+    </div>`;
+}
+
+function layoutHTML() {
+  return `
+    <div class="generator-header">
+      <h2>Gerador de Personagens</h2>
+      <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
+        <span class="icon">▼</span><span class="text">Mostrar Controles</span>
+      </button>
+    </div>
+    <div class="generator-layout">
+      <div class="generator-controls">
+        <div class="controls-grid generator-bundle-controls">${controlsHTML()}</div>
+      </div>
+      <div class="action-buttons generator-bundle-actions">
+        <button type="button" class="btn btn-primary generate-btn" data-action="generate">✨ Gerar Personagem</button>
+        <button type="button" class="btn btn-secondary save-btn" data-action="save">💾 Salvar</button>
+        <button type="button" class="btn btn-danger clear-btn" data-action="clear">🗑️ Limpar Tudo</button>
+      </div>
+      <div class="output-content" data-role="output">
+        <p class="placeholder">Clique em "Gerar Personagem" para começar!</p>
+      </div>
+    </div>
+    <div class="myra-generator-history">
+      <h2>📜 Histórico de Personagens</h2>
+      <div class="history-list" data-role="history"></div>
+    </div>`;
+}
+
+function field(label, value) {
+  return `<div class="character-field"><span class="field-label">${label}</span><span class="field-value">${value}</span></div>`;
+}
+
+function listField(label, items, empty, listClass, extra = '') {
+  if (!items.length) return field(label, empty);
+  const list = `<ul class="${listClass}">${items.map((i) => `<li>${e(i)}</li>`).join('')}</ul>`;
+  return field(`${label} (${items.length})`, extra + list);
+}
+
+function cardHTML(character) {
+  const species = SPECIES[character.race.id];
+  const subtype = species?.subtypes.find((s) => s.name === character.race.subtype);
+  const classData = CLASSES[character.class.id];
+  const arconte = ARCONTES.find((a) => a.id === character.devotion?.id);
+  const equipment = character.equipmentData?.items ?? [];
+  const inventory = character.inventoryData;
+  const money = inventory?.money;
+
+  const speciesName = `${character.race.name}${character.race.subtype ? ` ${character.race.subtype}` : ''}`;
+  const devotion = arconte
+    ? character.devotionDisplay.replace(arconte.name, link(arconte.wiki, arconte.name))
+    : e(character.devotionDisplay || 'Sem devoções');
+
+  return `
+    <div class="character-card" id="character-sheet" data-export>
+      <div class="character-card-header">
+        <h3>${link(subtype?.wiki || species?.wiki, speciesName)}</h3>
+        <span class="character-class">${link(classData?.wiki, character.class.name)}${character.class.archetype ? ` • ${e(character.class.archetype)}` : ''}</span>
+      </div>
+      <div class="character-description">
+        <strong>📝 Descrição Completa</strong>
+        <blockquote class="description-text"><p>${e(character.description)}</p></blockquote>
+      </div>
+      <div class="character-card-body two-column-layout">
+        <div class="column left-column"><div class="column-content">
+          ${field('🎭 Origem', e(character.origin))}
+          ${field('🎯 Foco em Atributo(s)', e(focusAbbrev(character.focus)))}
+          ${field('🙏 Devoção', devotion)}
+          ${field('⚠️ Complicação', e(character.complication))}
+        </div></div>
+        <div class="column right-column"><div class="column-content">
+          ${listField('⚔️ Equipamento', equipment, 'Nenhum', 'equipment-list')}
+          ${listField('🎒 Inventário', inventory?.items ?? [], 'Vazio', 'inventory-list', inventory?.container ? `<div><strong>Recipiente:</strong> ${e(inventory.container)}</div>` : '')}
+          ${
+            money
+              ? `<div class="character-field money-section adventurer-money">
+                  <span class="field-label">💰 Dinheiro</span>
+                  <div class="field-value money-breakdown">
+                    <div><strong>${e(money.formatted)}</strong></div>
+                    <div>Total em prata: ${money.totalFlorins.toFixed(1)} Florins</div>
+                  </div>
+                </div>`
+              : field('💰 Dinheiro', 'Nenhum')
+          }
+        </div></div>
+      </div>
+      <div class="character-card-footer">
+        <div class="character-actions">
+          <div class="character-buttons">
+            <button type="button" class="btn btn-small" data-action="copy">📋 Copiar Descrição</button>
+            <div class="export-menu">
+              <button type="button" class="btn btn-small" data-action="export-menu">📤 Exportar</button>
+              <div class="export-dropdown" hidden>
+                <button type="button" data-export="pdf">📄 PDF</button>
+                <button type="button" data-export="png">🖼️ Imagem</button>
+                <button type="button" data-export="json">🧬 JSON</button>
+              </div>
+            </div>
+          </div>
+          <small class="character-id">ID: ${e(character.id)}</small>
+        </div>
+      </div>
+    </div>`;
+}
+
+function historyHTML(entries) {
+  if (!entries.length) return '<p class="empty-history">Nenhum personagem salvo ainda.</p>';
+  return entries
+    .map(
+      (c, index) => `
+      <div class="history-card">
+        <div class="history-card-header">
+          <strong>${e(c.race.name)}${c.race.subtype ? ` ${e(c.race.subtype)}` : ''}</strong>
+          <span class="history-class">${e(c.class.name)}${c.class.archetype ? ` ${e(c.class.archetype)}` : ''}</span>
+        </div>
+        <div class="history-card-body">
+          <p><strong>Origem:</strong> ${e(c.origin)}</p>
+          <p><strong>Foco em Atributo(s):</strong> ${e(focusAbbrev(c.focus))}</p>
+          <p><strong>Complicação:</strong> ${e(c.complication)}</p>
+        </div>
+        <div class="history-card-footer">
+          <button type="button" class="load-history-btn" data-action="load" data-index="${index}">Carregar</button>
+          <small>${new Date(c.savedAt || c.timestamp).toLocaleDateString('pt-BR')}</small>
+        </div>
+      </div>`
+    )
+    .join('');
+}
+
+export function mount(root) {
+  root.innerHTML = layoutHTML();
+
+  const $ = (selector) => root.querySelector(selector);
+  const select = (name) => $(`#${name}-select`);
+  const output = $('[data-role="output"]');
+  let state = settings.load();
+  let current = null;
+
+  // Versões antigas guardavam o histórico junto com as travas.
+  if (Array.isArray(state.history)) {
+    if (!history.list().length) state.history.slice().reverse().forEach((entry) => history.add(entry));
+    delete state.history;
+    settings.save(state);
+  }
+
+  const saveSettings = () => settings.save({ locks: state.locks, lockedValues: state.lockedValues });
+
+  // ---- opções que dependem de outro campo
+
+  function fillSelect(name, options, keepValue = true) {
+    const el = select(name);
+    const previous = el.value;
+    el.innerHTML = options;
+    if (keepValue && [...el.options].some((o) => o.value === previous)) el.value = previous;
+  }
+
+  function refreshSubtypes() {
+    const species = SPECIES[select('race').value];
+    const subtypes = species?.subtypes ?? [];
+    $('#subtype-container').hidden = subtypes.length === 0;
+    fillSelect('subtype', randomOption + subtypes.map((s) => option(s.name, s.name)).join(''));
+  }
+
+  function refreshArchetypes() {
+    const classData = CLASSES[select('class').value];
+    fillSelect('archetype', randomOption + (classData?.archetypes ?? []).map((a) => option(a.name, a.name)).join(''));
+  }
+
+  function refreshDevotions() {
+    const classId = select('class').value;
+    const { required, options } = devotionRules(classId, select('archetype').value);
+    fillSelect(
+      'devotion',
+      randomOption + (required ? '' : option(NONE, 'Sem devoções')) + options.map((a) => option(a.id, arconteLabel(a, classId))).join('')
+    );
+  }
+
+  function refreshAttributeMarks() {
+    const preferred = preferredAttributes(select('class').value, select('archetype').value);
+    const primary = select('primary-attribute');
+    const secondary = select('secondary-attribute');
+    for (const el of [primary, secondary]) {
+      const other = el === primary ? secondary.value : primary.value;
+      for (const opt of el.options) {
+        const attr = ATTRIBUTES[opt.value];
+        if (!attr) continue;
+        const isPreferred = preferred.includes(opt.value);
+        opt.textContent = isPreferred ? `${attr.abbrev} ✦` : attr.abbrev;
+        opt.classList.toggle('preferred-attr', isPreferred);
+        opt.disabled = opt.value === other;
+      }
+    }
+  }
+
+  function refreshDependents() {
+    refreshSubtypes();
+    refreshArchetypes();
+    applyLocks();
+    refreshDevotions();
+    applyLocks();
+    refreshAttributeMarks();
+  }
+
+  // ---- travas
+
+  function applyLocks() {
+    for (const name of Object.keys(FIELDS)) {
+      const el = select(name);
+      let locked = Boolean(state.locks[name]);
+      if (locked) {
+        const value = state.lockedValues[name];
+        if ([...el.options].some((o) => o.value === value)) {
+          el.value = value;
+        } else {
+          // O valor travado não existe mais (ex.: arquétipo de outra classe): destrava.
+          locked = false;
+          delete state.locks[name];
+          delete state.lockedValues[name];
+          saveSettings();
+        }
+      }
+      el.disabled = locked;
+      el.classList.toggle('locked', locked);
+      const button = root.querySelector(`[data-field="${name}"]`);
+      button.textContent = locked ? '🔒' : '🔓';
+      button.classList.toggle('locked', locked);
+    }
+  }
+
+  function toggleLock(name) {
+    if (state.locks[name]) {
+      delete state.locks[name];
+      delete state.lockedValues[name];
+    } else {
+      state.locks[name] = true;
+      state.lockedValues[name] = select(name).value;
+    }
+    applyLocks();
+    saveSettings();
+  }
+
+  // ---- ações
+
+  function show(character) {
+    current = character;
+    output.innerHTML = cardHTML(character);
+  }
+
+  function generate() {
+    const choices = {};
+    for (const [name, choice] of Object.entries(FIELDS)) choices[choice] = select(name).value;
+    show(generateAdventurer(choices));
+  }
+
+  function save() {
+    if (!current) return toast('Nenhum personagem para salvar!', 'warning');
+    renderHistory(history.add({ ...current, savedAt: new Date().toISOString() }));
+    toast('Personagem salvo no histórico!', 'success');
+  }
+
+  function load(index) {
+    const character = history.list()[index];
+    if (!character) return;
+    show(character);
+    const values = {
+      race: character.race.id,
+      class: character.class.id,
+      origin: character.origin,
+      complication: character.complication,
+      'primary-attribute': character.focus?.[0],
+      'secondary-attribute': character.focus?.[1] || NONE,
+      devotion: character.devotion?.id || NONE
+    };
+    for (const [name, value] of Object.entries(values)) if (value && !state.locks[name]) select(name).value = value;
+    refreshDependents();
+    if (!state.locks.subtype && character.race.subtype) select('subtype').value = character.race.subtype;
+    if (!state.locks.archetype && character.class.archetype) select('archetype').value = character.class.archetype;
+    refreshDevotions();
+    refreshAttributeMarks();
+    toast('Personagem carregado!', 'success');
+  }
+
+  function clearAll() {
+    if (!confirm('Tem certeza que deseja limpar todos os dados? Isso removerá o histórico e as travas.')) return;
+    state = { locks: {}, lockedValues: {} };
+    settings.clear();
+    history.clear();
+    renderHistory([]);
+    applyLocks();
+    toast('Todos os dados foram limpos!', 'success');
+  }
+
+  function toggleControls() {
+    const controls = $('.generator-controls');
+    const open = controls.classList.toggle('show');
+    $('.toggle-controls-btn .icon').textContent = open ? '▲' : '▼';
+    $('.toggle-controls-btn .text').textContent = open ? 'Ocultar Controles' : 'Mostrar Controles';
+  }
+
+  function renderHistory(entries = history.list()) {
+    $('[data-role="history"]').innerHTML = historyHTML(entries);
+  }
+
+  // ---- eventos (um só ouvinte por tipo, preso ao gerador)
+
+  root.addEventListener('click', (event) => {
+    const target = event.target.closest('button');
+    if (!target || !root.contains(target)) return;
+
+    if (target.dataset.field) return toggleLock(target.dataset.field);
+    if (target.dataset.export) {
+      target.closest('.export-dropdown').hidden = true;
+      return exportCharacter(target.dataset.export, current, $('#character-sheet'));
+    }
+
+    switch (target.dataset.action) {
+      case 'generate': return generate();
+      case 'save': return save();
+      case 'clear': return clearAll();
+      case 'toggle-controls': return toggleControls();
+      case 'load': return load(Number(target.dataset.index));
+      case 'copy': return copyText(current.description);
+      case 'export-menu': {
+        const menu = target.nextElementSibling;
+        menu.hidden = !menu.hidden;
+      }
+    }
+  });
+
+  root.addEventListener('change', (event) => {
+    const name = event.target.id?.replace(/-select$/, '');
+    if (name === 'race') refreshSubtypes();
+    if (name === 'class') {
+      refreshArchetypes();
+      applyLocks();
+    }
+    if (name === 'class' || name === 'archetype') refreshDevotions();
+    if (['class', 'archetype', 'primary-attribute', 'secondary-attribute'].includes(name)) refreshAttributeMarks();
+    if (name === 'race' || name === 'class') applyLocks();
+  });
+
+  bindShortcuts(root, { generate, save });
+
+  // ---- estado inicial: aplica as travas salvas na ordem certa (classe antes do arquétipo etc.)
+  for (const name of ['race', 'class']) {
+    if (state.locks[name]) select(name).value = state.lockedValues[name];
+  }
+  refreshDependents();
+  renderHistory();
+  toggleControls(); // controles começam abertos, como antes
+}

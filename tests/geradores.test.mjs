@@ -1,0 +1,142 @@
+// Testes dos geradores. Rode na pasta do repositório com: node --test tests/
+// Não precisa instalar nada além do Node.js 18 ou mais novo.
+
+import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
+import { test } from 'node:test';
+
+import { devotionRules, generateAdventurer } from '../docs/assets/geradores/aventureiros/gerador.js';
+import { CLASSES } from '../docs/assets/geradores/dados/classes.js';
+import { EQUIPMENT_PATTERNS, WEAPON_CATEGORIES } from '../docs/assets/geradores/dados/equipamentos.js';
+import { SPECIES } from '../docs/assets/geradores/dados/especies.js';
+import { ARCONTES, ATTRIBUTES, DRUID_ARCONTES } from '../docs/assets/geradores/dados/personagem.js';
+import {
+  equipmentItems,
+  expandPattern,
+  generateComplete,
+  generateMoney
+} from '../docs/assets/geradores/equipamentos/gerador.js';
+import { createRandom } from '../docs/assets/geradores/nucleo/aleatorio.js';
+
+// rng com semente, para os testes darem sempre o mesmo resultado
+function seeded(seed = 42) {
+  let s = seed >>> 0;
+  return () => {
+    s = (s + 0x6d2b79f5) >>> 0;
+    let t = s;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const random = createRandom(seeded());
+const RUNS = 500;
+
+test('dados: padrões e categorias de equipamento existem', () => {
+  for (const c of Object.values(CLASSES)) {
+    assert.ok(EQUIPMENT_PATTERNS[c.equipment], `classe ${c.id}: padrão ${c.equipment}`);
+    for (const a of c.archetypes) {
+      if (a.equipment) assert.ok(EQUIPMENT_PATTERNS[a.equipment], `arquétipo ${a.name}: padrão ${a.equipment}`);
+      for (const attr of a.attributes) assert.ok(ATTRIBUTES[attr], `arquétipo ${a.name}: atributo ${attr}`);
+    }
+  }
+  for (const [key, list] of Object.entries(EQUIPMENT_PATTERNS)) {
+    for (const entry of list) {
+      const template = Array.isArray(entry) ? entry[1] : entry;
+      for (const [, mode, body] of template.matchAll(/\{([=-]?)([^}]+?)(?: x\d+)?\}/g)) {
+        if (!body.includes('|') && mode !== '=') assert.ok(WEAPON_CATEGORIES[body], `${key}: categoria ${body}`);
+      }
+    }
+  }
+  for (const id of DRUID_ARCONTES) assert.ok(ARCONTES.some((a) => a.id === id), `arconte de druida ${id}`);
+});
+
+test('dados: links da Wiki apontam para arquivos que existem', (t) => {
+  const docs = new URL('../docs/', import.meta.url);
+  if (!existsSync(new URL('biblioteca/', docs))) return t.skip('docs/biblioteca ainda não foi gerado');
+  const paths = [
+    ...Object.values(SPECIES).flatMap((s) => [s.wiki, ...s.subtypes.map((st) => st.wiki)]),
+    ...Object.values(CLASSES).map((c) => c.wiki),
+    ...ARCONTES.map((a) => a.wiki)
+  ].filter(Boolean);
+  const missing = paths.filter((p) => !existsSync(new URL(p.split('#')[0], docs)));
+  assert.deepEqual(missing, []);
+});
+
+test('equipamento: padrões geram texto limpo', () => {
+  for (const [key, list] of Object.entries(EQUIPMENT_PATTERNS)) {
+    for (const entry of list) {
+      const text = expandPattern(Array.isArray(entry) ? entry[1] : entry, random);
+      assert.doesNotMatch(text, /[{}\n]|\s{2}/, `${key}: "${text}"`);
+    }
+  }
+});
+
+test('equipamento: lista de itens a partir da descrição', () => {
+  assert.deepEqual(equipmentItems('usando uma Adaga e um Escudo Leve'), ['Adaga', 'Escudo Leve']);
+  assert.deepEqual(equipmentItems('usando uma Pistola em cada mão'), ['Pistola 2x']);
+  assert.deepEqual(equipmentItems('não usando nenhuma arma'), ['Nenhuma arma']);
+});
+
+test('equipamento: nobres recebem Liras de Platina, mesmo com arquétipo', () => {
+  for (let i = 0; i < 20; i++) {
+    assert.match(generateComplete('nobre', 'Mercador', random).inventory.money.formatted, /Liras? de Platina/);
+  }
+  assert.doesNotMatch(generateMoney('ladino', random).formatted, /Platina/);
+});
+
+test('equipamento: descrição completa e só inventário', () => {
+  const full = generateComplete('ladino', 'Assassino', random);
+  assert.match(full.description, /^Um Ladino Assassino (não )?usando .+\. Carrega .+ e .+\.$/);
+  assert.equal(full.inventory.items.length, 4);
+  const only = generateComplete('inventory-only', null, random);
+  assert.match(only.description, /^Um aventureiro que carrega /);
+  assert.equal(only.equipment, null);
+});
+
+test('aventureiro: escolhas travadas são respeitadas', () => {
+  const choices = {
+    species: 'elfo',
+    subtype: 'do Mar',
+    class: 'guerreiro',
+    archetype: 'Duelista',
+    origin: 'Marujo',
+    primary: 'destreza',
+    secondary: 'carisma',
+    devotion: 'navegante',
+    complication: 'ser Azarado'
+  };
+  const c = generateAdventurer(choices, random);
+  assert.equal(c.race.id, 'elfo');
+  assert.equal(c.race.subtype, 'do Mar');
+  assert.equal(c.class.archetype, 'Duelista');
+  assert.equal(c.origin, 'Marujo');
+  assert.deepEqual(c.focus, ['destreza', 'carisma']);
+  assert.equal(c.devotion.id, 'navegante');
+  assert.match(c.description, /^Um Elfo do Mar, Guerreiro Duelista, origem Marujo, devoto da Navegante/);
+});
+
+test('aventureiro: sorteios sempre válidos', () => {
+  for (let i = 0; i < RUNS; i++) {
+    const c = generateAdventurer({}, random);
+    const species = SPECIES[c.race.id];
+    assert.ok(species);
+    assert.equal(Boolean(c.race.subtype), species.subtypes.length > 0);
+    assert.ok(CLASSES[c.class.id].archetypes.some((a) => a.name === c.class.archetype));
+    assert.ok(c.focus.length >= 1 && c.focus.length <= 2);
+    assert.equal(new Set(c.focus).size, c.focus.length);
+    const { required, options } = devotionRules(c.class.id, c.class.archetype);
+    if (required) assert.ok(options.some((a) => a.id === c.devotion.id), `${c.class.id} ${c.class.archetype} sem devoção válida`);
+    assert.doesNotMatch(c.description, /undefined|null|\s{2}|\n/);
+    assert.ok(c.description.startsWith(`${species.article} ${species.name}`));
+  }
+});
+
+test('aventureiro: classe divina com devoção "nenhuma" recebe um arconte permitido', () => {
+  for (let i = 0; i < 50; i++) {
+    const druid = generateAdventurer({ class: 'druida', devotion: 'none' }, random);
+    assert.ok(DRUID_ARCONTES.includes(druid.devotion.id));
+    const paladin = generateAdventurer({ class: 'cavaleiro', archetype: 'Paladino', devotion: 'none' }, random);
+    assert.notEqual(paladin.devotion.id, 'none');
+  }
+});

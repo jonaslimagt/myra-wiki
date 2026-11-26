@@ -123,7 +123,7 @@ nav:
               - Ad: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/ad.md
               - Gandarella: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/gandarella.md
               - Graciosa: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/graciosa.md
-              - O Primeiro Augusto: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-augusto.md
+              - O Augusto: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-augusto.md
               - O Primeiro Coletor: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-coletor.md
               - O Primeiro Menestrel: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-menestrel.md
               - O Primeiro Navegante: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-navegante.md
@@ -135,8 +135,7 @@ nav:
               - Acesso: biblioteca/divindades-e-entidades/panteao/acesso.md
               - Arcanista: biblioteca/divindades-e-entidades/panteao/arcanista.md
               - Arrebol: biblioteca/divindades-e-entidades/panteao/arrebol.md
-              - Artíficie: biblioteca/divindades-e-entidades/panteao/artificie.md
-              - Augusta: biblioteca/divindades-e-entidades/panteao/augusta.md
+              - Artífice: biblioteca/divindades-e-entidades/panteao/artifice.md
               - Coletora: biblioteca/divindades-e-entidades/panteao/coletora.md
               - Farol: biblioteca/divindades-e-entidades/panteao/farol.md
               - Flagelador: biblioteca/divindades-e-entidades/panteao/flagelador.md
@@ -149,6 +148,7 @@ nav:
               - Ocultista: biblioteca/divindades-e-entidades/panteao/ocultista.md
               - Pastor: biblioteca/divindades-e-entidades/panteao/pastor.md
               - Pelegrino: biblioteca/divindades-e-entidades/panteao/pelegrino.md
+              - Superiora: biblioteca/divindades-e-entidades/panteao/superiora.md
               - Trapaceiro: biblioteca/divindades-e-entidades/panteao/trapaceiro.md
               - Usurpador: biblioteca/divindades-e-entidades/panteao/usurpador.md
               - Zelosa: biblioteca/divindades-e-entidades/panteao/zelosa.md
@@ -336,16 +336,10 @@ nav:
 
 extra_css:
   - assets/styles.css
-  - assets/generator-styles.css
+  - assets/geradores/geradores.css
 
 extra_javascript:
-  - vendor/html2pdf.bundle.min.js
-  - vendor/html2canvas.min.js
-  - vendor/jspdf.umd.min.js
-  - vendor/html-to-image.min.js
-  - assets/generator-export.js
-  - assets/equipment-generator.js
-  - assets/generator-bundle.js
+  - assets/geradores/carregar.js
 
 markdown_extensions:
   - toc:
