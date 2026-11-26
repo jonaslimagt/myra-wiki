@@ -52,9 +52,9 @@
 
 9.000 AR. Orcs e Elfos do Mar exploram e ocupam todo o Infindo Oceano. Inicia-se a decadência dos Elfos Primordiais. Em Ana’ndor, o Império Élfico do Sol e da Lua é fundado;
 
-7.000 AR. Apollium se aproveita da ausência de Lillith para lançar sua influência sobre os Tiferinos no Segundo Império Tiferino; Em Shaoshu, o Dragão do Sol unifica as povoações humanas e animistas e funda seu próprio império, que perdura por mais de 6 mil anos;
+7.000 AR. Apollium se aproveita da ausência de Lillith para lançar sua influência sobre os Tiferinos no Segundo Império Tiferino; Em Shaoshu, o Dragão do Sol unifica as povoações humanas e animorfos e funda seu próprio império, que perdura por mais de 6 mil anos;
 
-6.400 AR. O Panteão Olimpiano assume a influência das Cidades-Estado humanas, feéricas e animistas em Arcádia. Os tritões formam suas primeiras cidades na Espinha do Oceano. Os quase dizimados Tiferinos azuis fundam a Guarda da Florada Azul e conseguem livrar seu povo do domínio de Apollium, criando o Terceiro Império Tiferino em Yardania;
+6.400 AR. O Panteão Olimpiano assume a influência das Cidades-Estado humanas, feéricas e animorfos em Arcádia. Os tritões formam suas primeiras cidades na Espinha do Oceano. Os quase dizimados Tiferinos azuis fundam a Guarda da Florada Azul e conseguem livrar seu povo do domínio de Apollium, criando o Terceiro Império Tiferino em Yardania;
 
 5.000 AR. A Era das Pragas se inicia no Império Élfico Primordial; O Império Tiferino anexa as Cidades Gnômicas e Loxodontes na Síbia. As primeiras lendas do Grande Portal do Oceano Infindo datam desse período, em relatos tanto dos Orcs quanto dos Elfos do Mar;
 
@@ -118,11 +118,11 @@
 
 500 AR. Os reinos de Leonia se vem atacados tanto pela Aliança do Aço Frio e pelas tropas sartianas, sendo o Reino de Neulanda a principal força de resistência. O Aço Frio define por assembleia unificar as tribos em três reinos: Fosgard, Boroterra e Ilhas Ikkborg; a Aliança também unifica antigos reinos conquistados em Leonia no Reino Vassalo de Ofordia;
 
-480 AR. Os Neulandeses expulsam as tropas sartianas e unificam humanos, elfos, firbolgs e animistas no Reino de Leonia. Humanos, animistas e halflings se unem para reconquistar o antigo território de Visco dos Tiferinos;
+480 AR. Os Neulandeses expulsam as tropas sartianas e unificam humanos, elfos, firbolgs e animorfos no Reino de Leonia. Humanos, animorfos e halflings se unem para reconquistar o antigo território de Visco dos Tiferinos;
 
 450 AR. Os ataques da Adaga da Montanha e os ataques ao território de Visco enfraquecem o Império Tiferino. A Grande Horda chega até as Muralhas de Shaoshu. Tribos Orcs no Oceano Infindo começam a se unir a Horda;
 
-420 AR. Os Tiferinos são derrotados na Península de Visco e Humanos, Halfling e Animistas começam a dividir o território. Os principais são o Reino de Alviscula, fundado pelos humanos, e o Reino de Bônia, fundado pelos Minotauros. A Corte Élfica de Bronze se desfaz e desaparece misteriosamente, um mal presságio para os Elfos de Anan’dor;
+420 AR. Os Tiferinos são derrotados na Península de Visco e Humanos, Halfling e Animorfos começam a dividir o território. Os principais são o Reino de Alviscula, fundado pelos humanos, e o Reino de Bônia, fundado pelos Minotauros. A Corte Élfica de Bronze se desfaz e desaparece misteriosamente, um mal presságio para os Elfos de Anan’dor;
 
 400 AR. Famílias Meio-Elfas começam a dominar o comércio no Dente Leste e ao norte de Sártia. Na Península de Visco, os Halfling fundam o Ducado do Baixo Porto. As cidades de Alilio e Scatania se tornam as primeiras Cidades Livres. Arfânia e Yardânia se separam do Império Tiferino, que começa a se fragmentar;
 
@@ -150,7 +150,7 @@
 
 150 AR. A Quinta Investida não consegue recuperar os territórios perdidos para os Tiferinos e se estende por muito mais tempo que o esperado. Insatisfeitos com a Grande Horda, a Horda do Mar se separa;
 
-130 AR. A Sexta Investida avança agora contra o Dente Quebrado e o Dente Oeste, criando reinos humanos e animistas menores, mas sem conseguir fortalecer a União. Em Sargo, os Meio-Elfos abrem os portões para os Tiferinos e iniciam relações comerciais;
+130 AR. A Sexta Investida avança agora contra o Dente Quebrado e o Dente Oeste, criando reinos humanos e animorfos menores, mas sem conseguir fortalecer a União. Em Sargo, os Meio-Elfos abrem os portões para os Tiferinos e iniciam relações comerciais;
 
 120 AR. A Sétima Investida volta novamente a atacar os territórios Tiferinos, mas não faz avanços. As Guildas de Scatania, Sargo, Daluz e Alilio começam a controlar o comércio no Mar Estreito. Na ilha de Saphimond, Meio-Elfos começam a construir um posto avançado. Na Espinha do Oceano, os Tritões deixam de avistar monstros abissais;
 

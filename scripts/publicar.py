@@ -201,6 +201,8 @@ class Vault:
                         rel = "@extra/" + f
                         self.anexos[rel] = abs_
                         self.anexo_por_nome.setdefault(chave(f), []).append(rel)
+        self.por_caminho = {tuple(chave(p) for p in rel[:-3].split("/")): n for rel, n in self.notas.items()}
+        self.ambiguos = {}  # (nota de origem, alvo) -> [notas candidatas]
         # se a mesma saída aparecer duas vezes, avisa
         vistas = {}
         self.colisoes = []
@@ -224,19 +226,30 @@ class Vault:
                 sufixo = alvo.split("/", i)[-1] + ".md"
                 if sufixo in self.notas:
                     return self.notas[sufixo]
+            # caminho parcial, como o Obsidian (ex.: "Panteão/Artífice"): a nota cujo caminho termina assim
+            partes = tuple(chave(p) for p in alvo.split("/") if p)
+            achadas = [n for k, n in self.por_caminho.items() if k[-len(partes):] == partes]
+            if len(achadas) == 1:
+                return achadas[0]
+            if len(achadas) > 1:
+                self.ambiguos[(origem.rel, alvo)] = sorted(n.rel for n in achadas)
+                return sorted(achadas, key=lambda n: self._dist(origem, n))[0]
         cands = self.por_nome.get(chave(posixpath.basename(alvo)), [])
         if not cands:
             return None
         if len(cands) == 1:
             return cands[0]
         # vários com o mesmo nome: o mais próximo da nota de origem
-        def dist(n):
-            a, b = origem.rel.split("/"), n.rel.split("/")
-            comum = 0
-            while comum < min(len(a), len(b)) and a[comum] == b[comum]:
-                comum += 1
-            return (len(a) - comum) + (len(b) - comum)
-        return sorted(cands, key=dist)[0]
+        return sorted(cands, key=lambda n: self._dist(origem, n))[0]
+
+    @staticmethod
+    def _dist(origem, n):
+        """Distância entre duas notas na árvore de pastas."""
+        a, b = origem.rel.split("/"), n.rel.split("/")
+        comum = 0
+        while comum < min(len(a), len(b)) and a[comum] == b[comum]:
+            comum += 1
+        return (len(a) - comum) + (len(b) - comum)
 
     def achar_anexo(self, alvo, origem):
         alvo = unquote(alvo).strip().replace("\\", "/")
@@ -553,6 +566,10 @@ def main():
         for nota, msgs in sorted(pub.avisos.items()):
             rel.append(f"### {nota}\n")
             rel += [f"- {m}" for m in msgs] + [""]
+    if v.ambiguos:
+        rel.append("## Links ambíguos (o caminho serve para mais de uma nota; foi usada a mais próxima)\n")
+        rel += [f"- `{origem}`: `[[{alvo}]]` → " + ", ".join(f"`{c}`" for c in cands)
+                for (origem, alvo), cands in sorted(v.ambiguos.items())] + [""]
     if geradores:
         rel.append("## Links quebrados nos dados dos geradores\n")
         rel += [f"- `{arq}`: `{cam}`" for arq, cam in geradores] + [""]
@@ -564,6 +581,8 @@ def main():
         open(caminho_rel, "w", encoding="utf-8").write(texto_rel)
     print(f"{len(publicadas)} notas publicadas, {len(ocultas)} ocultas, {len(pub.imagens)} imagens, "
           f"{sum(len(x) for x in pub.avisos.values())} avisos.")
+    if v.ambiguos:
+        print(f"Atenção: {len(v.ambiguos)} link(s) ambíguo(s) (veja o relatório).")
     if geradores:
         print(f"Atenção: {len(geradores)} link(s) quebrado(s) nos dados dos geradores (veja o relatório).")
     print(("Relatório: " + caminho_rel) if not a.simular else texto_rel)
