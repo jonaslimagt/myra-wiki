@@ -1,6 +1,5 @@
 site_name: Myra — Wiki Oficial
 site_description: Enciclopédia do mundo de Myra
-site_language: pt-BR
 site_url: https://saint-lemon.codeberg.page/myra-wiki/
 
 theme:
@@ -37,11 +36,14 @@ theme:
 nav:
   - Início: index.md
 
+  # >>> publicar.py: Biblioteca
   - Biblioteca:
       - Visão Geral: biblioteca/biblioteca.md
-
+      - Anais de Myra: biblioteca/anais-de-myra.md
       - Ancestralidades:
           - Introdução: biblioteca/ancestralidades/ancestralidades.md
+          - Aberrante: biblioteca/ancestralidades/aberrante.md
+          - Anão: biblioteca/ancestralidades/anao.md
           - Animorfos:
               - Introdução: biblioteca/ancestralidades/animorfos/moreau.md
               - Adaro: biblioteca/ancestralidades/animorfos/adaro.md
@@ -63,10 +65,14 @@ nav:
               - Sauriano: biblioteca/ancestralidades/animorfos/sauriano.md
               - Silurim: biblioteca/ancestralidades/animorfos/silurim.md
               - Topolino: biblioteca/ancestralidades/animorfos/topolino.md
+              - Troglodita: biblioteca/ancestralidades/animorfos/troglodita.md
               - Ursino: biblioteca/ancestralidades/animorfos/ursino.md
               - Vanara: biblioteca/ancestralidades/animorfos/vanara.md
               - Vulpino: biblioteca/ancestralidades/animorfos/vulpino.md
-
+          - Centauro: biblioteca/ancestralidades/centauro.md
+          - Dampiro: biblioteca/ancestralidades/dampiro.md
+          - Deva: biblioteca/ancestralidades/deva.md
+          - Draconato: biblioteca/ancestralidades/draconato.md
           - Elfos:
               - Introdução: biblioteca/ancestralidades/elfos/elfos.md
               - Elfo da Lua: biblioteca/ancestralidades/elfos/elfo-da-lua.md
@@ -75,26 +81,20 @@ nav:
               - Elfo do Mar: biblioteca/ancestralidades/elfos/elfo-do-mar.md
               - Elfo do Sol: biblioteca/ancestralidades/elfos/elfo-do-sol.md
               - Tabela de Elfos: biblioteca/ancestralidades/elfos/tabela-de-elfos.md
+          - Gnomo: biblioteca/ancestralidades/gnomo.md
           - Goblinoides:
               - Introdução: biblioteca/ancestralidades/goblinoides/goblinoides.md
               - Gobelim: biblioteca/ancestralidades/goblinoides/gobelim.md
               - Hobelim: biblioteca/ancestralidades/goblinoides/hobelim.md
               - Manjaléu: biblioteca/ancestralidades/goblinoides/manjaleu.md
               - Troll: biblioteca/ancestralidades/goblinoides/troll.md
+          - Golem: biblioteca/ancestralidades/golem.md
+          - Harpia: biblioteca/ancestralidades/harpia.md
           - Híbridos:
               - Introdução: biblioteca/ancestralidades/hibridos/hibridos.md
               - Meio-Elfo: biblioteca/ancestralidades/hibridos/meio-elfo.md
               - Meio-Gênio: biblioteca/ancestralidades/hibridos/meio-genio.md
               - Meio-Orque: biblioteca/ancestralidades/hibridos/meio-orque.md
-          - Aberrante: biblioteca/ancestralidades/aberrante.md
-          - Anão: biblioteca/ancestralidades/anao.md
-          - Centauro: biblioteca/ancestralidades/centauro.md
-          - Dampiro: biblioteca/ancestralidades/dampiro.md
-          - Deva: biblioteca/ancestralidades/deva.md
-          - Draconato: biblioteca/ancestralidades/draconato.md
-          - Gnomo: biblioteca/ancestralidades/gnomo.md
-          - Golem: biblioteca/ancestralidades/golem.md
-          - Harpia: biblioteca/ancestralidades/harpia.md
           - Humano: biblioteca/ancestralidades/humano.md
           - Jotum: biblioteca/ancestralidades/jotum.md
           - Kobold: biblioteca/ancestralidades/kobold.md
@@ -110,14 +110,25 @@ nav:
           - Sílfide: biblioteca/ancestralidades/silfide.md
           - Tritão: biblioteca/ancestralidades/tritao.md
           - Yokai: biblioteca/ancestralidades/yokai.md
-
       - Calendário: biblioteca/calendario.md
-
       - Classes:
           - Introdução: biblioteca/classes/classes.md
-
+          - Classes Fantasia Magicpunk PTBR: biblioteca/classes/classes-fantasia-magicpunk-ptbr.md
       - Divindades e Entidades:
-          - Visão Geral: biblioteca/divindades-e-entidades/divindades-e-entidades.md
+          - Introdução: biblioteca/divindades-e-entidades/divindades-e-entidades.md
+          - Dragões Celestiais:
+              - Introdução: biblioteca/divindades-e-entidades/dragoes-celestiais/dragoes-celestiais.md
+          - Entidades Mortas ou Perdidas:
+              - Introdução: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/entidades-mortas-ou-perdidas.md
+              - Ad: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/ad.md
+              - Gandarella: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/gandarella.md
+              - Graciosa: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/graciosa.md
+              - O Primeiro Augusto: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-augusto.md
+              - O Primeiro Coletor: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-coletor.md
+              - O Primeiro Menestrel: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-menestrel.md
+              - O Primeiro Navegante: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-navegante.md
+              - O Segundo Marechal: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-segundo-marechal.md
+              - Valente: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/valente.md
           - Ordem e Caos: biblioteca/divindades-e-entidades/ordem-e-caos.md
           - Panteão:
               - Introdução: biblioteca/divindades-e-entidades/panteao/panteao.md
@@ -141,8 +152,6 @@ nav:
               - Trapaceiro: biblioteca/divindades-e-entidades/panteao/trapaceiro.md
               - Usurpador: biblioteca/divindades-e-entidades/panteao/usurpador.md
               - Zelosa: biblioteca/divindades-e-entidades/panteao/zelosa.md
-          - Dragões Celestiais:
-              - Introdução: biblioteca/divindades-e-entidades/dragoes-celestiais/dragoes-celestiais.md
           - Zodíaco:
               - Introdução: biblioteca/divindades-e-entidades/zodiaco/zodiaco.md
               - A.L.P.H.A.: biblioteca/divindades-e-entidades/zodiaco/alpha.md
@@ -158,24 +167,12 @@ nav:
               - Redenção Elerin: biblioteca/divindades-e-entidades/zodiaco/redencao-elerin.md
               - Saar: biblioteca/divindades-e-entidades/zodiaco/saar.md
               - Tenji Aotsuki: biblioteca/divindades-e-entidades/zodiaco/tenji-aotsuki.md
-          - Entidades Mortas ou Perdidas:
-              - Introdução: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/entidades-mortas-ou-perdidas.md
-              - Ad: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/ad.md
-              - Gandarella: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/gandarella.md
-              - Graciosa: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/graciosa.md
-              - O Primeiro Augusto: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-augusto.md
-              - O Primeiro Coletor: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-coletor.md
-              - O Primeiro Menestrel: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-menestrel.md
-              - O Primeiro Navegante: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-primeiro-navegante.md
-              - O Segundo Marechal: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/o-segundo-marechal.md
-              - Valente: biblioteca/divindades-e-entidades/entidades-mortas-ou-perdidas/valente.md
-
       - Nações e Estados:
-          - Visão Geral: biblioteca/nacoes-e-estados/nacoes-e-estados.md
-          - Albônia:
-              - Introdução: biblioteca/nacoes-e-estados/albonia/albonia.md
+          - Introdução: biblioteca/nacoes-e-estados/nacoes-e-estados.md
           - Águas Livres:
               - Introdução: biblioteca/nacoes-e-estados/aguas-livres/aguas-livres.md
+          - Albônia:
+              - Introdução: biblioteca/nacoes-e-estados/albonia/albonia.md
           - Carminvânia:
               - Introdução: biblioteca/nacoes-e-estados/carminvania/carminvania.md
           - Cortes Élficas da Lua:
@@ -190,22 +187,26 @@ nav:
               - Introdução: biblioteca/nacoes-e-estados/imperio-kizir/imperio-kizir.md
           - Liga das Cidades Livres:
               - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/liga-das-cidades-livres.md
-              - Guarda Rapina: biblioteca/nacoes-e-estados/liga-das-cidades-livres/guarda-rapina.md
               - Alilio:
                   - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/alilio/alilio.md
                   - Tabelas:
+                      - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/alilio/tabelas/tabelas.md
                       - Espécies de Alilio: biblioteca/nacoes-e-estados/liga-das-cidades-livres/alilio/tabelas/especies-de-alilio.md
               - Astar:
                   - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/astar/astar.md
               - Daluz:
                   - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/daluz/daluz.md
+              - Guarda Rapina: biblioteca/nacoes-e-estados/liga-das-cidades-livres/guarda-rapina.md
               - Haeluran:
                   - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/haeluran/haeluran.md
               - Nova:
                   - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/nova/nova.md
               - Safimon:
                   - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/safimon/safimon.md
+                  - Imagens:
+                      - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/safimon/imagens/imagens.md
                   - Tabelas:
+                      - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/safimon/tabelas/tabelas.md
                       - Espécies de Safimon: biblioteca/nacoes-e-estados/liga-das-cidades-livres/safimon/tabelas/especies-de-safimon.md
               - Sargo:
                   - Introdução: biblioteca/nacoes-e-estados/liga-das-cidades-livres/sargo/sargo.md
@@ -223,7 +224,6 @@ nav:
               - Introdução: biblioteca/nacoes-e-estados/shaoshu/shaoshu.md
           - Yardânia:
               - Introdução: biblioteca/nacoes-e-estados/yardania/yardania.md
-
       - Organizações:
           - Introdução: biblioteca/organizacoes/organizacoes.md
           - Adaga da Montanha:
@@ -254,30 +254,27 @@ nav:
               - Introdução: biblioteca/organizacoes/pequena-familia/pequena-familia.md
           - Rosa Azul:
               - Introdução: biblioteca/organizacoes/rosa-azul/rosa-azul.md
-
       - Tabelas:
           - Introdução: biblioteca/tabelas/tabelas.md
-          - Elementos: biblioteca/tabelas/elementos.md
-          - Metais Aleatórios: biblioteca/tabelas/metais-aleatorios.md
           - Ancestralidades:
               - Introdução: biblioteca/tabelas/ancestralidades/ancestralidades.md
               - Ancestralidades Exóticas: biblioteca/tabelas/ancestralidades/ancestralidades-exoticas.md
               - Animorfos: biblioteca/tabelas/ancestralidades/animorfos.md
-              - Goblinóides: biblioteca/tabelas/ancestralidades/goblinoides.md
+              - Goblinoides: biblioteca/tabelas/ancestralidades/goblinoides.md
               - Híbridos: biblioteca/tabelas/ancestralidades/hibridos.md
           - Armas:
               - Introdução: biblioteca/tabelas/armas/armas.md
+              - Armas à Distância: biblioteca/tabelas/armas/armas-a-distancia.md
               - Armas de Fogo: biblioteca/tabelas/armas/armas-de-fogo.md
               - Armas Exóticas: biblioteca/tabelas/armas/armas-exoticas.md
               - Armas Leves: biblioteca/tabelas/armas/armas-leves.md
-              - Armas à Distância: biblioteca/tabelas/armas/armas-a-distancia.md
           - Classes:
               - Introdução: biblioteca/tabelas/classes/classes.md
               - Arcanista: biblioteca/tabelas/classes/arcanista.md
               - Artífice: biblioteca/tabelas/classes/artifice.md
               - Atirador: biblioteca/tabelas/classes/atirador.md
-              - Bardo: biblioteca/tabelas/classes/bardo.md
               - Bárbaro: biblioteca/tabelas/classes/barbaro.md
+              - Bardo: biblioteca/tabelas/classes/bardo.md
               - Cavaleiro: biblioteca/tabelas/classes/cavaleiro.md
               - Clérigo: biblioteca/tabelas/classes/clerigo.md
               - Druida: biblioteca/tabelas/classes/druida.md
@@ -287,6 +284,7 @@ nav:
               - Místico: biblioteca/tabelas/classes/mistico.md
               - Nobre: biblioteca/tabelas/classes/nobre.md
               - Patrulheiro: biblioteca/tabelas/classes/patrulheiro.md
+          - Elementos: biblioteca/tabelas/elementos.md
           - Itens:
               - Introdução: biblioteca/tabelas/itens/itens.md
               - Bebidas Comuns: biblioteca/tabelas/itens/bebidas-comuns.md
@@ -299,17 +297,21 @@ nav:
               - Kit de Ferramentas: biblioteca/tabelas/itens/kit-de-ferramentas.md
               - Kit de Jogos: biblioteca/tabelas/itens/kit-de-jogos.md
               - Trajes: biblioteca/tabelas/itens/trajes.md
+          - Metais Aleatórios: biblioteca/tabelas/metais-aleatorios.md
+  # <<< publicar.py: Biblioteca
 
   - Geradores: 
       - Visão Geral: generator/index.md
       - Gerador de Aventureiros: generator/gerador-de-aventureiros.md
       - Gerador de Equipamentos: generator/gerador-de-equipamentos.md
 
+  # >>> publicar.py: Literatura
   - Literatura:
       - Visão Geral: literatura/literatura.md
       - Harpia, Marujo, Kobold e Golem:
           - Introdução: literatura/harpia-marujo-kobold-e-golem/harpia-marujo-kobold-e-golem.md
           - Livro 1:
+              - Introdução: literatura/harpia-marujo-kobold-e-golem/livro-1/livro-1.md
               - Escuna Última Carta: literatura/harpia-marujo-kobold-e-golem/livro-1/escuna-ultima-carta.md
               - Personagens:
                   - Introdução: literatura/harpia-marujo-kobold-e-golem/livro-1/personagens/personagens.md
@@ -330,6 +332,7 @@ nav:
                   - Valentine Pelletier: literatura/harpia-marujo-kobold-e-golem/livro-1/personagens/valentine-pelletier.md
                   - Ximena: literatura/harpia-marujo-kobold-e-golem/livro-1/personagens/ximena.md
                   - Zari: literatura/harpia-marujo-kobold-e-golem/livro-1/personagens/zari.md
+  # <<< publicar.py: Literatura
 
 extra_css:
   - assets/styles.css

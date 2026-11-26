@@ -1,3 +1,5 @@
+# Clérigo
+
 |1d10|Arquétipo|
 |:-:|:--|
 |1–2|**Capelão**|

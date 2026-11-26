@@ -1,3 +1,6 @@
+---
+D100: "47"
+---
 # Anuro
 
 > *"O meu pai foi à guerra!"* - Toro, o Anuro, durante uma discussão na assembleia dos Anuros

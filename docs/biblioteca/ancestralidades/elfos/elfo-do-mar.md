@@ -1,3 +1,6 @@
+---
+D100: "56"
+---
 # Elfo do Mar
 
 Subtipo de [Elfos](elfos.md).

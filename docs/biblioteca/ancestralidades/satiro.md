@@ -1,7 +1,7 @@
 ---
 D100: 32-35
 ---
-#Myra #Raças 
+# Sátiro
 
 > *“Nos tiraram tudo, não permitam que tirem a nossa alegria.”* - Bardo Sátiro em um campo de refugiados
 

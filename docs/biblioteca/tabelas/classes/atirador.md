@@ -1,3 +1,4 @@
+# Atirador
 
 |1d10|Arquétipo|
 |:-:|:--|

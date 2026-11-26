@@ -1,7 +1,7 @@
 ---
 D100: 13-27
 ---
-#Myra #Raças 
+# Humano
 
 > *“Vivemos menos, somos mais frágeis, mas mesmo assim estamos em todo lugar e somos os mais difíceis de matar.”* - Kirk Martial, Caçador de Recompensas
 

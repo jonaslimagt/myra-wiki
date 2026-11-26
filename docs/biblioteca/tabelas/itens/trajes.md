@@ -1,3 +1,5 @@
+# Trajes
+
 | 1d8 | Tipo de Traje         |
 | --- | --------------------- |
 | 1   | roupas camufladas     |

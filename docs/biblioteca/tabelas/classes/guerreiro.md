@@ -1,3 +1,5 @@
+# Guerreiro
+
 |1d8|Arquétipo|
 |:-:|:--|
 |1|**Arqueiro**|

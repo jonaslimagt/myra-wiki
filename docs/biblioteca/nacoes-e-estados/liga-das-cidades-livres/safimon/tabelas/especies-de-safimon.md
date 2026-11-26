@@ -1,9 +1,9 @@
-#Myra #tabela 
+# Espécies de Safimon
 
 | 1d8 | Nome                                                                  |
 | --- | --------------------------------------------------------------------- |
-| 1-2 | [[Tritão\|Tritão]]       |
-| 3-4 | [[Humano\|Humano]]       |
-| 5-6 | [[Meio-Elfo\|Meio-Elfo]] |
-| 7   | [[Elfo do Mar]]                                                       |
-| 8   | [[Jonas Vault/Myra/Biblioteca/Tabelas/Ancestralidades/Ancestralidades]]                                              |
+| 1-2 | [Tritão](../../../../ancestralidades/tritao.md)       |
+| 3-4 | [Humano](../../../../ancestralidades/humano.md)       |
+| 5-6 | [Meio-Elfo](../../../../ancestralidades/hibridos/meio-elfo.md) |
+| 7   | [Elfo do Mar](../../../../ancestralidades/elfos/elfo-do-mar.md)                                                       |
+| 8   | [Ancestralidades](../../../../tabelas/ancestralidades/ancestralidades.md)                                              |

@@ -1,3 +1,5 @@
+# Cavaleiro
+
 |1d8|Arquétipo|
 |:-:|:--|
 |1|**Campeão**|

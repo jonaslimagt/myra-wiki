@@ -1,3 +1,5 @@
+# Místico
+
 |1d6|Arquétipo|
 |:-:|:--|
 |1|**Avatar**|

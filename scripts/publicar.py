@@ -1,0 +1,553 @@
+#!/usr/bin/env python3
+"""
+publicar.py — publica as notas de Myra do Obsidian na Wiki (MkDocs).
+
+Sentido único: vault  ->  myra-wiki-ptbr/docs
+O vault é a fonte. As pastas geradas na Wiki são apagadas e recriadas a cada
+execução, então NÃO edite à mão os arquivos dentro delas.
+
+Uso (na pasta myra-wiki-ptbr, com o venv ativo):
+    python scripts/publicar.py              # publica
+    python scripts/publicar.py --simular    # só mostra o relatório, não grava nada
+    python scripts/publicar.py --build      # publica e roda "mkdocs build --strict"
+
+Regras de conteúdo oculto (não vai para a Wiki):
+  * pastas/arquivos listados em OCULTAR (abaixo);
+  * notas com  wiki: false  (ou  publicar: false) no frontmatter;
+  * trechos entre %% ... %% (comentários do Obsidian);
+  * links para notas ocultas viram texto simples (sem link).
+"""
+
+# ============================ CONFIGURAÇÃO ============================
+
+# Pasta "Myra" dentro do vault do Obsidian.
+VAULT = r"C:\Users\jonas\Documents\Obsidian\Jonas Vault\Myra"
+
+# Pastas do vault que viram seções da Wiki  ->  pasta dentro de docs/
+SECOES = {
+    "Biblioteca": "biblioteca",
+    "Literatura": "literatura",
+}
+
+# Pastas fora do vault onde também procurar imagens (só o primeiro nível, sem subpastas).
+IMAGENS_EXTRAS = [
+    r"C:\Users\jonas\Documents\Obsidian",
+]
+
+# Onde as imagens usadas pelas notas são copiadas (dentro de docs/).
+PASTA_IMAGENS = "imagens"
+
+# Caminhos (relativos à pasta Myra do vault) que nunca são publicados.
+# Aceita curingas: * (qualquer nome) e ** (qualquer subpasta).
+OCULTAR = [
+    "Campanhas/**",
+    "Notas/**",
+    "Biblioteca/Classes/T20/**",
+    "Biblioteca/Classes/Magicpunk Fantasy Classes.md",
+    "Literatura/**/Capítulos/**",
+]
+
+# Publicar notas vazias? (aparecem no menu só com o título)
+PUBLICAR_VAZIAS = True
+
+# Rótulo da nota de pasta no menu (ex.: "Elfos/Elfos.md").
+ROTULO_NOTA_DE_PASTA = "Introdução"
+ROTULO_NOTA_DE_SECAO = "Visão Geral"
+
+# Chaves do frontmatter do Obsidian que não vão para a Wiki.
+FRONTMATTER_REMOVER = {"cssclasses", "cssclass", "banner", "banner_icon", "aliases", "wiki", "publicar"}
+
+# Tipos de callout do Obsidian -> admonition do MkDocs Material
+CALLOUTS = {
+    "note": "note", "info": "info", "tip": "tip", "hint": "tip", "important": "tip",
+    "warning": "warning", "caution": "warning", "attention": "warning",
+    "danger": "danger", "error": "danger", "bug": "bug", "example": "example",
+    "quote": "quote", "cite": "quote", "abstract": "abstract", "summary": "abstract",
+    "tldr": "abstract", "todo": "info", "question": "question", "faq": "question",
+    "help": "question", "success": "success", "check": "success", "done": "success",
+    "failure": "failure", "fail": "failure", "missing": "failure",
+}
+
+# =====================================================================
+
+import argparse
+import fnmatch
+import os
+import posixpath
+import re
+import shutil
+import subprocess
+import sys
+import unicodedata
+from urllib.parse import unquote
+
+EXT_IMAGEM = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".bmp", ".avif"}
+
+
+def slug(texto):
+    """'Anão do Sol' -> 'anao-do-sol' (mesma regra dos títulos do MkDocs)."""
+    t = unicodedata.normalize("NFKD", texto)
+    t = "".join(c for c in t if not unicodedata.combining(c)).lower()
+    t = re.sub(r"[^\w\s-]", "", t)
+    t = re.sub(r"[\s_]+", "-", t)
+    return re.sub(r"-+", "-", t).strip("-")
+
+
+def chave(texto):
+    """Comparação de nomes sem diferenciar maiúsculas (como o Obsidian)."""
+    return unicodedata.normalize("NFC", texto).casefold()
+
+
+def ordem_alfabetica(texto):
+    t = unicodedata.normalize("NFKD", texto)
+    return "".join(c for c in t if not unicodedata.combining(c)).casefold()
+
+
+def casa_padrao(rel, padrao):
+    if fnmatch.fnmatch(rel, padrao):
+        return True
+    if padrao.endswith("/**") and (rel == padrao[:-3] or rel.startswith(padrao[:-2])):
+        return True
+    if "**/" in padrao:  # ** também casa com zero pastas
+        return casa_padrao(rel, padrao.replace("**/", "", 1)) or fnmatch.fnmatch(rel, padrao.replace("**/", "*/"))
+    return False
+
+
+def oculto(rel):
+    return any(casa_padrao(rel, p) for p in OCULTAR)
+
+
+# ----------------------------- frontmatter -----------------------------
+
+def separar_frontmatter(texto):
+    m = re.match(r"---[ \t]*\n(.*?)\n---[ \t]*(\n|$)", texto, flags=re.S)
+    if not m:
+        return {}, [], texto
+    linhas = m.group(1).split("\n")
+    dados, chave_atual = {}, None
+    for ln in linhas:
+        mm = re.match(r"([A-Za-z0-9_\-]+):\s*(.*)$", ln)
+        if mm:
+            chave_atual = mm.group(1)
+            dados[chave_atual] = mm.group(2).strip()
+        elif chave_atual and ln.strip().startswith("- "):
+            dados[chave_atual] = (dados[chave_atual] + " " + ln.strip()[2:]).strip()
+    return dados, linhas, texto[m.end():]
+
+
+def frontmatter_publicavel(linhas):
+    saida, pular = [], False
+    for ln in linhas:
+        mm = re.match(r"([A-Za-z0-9_\-]+):", ln)
+        if mm:
+            pular = mm.group(1).lower() in FRONTMATTER_REMOVER
+        if not pular:
+            saida.append(ln)
+    return saida
+
+
+def falso(v):
+    return str(v).strip().strip("'\"").lower() in {"false", "nao", "não", "no", "0"}
+
+
+# ------------------------------ o vault ------------------------------
+
+class Nota:
+    def __init__(self, rel, abs_):
+        self.rel = rel                      # "Biblioteca/Ancestralidades/Anão.md"
+        self.abs = abs_
+        self.nome = posixpath.basename(rel)[:-3]
+        self.texto = open(abs_, encoding="utf-8-sig").read()
+        self.meta, self.fm_linhas, self.corpo = separar_frontmatter(self.texto)
+        partes = rel.split("/")
+        self.secao = partes[0]
+        pastas = [SECOES[partes[0]]] + [slug(p) for p in partes[1:-1]] if partes[0] in SECOES else []
+        self.saida = "/".join(pastas + [slug(self.nome) + ".md"]) if pastas else None
+        self.publicar = (
+            self.saida is not None
+            and not oculto(rel)
+            and not falso(self.meta.get("wiki", "true"))
+            and not falso(self.meta.get("publicar", "true"))
+            and (PUBLICAR_VAZIAS or self.corpo.strip())
+        )
+        pasta = partes[-2] if len(partes) > 1 else ""
+        tags = self.meta.get("tags", "")
+        self.nota_de_pasta = self.nome == pasta or "MOC" in tags
+
+
+class Vault:
+    def __init__(self, raiz):
+        self.raiz = raiz
+        self.notas, self.anexos = {}, {}
+        self.por_nome = {}
+        self.anexo_por_nome = {}
+        for r, ds, fs in os.walk(raiz):
+            ds[:] = [d for d in ds if not d.startswith(".")]
+            for f in fs:
+                abs_ = os.path.join(r, f)
+                rel = os.path.relpath(abs_, raiz).replace(os.sep, "/")
+                if f.endswith(".md"):
+                    n = Nota(rel, abs_)
+                    self.notas[rel] = n
+                    self.por_nome.setdefault(chave(n.nome), []).append(n)
+                else:
+                    self.anexos[rel] = abs_
+                    self.anexo_por_nome.setdefault(chave(f), []).append(rel)
+        for extra in IMAGENS_EXTRAS:
+            if os.path.isdir(extra):
+                for f in sorted(os.listdir(extra)):
+                    abs_ = os.path.join(extra, f)
+                    if os.path.isfile(abs_) and os.path.splitext(f)[1].lower() in EXT_IMAGEM:
+                        rel = "@extra/" + f
+                        self.anexos[rel] = abs_
+                        self.anexo_por_nome.setdefault(chave(f), []).append(rel)
+        # se a mesma saída aparecer duas vezes, avisa
+        vistas = {}
+        self.colisoes = []
+        for n in self.notas.values():
+            if n.publicar:
+                if n.saida in vistas:
+                    self.colisoes.append((vistas[n.saida].rel, n.rel))
+                vistas[n.saida] = n
+
+    def achar_nota(self, alvo, origem):
+        """Resolve como o Obsidian: caminho completo, relativo, ou só o nome."""
+        alvo = unquote(alvo).strip().replace("\\", "/")
+        if alvo.endswith(".md"):
+            alvo = alvo[:-3]
+        for cand in (alvo, posixpath.normpath(posixpath.join(posixpath.dirname(origem.rel), alvo))):
+            if cand + ".md" in self.notas:
+                return self.notas[cand + ".md"]
+        # caminho com prefixos antigos (ex.: "Jonas Vault/vault-control/Myra/...")
+        if "/" in alvo:
+            for i in range(1, alvo.count("/") + 1):
+                sufixo = alvo.split("/", i)[-1] + ".md"
+                if sufixo in self.notas:
+                    return self.notas[sufixo]
+        cands = self.por_nome.get(chave(posixpath.basename(alvo)), [])
+        if not cands:
+            return None
+        if len(cands) == 1:
+            return cands[0]
+        # vários com o mesmo nome: o mais próximo da nota de origem
+        def dist(n):
+            a, b = origem.rel.split("/"), n.rel.split("/")
+            comum = 0
+            while comum < min(len(a), len(b)) and a[comum] == b[comum]:
+                comum += 1
+            return (len(a) - comum) + (len(b) - comum)
+        return sorted(cands, key=dist)[0]
+
+    def achar_anexo(self, alvo, origem):
+        alvo = unquote(alvo).strip().replace("\\", "/")
+        for cand in (alvo, posixpath.normpath(posixpath.join(posixpath.dirname(origem.rel), alvo))):
+            if cand in self.anexos:
+                return cand
+        cands = self.anexo_por_nome.get(chave(posixpath.basename(alvo)), [])
+        return cands[0] if cands else None
+
+
+# ---------------------------- conversão ----------------------------
+
+class Publicador:
+    def __init__(self, vault, docs):
+        self.v = vault
+        self.docs = docs
+        self.imagens = {}          # rel no vault -> nome no docs
+        self.avisos = {}           # nota -> [avisos]
+
+    def avisar(self, nota, msg):
+        self.avisos.setdefault(nota.rel, []).append(msg)
+
+    def link_rel(self, origem_saida, destino_saida):
+        return posixpath.relpath(destino_saida, posixpath.dirname(origem_saida) or ".")
+
+    def imagem(self, nota, rel_anexo):
+        if rel_anexo not in self.imagens:
+            base, ext = posixpath.splitext(posixpath.basename(rel_anexo))
+            nome = slug(base) + ext.lower()
+            usados = set(self.imagens.values())
+            i = 2
+            while nome in usados:
+                nome = f"{slug(base)}-{i}{ext.lower()}"
+                i += 1
+            self.imagens[rel_anexo] = nome
+        return self.link_rel(nota.saida, f"{PASTA_IMAGENS}/{self.imagens[rel_anexo]}")
+
+    def wikilink(self, nota, alvo, rotulo, embed):
+        alvo = alvo.rstrip("\\")  # em tabelas o Obsidian escreve [[Nota\\|texto]]
+        alvo_nota, _, ancora = alvo.partition("#")
+        ancora = re.sub(r"^\^.*", "", ancora)  # referências de bloco (^id) não existem no MkDocs
+        ext = posixpath.splitext(alvo_nota)[1].lower()
+
+        if not embed and ext in EXT_IMAGEM:  # [[foto.png]] sem "!": link para a imagem
+            anexo = self.v.achar_anexo(alvo_nota, nota)
+            if not anexo:
+                self.avisar(nota, f"imagem não encontrada: `{alvo_nota}`")
+                return rotulo or alvo_nota
+            return f"[{rotulo or posixpath.basename(alvo_nota)}]({self.imagem(nota, anexo)})"
+
+        if embed and ext in EXT_IMAGEM:
+            anexo = self.v.achar_anexo(alvo_nota, nota)
+            if not anexo:
+                self.avisar(nota, f"imagem não encontrada: `{alvo_nota}`")
+                return ""
+            attrs, alt = "", ""
+            if rotulo:
+                m = re.fullmatch(r"(\d+)(?:x(\d+))?", rotulo.strip())
+                if m:
+                    attrs = f'{{ width="{m.group(1)}"' + (f' height="{m.group(2)}"' if m.group(2) else "") + " }"
+                elif rotulo.strip().lower() != "banner":
+                    alt = rotulo.strip()
+            return f"![{alt}]({self.imagem(nota, anexo)}){attrs}"
+
+        if ext and ext != ".md":  # pdf, áudio etc.
+            anexo = self.v.achar_anexo(alvo_nota, nota)
+            if not anexo:
+                self.avisar(nota, f"anexo não encontrado: `{alvo_nota}`")
+                return rotulo or alvo_nota
+            self.avisar(nota, f"anexo não-imagem ignorado: `{alvo_nota}`")
+            return rotulo or posixpath.basename(alvo_nota)
+
+        destino = self.v.achar_nota(alvo_nota, nota) if alvo_nota else nota
+        texto = rotulo or (alvo_nota and posixpath.basename(alvo_nota)) or ""
+        if ancora and not rotulo:
+            texto = f"{texto} › {ancora}" if texto else ancora
+        texto = texto.strip()
+        if destino is None:
+            self.avisar(nota, f"link quebrado: `[[{alvo}]]`")
+            return texto
+        if not destino.publicar:
+            self.avisar(nota, f"link para nota oculta virou texto: `[[{alvo}]]`")
+            return texto
+        href = "" if destino is nota else self.link_rel(nota.saida, destino.saida)
+        if ancora:
+            href += "#" + slug(ancora)
+        if embed:
+            self.avisar(nota, f"nota incorporada virou link: `![[{alvo}]]`")
+            return f"[{texto}]({href})"
+        return f"[{texto}]({href})"
+
+    def link_markdown(self, nota, m):
+        embed, rotulo, href = m.group(1), m.group(2), m.group(3)
+        if re.match(r"^[a-z][a-z0-9+.-]*:", href, flags=re.I) or href.startswith("#"):
+            return m.group(0)
+        caminho, _, ancora = href.partition("#")
+        ext = posixpath.splitext(unquote(caminho))[1].lower()
+        if ext in EXT_IMAGEM:
+            anexo = self.v.achar_anexo(caminho, nota)
+            if not anexo:
+                self.avisar(nota, f"imagem não encontrada: `{caminho}`")
+                return ""
+            return f"{embed}[{rotulo}]({self.imagem(nota, anexo)})"
+        destino = self.v.achar_nota(caminho, nota)
+        if destino is None:
+            self.avisar(nota, f"link quebrado: `{href}`")
+            return rotulo
+        if not destino.publicar:
+            self.avisar(nota, f"link para nota oculta virou texto: `{href}`")
+            return rotulo
+        h = self.link_rel(nota.saida, destino.saida) + (("#" + slug(unquote(ancora))) if ancora else "")
+        return f"[{rotulo}]({h})"
+
+    def callouts(self, texto):
+        linhas, saida, i = texto.split("\n"), [], 0
+        while i < len(linhas):
+            m = re.match(r"^>\s*\[!([\w-]+)\]([+-]?)\s*(.*)$", linhas[i])
+            if not m:
+                saida.append(linhas[i]); i += 1; continue
+            tipo, titulo = m.group(1).lower(), m.group(3).strip()
+            i += 1
+            corpo = []
+            while i < len(linhas) and linhas[i].startswith(">"):
+                corpo.append(re.sub(r"^>\s?", "", linhas[i])); i += 1
+            if tipo.startswith("banner"):
+                continue  # ícone do plugin Banners: não existe na Wiki
+            adm = CALLOUTS.get(tipo, "note")
+            saida.append(f'!!! {adm}' + (f' "{titulo}"' if titulo else ""))
+            saida.extend(("    " + c) if c.strip() else "" for c in corpo)
+            saida.append("")
+        return "\n".join(saida)
+
+    def converter(self, nota):
+        corpo = nota.corpo.replace("\r\n", "\n")
+        # 1) Zoottelkeeper: some; se a nota for só o índice, vira lista numerada
+        zk = re.search(r"%% Zoottelkeeper: Beginning.*?%%\n(.*?)%% Zoottelkeeper: End[^\n]*%%\n?", corpo, flags=re.S)
+        if zk:
+            corpo = corpo[:zk.start()] + corpo[zk.end():]
+            resto = re.sub(r"(?m)^\s*(#[^\s#]\S*\s*)+$", "", re.sub(r"%%.*?%%", "", corpo, flags=re.S)).strip()
+            if not resto:
+                itens = [l.strip() for l in zk.group(1).split("\n") if l.strip()]
+                corpo = "\n".join(f"{k}. {it}" for k, it in enumerate(itens, 1)) + "\n"
+        # 2) separa blocos de código para não mexer neles
+        partes = re.split(r"(```.*?```|`[^`\n]*`)", corpo, flags=re.S)
+        for k in range(0, len(partes), 2):
+            t = partes[k]
+            t = re.sub(r"%%.*?%%", "", t, flags=re.S)                      # comentários
+            t = re.sub(r"(?m)^[ \t]*(#[^\s#][^\s]*[ \t]*)+$", "", t)       # linhas só de tags
+            t = self.callouts(t)
+            t = re.sub(r"(!?)\[([^\]]*)\]\(<?([^)>\s]+)>?\)", lambda m: self.link_markdown(nota, m), t)
+            t = re.sub(r"(!?)\[\[([^\]|]+)(?:\|([^\]]*))?\]\]",
+                       lambda m: self.wikilink(nota, m.group(2), m.group(3), bool(m.group(1))), t)
+            t = re.sub(r"(?m)\s+\^[A-Za-z0-9-]+$", "", t)                  # ids de bloco
+            partes[k] = t
+        corpo = "".join(partes)
+        corpo = re.sub(r"\n{3,}", "\n\n", corpo).strip("\n")
+        # 3) título
+        if not re.match(r"#\s", corpo):
+            corpo = f"# {nota.nome}\n\n{corpo}" if corpo else f"# {nota.nome}"
+        fm = frontmatter_publicavel(nota.fm_linhas)
+        cab = ("---\n" + "\n".join(fm) + "\n---\n") if any(l.strip() for l in fm) else ""
+        return cab + corpo + "\n"
+
+    def titulo(self, nota):
+        m = re.search(r"(?m)^#\s+(.+)$", nota.corpo)
+        return nota.nome
+
+    # ------------------------------ menu ------------------------------
+    def menu(self, secao_vault):
+        arvore = {}
+        for n in self.v.notas.values():
+            if n.publicar and n.secao == secao_vault:
+                no = arvore
+                for p in n.rel.split("/")[1:-1]:
+                    no = no.setdefault(p, {})
+                no.setdefault("__notas__", []).append(n)
+
+        def montar(no, nome_pasta, nivel):
+            itens = []
+            notas = no.get("__notas__", [])
+            capa = [n for n in notas if n.nome == nome_pasta] or [n for n in notas if n.nota_de_pasta]
+            capa = capa[0] if capa else None
+            filhos = []
+            for n in notas:
+                if n is not capa:
+                    filhos.append((ordem_alfabetica(n.nome), {n.nome: n.saida}))
+            for pasta, sub in no.items():
+                if pasta != "__notas__":
+                    filhos.append((ordem_alfabetica(pasta), {pasta: montar(sub, pasta, nivel + 1)}))
+            if capa:
+                rot = ROTULO_NOTA_DE_SECAO if nivel == 0 else ROTULO_NOTA_DE_PASTA
+                itens.append({rot: capa.saida})
+            itens += [f for _, f in sorted(filhos, key=lambda x: x[0])]
+            return itens
+
+        return montar(arvore, secao_vault, 0)
+
+    def yaml_menu(self, itens, recuo):
+        linhas = []
+        for it in itens:
+            (rot, val), = it.items()
+            r = rot if re.fullmatch(r"[\wÀ-ÿ ,.()'’-]+", rot) and ":" not in rot else '"' + rot.replace('"', '\\"') + '"'
+            if isinstance(val, list):
+                linhas.append(f"{' ' * recuo}- {r}:")
+                linhas += self.yaml_menu(val, recuo + 4)
+            else:
+                linhas.append(f"{' ' * recuo}- {r}: {val}")
+        return linhas
+
+
+def colocar_marcadores(texto, secao):
+    """Na primeira execução, troca o bloco '  - Secao:' do nav pelos marcadores do script."""
+    linhas = texto.split("\n")
+    try:
+        ini = next(i for i, l in enumerate(linhas) if re.match(rf"  - {re.escape(secao)}:\s*$", l))
+    except StopIteration:
+        return texto
+    fim = ini + 1
+    while fim < len(linhas) and (linhas[fim].startswith("    ") or not linhas[fim].strip()):
+        fim += 1
+    while fim > ini + 1 and not linhas[fim - 1].strip():
+        fim -= 1
+    novo = [f"  # >>> publicar.py: {secao}", f"  # <<< publicar.py: {secao}"]
+    return "\n".join(linhas[:ini] + novo + linhas[fim:])
+
+
+def atualizar_mkdocs(caminho, blocos):
+    texto = open(caminho, encoding="utf-8").read()
+    if re.search(r"(?m)^site_language:", texto):
+        # chave inválida no MkDocs (o idioma já está em theme.language); quebra o build --strict
+        texto = re.sub(r"(?m)^site_language:.*\n", "", texto)
+        print("mkdocs.yml: removida a chave inválida 'site_language' (o idioma continua em theme.language).")
+    for secao in blocos:
+        if f"# >>> publicar.py: {secao}" not in texto:
+            texto = colocar_marcadores(texto, secao)
+    for secao, linhas in blocos.items():
+        ini, fim = f"  # >>> publicar.py: {secao}", f"  # <<< publicar.py: {secao}"
+        novo = ini + "\n" + "\n".join(linhas) + "\n" + fim
+        padrao = re.compile(re.escape(ini) + r".*?" + re.escape(fim), flags=re.S)
+        if padrao.search(texto):
+            texto = padrao.sub(lambda _: novo, texto)
+        else:
+            print(f"AVISO: marcadores de '{secao}' não encontrados no mkdocs.yml; menu não atualizado.")
+    open(caminho, "w", encoding="utf-8", newline="\n").write(texto)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="Publica o vault de Myra na Wiki.")
+    ap.add_argument("--vault", default=VAULT)
+    ap.add_argument("--wiki", default=os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    ap.add_argument("--imagens-extras", action="append", help="outra pasta com imagens (pode repetir)")
+    ap.add_argument("--simular", action="store_true", help="não grava nada, só mostra o relatório")
+    ap.add_argument("--build", action="store_true", help="roda mkdocs build --strict no fim")
+    a = ap.parse_args()
+
+    if a.imagens_extras:
+        IMAGENS_EXTRAS[:] = a.imagens_extras
+    docs = os.path.join(a.wiki, "docs")
+    if not os.path.isdir(a.vault):
+        sys.exit(f"Vault não encontrado: {a.vault}")
+    v = Vault(a.vault)
+    pub = Publicador(v, docs)
+    publicadas = sorted((n for n in v.notas.values() if n.publicar), key=lambda n: n.rel)
+    convertidas = {n.saida: pub.converter(n) for n in publicadas}
+
+    blocos = {}
+    for secao_vault, secao_docs in SECOES.items():
+        blocos[secao_vault] = pub.yaml_menu([{secao_vault: pub.menu(secao_vault)}], 2)
+
+    ocultas = [n.rel for n in v.notas.values() if not n.publicar and n.secao in SECOES]
+
+    if not a.simular:
+        for pasta in list(SECOES.values()) + [PASTA_IMAGENS]:
+            shutil.rmtree(os.path.join(docs, pasta), ignore_errors=True)
+        for saida, texto in convertidas.items():
+            destino = os.path.join(docs, *saida.split("/"))
+            os.makedirs(os.path.dirname(destino), exist_ok=True)
+            open(destino, "w", encoding="utf-8", newline="\n").write(texto)
+        os.makedirs(os.path.join(docs, PASTA_IMAGENS), exist_ok=True)
+        for rel, nome in pub.imagens.items():
+            shutil.copy2(v.anexos[rel], os.path.join(docs, PASTA_IMAGENS, nome))
+        atualizar_mkdocs(os.path.join(a.wiki, "mkdocs.yml"), blocos)
+
+    # relatório
+    rel = [f"# Relatório de publicação\n",
+           f"- Notas publicadas: **{len(publicadas)}**",
+           f"- Notas ocultas: **{len(ocultas)}**",
+           f"- Imagens copiadas: **{len(pub.imagens)}**",
+           f"- Notas com avisos: **{len(pub.avisos)}**\n"]
+    if v.colisoes:
+        rel.append("## Notas com o mesmo endereço na Wiki (renomeie uma delas)\n")
+        rel += [f"- `{x}` e `{y}`" for x, y in v.colisoes] + [""]
+    if pub.avisos:
+        rel.append("## Avisos por nota\n")
+        for nota, msgs in sorted(pub.avisos.items()):
+            rel.append(f"### {nota}\n")
+            rel += [f"- {m}" for m in msgs] + [""]
+    rel.append("## Notas ocultas (não publicadas)\n")
+    rel += [f"- `{x}`" for x in sorted(ocultas)]
+    texto_rel = "\n".join(rel) + "\n"
+    caminho_rel = os.path.join(a.wiki, "relatorio-publicacao.md")
+    if not a.simular:
+        open(caminho_rel, "w", encoding="utf-8").write(texto_rel)
+    print(f"{len(publicadas)} notas publicadas, {len(ocultas)} ocultas, {len(pub.imagens)} imagens, "
+          f"{sum(len(x) for x in pub.avisos.values())} avisos.")
+    print(("Relatório: " + caminho_rel) if not a.simular else texto_rel)
+
+    if a.build and not a.simular:
+        r = subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict"], cwd=a.wiki)
+        sys.exit(r.returncode)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,10 @@
 ---
 D100: 69-70
 ---
-#Myra #Raças 
-Considerado um [[Jonas Vault/vault-control/Myra/Biblioteca/Ancestralidades/Híbridos/Híbridos|Híbridos]]. Metade [[Orque]] e [[Humano|Humano]]
+# Meio-Orque
+
+> *“Nah, eu sou Orque o suficiente!”* - Pirata Meio-Orque tento ser recrutada por um navio Orque da Horda do Mar
+
+Meio-Orques são figuras conhecidas no Grande Deserto ou nas tripulações da Horda do Mar.
+
+Considerado um [Híbrido](hibridos.md). Metade [Orque](../orque.md) e [Humano](../humano.md).

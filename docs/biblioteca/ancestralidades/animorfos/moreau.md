@@ -1,3 +1,7 @@
+---
+D100: 36-45
+tags: [MOC]
+---
 # Animorfos
 
 > *“Antropomorfo é a mãe, seu maldito!”* - Moreau do Camundongo iniciando briga generalizada em taverna em [Grandlion](../../nacoes-e-estados/grandlion/grandlion.md)

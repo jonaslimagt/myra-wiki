@@ -1,4 +1,6 @@
 ---
 D100: "93"
 ---
-#Myra #Raças 
+# Meio-Gênio
+
+Considerado um [Híbrido](hibridos.md).

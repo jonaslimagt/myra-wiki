@@ -1,3 +1,5 @@
+# Armas de Fogo
+
 |1d12|Arma|
 |:-:|:-:|
 |1|um Arcabuz|

@@ -1,3 +1,5 @@
+# Bardo
+
 |1d6|Arquétipo|
 |:-:|:--|
 |1|**Apostador**|

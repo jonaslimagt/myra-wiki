@@ -1,3 +1,5 @@
+# Clarim da Manhã
+
 Se sabe muito pouco sobre a origem do Clarim da Manhã e o pouco que sabemos diz que qualquer pessoa de qualquer linhagem e lugar que esteja disposto a ajudar outros que desejem fazer desse mundo um lugar melhor e que seja bem sucedido em um criterioso escrutínio pode fazer parte da organização.
 
 E não se engane, muitos com segundas intenções já tentaram se infiltrar em suas fileiras e tantos outros tentaram impedir sua influência, sem sucesso. Pois se você estiver em qualquer canto de Myra e se procurar atentamente, verá num broche de um comerciante, entalhado no batente de pedra de um prédio ou grafado na maçaneta de uma porta o brasão de uma corneta frente um céu raiado.

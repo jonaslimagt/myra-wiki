@@ -1,7 +1,7 @@
 ---
 D100: 85-86
 ---
-#Myra #Raças 
+# Kobold
 
 > *“Cabem em qualquer lugar e são leais a quem lhes dá a mão, por isso são os melhores olhos que você pode querer.”* - General Yisu, a Convertida
 
@@ -10,4 +10,3 @@ Kobolds são resilientes. É o primeiro ponto que deve se entender sobre eles. E
 Kobolds são leais. Eles irão buscar seus objetivos até o fim, não importa quão perigoso será o caminho, pois eles nunca esquecerão suas origens, sua jornada e aqueles que lhe ajudaram. Para um Kobold, sua falha desonrará o esforço daqueles que vieram antes.
 
 Kobolds são coletivos. Eles possuem um senso peculiar de família. Não existem pais ou filhos, todos são irmãos, mais velhos ou mais novos. Se duas mãos não são capazes de fazer uma tarefa, mais algumas poderão ajudar, se um Kobold cai, dois surgirão no lugar.
-

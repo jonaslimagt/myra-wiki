@@ -1,7 +1,7 @@
 ---
 D100: 1-7
 ---
-#Myra #Raças 
+# Pequenino
 
 > *“Calorosos, hospitaleiros, festeiros... Não se engane, pois o Pequenino certo pode ser sua perdição.”* - Detetive Radak Grandale
 

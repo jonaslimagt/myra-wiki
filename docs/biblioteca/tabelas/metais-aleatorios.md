@@ -1,3 +1,5 @@
+# Metais Aleatórios
+
 | 1d8 | Material |
 |-----|----------|
 |  1  | aço      |

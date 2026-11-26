@@ -1,3 +1,6 @@
+---
+D100: "46"
+---
 # Gnoll
 
 > *"Hi! Hi! Hi! Olha o que encontramos aqui!"* - ri um capanga Gnoll para uma dupla de jovens aventureiros
