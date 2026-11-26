@@ -1,4 +1,4 @@
-# 🤼‍♂️ Imobilizador
+# Imobilizador
 
 Prefere agarrar a bater. Derruba, arremessa e prende os inimigos no chão, controlando a luta com força e técnica.
 

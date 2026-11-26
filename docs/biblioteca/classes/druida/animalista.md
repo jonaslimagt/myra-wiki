@@ -1,4 +1,4 @@
-# 🐾 Animalista
+# Animalista
 
 Metade gente, metade fera. Assume a forma de animais selvagens, luta com garras e dentes e tem com as feras um laço mais forte do que com as pessoas.
 

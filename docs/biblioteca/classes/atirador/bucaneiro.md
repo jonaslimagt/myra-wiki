@@ -1,4 +1,4 @@
-# 🏴‍☠️ Bucaneiro
+# Bucaneiro
 
 Pirata dos mares e dos céus, com uma lâmina numa mão e uma pistola na outra. Pula de mastros, balança em cordas e nunca perde a chance de uma entrada dramática.
 

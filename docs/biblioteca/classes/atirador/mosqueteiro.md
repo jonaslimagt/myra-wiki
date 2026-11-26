@@ -1,4 +1,4 @@
-# 🤺 Mosqueteiro
+# Mosqueteiro
 
 Soldado de elite, leal aos companheiros e à coroa. Combina mosquete e espada com disciplina e honra, e luta melhor quando está ao lado de quem jurou proteger.
 

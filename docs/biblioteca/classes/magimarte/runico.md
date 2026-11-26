@@ -1,4 +1,4 @@
-# ✳️ Rúnico
+# Rúnico
 
 Grava símbolos antigos na pele e nas armas, e cada runa desperta um poder diferente. Seu corpo é um livro de magia que ele lê em pleno combate.
 

@@ -1,4 +1,4 @@
-# ⚔️ Ferreiro de Batalha
+# Ferreiro de Batalha
 
 Forja as próprias armas e armaduras e as encanta com runas e mana. Luta na linha de frente com equipamento que ele mesmo fez, e ainda conserta o dos amigos depois da luta.
 

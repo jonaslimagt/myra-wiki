@@ -1,4 +1,4 @@
-# 🏹 Caçador
+# Caçador
 
 Rastreador silencioso que conhece cada trilha da floresta. Persegue a presa por dias, se for preciso, e a abate com precisão quando chega a hora.
 

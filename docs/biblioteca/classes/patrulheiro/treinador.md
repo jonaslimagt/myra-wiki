@@ -1,4 +1,4 @@
-# 🐺 Treinador
+# Treinador
 
 Lidera uma matilha de companheiros animais que lutam ao seu lado. Entre eles há uma confiança que nenhuma palavra explicaria.
 

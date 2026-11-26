@@ -1,4 +1,4 @@
-# 🤠 Pistoleiro
+# Pistoleiro
 
 O mais rápido no gatilho. Vive de duelos ao meio-dia, olhares afiados e reflexos que parecem impossíveis, e raramente precisa de um segundo tiro.
 

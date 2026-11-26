@@ -1,4 +1,4 @@
-# 🎖️ Comandante
+# Comandante
 
 Líder nato no campo de batalha. Grita ordens, organiza o caos e faz com que cada aliado lute melhor só por estar ao seu lado.
 

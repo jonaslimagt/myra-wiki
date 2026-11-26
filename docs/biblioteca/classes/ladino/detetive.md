@@ -1,4 +1,4 @@
-# 🕵️ Detetive
+# Detetive
 
 Observador incansável e mente afiada. Repara em detalhes que ninguém vê, junta as pistas e desvenda mistérios, e usa cada segredo descoberto como arma.
 

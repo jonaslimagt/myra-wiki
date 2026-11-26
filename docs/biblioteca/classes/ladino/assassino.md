@@ -1,4 +1,4 @@
-# 🗡️ Assassino
+# Assassino
 
 A morte silenciosa que vem das sombras. Estuda o alvo, espera a hora certa e ataca uma única vez, antes que alguém perceba que ele estava ali.
 

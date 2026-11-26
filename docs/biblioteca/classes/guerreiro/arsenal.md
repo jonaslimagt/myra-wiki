@@ -1,4 +1,4 @@
-# ⚔️ Arsenal
+# Arsenal
 
 Um arsenal ambulante: domina todas as armas e manobras e troca de estilo conforme a luta pede. Espada, machado ou lança, ele sempre tem a ferramenta e a tática certas.
 

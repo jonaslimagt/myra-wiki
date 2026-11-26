@@ -1,4 +1,4 @@
-# 👥 Eco
+# Eco
 
 Nunca está sozinho: um aliado espectral luta ao seu lado, repetindo e completando os seus movimentos como uma sombra viva.
 

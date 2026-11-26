@@ -1,4 +1,4 @@
-# 💉 Envenenador
+# Envenenador
 
 Especialista em toxinas que nunca luta de forma justa. Uma lâmina untada, uma armadilha preparada ou uma bebida batizada, e o inimigo cai sem entender o porquê.
 

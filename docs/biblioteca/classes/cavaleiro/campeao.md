@@ -1,4 +1,4 @@
-# 🏰 Campeão
+# Campeão
 
 O cavaleiro dos contos: leal, virtuoso e exemplar. Luta em nome de um reino, de uma causa ou de um ideal, e inspira todos ao seu redor a serem melhores.
 

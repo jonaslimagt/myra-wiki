@@ -1,4 +1,4 @@
-# 💢 Berserker
+# Berserker
 
 Quando entra em batalha, deixa de pensar e apenas destrói. Cada inimigo que cai o deixa mais faminto pelo próximo, e nem a dor nem a morte parecem capazes de pará-lo.
 

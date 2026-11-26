@@ -1,4 +1,4 @@
-# 🌪️ Dobrador
+# Dobrador
 
 Artista marcial que move os elementos com o corpo. Cada chute, soco e postura comanda o fogo, a água, o ar ou a terra.
 

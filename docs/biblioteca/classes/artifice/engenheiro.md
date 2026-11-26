@@ -1,4 +1,4 @@
-# 🛠️ Engenheiro
+# Engenheiro
 
 Constrói máquinas que pensam, andam e lutam por ele. Seus constructos e engenhocas movidos a mana são, ao mesmo tempo, os seus companheiros e a sua obra-prima.
 

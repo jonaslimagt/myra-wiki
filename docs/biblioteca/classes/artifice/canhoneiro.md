@@ -1,4 +1,4 @@
-# 💥 Canhoneiro
+# Canhoneiro
 
 Acredita que todo problema tem solução, desde que o calibre seja grande o bastante. Arrasta um canhão magitec para a batalha e transforma o campo inimigo em cratera.
 

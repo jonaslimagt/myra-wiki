@@ -1,4 +1,4 @@
-# 🗡️ Místico
+# Místico
 
 Guerreiro e feiticeiro ao mesmo tempo. Encanta a própria arma e lança magias através dela, misturando aço e feitiço no mesmo golpe.
 

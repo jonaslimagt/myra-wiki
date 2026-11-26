@@ -1,4 +1,4 @@
-# 💰 Mercador
+# Mercador
 
 Sabe que tudo tem um preço, inclusive a lealdade. Compra poder, aliados e soluções com ouro e favores, e sempre sai do negócio com lucro.
 

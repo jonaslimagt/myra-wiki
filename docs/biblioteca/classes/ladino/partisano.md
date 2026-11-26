@@ -1,4 +1,4 @@
-# 🔥 Partisano
+# Partisano
 
 Rebelde contra um poder maior. Sabota, embosca e luta em guerrilha, transformando cada beco e cada floresta num campo de batalha a seu favor.
 

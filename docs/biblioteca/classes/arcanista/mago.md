@@ -1,4 +1,4 @@
-# 📚 Mago
+# Mago
 
 O estudioso clássico: passa as manhãs debruçado sobre o grimório, memorizando fórmulas para o dia. Conhece mais magias que qualquer outro arcanista, desde que tenha tido tempo de se preparar.
 

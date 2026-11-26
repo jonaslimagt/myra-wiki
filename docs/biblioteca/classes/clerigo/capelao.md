@@ -1,4 +1,4 @@
-# 🛡️ Capelão
+# Capelão
 
 Clérigo de batalha que fica ao lado dos fiéis no meio da luta. Protege, cura e não recua enquanto houver alguém sob os seus cuidados.
 

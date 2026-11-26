@@ -1,4 +1,4 @@
-# 🍶 Mestre Bêbado
+# Mestre Bêbado
 
 Cambaleia, tropeça e parece prestes a cair, até o golpe chegar de onde ninguém esperava. Sua luta é caótica, fluida e impossível de prever.
 

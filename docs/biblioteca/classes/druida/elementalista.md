@@ -1,4 +1,4 @@
-# 🌊 Elementalista
+# Elementalista
 
 Comanda a terra, o vento, o fogo e a água em seu estado mais bruto. Ergue muralhas de pedra, chama tempestades e faz o próprio terreno lutar a seu favor.
 

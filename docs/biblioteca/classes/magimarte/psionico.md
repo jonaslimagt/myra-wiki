@@ -1,4 +1,4 @@
-# 🧠 Psiônico
+# Psiônico
 
 Luta com a mente: lâminas feitas de pensamento, objetos que voam e inimigos que hesitam sem saber por quê.
 

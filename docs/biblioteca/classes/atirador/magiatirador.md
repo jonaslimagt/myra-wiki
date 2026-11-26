@@ -1,4 +1,4 @@
-# 🎇 Magiatirador
+# Magiatirador
 
 Carrega balas encantadas de fogo, gelo, raio e efeitos ainda mais estranhos. Cada tiro é um pequeno feitiço, escolhido na hora certa para o alvo certo.
 

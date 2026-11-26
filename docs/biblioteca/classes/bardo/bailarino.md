@@ -1,4 +1,4 @@
-# 💃 Bailarino
+# Bailarino
 
 Seu corpo é o instrumento e o campo de batalha é o tablado. Cada passo de dança inspira os aliados ou desequilibra os inimigos, com graça e ritmo.
 

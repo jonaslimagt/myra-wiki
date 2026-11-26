@@ -1,4 +1,4 @@
-# 🪑 Brigão
+# Brigão
 
 O rei da briga de bar. Luta sujo, usa cadeiras, garrafas e o que estiver à mão, e aguenta mais pancada do que parece possível.
 

@@ -1,4 +1,4 @@
-# 🌟 Avatar
+# Avatar
 
 Possui um alter-ego mágico e se transforma nele quando a situação exige. Por alguns momentos, deixa de ser uma pessoa comum e se torna uma lenda.
 

@@ -1,4 +1,4 @@
-# 🛡️ Encouraçado
+# Encouraçado
 
 Uma fortaleza ambulante, coberto de aço e com um escudo do tamanho de uma porta. Nada passa por ele, e os aliados sabem que atrás dele estão seguros.
 

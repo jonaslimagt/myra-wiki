@@ -1,4 +1,4 @@
-# 🦅 Falcoeiro
+# Falcoeiro
 
 Tem uma ave de rapina ou uma fera voadora como companheira inseparável. Ela vigia os céus, persegue a presa e ataca do alto.
 

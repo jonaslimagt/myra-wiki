@@ -1,4 +1,4 @@
-# 🕵️ Mafioso
+# Mafioso
 
 Chefe do crime que move peças nos bastidores. Tem contatos, capangas e favores a cobrar, e raramente precisa sujar as próprias mãos.
 

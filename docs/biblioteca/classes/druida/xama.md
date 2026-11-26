@@ -1,4 +1,4 @@
-# 🪶 Xamã
+# Xamã
 
 Ponte entre o mundo dos vivos e o dos espíritos. Conversa com ancestrais, conduz rituais e pede aos espíritos que guiem, protejam ou amaldiçoem.
 

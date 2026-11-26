@@ -1,4 +1,4 @@
-# 🤲 Frade
+# Frade
 
 Peregrino humilde que viaja de vila em vila ajudando quem precisa. Sua magia é de cura e misericórdia, e sua maior arma é a bondade.
 

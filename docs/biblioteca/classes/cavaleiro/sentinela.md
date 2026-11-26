@@ -1,4 +1,4 @@
-# 🛡️ Sentinela
+# Sentinela
 
 O escudo do grupo. Ergue a guarda, chama os ataques para si e segura a linha de frente para que ninguém atrás dele se machuque.
 

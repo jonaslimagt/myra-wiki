@@ -1,4 +1,4 @@
-# 🩸 Anátema
+# Anátema
 
 Caçador sombrio de criaturas amaldiçoadas, que usa contra elas as mesmas armas: ritos de sangue e magia proibida.
 

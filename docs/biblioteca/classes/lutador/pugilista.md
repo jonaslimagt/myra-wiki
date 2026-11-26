@@ -1,4 +1,4 @@
-# 👊 Pugilista
+# Pugilista
 
 Punhos fechados e queixo duro. Troca socos de perto, aguenta tudo o que vem e derruba o adversário no último round.
 

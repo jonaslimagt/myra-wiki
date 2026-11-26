@@ -1,4 +1,4 @@
-# ✝️ Paladino
+# Paladino
 
 O guerreiro sagrado, preso a juramentos divinos. Carrega a luz da sua fé na lâmina: protege os inocentes, cura os aliados e castiga o mal.
 

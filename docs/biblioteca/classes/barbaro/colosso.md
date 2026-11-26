@@ -1,4 +1,4 @@
-# 🐐 Colosso
+# Colosso
 
 Um aríete em forma de gente. Avança em linha reta, atropela quem estiver no caminho e derruba portas, muralhas e inimigos com a mesma facilidade.
 

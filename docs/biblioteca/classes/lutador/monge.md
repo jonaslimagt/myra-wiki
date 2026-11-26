@@ -1,4 +1,4 @@
-# 🧘 Monge
+# Monge
 
 Disciplina, meditação e golpes rápidos como o vento. Canaliza a energia interior através do corpo e se move pelo campo de batalha com uma graça quase sobrenatural.
 

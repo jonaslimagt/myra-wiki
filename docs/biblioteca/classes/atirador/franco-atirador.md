@@ -1,4 +1,4 @@
-# 🎯 Franco-Atirador
+# Franco-Atirador
 
 Paciente e silencioso, espera horas pelo momento perfeito. Um único disparo, de muito longe, e o problema está resolvido antes de o inimigo saber de onde veio.
 

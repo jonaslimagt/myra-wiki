@@ -1,4 +1,4 @@
-# 🔥 Inquisidor
+# Inquisidor
 
 Caçador de hereges e de corrupção. Fanático e implacável, traz o julgamento divino sobre quem trai a fé, com fogo, aço e certeza absoluta.
 
