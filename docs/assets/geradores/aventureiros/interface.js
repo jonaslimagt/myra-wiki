@@ -9,6 +9,7 @@ import { copyText, toast } from '../nucleo/avisos.js';
 import { exportCharacter } from '../nucleo/exportar.js';
 import { bindShortcuts } from '../nucleo/teclado.js';
 import { capitalize, escapeHtml as e } from '../nucleo/texto.js';
+import { bindPreviews } from '../nucleo/previa.js';
 import { wikiUrl } from '../nucleo/wiki.js';
 import {
   NONE,
@@ -45,6 +46,12 @@ const link = (path, label) => {
   const url = wikiUrl(path);
   return url ? `<a href="${url}">${e(label)}</a>` : e(label);
 };
+// A nota do arquétipo fica na mesma pasta da nota da classe (ex.: biblioteca/classes/arcanista/bruxo.md).
+const slug = (text) =>
+  text.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
+    .replace(/[^\w\s-]/g, '').replace(/[\s_]+/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+const archetypeWiki = (classData, archetype) =>
+  classData?.wiki && archetype ? classData.wiki.replace(/[^/]*$/, `${slug(archetype)}.md`) : null;
 
 function controlsHTML() {
   const attributes = Object.entries(ATTRIBUTES).map(([key, a]) => option(key, a.abbrev)).join('');
@@ -187,7 +194,7 @@ function cardHTML(character) {
     <div class="character-card" id="character-sheet" data-export>
       <div class="character-card-header">
         <h3>${link(subtype?.wiki || species?.wiki, speciesName)}</h3>
-        <span class="character-class">${link(classData?.wiki, character.class.name)}${character.class.archetype ? ` • ${e(character.class.archetype)}` : ''}</span>
+        <span class="character-class">${link(classData?.wiki, character.class.name)}${character.class.archetype ? ` • ${link(archetypeWiki(classData, character.class.archetype), character.class.archetype)}` : ''}</span>
       </div>
       <div class="character-description">
         <strong>📝 Descrição Completa</strong>
@@ -261,6 +268,7 @@ function historyHTML(entries) {
 
 export function mount(root) {
   root.innerHTML = layoutHTML();
+  bindPreviews(root);
 
   const $ = (selector) => root.querySelector(selector);
   const select = (name) => $(`#${name}-select`);

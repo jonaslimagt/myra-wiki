@@ -15,6 +15,24 @@ function loadScript(url) {
   });
 }
 
+// Troca os links por texto simples enquanto a imagem é gerada e depois os devolve.
+async function withoutLinks(element, task) {
+  const swaps = [...element.querySelectorAll('a')].map((a) => {
+    const span = document.createElement('span');
+    span.append(...a.childNodes);
+    a.replaceWith(span);
+    return [a, span];
+  });
+  try {
+    return await task();
+  } finally {
+    swaps.forEach(([a, span]) => {
+      a.append(...span.childNodes);
+      span.replaceWith(a);
+    });
+  }
+}
+
 function download(href, filename) {
   const link = document.createElement('a');
   link.href = href;
@@ -33,6 +51,9 @@ export function exportPDF(character, element) {
     '.character-actions, .export-menu, button, .lock-btn, .attribute-lock-btn, .toggle-controls-btn'
   );
   elementsToRemove.forEach(el => el.remove());
+
+  // Os links da Wiki viram texto simples no PDF
+  clone.querySelectorAll('a').forEach((a) => a.replaceWith(...a.childNodes));
 
   // Aplicar classes para impressão
   clone.classList.add('pdf-export', 'theme-light', 'force-desktop-layout');
@@ -274,11 +295,11 @@ export async function exportPNG(character, element) {
   try {
     if (!window.htmlToImage) await loadScript(HTML_TO_IMAGE);
     await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 50)));
-    const dataUrl = await window.htmlToImage.toPng(element, {
+    const dataUrl = await withoutLinks(element, () => window.htmlToImage.toPng(element, {
       pixelRatio: 2,
       backgroundColor: getComputedStyle(document.body).backgroundColor || '#fff',
       skipFonts: true
-    });
+    }));
     download(dataUrl, `${character.id}.png`);
   } catch (error) {
     console.error('Erro ao gerar a imagem:', error);
