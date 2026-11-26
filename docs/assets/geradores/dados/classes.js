@@ -9,7 +9,7 @@ export const CLASSES = {
   arcanista: {
     id: 'arcanista',
     name: 'Arcanista',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#arcanista',
+    wiki: 'biblioteca/classes/arcanista/arcanista.md',
     equipment: 'arcanista',
     archetypes: [
       { name: 'Bruxo', attributes: ['inteligência', 'destreza'] },
@@ -22,7 +22,7 @@ export const CLASSES = {
   'artífice': {
     id: 'artífice',
     name: 'Artífice',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#artifice',
+    wiki: 'biblioteca/classes/artifice/artifice.md',
     equipment: 'artifice',
     archetypes: [
       { name: 'Alquimista', attributes: ['inteligência', 'sabedoria'], equipment: 'alquimista' },
@@ -36,7 +36,7 @@ export const CLASSES = {
   atirador: {
     id: 'atirador',
     name: 'Atirador',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#atirador',
+    wiki: 'biblioteca/classes/atirador/atirador.md',
     equipment: 'atirador',
     archetypes: [
       { name: 'Bucaneiro', attributes: ['destreza', 'força', 'carisma'] },
@@ -57,7 +57,7 @@ export const CLASSES = {
   'bárbaro': {
     id: 'bárbaro',
     name: 'Bárbaro',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#barbaro',
+    wiki: 'biblioteca/classes/barbaro/barbaro.md',
     equipment: 'barbaro',
     archetypes: [
       { name: 'Abominação', attributes: ['força', 'constituição'] },
@@ -72,7 +72,7 @@ export const CLASSES = {
   bardo: {
     id: 'bardo',
     name: 'Bardo',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#bardo',
+    wiki: 'biblioteca/classes/bardo/bardo.md',
     equipment: 'bardo',
     archetypes: [
       { name: 'Apostador', attributes: ['carisma', 'destreza'] },
@@ -86,14 +86,14 @@ export const CLASSES = {
   cavaleiro: {
     id: 'cavaleiro',
     name: 'Cavaleiro',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#cavaleiro',
+    wiki: 'biblioteca/classes/cavaleiro/cavaleiro.md',
     equipment: 'cavaleiro',
     archetypes: [
       { name: 'Campeão', attributes: ['força', 'constituição', 'carisma'] },
       { name: 'Carrasco', attributes: ['força', 'constituição', 'carisma'], equipment: 'divino' },
       { name: 'Ginete', attributes: ['força', 'constituição', 'destreza'], equipment: 'ginete' },
       { name: 'Paladino', attributes: ['força', 'constituição', 'carisma'], equipment: 'divino' },
-      { name: 'Quebrador de Votos', attributes: ['força', 'constituição', 'inteligência'] },
+      { name: 'Apóstata', attributes: ['força', 'constituição', 'inteligência'] },
       { name: 'Samurai', attributes: ['força', 'destreza', 'sabedoria'], equipment: 'samurai' },
       { name: 'Sentinela', attributes: ['força', 'constituição'] }
     ]
@@ -101,7 +101,7 @@ export const CLASSES = {
   'clérigo': {
     id: 'clérigo',
     name: 'Clérigo',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#clerigo',
+    wiki: 'biblioteca/classes/clerigo/clerigo.md',
     equipment: 'divino',
     archetypes: [
       { name: 'Capelão', attributes: ['sabedoria', 'constituição'] },
@@ -114,7 +114,7 @@ export const CLASSES = {
   druida: {
     id: 'druida',
     name: 'Druida',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#druida',
+    wiki: 'biblioteca/classes/druida/druida.md',
     equipment: 'druida',
     archetypes: [
       { name: 'Animalista', attributes: ['sabedoria', 'constituição'] },
@@ -127,22 +127,22 @@ export const CLASSES = {
   guerreiro: {
     id: 'guerreiro',
     name: 'Guerreiro',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#guerreiro',
+    wiki: 'biblioteca/classes/guerreiro/guerreiro.md',
     equipment: 'combat',
     archetypes: [
       { name: 'Arqueiro', attributes: ['destreza', 'constituição'], equipment: 'arqueiro' },
       { name: 'Duelista', attributes: ['destreza', 'carisma'], equipment: 'duelista' },
       { name: 'Encouraçado', attributes: ['força', 'constituição'] },
-      { name: 'Homem de Armas', attributes: ['força', 'constituição', 'inteligência'] },
+      { name: 'Homem-de-Armas', attributes: ['força', 'constituição', 'inteligência'] },
       { name: 'Lanceiro', attributes: ['força', 'destreza'], equipment: 'lanceiro' },
-      { name: 'Mestre de Batalha', attributes: ['força', 'destreza', 'inteligência'] },
+      { name: 'Arsenal', attributes: ['força', 'destreza', 'inteligência'] },
       { name: 'Virtuoso', attributes: ['força', 'destreza', 'constituição'] }
     ]
   },
   ladino: {
     id: 'ladino',
     name: 'Ladino',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#ladino',
+    wiki: 'biblioteca/classes/ladino/ladino.md',
     equipment: 'ladino',
     archetypes: [
       { name: 'Assassino', attributes: ['destreza', 'inteligência'], equipment: 'assassino' },
@@ -157,7 +157,7 @@ export const CLASSES = {
   lutador: {
     id: 'lutador',
     name: 'Lutador',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#lutador',
+    wiki: 'biblioteca/classes/lutador/lutador.md',
     equipment: 'lutador',
     archetypes: [
       { name: 'Brigão', attributes: ['força', 'constituição'] },
@@ -170,14 +170,14 @@ export const CLASSES = {
   },
   'místico': {
     id: 'místico',
-    name: 'Místico',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#mistico',
+    name: 'Magimarte',
+    wiki: 'biblioteca/classes/magimarte/magimarte.md',
     equipment: 'mistico',
     archetypes: [
       { name: 'Avatar', attributes: ['constituição', 'carisma'] },
       { name: 'Eco', attributes: ['força', 'sabedoria'] },
-      { name: 'Lâmina Arcana', attributes: ['destreza', 'inteligência'] },
-      { name: 'Lâmina Amaldiçoada', attributes: ['força', 'carisma'] },
+      { name: 'Místico', attributes: ['destreza', 'inteligência'] },
+      { name: 'Exconjurado', attributes: ['força', 'carisma'] },
       { name: 'Psiônico', attributes: ['força', 'inteligência'] },
       { name: 'Rúnico', attributes: ['força', 'sabedoria'] }
     ]
@@ -185,7 +185,7 @@ export const CLASSES = {
   nobre: {
     id: 'nobre',
     name: 'Nobre',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#nobre',
+    wiki: 'biblioteca/classes/nobre/nobre.md',
     equipment: 'combat',
     archetypes: [
       { name: 'Aristocrata', attributes: ['carisma', 'inteligência'] },
@@ -198,7 +198,7 @@ export const CLASSES = {
   patrulheiro: {
     id: 'patrulheiro',
     name: 'Patrulheiro',
-    wiki: 'biblioteca/classes/classes-fantasia-magicpunk-ptbr.md#patrulheiro',
+    wiki: 'biblioteca/classes/patrulheiro/patrulheiro.md',
     equipment: 'patrulheiro',
     archetypes: [
       { name: 'Anátema', attributes: ['destreza', 'sabedoria', 'carisma'] },

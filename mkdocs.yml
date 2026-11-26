@@ -32,6 +32,7 @@ theme:
     - search.highlight
     - search.suggest
     - content.code.copy
+    - content.tooltips
 
 nav:
   - Início: index.md
@@ -113,7 +114,117 @@ nav:
       - Calendário: biblioteca/calendario.md
       - Classes:
           - Introdução: biblioteca/classes/classes.md
-          - Classes Fantasia Magicpunk PTBR: biblioteca/classes/classes-fantasia-magicpunk-ptbr.md
+          - Arcanista:
+              - Introdução: biblioteca/classes/arcanista/arcanista.md
+              - Bruxo: biblioteca/classes/arcanista/bruxo.md
+              - Feiticeiro: biblioteca/classes/arcanista/feiticeiro.md
+              - Invocador: biblioteca/classes/arcanista/invocador.md
+              - Mago: biblioteca/classes/arcanista/mago.md
+              - Pactuado: biblioteca/classes/arcanista/pactuado.md
+          - Artífice:
+              - Introdução: biblioteca/classes/artifice/artifice.md
+              - Alquimista: biblioteca/classes/artifice/alquimista.md
+              - Canhoneiro: biblioteca/classes/artifice/canhoneiro.md
+              - Engenheiro: biblioteca/classes/artifice/engenheiro.md
+              - Ferreiro de Batalha: biblioteca/classes/artifice/ferreiro-de-batalha.md
+              - Médico: biblioteca/classes/artifice/medico.md
+              - Piloto: biblioteca/classes/artifice/piloto.md
+          - Atirador:
+              - Introdução: biblioteca/classes/atirador/atirador.md
+              - Bucaneiro: biblioteca/classes/atirador/bucaneiro.md
+              - Franco-Atirador: biblioteca/classes/atirador/franco-atirador.md
+              - Magiatirador: biblioteca/classes/atirador/magiatirador.md
+              - Mosqueteiro: biblioteca/classes/atirador/mosqueteiro.md
+              - Pistoleiro: biblioteca/classes/atirador/pistoleiro.md
+          - Bárbaro:
+              - Introdução: biblioteca/classes/barbaro/barbaro.md
+              - Abominação: biblioteca/classes/barbaro/abominacao.md
+              - Berserker: biblioteca/classes/barbaro/berserker.md
+              - Colosso: biblioteca/classes/barbaro/colosso.md
+              - Conquistador: biblioteca/classes/barbaro/conquistador.md
+              - Gladiador: biblioteca/classes/barbaro/gladiador.md
+              - Tempestuoso: biblioteca/classes/barbaro/tempestuoso.md
+              - Totêmico: biblioteca/classes/barbaro/totemico.md
+          - Bardo:
+              - Introdução: biblioteca/classes/bardo/bardo.md
+              - Apostador: biblioteca/classes/bardo/apostador.md
+              - Bailarino: biblioteca/classes/bardo/bailarino.md
+              - Bufão: biblioteca/classes/bardo/bufao.md
+              - Ilusionista: biblioteca/classes/bardo/ilusionista.md
+              - Menestrel: biblioteca/classes/bardo/menestrel.md
+              - Trovador: biblioteca/classes/bardo/trovador.md
+          - Cavaleiro:
+              - Introdução: biblioteca/classes/cavaleiro/cavaleiro.md
+              - Apóstata: biblioteca/classes/cavaleiro/apostata.md
+              - Campeão: biblioteca/classes/cavaleiro/campeao.md
+              - Carrasco: biblioteca/classes/cavaleiro/carrasco.md
+              - Ginete: biblioteca/classes/cavaleiro/ginete.md
+              - Paladino: biblioteca/classes/cavaleiro/paladino.md
+              - Samurai: biblioteca/classes/cavaleiro/samurai.md
+              - Sentinela: biblioteca/classes/cavaleiro/sentinela.md
+          - Clérigo:
+              - Introdução: biblioteca/classes/clerigo/clerigo.md
+              - Capelão: biblioteca/classes/clerigo/capelao.md
+              - Frade: biblioteca/classes/clerigo/frade.md
+              - Inquisidor: biblioteca/classes/clerigo/inquisidor.md
+              - Mártir: biblioteca/classes/clerigo/martir.md
+              - Oráculo: biblioteca/classes/clerigo/oraculo.md
+          - Druida:
+              - Introdução: biblioteca/classes/druida/druida.md
+              - Animalista: biblioteca/classes/druida/animalista.md
+              - Elementalista: biblioteca/classes/druida/elementalista.md
+              - Fungimante: biblioteca/classes/druida/fungimante.md
+              - Herbalista: biblioteca/classes/druida/herbalista.md
+              - Xamã: biblioteca/classes/druida/xama.md
+          - Guerreiro:
+              - Introdução: biblioteca/classes/guerreiro/guerreiro.md
+              - Arqueiro: biblioteca/classes/guerreiro/arqueiro.md
+              - Arsenal: biblioteca/classes/guerreiro/arsenal.md
+              - Duelista: biblioteca/classes/guerreiro/duelista.md
+              - Encouraçado: biblioteca/classes/guerreiro/encouracado.md
+              - Homem-de-Armas: biblioteca/classes/guerreiro/homem-de-armas.md
+              - Lanceiro: biblioteca/classes/guerreiro/lanceiro.md
+              - Virtuoso: biblioteca/classes/guerreiro/virtuoso.md
+          - Ladino:
+              - Introdução: biblioteca/classes/ladino/ladino.md
+              - Assassino: biblioteca/classes/ladino/assassino.md
+              - Detetive: biblioteca/classes/ladino/detetive.md
+              - Envenenador: biblioteca/classes/ladino/envenenador.md
+              - Espião: biblioteca/classes/ladino/espiao.md
+              - Ladrão: biblioteca/classes/ladino/ladrao.md
+              - Partisano: biblioteca/classes/ladino/partisano.md
+              - Trapaceiro: biblioteca/classes/ladino/trapaceiro.md
+          - Lutador:
+              - Introdução: biblioteca/classes/lutador/lutador.md
+              - Brigão: biblioteca/classes/lutador/brigao.md
+              - Dobrador: biblioteca/classes/lutador/dobrador.md
+              - Imobilizador: biblioteca/classes/lutador/imobilizador.md
+              - Mestre Bêbado: biblioteca/classes/lutador/mestre-bebado.md
+              - Monge: biblioteca/classes/lutador/monge.md
+              - Pugilista: biblioteca/classes/lutador/pugilista.md
+          - Magimarte:
+              - Introdução: biblioteca/classes/magimarte/magimarte.md
+              - Avatar: biblioteca/classes/magimarte/avatar.md
+              - Eco: biblioteca/classes/magimarte/eco.md
+              - Exconjurado: biblioteca/classes/magimarte/exconjurado.md
+              - Místico: biblioteca/classes/magimarte/mistico.md
+              - Psiônico: biblioteca/classes/magimarte/psionico.md
+              - Rúnico: biblioteca/classes/magimarte/runico.md
+          - Nobre:
+              - Introdução: biblioteca/classes/nobre/nobre.md
+              - Aristocrata: biblioteca/classes/nobre/aristocrata.md
+              - Carteador: biblioteca/classes/nobre/carteador.md
+              - Comandante: biblioteca/classes/nobre/comandante.md
+              - Mafioso: biblioteca/classes/nobre/mafioso.md
+              - Mercador: biblioteca/classes/nobre/mercador.md
+          - Patrulheiro:
+              - Introdução: biblioteca/classes/patrulheiro/patrulheiro.md
+              - Anátema: biblioteca/classes/patrulheiro/anatema.md
+              - Caçador: biblioteca/classes/patrulheiro/cacador.md
+              - Caçador de Recompensas: biblioteca/classes/patrulheiro/cacador-de-recompensas.md
+              - Falcoeiro: biblioteca/classes/patrulheiro/falcoeiro.md
+              - Guardião: biblioteca/classes/patrulheiro/guardiao.md
+              - Treinador: biblioteca/classes/patrulheiro/treinador.md
       - Divindades e Entidades:
           - Introdução: biblioteca/divindades-e-entidades/divindades-e-entidades.md
           - Dragões Celestiais:
@@ -281,7 +392,7 @@ nav:
               - Guerreiro: biblioteca/tabelas/classes/guerreiro.md
               - Ladino: biblioteca/tabelas/classes/ladino.md
               - Lutador: biblioteca/tabelas/classes/lutador.md
-              - Místico: biblioteca/tabelas/classes/mistico.md
+              - Magimarte: biblioteca/tabelas/classes/magimarte.md
               - Nobre: biblioteca/tabelas/classes/nobre.md
               - Patrulheiro: biblioteca/tabelas/classes/patrulheiro.md
           - Elementos: biblioteca/tabelas/elementos.md
@@ -342,6 +453,12 @@ extra_javascript:
   - assets/geradores/carregar.js
 
 markdown_extensions:
+  - material.extensions.preview:
+      targets:
+        include:
+          - biblioteca/*
+          - literatura/*
+          - index.md
   - toc:
       permalink: true
   - admonition

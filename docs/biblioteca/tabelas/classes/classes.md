@@ -13,7 +13,7 @@
 |  2  | 7–8  | **[Guerreiro](guerreiro.md)**                                  |
 |  2  | 9–10 | **[Ladino](ladino.md)**                                        |
 |  3  | 1–2  | **[Lutador](lutador.md)**                                      |
-|  3  | 3–4  | **[Místico](mistico.md)**                                      |
+|  3  | 3–4  | **[Magimarte](magimarte.md)**                                  |
 |  3  | 5–6  | **[Nobre](nobre.md)**                                          |
 |  3  | 7–8  | **[Patrulheiro](patrulheiro.md)**                              |
 |  3  | 9–10 | **Escolha ou rerrole na tabela**                               |
