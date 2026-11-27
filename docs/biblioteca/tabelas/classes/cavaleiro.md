@@ -1,5 +1,7 @@
 # Cavaleiro
 
+Role 1d8 para sortear o arquétipo de um Cavaleiro. No 8, escolha o arquétipo ou role de novo.
+
 |1d8|Arquétipo|
 |:-:|:--|
 |1|**Campeão**|

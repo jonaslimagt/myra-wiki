@@ -1,5 +1,7 @@
 # Instrumentos Musicais Aleatórios
 
+Role 1d100 para sortear um instrumento musical, para um bardo, uma trupe ou um tesouro inesperado.
+
 | 1d100  | Instrumento          |
 | ------ | -------------------- |
 | 1-2    | um Acordeon          |

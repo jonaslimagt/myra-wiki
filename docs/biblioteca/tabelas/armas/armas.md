@@ -1,5 +1,7 @@
 # Armas
 
+Role 1d12 e 1d8 para sortear qualquer arma: o 1d12 escolhe o bloco e o 1d8, a arma dentro dele.
+
 | 1d12 | 1d8 |           Arma           |
 | :--: | :-: | :----------------------: |
 |  1   |  1  |        um Açoite         |

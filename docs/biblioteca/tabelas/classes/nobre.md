@@ -1,5 +1,7 @@
 # Nobre
 
+Role 1d10 para sortear o arquétipo de um Nobre.
+
 | 1d10 | Arquétipo       |
 | :--: | :-------------- |
 | 1–2  | **Aristocrata** |

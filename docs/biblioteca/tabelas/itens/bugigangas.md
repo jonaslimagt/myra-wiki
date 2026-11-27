@@ -1,5 +1,7 @@
 # Bugigangas
 
+Role 1d3 e 1d20 para sortear uma bugiganga: objetos pequenos e de pouco valor que alguém carrega no bolso. O 1d3 escolhe o bloco e o 1d20, o item.
+
 | 1d3 | 1d20 | Item                                                |
 | --- | ---- | --------------------------------------------------- |
 | 1   | 1    | uma agulha                                          |

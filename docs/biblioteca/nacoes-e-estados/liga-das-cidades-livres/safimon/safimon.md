@@ -5,18 +5,32 @@ tags: [MOC]
 
 ![](../../../../imagens/hoooon-englandport34.jpg)
 
+<aside class="myra-infobox" markdown>
+
+<div class="ib-titulo" markdown="span">Safimon</div>
+<div class="ib-sub" markdown="span">Cidade Livre da [Liga das Cidades Livres](../liga-das-cidades-livres.md)</div>
+<div class="ib-imagens ib-imagens--duas" markdown="span">![](../../../../imagens/saphimond-flag.png) ![](../../../../imagens/armoria-2024-09-10-19-43-22.png)</div>
+<div class="ib-legenda" markdown="span">Bandeira e brasão de Safimon</div>
+<div class="ib-secao" markdown="span">Informações</div>
+<div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Localização</div><div class="ib-valor" markdown="span">em uma ilha no centro do Oceano Intermédio</div></div>
+<div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Clima</div><div class="ib-valor" markdown="span">Tropical Chuvoso</div></div>
+<div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Governo</div><div class="ib-valor" markdown="span">linhagem da casa Maré Negra</div></div>
+<div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Padroeira</div><div class="ib-valor" markdown="span">[Navegante](../../../divindades-e-entidades/panteao/navegante.md)</div></div>
+<div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Ave símbolo</div><div class="ib-valor" markdown="span">Águia Pescadora</div></div>
+<div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Lema</div><div class="ib-valor" markdown="span">"Resista à rebentação"</div></div>
+<div class="ib-secao" markdown="span">Epítetos</div>
+<div class="ib-texto" markdown="span">*Coração do Oceano Intermédio*</div>
+<div class="ib-texto" markdown="span">*Marco Zero*</div>
+<div class="ib-secao" markdown="span">Organizações</div>
+<div class="ib-texto" markdown="span">[Armada do Tridente Sagrado](../../../organizacoes/armada-do-tridente-sagrado/armada-do-tridente-sagrado.md)</div>
+<div class="ib-texto" markdown="span">[Guarda Rapina](../guarda-rapina.md)</div>
+<div class="ib-texto" markdown="span">[Ordem de Athar](../../../organizacoes/ordem-de-athar/ordem-de-athar.md)</div>
+<div class="ib-texto" markdown="span">[Olhos da Noite](../../../organizacoes/olhos-da-noite/olhos-da-noite.md)</div>
+
+</aside>
+
 Cidade Livre localizada numa ilha no meio do Oceano Intermédio, com forte presença [tritã](../../../ancestralidades/tritao.md); governada por uma longa linhagem de uma família de navegantes [meio-elfos](../../../ancestralidades/hibridos/meio-elfo.md); Uma cidade com forte tradição naval, cheia de aventureiros e piratas; A cidade controla diversas ilhas menores em sua volta;
 
-## Informações
-
-- **Localização:** em uma ilha no centro do Oceano Intermédio;
-- **Clima:** Tropical Chuvoso;
-- **Fundação:**
-- **Padroeira**: [Navegante](../../../divindades-e-entidades/panteao/navegante.md);
-- **Ave Símbolo:** Águia Pescadora;
-- **Epítetos:**
-	- *Coração do Oceano Intermédio;*
-	- *Marco Zero;*
 ## História da cidade
 
 - Fundação pela casa Maré Negra (Stormtide) e outras famílias meio-elfas;
@@ -137,3 +151,20 @@ O brasão de Safimon apresenta um escudo barroco dividido em duas partes: à des
 
 ![](../../../../imagens/armoria-2024-09-10-19-43-22.png){ width="300" }
 *Brasão de Safimon*
+
+<nav class="myra-navbox" markdown>
+
+<div class="nb-titulo" markdown="span">[Liga das Cidades Livres](../liga-das-cidades-livres.md)</div>
+
+- [Alilio](../alilio/alilio.md)
+- [Astar](../astar/astar.md)
+- [Daluz](../daluz/daluz.md)
+- [Guarda Rapina](../guarda-rapina.md)
+- [Haeluran](../haeluran/haeluran.md)
+- [Nova](../nova/nova.md)
+- <strong class="nb-atual">Safimon</strong>
+- [Sargo](../sargo/sargo.md)
+- [Scatania](../scatania/scatania.md)
+- [Valoir](../valoir/valoir.md)
+
+</nav>

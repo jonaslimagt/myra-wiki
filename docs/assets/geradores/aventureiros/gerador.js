@@ -93,10 +93,9 @@ export function focusAbbrev(focus) {
 
 // ---------------------------------------------------------------- características adicionais
 
-// Texto de uma opção no seletor e na ficha: o valor da tabela quando a característica tem nome
-// (Cor: Turquesa), senão a forma curta (quatro olhos).
+// Texto de uma opção no seletor: a forma curta (Turquesa, De búfalo, quatro olhos).
 export function traitLabel(trait, option) {
-  return trait.name ? option.value : option.short ?? option.value;
+  return option.short ?? option.value;
 }
 
 // Sorteia as características adicionais da espécie (cor, chifres, núcleo...).
@@ -106,14 +105,19 @@ export function rollTraits(species, random = defaultRandom, chosen = []) {
     const picked =
       trait.options.find((o) => isSet(chosen[i]) && traitLabel(trait, o) === chosen[i]) ??
       random.weighted(trait.options, (o) => o.weight ?? 1);
-    return { ...(trait.name && { name: trait.name }), value: picked.value, short: picked.short ?? picked.value };
+    return {
+      ...(trait.name && { name: trait.name }),
+      value: picked.value,
+      short: picked.short ?? picked.value,
+      ...(picked.phrase && { phrase: picked.phrase })
+    };
   });
 }
 
 // Frase das características na descrição completa: o texto longo da tabela
 // ("Você possui quatro olhos...") ou, nas que têm nome, "Tem pele turquesa e chifres de búfalo."
 export function describeTraits(traits) {
-  const named = traits.filter((t) => t.name).map((t) => t.short);
+  const named = traits.filter((t) => t.name).map((t) => t.phrase ?? t.short);
   const sentences = traits.filter((t) => !t.name).map((t) => t.value);
   if (named.length) sentences.unshift(`Tem ${joinList(named)}.`);
   return sentences.join(' ');

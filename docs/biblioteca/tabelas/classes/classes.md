@@ -1,5 +1,7 @@
 # Classes
 
+Role 1d3 e 1d10 para sortear a classe de um personagem: o 1d3 escolhe o bloco e o 1d10, a classe. Depois, role na tabela da classe sorteada para definir o arquétipo.
+
 | 1d3 | 1d10 | Classe                                                         |
 | :-: | :--: | :------------------------------------------------------------- |
 |  1  | 1–2  | **[Arcanista](arcanista.md)**                                  |

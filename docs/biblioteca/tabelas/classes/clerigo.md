@@ -1,5 +1,7 @@
 # Clérigo
 
+Role 1d10 para sortear o arquétipo de um Clérigo.
+
 |1d10|Arquétipo|
 |:-:|:--|
 |1–2|**Capelão**|

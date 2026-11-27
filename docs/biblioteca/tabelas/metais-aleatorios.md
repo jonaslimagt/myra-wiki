@@ -1,5 +1,7 @@
 # Metais Aleatórios
 
+Role 1d8 para sortear o metal de que um objeto é feito, como um anel, uma moeda ou uma peça de armadura.
+
 | 1d8 | Material |
 |-----|----------|
 |  1  | aço      |

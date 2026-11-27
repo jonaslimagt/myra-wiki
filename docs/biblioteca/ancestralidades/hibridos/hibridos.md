@@ -10,6 +10,11 @@ Em Myra, Híbridos são comuns. [Meio-Animorfos](../animorfos/moreau.md) são fa
 
 Raras vezes surgem, porém, alguns exemplares que desafiam as “leis da natureza”: Híbridos de raças dominantes ou mesmo seres gerados por duas essências opostas — frutos de grandes amores, resultados de obscuros experimentos ou caprichos de forças extraplanares. Pelo bem ou pelo mal, esses poucos estão destinados a feitos grandiosos.
 
-   1. [Meio-Elfo](meio-elfo.md)
-   2. [Meio-Gênio](meio-genio.md)
-   3. [Meio-Orque](meio-orque.md)
+<div class="myra-indice" markdown>
+
+- [Meio-Elfo](meio-elfo.md)<span class="myra-resumo">Meio-Elfos — frutos da união entre Elfos e Humanos — são o tipo mais comum de híbridos em Myra. São capazes de caminhar entre a nobreza e a tradição…</span>
+- [Meio-Gênio](meio-genio.md)
+- [Meio-Orque](meio-orque.md)<span class="myra-resumo">Meio-Orques são figuras conhecidas no Grande Deserto ou nas tripulações da Horda do Mar.</span>
+
+</div>
+

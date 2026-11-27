@@ -1,5 +1,7 @@
 # Patrulheiro
 
+Role 1d6 para sortear o arquétipo de um Patrulheiro.
+
 | 1d6 | Arquétipo                  |
 | :-: | :------------------------- |
 |  1  | **Anátema**                |

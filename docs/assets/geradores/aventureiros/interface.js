@@ -196,7 +196,7 @@ function listField(label, items, empty, listClass, extra = '') {
 function traitsField(traits) {
   if (!traits?.length) return '';
   const items = traits.map((t) =>
-    t.name ? `<li><strong>${e(t.name)}:</strong> ${e(t.value)}</li>` : `<li>${e(capitalize(t.short ?? t.value))}</li>`
+    t.name ? `<li><strong>${e(t.name)}:</strong> ${e(t.value)}</li>` : `<li>${e(t.value)}</li>`
   );
   return field('✨ Características Adicionais', `<ul class="traits-list" style="margin: 0.2em 0 0; padding-left: 1.1em;">${items.join('')}</ul>`);
 }

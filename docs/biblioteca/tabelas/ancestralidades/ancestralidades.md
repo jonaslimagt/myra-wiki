@@ -1,6 +1,8 @@
 # Ancestralidades
 
-| **d100** | **Raça**                                                          |
+Role 1d100 para sortear a espécie de um personagem. As espécies mais comuns de Myra ocupam as maiores faixas, e alguns resultados levam a tabelas próprias: Animorfos, Híbridos, Elfos, Goblinoides e Espécies Exóticas.
+
+| **d100** | **Espécie**                                                          |
 | -------- | ----------------------------------------------------------------- |
 | 01-12    | [Pequenino](../../ancestralidades/pequenino.md) (Halfling)        |
 | 13-24    | [Humano](../../ancestralidades/humano.md)                         |
@@ -18,4 +20,4 @@
 | 94-95    | [Harpia](../../ancestralidades/harpia.md)                         |
 | 96-97    | [Sátiro](../../ancestralidades/satiro.md)                         |
 | 98-99    | [Jotum](../../ancestralidades/jotum.md)                           |
-| 100      | [Raça Exótica](ancestralidades-exoticas.md)                       |
+| 100      | [Espécie Exótica](ancestralidades-exoticas.md)                       |

@@ -1,5 +1,7 @@
 # Itens Aleatórios
 
+Role 1d10 para sortear o tipo de item e depois role na tabela indicada.
+
 | 1d10 | Itens                                                      |
 | ---- | ---------------------------------------------------------- |
 | 1    | [Instrumento Musical](instrumentos-musicais-aleatorios.md) |

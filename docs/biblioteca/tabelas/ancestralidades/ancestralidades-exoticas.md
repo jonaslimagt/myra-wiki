@@ -1,6 +1,8 @@
 # Ancestralidades Exóticas
 
-| **1d6** | **Raça**                                                                    |
+Espécies raras, sorteadas quando a tabela de Ancestralidades dá 100. Role 1d12 para descobrir qual delas aparece.
+
+| **1d12** | **Espécie**                                                                    |
 | ------- | --------------------------------------------------------------------------- |
 | 1       | [Aberrante](../../ancestralidades/aberrante.md)                             |
 | 2       | [Centauro](../../ancestralidades/centauro.md)                               |

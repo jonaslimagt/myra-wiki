@@ -1,5 +1,7 @@
 # Bebidas Comuns
 
+Role 1d8 para sortear uma bebida comum, daquelas servidas em qualquer taverna.
+
 | 1d8 | Bebida          |
 | --- | --------------- |
 | 1   | aguardente      |

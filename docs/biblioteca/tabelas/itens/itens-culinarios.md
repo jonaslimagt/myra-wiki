@@ -1,5 +1,7 @@
 # Itens Culinários
 
+Role 1d20 para sortear um item de comida ou de cozinha para a mochila do personagem.
+
 | Rolagem | Item                 |
 | ------- | -------------------- |
 | 1       | um frasco de azeite  |

@@ -1,5 +1,7 @@
 # Lutador
 
+Role 1d6 para sortear o arquétipo de um Lutador.
+
 | 1d6 | Arquétipo         |
 | :-: | :---------------- |
 |  1  | **Brigão**        |

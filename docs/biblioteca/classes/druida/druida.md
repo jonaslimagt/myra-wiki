@@ -9,12 +9,13 @@ O druida escuta o que a natureza diz e responde em nome dela. Ele conversa com f
 
 ## Arquétipos
 
-🐾 **[Animalista](animalista.md)** – Metade gente, metade fera. Assume a forma de animais selvagens, luta com garras e dentes e tem com as feras um laço mais forte do que com as pessoas.
+<div class="myra-indice myra-indice--icones" markdown>
 
-🌊 **[Elementalista](elementalista.md)** – Comanda a terra, o vento, o fogo e a água em seu estado mais bruto. Ergue muralhas de pedra, chama tempestades e faz o próprio terreno lutar a seu favor.
+- <span class="myra-icone">🐾</span>[Animalista](animalista.md)<span class="myra-resumo">Metade gente, metade fera. Assume a forma de animais selvagens, luta com garras e dentes e tem com as feras um laço mais forte do que com as pessoas.</span>
+- <span class="myra-icone">🌊</span>[Elementalista](elementalista.md)<span class="myra-resumo">Comanda a terra, o vento, o fogo e a água em seu estado mais bruto. Ergue muralhas de pedra, chama tempestades e faz o próprio terreno lutar a seu favor.</span>
+- <span class="myra-icone">🍄</span>[Fungimante](fungimante.md)<span class="myra-resumo">Conhece o lado da natureza que apodrece e renasce. Seus fungos e esporos envenenam, confundem e controlam, e onde ele passa algo sempre começa a crescer.</span>
+- <span class="myra-icone">🌱</span>[Herbalista](herbalista.md)<span class="myra-resumo">Jardineiro de plantas mágicas, com ervas que curam, flores que protegem e raízes que prendem. Faz a vegetação brotar a seu favor e sempre tem um remédio na bolsa.</span>
+- <span class="myra-icone">🪶</span>[Xamã](xama.md)<span class="myra-resumo">Ponte entre o mundo dos vivos e o dos espíritos. Conversa com ancestrais, conduz rituais e pede aos espíritos que guiem, protejam ou amaldiçoem.</span>
 
-🍄 **[Fungimante](fungimante.md)** – Conhece o lado da natureza que apodrece e renasce. Seus fungos e esporos envenenam, confundem e controlam, e onde ele passa algo sempre começa a crescer.
+</div>
 
-🌱 **[Herbalista](herbalista.md)** – Jardineiro de plantas mágicas, com ervas que curam, flores que protegem e raízes que prendem. Faz a vegetação brotar a seu favor e sempre tem um remédio na bolsa.
-
-🪶 **[Xamã](xama.md)** – Ponte entre o mundo dos vivos e o dos espíritos. Conversa com ancestrais, conduz rituais e pede aos espíritos que guiem, protejam ou amaldiçoem.

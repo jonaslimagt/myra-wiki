@@ -16,6 +16,10 @@ Regras de conteúdo oculto (não vai para a Wiki):
   * notas com  wiki: false  (ou  publicar: false) no frontmatter;
   * trechos entre %% ... %% (comentários do Obsidian);
   * links para notas ocultas viram texto simples (sem link).
+
+Grupos de 3 ou mais linhas que são só um link (lista, numerada ou solta,
+com emoji e "– descrição" opcionais) viram cartões na Wiki, com um resumo
+tirado do primeiro parágrafo da nota de destino. No Obsidian continuam listas.
 """
 
 # ============================ CONFIGURAÇÃO ============================
@@ -55,7 +59,17 @@ ROTULO_NOTA_DE_PASTA = "Introdução"
 ROTULO_NOTA_DE_SECAO = "Visão Geral"
 
 # Chaves do frontmatter do Obsidian que não vão para a Wiki.
-FRONTMATTER_REMOVER = {"cssclasses", "cssclass", "banner", "banner_icon", "aliases", "wiki", "publicar"}
+FRONTMATTER_REMOVER = {"cssclasses", "cssclass", "banner", "banner_icon", "aliases", "wiki", "publicar", "cartoes", "cartões", "navbox"}
+
+# Grupos de links (linhas que são só um link) viram cartões na Wiki a partir de quantos itens?
+# Para manter uma nota como lista simples, use  cartoes: false  no frontmatter.
+CARTOES_MINIMO = 3
+CARTOES_RESUMO = 150   # tamanho máximo do resumo puxado da nota de destino
+
+# Infobox: o callout  > [!infobox] Título  vira uma caixa de resumo lateral, como nas wikis.
+# Notas com infobox ganham no fim uma caixa de navegação com as notas vizinhas da mesma pasta.
+# Para tirar essa caixa de uma nota:  navbox: false  no frontmatter.
+VALOR_VAZIO = {"", "-", "–", "—", "?"}   # campos com esses valores não aparecem na infobox
 
 # Tipos de callout do Obsidian -> admonition do MkDocs Material
 CALLOUTS = {
@@ -376,6 +390,9 @@ class Publicador:
                 corpo.append(re.sub(r"^>\s?", "", linhas[i])); i += 1
             if tipo.startswith("banner"):
                 continue  # ícone do plugin Banners: não existe na Wiki
+            if tipo == "infobox":
+                saida.extend(infobox(titulo, corpo))
+                continue
             adm = CALLOUTS.get(tipo, "note")
             saida.append(f'!!! {adm}' + (f' "{titulo}"' if titulo else ""))
             saida.extend(("    " + c) if c.strip() else "" for c in corpo)
@@ -513,6 +530,202 @@ def links_dos_geradores(docs, saidas):
     return quebrados
 
 
+# ------------------------------ infobox ------------------------------
+
+CAMPO_INFOBOX = re.compile(r"^(?:[-*+][ \t]+)?\*\*(?P<c>[^*]+?):?\*\*:?[ \t]*(?P<v>.*)$")
+IMAGEM_LINHA = re.compile(r"^(?:!\[\[[^\]]+\]\]|!\[[^\]]*\]\([^)]+\))(?:\{[^}]*\})?$")
+
+
+def infobox(titulo, corpo):
+    """Corpo do callout [!infobox] -> <aside class="myra-infobox">.
+    Linhas aceitas (todas opcionais, nesta ordem ou misturadas):
+      texto antes da 1ª imagem/campo  -> subtítulo (ex.: "Cidade livre da Liga")
+      ![[imagem.png]]                 -> imagem (duas seguidas ficam lado a lado)
+      texto logo depois da imagem     -> legenda
+      ## Seção                        -> faixa de seção
+      - **Campo:** valor              -> linha campo/valor (valor vazio ou "-" some)
+      outro texto                     -> linha inteira"""
+    out = ['<aside class="myra-infobox" markdown>', ""]
+    if titulo:
+        out.append(f'<div class="ib-titulo" markdown="span">{titulo}</div>')
+    visto_algo, apos_imagem, imagens = False, False, []
+
+    def fechar_imagens():
+        if imagens:
+            classe = "ib-imagens ib-imagens--duas" if len(imagens) > 1 else "ib-imagens"
+            out.append(f'<div class="{classe}" markdown="span">{" ".join(imagens)}</div>')
+            imagens.clear()
+
+    for linha in corpo:
+        l = linha.strip()
+        if not l:
+            continue
+        if IMAGEM_LINHA.match(l):
+            imagens.append(l); visto_algo = apos_imagem = True
+            continue
+        fechar_imagens()
+        h = re.match(r"^#{1,6}\s+(.*)$", l)
+        c = CAMPO_INFOBOX.match(l)
+        if h:
+            out.append(f'<div class="ib-secao" markdown="span">{h.group(1).strip()}</div>')
+        elif c:
+            valor = c.group("v").strip()
+            if valor in VALOR_VAZIO:
+                apos_imagem = False
+                continue
+            out.append('<div class="ib-linha" markdown="block">'
+                       f'<div class="ib-campo" markdown="span">{c.group("c").strip()}</div>'
+                       f'<div class="ib-valor" markdown="span">{valor}</div></div>')
+        elif apos_imagem:
+            out.append(f'<div class="ib-legenda" markdown="span">{l}</div>')
+        elif not visto_algo:
+            out.append(f'<div class="ib-sub" markdown="span">{l}</div>')
+        else:
+            out.append(f'<div class="ib-texto" markdown="span">{re.sub(r"^[-*+]\s+", "", l)}</div>')
+        visto_algo, apos_imagem = True, False
+    fechar_imagens()
+    # seção sem nenhuma linha visível (ex.: todos os campos com "-") some
+    out = [x for k, x in enumerate(out)
+           if not (x.startswith('<div class="ib-secao"')
+                   and (k + 1 == len(out) or out[k + 1].startswith('<div class="ib-secao"')))]
+    return out + ["", "</aside>", ""]
+
+
+def navbox(nota, notas):
+    """Caixa de navegação no fim da nota: as outras notas da mesma pasta (ou da pasta-mãe,
+    se a nota for nota de pasta), com o índice no título. Só para notas com infobox."""
+    pasta = posixpath.dirname(nota.rel)
+    if nota.nota_de_pasta:
+        pasta = posixpath.dirname(pasta)
+    if not pasta:
+        return ""
+    nome_pasta = posixpath.basename(pasta)
+    indice, membros = None, []
+    for n in notas:
+        d = posixpath.dirname(n.rel)
+        if d == pasta and n.nome == nome_pasta:
+            indice = n
+        elif (d == pasta and not n.nota_de_pasta) or (posixpath.dirname(d) == pasta and n.nota_de_pasta):
+            membros.append(n)
+    if len(membros) < 2:
+        return ""
+    membros.sort(key=lambda n: ordem_alfabetica(n.nome))
+    def link(n):
+        return posixpath.relpath(n.saida, posixpath.dirname(nota.saida) or ".")
+    cab = f"[{nome_pasta}]({link(indice)})" if indice else nome_pasta
+    itens = []
+    for n in membros:
+        if n is nota:
+            itens.append(f'- <strong class="nb-atual">{n.nome}</strong>')
+        else:
+            vazia = '{ .nb-vazia title="Em breve" }' if not n.corpo.strip() else ""
+            itens.append(f"- [{n.nome}]({link(n)}){vazia}")
+    return "\n".join(["", f'<nav class="myra-navbox" markdown>', "",
+                      f'<div class="nb-titulo" markdown="span">{cab}</div>', ""] + itens + ["", "</nav>", ""])
+
+
+def aplicar_navbox(notas, convertidas):
+    resultado = dict(convertidas)
+    for n in notas:
+        texto = convertidas[n.saida]
+        if 'class="myra-infobox"' not in texto or falso(n.meta.get("navbox", "true")):
+            continue
+        resultado[n.saida] = texto.rstrip("\n") + "\n" + navbox(n, notas)
+    return resultado
+
+
+# ------------------------------ cartões ------------------------------
+
+ITEM_CARTAO = re.compile(
+    r"^[ \t]{0,3}(?:(?:[-+]|\*(?=\s)|\d+[.)])[ \t]+)?"            # marcador opcional
+    r"(?P<ico>[^\w\s\[*\\|#>!][^\[*|]*?)?[ \t]*"                  # emoji opcional
+    r"(?P<b>\*\*)?\[(?P<t>[^\]]+)\]\((?P<h>[^)\s]+)\)(?P=b)?"     # [título](link), talvez em negrito
+    r"[ \t]*(?:[–—:-][ \t]*(?P<d>\S.*?))?[ \t]*$")
+
+
+def texto_simples(t):
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", t)
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    t = re.sub(r"<[^>]+>", "", t)
+    t = re.sub(r"[*_`]+", "", t).replace("\\#", "#")
+    t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return re.sub(r"\s+", " ", t).strip()
+
+
+def resumo_da_nota(md, limite=CARTOES_RESUMO):
+    """Primeiro parágrafo de verdade da nota (sem título, citação, tags, listas, tabelas).
+    None = nota vazia ("Em breve"); "" = tem conteúdo, mas nenhum parágrafo para resumir."""
+    md = re.sub(r"^---\n.*?\n---\n", "", md, flags=re.S)
+    titulo = re.search(r"(?m)^#\s+(.+)$", md)
+    titulo = titulo.group(1).strip() if titulo else ""
+    if not re.sub(r"(?m)^#\s+.*$", "", md, count=1).strip():
+        return None
+    for bloco in re.split(r"\n\s*\n", md):
+        b = bloco.strip()
+        if (not b or b == titulo or b.startswith(("#", ">", "|", "!!!", "???", "- ", "* ", "+ ", "<", "![", "```", "\\#"))
+                or re.match(r"\d+[.)]\s", b) or re.fullmatch(r"(#\S+\s*)+", b)):
+            continue
+        t = texto_simples(b)
+        if len(t) < 25:
+            continue
+        if len(t) > limite:
+            t = t[:limite].rsplit(" ", 1)[0].rstrip(",;:.–—-") + "…"
+        return t
+    return ""
+
+
+def cartoes(texto, resumo):
+    """Troca grupos de linhas-link por <div class="myra-indice">. resumo(href) -> str | None."""
+    linhas, saida, i, cerca = texto.split("\n"), [], 0, False
+    while i < len(linhas):
+        if linhas[i].lstrip().startswith("```"):
+            cerca = not cerca
+        if cerca:
+            saida.append(linhas[i]); i += 1; continue
+        grupo, j = [], i
+        while j < len(linhas):
+            m = ITEM_CARTAO.match(linhas[j])
+            if m:
+                grupo.append(m); j += 1
+            elif not linhas[j].strip() and grupo and j + 1 < len(linhas) and ITEM_CARTAO.match(linhas[j + 1]):
+                j += 1
+            else:
+                break
+        if len(grupo) < CARTOES_MINIMO:
+            saida.append(linhas[i]); i += 1; continue
+        icones = any(m.group("ico") for m in grupo)
+        classe = "myra-indice myra-indice--icones" if icones else "myra-indice"
+        saida += ["", f'<div class="{classe}" markdown>', ""]
+        for m in grupo:
+            ico = (m.group("ico") or "").strip()
+            r = (m.group("d") and texto_simples(m.group("d"))) or resumo(m.group("h"))
+            ini = ""
+            if icones:
+                duplo = len(re.sub("\u200d.", "", ico).replace("\ufe0f", "")) > 1
+                ini = f'<span class="myra-icone{" myra-icone--duplo" if duplo else ""}">{ico}</span>'
+            fim = (f'<span class="myra-resumo">{r}</span>' if r
+                   else '<span class="myra-vazio">Em breve</span>' if r is None else "")
+            saida.append(f"- {ini}[{m.group('t').strip()}]({m.group('h')}){fim}")
+        saida += ["", "</div>", ""]
+        i = j
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(saida))
+
+
+def aplicar_cartoes(notas, convertidas):
+    """Segunda passada: precisa de todas as notas já convertidas para tirar os resumos."""
+    resultado = {}
+    for n in notas:
+        texto = convertidas[n.saida]
+        if falso(n.meta.get("cartoes", n.meta.get("cartões", "true"))):
+            resultado[n.saida] = texto
+            continue
+        def resumo(href, n=n):
+            alvo = posixpath.normpath(posixpath.join(posixpath.dirname(n.saida), unquote(href.split("#")[0])))
+            return resumo_da_nota(convertidas[alvo]) if alvo in convertidas else None
+        resultado[n.saida] = cartoes(texto, resumo)
+    return resultado
+
+
 def main():
     ap = argparse.ArgumentParser(description="Publica o vault de Myra na Wiki.")
     ap.add_argument("--vault", default=VAULT)
@@ -531,6 +744,8 @@ def main():
     pub = Publicador(v, docs)
     publicadas = sorted((n for n in v.notas.values() if n.publicar), key=lambda n: n.rel)
     convertidas = {n.saida: pub.converter(n) for n in publicadas}
+    convertidas = aplicar_cartoes(publicadas, convertidas)
+    convertidas = aplicar_navbox(publicadas, convertidas)
 
     blocos = {}
     for secao_vault, secao_docs in SECOES.items():

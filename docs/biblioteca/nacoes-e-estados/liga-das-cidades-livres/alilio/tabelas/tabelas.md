@@ -1,3 +1,3 @@
 # Tabelas
 
-1. [Raças de Alilio](especies-de-alilio.md)
+1. [Espécies de Alilio](especies-de-alilio.md)

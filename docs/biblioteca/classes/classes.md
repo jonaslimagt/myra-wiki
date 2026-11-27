@@ -14,30 +14,22 @@ Este sistema garante que **todos os heróis, marciais ou conjuradores, estão su
 ---
 ## Classes
 
-🧙‍♂️ **[Arcanista](arcanista/arcanista.md)** – O arcanista é quem dobra a realidade com palavras, gestos e vontade.
+<div class="myra-indice myra-indice--icones" markdown>
 
-⚙️ **[Artífice](artifice/artifice.md)** – O artífice olha para o mundo e vê peças, engrenagens e reações esperando para serem combinadas.
+- <span class="myra-icone">🧙‍♂️</span>[Arcanista](arcanista/arcanista.md)<span class="myra-resumo">O arcanista é quem dobra a realidade com palavras, gestos e vontade.</span>
+- <span class="myra-icone">⚙️</span>[Artífice](artifice/artifice.md)<span class="myra-resumo">O artífice olha para o mundo e vê peças, engrenagens e reações esperando para serem combinadas.</span>
+- <span class="myra-icone">🔫</span>[Atirador](atirador/atirador.md)<span class="myra-resumo">O atirador é feito de pólvora, estilo e nervos de aço.</span>
+- <span class="myra-icone">🪓</span>[Bárbaro](barbaro/barbaro.md)<span class="myra-resumo">O bárbaro é a fúria que a civilização tenta esquecer.</span>
+- <span class="myra-icone">🎶</span>[Bardo](bardo/bardo.md)<span class="myra-resumo">O bardo faz do mundo o seu palco.</span>
+- <span class="myra-icone">🛡️</span>[Cavaleiro](cavaleiro/cavaleiro.md)<span class="myra-resumo">O cavaleiro vive e luta por um juramento.</span>
+- <span class="myra-icone">✝️</span>[Clérigo](clerigo/clerigo.md)<span class="myra-resumo">O clérigo é a voz e as mãos de algo maior.</span>
+- <span class="myra-icone">🌿</span>[Druida](druida/druida.md)<span class="myra-resumo">O druida escuta o que a natureza diz e responde em nome dela.</span>
+- <span class="myra-icone myra-icone--duplo">🏹⚔️</span>[Guerreiro](guerreiro/guerreiro.md)<span class="myra-resumo">O guerreiro é o profissional da batalha.</span>
+- <span class="myra-icone">🗡️</span>[Ladino](ladino/ladino.md)<span class="myra-resumo">O ladino vence onde a força bruta falha.</span>
+- <span class="myra-icone">🥊</span>[Lutador](lutador/lutador.md)<span class="myra-resumo">O lutador transformou o próprio corpo em arma.</span>
+- <span class="myra-icone">🧘</span>[Magimarte](magimarte/magimarte.md)<span class="myra-resumo">O magimarte vive na fronteira entre o guerreiro e o feiticeiro.</span>
+- <span class="myra-icone">👑</span>[Nobre](nobre/nobre.md)<span class="myra-resumo">O nobre vence batalhas antes mesmo que elas comecem.</span>
+- <span class="myra-icone">🐾</span>[Patrulheiro](patrulheiro/patrulheiro.md)<span class="myra-resumo">O patrulheiro é o caçador que conhece os ermos melhor do que ninguém.</span>
 
-🔫 **[Atirador](atirador/atirador.md)** – O atirador é feito de pólvora, estilo e nervos de aço.
+</div>
 
-🪓 **[Bárbaro](barbaro/barbaro.md)** – O bárbaro é a fúria que a civilização tenta esquecer.
-
-🎶 **[Bardo](bardo/bardo.md)** – O bardo faz do mundo o seu palco.
-
-🛡️ **[Cavaleiro](cavaleiro/cavaleiro.md)** – O cavaleiro vive e luta por um juramento.
-
-✝️ **[Clérigo](clerigo/clerigo.md)** – O clérigo é a voz e as mãos de algo maior.
-
-🌿 **[Druida](druida/druida.md)** – O druida escuta o que a natureza diz e responde em nome dela.
-
-🏹⚔️ **[Guerreiro](guerreiro/guerreiro.md)** – O guerreiro é o profissional da batalha.
-
-🗡️ **[Ladino](ladino/ladino.md)** – O ladino vence onde a força bruta falha.
-
-🥊 **[Lutador](lutador/lutador.md)** – O lutador transformou o próprio corpo em arma.
-
-🧘 **[Magimarte](magimarte/magimarte.md)** – O magimarte vive na fronteira entre o guerreiro e o feiticeiro.
-
-👑 **[Nobre](nobre/nobre.md)** – O nobre vence batalhas antes mesmo que elas comecem.
-
-🐾 **[Patrulheiro](patrulheiro/patrulheiro.md)** – O patrulheiro é o caçador que conhece os ermos melhor do que ninguém.

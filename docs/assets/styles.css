@@ -180,3 +180,266 @@
 .myra-generator pre {
   font-family: "Fira Code", monospace !important;
 }
+/* ---------- Índices: grupos de links viram cartões (gerado pelo publicar.py) ---------- */
+.md-typeset .myra-indice {
+  --mi-borda: var(--md-default-fg-color--lightest);
+  --mi-fundo: color-mix(in srgb, var(--md-default-fg-color) 3%, transparent);
+  --mi-destaque: var(--md-accent-fg-color);
+  margin: 1.4em 0 1.8em;
+}
+.md-typeset .myra-indice > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  gap: .7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.md-typeset .myra-indice--icones > ul {
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+}
+.md-typeset .myra-indice > ul > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  margin: 0;
+  padding: .75rem .9rem .8rem;
+  border: 1px solid var(--mi-borda);
+  border-radius: .55rem;
+  background: var(--mi-fundo);
+  transition: border-color .2s, transform .2s, box-shadow .2s;
+}
+.md-typeset .myra-indice--icones > ul > li {
+  display: grid;
+  grid-template-columns: 2.6rem 1fr;
+  column-gap: .85rem;
+  row-gap: .2rem;
+  align-items: start;
+}
+.md-typeset .myra-indice > ul > li:hover,
+.md-typeset .myra-indice > ul > li:focus-within {
+  border-color: var(--mi-destaque);
+  transform: translateY(-2px);
+  box-shadow: 0 .4rem 1.2rem -.6rem color-mix(in srgb, var(--mi-destaque) 55%, transparent);
+}
+/* o cartão inteiro é clicável */
+.md-typeset .myra-indice > ul > li > a {
+  font-family: "DM Serif Display", serif;
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: .02em;
+  color: var(--md-default-fg-color);
+}
+.md-typeset .myra-indice > ul > li > a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.md-typeset .myra-indice > ul > li:hover > a { color: var(--mi-destaque); }
+.md-typeset .myra-indice > ul > li > a:focus-visible { outline: none; }
+.md-typeset .myra-indice > ul > li:has(> a:focus-visible) {
+  outline: 2px solid var(--mi-destaque);
+  outline-offset: 2px;
+}
+.md-typeset .myra-icone {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: .5rem;
+  font-size: 1.35rem;
+  line-height: 1;
+  background: color-mix(in srgb, var(--mi-destaque) 12%, transparent);
+  white-space: nowrap;
+}
+.md-typeset .myra-icone--duplo { font-size: .9rem; letter-spacing: -.1em; }
+.md-typeset .myra-resumo {
+  font-size: .68rem;
+  line-height: 1.45;
+  color: var(--md-default-fg-color--light);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+/* nota ainda vazia */
+.md-typeset .myra-indice > ul > li:has(.myra-vazio) {
+  border-style: dashed;
+  background: transparent;
+}
+.md-typeset .myra-indice > ul > li:has(.myra-vazio) > a {
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .myra-vazio {
+  align-self: flex-start;
+  font-size: .6rem;
+  letter-spacing: .03em;
+  padding: .1rem .45rem;
+  border-radius: 1rem;
+  color: var(--md-default-fg-color--light);
+  border: 1px solid var(--mi-borda);
+}
+@media (prefers-reduced-motion: reduce) {
+  .md-typeset .myra-indice > ul > li { transition: none; }
+  .md-typeset .myra-indice > ul > li:hover { transform: none; }
+}
+
+/* ===================== Infobox e caixa de navegação ===================== */
+/* Gerados pelo publicar.py a partir do callout  > [!infobox] Título  */
+
+.md-typeset .myra-infobox {
+  --ib-borda: var(--md-default-fg-color--lightest);
+  --ib-fundo: var(--md-code-bg-color);
+  --ib-faixa: color-mix(in srgb, var(--md-primary-fg-color) 14%, var(--md-default-bg-color));
+  float: right;
+  clear: right;
+  width: 18rem;
+  margin: 0 0 1.2rem 1.6rem;
+  border: 1px solid var(--ib-borda);
+  border-radius: 0.4rem;
+  background: var(--ib-fundo);
+  font-size: 0.68rem;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+.md-typeset .myra-infobox .ib-titulo {
+  padding: 0.55rem 0.8rem 0.45rem;
+  background: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  font-family: "DM Serif Display", serif;
+  font-size: 1.15rem;
+  letter-spacing: 0.03em;
+  text-align: center;
+  line-height: 1.2;
+}
+
+.md-typeset .myra-infobox .ib-sub {
+  padding: 0.3rem 0.8rem;
+  background: var(--ib-faixa);
+  text-align: center;
+  font-style: italic;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .myra-infobox .ib-imagens {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem 0.8rem 0.2rem;
+}
+
+.md-typeset .myra-infobox .ib-imagens img {
+  max-width: 100%;
+  max-height: 11rem;
+  border-radius: 0.2rem;
+}
+
+.md-typeset .myra-infobox .ib-imagens--duas img {
+  max-width: calc(50% - 0.25rem);
+  max-height: 8rem;
+}
+
+.md-typeset .myra-infobox .ib-legenda {
+  padding: 0.2rem 0.8rem 0.6rem;
+  text-align: center;
+  font-size: 0.62rem;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .myra-infobox .ib-texto {
+  padding: 0.15rem 0.8rem;
+  text-align: center;
+}
+
+.md-typeset .myra-infobox .ib-secao + .ib-texto { padding-top: 0.4rem; }
+.md-typeset .myra-infobox .ib-texto:last-child { padding-bottom: 0.5rem; }
+
+.md-typeset .myra-infobox .ib-secao {
+  margin-top: 0.2rem;
+  padding: 0.3rem 0.8rem;
+  background: var(--ib-faixa);
+  font-family: "DM Serif Display", serif;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.md-typeset .myra-infobox .ib-linha {
+  display: grid;
+  grid-template-columns: 6.2rem 1fr;
+  gap: 0.6rem;
+  padding: 0.3rem 0.8rem;
+  border-top: 1px solid var(--ib-borda);
+}
+
+.md-typeset .myra-infobox .ib-secao + .ib-linha { border-top: 0; }
+
+.md-typeset .myra-infobox .ib-campo {
+  font-weight: 700;
+  color: var(--md-default-fg-color--light);
+}
+
+.md-typeset .myra-infobox p { margin: 0; }
+
+/* Páginas com infobox ficam um pouco mais largas, para o texto não espremer ao lado da caixa */
+@media screen and (min-width: 76.25em) {
+  body:has(.myra-infobox) .md-grid { max-width: 72rem; }
+}
+
+/* Celular e tablet: a caixa ocupa a largura toda, logo abaixo do título */
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .myra-infobox {
+    float: none;
+    width: auto;
+    margin: 0 0 1.2rem;
+  }
+}
+
+/* Caixa de navegação no fim da página */
+.md-typeset .myra-navbox {
+  clear: both;
+  margin: 2.4rem 0 0.6rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 0.4rem;
+  overflow: hidden;
+  font-size: 0.68rem;
+}
+
+.md-typeset .myra-navbox .nb-titulo {
+  padding: 0.4rem 0.8rem;
+  background: color-mix(in srgb, var(--md-primary-fg-color) 14%, var(--md-default-bg-color));
+  font-family: "DM Serif Display", serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.md-typeset .myra-navbox ul {
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  list-style: none;
+  text-align: center;
+  line-height: 1.9;
+}
+
+.md-typeset .myra-navbox li {
+  display: inline;
+  margin: 0;
+}
+
+.md-typeset .myra-navbox li + li::before {
+  content: " · ";
+  padding: 0 0.15rem;
+  color: var(--md-default-fg-color--lighter);
+  font-weight: 700;
+}
+
+.md-typeset .myra-navbox .nb-vazia {
+  color: var(--md-default-fg-color--light);
+  opacity: 0.75;
+}

@@ -1,5 +1,7 @@
 # Armas de Fogo
 
+Role 1d12 para sortear uma arma de fogo, das pistolas mais discretas aos canhões portáteis.
+
 |1d12|Arma|
 |:-:|:-:|
 |1|um Arcabuz|

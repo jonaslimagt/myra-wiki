@@ -3,8 +3,9 @@
 // A chave e o id não devem mudar: o histórico salvo no navegador usa esses ids.
 // article: 'Um' ou 'Uma', usado no início da descrição.
 // traits: características adicionais sorteadas para a espécie (tabelas das notas da Wiki).
-//   Cada uma tem name (opcional) e options. Cada opção tem value (texto da tabela, usado na descrição completa),
-//   short (forma curta, usada no seletor e na ficha) e weight (peso no sorteio, padrão 1).
+//   Cada uma tem name (opcional) e options. Cada opção tem value (texto completo da tabela, mostrado na ficha),
+//   short (forma curta, usada no seletor), phrase (nas que têm nome: trecho da descrição completa,
+//   ex.: 'pele turquesa') e weight (peso no sorteio, padrão 1).
 
 export const SPECIES = {
   aberrante: {
@@ -52,17 +53,17 @@ export const SPECIES = {
     traits: [
       {
         options: [
-          { value: 'Você possui quatro olhos, ao invés de dois.', short: 'quatro olhos' },
+          { value: 'Possui quatro olhos, ao invés de dois.', short: 'quatro olhos' },
           { value: 'Suas escleras são totalmente negras ou outro tom estranho para os outros.', short: 'escleras negras' },
           { value: 'Seu tom de pele é bem diferente do habitual: azul, vermelho, branco etc.', short: 'cor incomum' },
           { value: 'Inscritos em uma língua exótica, como Celestial ou Infernal, recobrem seu corpo.', short: 'inscrições pelo corpo' },
-          { value: 'Você possui chifres. Quantos quiser.', short: 'chifres' },
-          { value: 'Você possui dois polegares em cada mão.', short: 'polidactilia' },
+          { value: 'Possui chifres, quantos quiser.', short: 'chifres' },
+          { value: 'Possui dois polegares em cada mão.', short: 'polidactilia' },
           { value: 'Seu porte físico é maior e mais largo que o normal.', short: 'porte avantajado' },
           { value: 'Quem encara suas pupilas pode ver as estrelas e as nebulosas do céu.', short: 'estrelas nas pupilas' },
-          { value: 'Você possui uma cauda proeminente.', short: 'cauda proeminente' },
+          { value: 'Possui uma cauda proeminente.', short: 'cauda proeminente' },
           { value: 'Chamas incandescentes parecem queimar entre seus cabelos.', short: 'chamas nos cabelos' },
-          { value: 'Você possui asas vestigiais ou cicatrizes profundas no seu lugar em suas costas.', short: 'asas vestigiais' },
+          { value: 'Possui asas vestigiais nas costas, ou cicatrizes profundas no lugar delas.', short: 'asas vestigiais' },
           { value: 'Uma leve auréola de luz ou escuridão sempre circunda sua cabeça.', short: 'auréola' }
         ]
       }
@@ -116,23 +117,23 @@ export const SPECIES = {
         name: 'Núcleo',
         // 1d6: 1-2 alquímico, 3-4 elemental (elemento sorteado), 5-6 vapor
         options: [
-          { value: 'Alquímico', short: 'núcleo alquímico', weight: 6 },
-          { value: 'Elemental de água', short: 'núcleo elemental de água', weight: 1 },
-          { value: 'Elemental de fogo', short: 'núcleo elemental de fogo', weight: 1 },
-          { value: 'Elemental de terra', short: 'núcleo elemental de terra', weight: 1 },
-          { value: 'Elemental de ar', short: 'núcleo elemental de ar', weight: 1 },
-          { value: 'Elemental de luz', short: 'núcleo elemental de luz', weight: 1 },
-          { value: 'Elemental de trevas', short: 'núcleo elemental de trevas', weight: 1 },
-          { value: 'Vapor', short: 'núcleo a vapor', weight: 6 }
+          { value: 'Alquímico', short: 'Alquímico', phrase: 'núcleo alquímico', weight: 6 },
+          { value: 'Elemental de água', short: 'Elemental de água', phrase: 'núcleo elemental de água', weight: 1 },
+          { value: 'Elemental de fogo', short: 'Elemental de fogo', phrase: 'núcleo elemental de fogo', weight: 1 },
+          { value: 'Elemental de terra', short: 'Elemental de terra', phrase: 'núcleo elemental de terra', weight: 1 },
+          { value: 'Elemental de ar', short: 'Elemental de ar', phrase: 'núcleo elemental de ar', weight: 1 },
+          { value: 'Elemental de luz', short: 'Elemental de luz', phrase: 'núcleo elemental de luz', weight: 1 },
+          { value: 'Elemental de trevas', short: 'Elemental de trevas', phrase: 'núcleo elemental de trevas', weight: 1 },
+          { value: 'Vapor', short: 'Vapor', phrase: 'núcleo a vapor', weight: 6 }
         ]
       },
       {
         name: 'Tamanho',
         // 1d6: 1 pequeno, 2-5 médio, 6 grande
         options: [
-          { value: 'Pequeno', short: 'tamanho pequeno', weight: 1 },
-          { value: 'Médio', short: 'tamanho médio', weight: 4 },
-          { value: 'Grande', short: 'tamanho grande', weight: 1 }
+          { value: 'Pequeno', short: 'Pequeno', phrase: 'tamanho pequeno', weight: 1 },
+          { value: 'Médio', short: 'Médio', phrase: 'tamanho médio', weight: 4 },
+          { value: 'Grande', short: 'Grande', phrase: 'tamanho grande', weight: 1 }
         ]
       }
     ]
@@ -207,35 +208,35 @@ export const SPECIES = {
       {
         name: 'Cor',
         options: [
-          { value: 'Vermelho', short: 'pele vermelha' },
-          { value: 'Laranja', short: 'pele laranja' },
-          { value: 'Bronze', short: 'pele bronze' },
-          { value: 'Rosa', short: 'pele rosa' },
-          { value: 'Vinho', short: 'pele vinho' },
-          { value: 'Violeta', short: 'pele violeta' },
-          { value: 'Amarelo', short: 'pele amarela' },
-          { value: 'Turquesa', short: 'pele turquesa' },
-          { value: 'Índigo', short: 'pele índigo' },
-          { value: 'Branco', short: 'pele branca' },
-          { value: 'Cinza', short: 'pele cinza' },
-          { value: 'Preto', short: 'pele preta' }
+          { value: 'Vermelho', short: 'Vermelho', phrase: 'pele vermelha' },
+          { value: 'Laranja', short: 'Laranja', phrase: 'pele laranja' },
+          { value: 'Bronze', short: 'Bronze', phrase: 'pele bronze' },
+          { value: 'Rosa', short: 'Rosa', phrase: 'pele rosa' },
+          { value: 'Vinho', short: 'Vinho', phrase: 'pele vinho' },
+          { value: 'Violeta', short: 'Violeta', phrase: 'pele violeta' },
+          { value: 'Amarelo', short: 'Amarelo', phrase: 'pele amarela' },
+          { value: 'Turquesa', short: 'Turquesa', phrase: 'pele turquesa' },
+          { value: 'Índigo', short: 'Índigo', phrase: 'pele índigo' },
+          { value: 'Branco', short: 'Branco', phrase: 'pele branca' },
+          { value: 'Cinza', short: 'Cinza', phrase: 'pele cinza' },
+          { value: 'Preto', short: 'Preto', phrase: 'pele preta' }
         ]
       },
       {
         name: 'Chifres',
         options: [
-          { value: 'Chifres curtos frontais', short: 'chifres curtos frontais' },
-          { value: 'Chifres finos e curvos laterais', short: 'chifres finos e curvos laterais' },
-          { value: 'Chifres caprinos', short: 'chifres caprinos' },
-          { value: 'Chifre único curto na lateral da testa', short: 'chifre único curto na lateral da testa' },
-          { value: 'Chifres longos frontais para cima', short: 'chifres longos frontais para cima' },
-          { value: 'Chifres de touro', short: 'chifres de touro' },
-          { value: 'Chifres de búfalo', short: 'chifres de búfalo' },
-          { value: 'Múltiplos pequenos chifres', short: 'múltiplos pequenos chifres' },
-          { value: 'Galhadas de cervo', short: 'galhadas de cervo' },
-          { value: 'Chifres frontais curvados para trás', short: 'chifres frontais curvados para trás' },
-          { value: 'Chifres longos laterais para baixo', short: 'chifres longos laterais para baixo' },
-          { value: 'Chifres assimétricos', short: 'chifres assimétricos' }
+          { value: 'Chifres curtos frontais', short: 'Curtos frontais', phrase: 'chifres curtos frontais' },
+          { value: 'Chifres finos e curvos laterais', short: 'Finos laterais', phrase: 'chifres finos e curvos laterais' },
+          { value: 'Chifres caprinos', short: 'Caprinos', phrase: 'chifres caprinos' },
+          { value: 'Chifre único curto na lateral da testa', short: 'Único na testa', phrase: 'chifre único curto na lateral da testa' },
+          { value: 'Chifres longos frontais para cima', short: 'Longos para cima', phrase: 'chifres longos frontais para cima' },
+          { value: 'Chifres de touro', short: 'De touro', phrase: 'chifres de touro' },
+          { value: 'Chifres de búfalo', short: 'De búfalo', phrase: 'chifres de búfalo' },
+          { value: 'Múltiplos pequenos chifres', short: 'Múltiplos pequenos', phrase: 'múltiplos pequenos chifres' },
+          { value: 'Galhadas de cervo', short: 'Galhadas de cervo', phrase: 'galhadas de cervo' },
+          { value: 'Chifres frontais curvados para trás', short: 'Curvados para trás', phrase: 'chifres frontais curvados para trás' },
+          { value: 'Chifres longos laterais para baixo', short: 'Longos para baixo', phrase: 'chifres longos laterais para baixo' },
+          { value: 'Chifres assimétricos', short: 'Assimétricos', phrase: 'chifres assimétricos' }
         ]
       }
     ]
@@ -318,13 +319,13 @@ export const SPECIES = {
           { value: 'Suas escleras são totalmente negras ou outro tom estranho para os outros.', short: 'escleras negras' },
           { value: 'Seu tom de pele é bem diferente do habitual: azul, vermelho, branco etc.', short: 'cor incomum' },
           { value: 'Tatuagens e padrões estranhos cobrem todo o seu corpo.', short: 'tatuagens estranhas' },
-          { value: 'Você possui chifres. Quantos quiser.', short: 'chifres' },
+          { value: 'Possui chifres, quantos quiser.', short: 'chifres' },
           { value: 'Suas unhas são longas e se parecem com garras.', short: 'garras' },
-          { value: 'Você é mais alto e largo que o normal (mas ainda é considerado médio).', short: 'porte avantajado' },
-          { value: 'Você possui caninos proeminentes como presas de animais selvagens.', short: 'presas proeminentes' },
-          { value: 'Você possui uma ou mais caudas.', short: 'cauda' },
+          { value: 'É mais alto e largo que o normal (mas ainda é considerado médio).', short: 'porte avantajado' },
+          { value: 'Possui caninos proeminentes como presas de animais selvagens.', short: 'presas proeminentes' },
+          { value: 'Possui uma ou mais caudas.', short: 'cauda' },
           { value: 'Seus cabelos e roupa estão sempre ao vento como se uma leve brisa os estivesse balançando.', short: 'cabelos ao vento' },
-          { value: 'Sua temperatura corporal é mais baixa e sua pele é fria ao toque.', short: 'pele fria' },
+          { value: 'Sua temperatura corporal é mais baixa e sua pele é fria ao toque.', short: 'Sua temperatura corporal é mais baixa e sua pele é fria ao toque.', phrase: 'pele fria' },
           { value: 'Sua sombra projeta uma imagem diferente da sua forma aparente.', short: 'sombra viva' }
         ]
       }

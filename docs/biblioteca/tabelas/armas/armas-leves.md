@@ -1,5 +1,7 @@
 # Armas Leves
 
+Role 1d10 e 1d6 para sortear uma arma leve: o 1d10 escolhe o bloco e o 1d6, a arma dentro dele.
+
 | 1d10 | 1d6 |               Arma               |
 | :--: | :-: | :------------------------------: |
 |  1   |  1  |            um Açoite             |

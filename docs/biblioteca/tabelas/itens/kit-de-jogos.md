@@ -1,5 +1,7 @@
 # Kit de Jogos
 
+Role 1d6 para sortear um jogo para passar o tempo na estrada ou apostar na taverna.
+
 | Rolagem | Item                          |
 |---------|-------------------------------|
 | 1       | um conjunto de peças de dominó|

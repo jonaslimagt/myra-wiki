@@ -1,5 +1,7 @@
 # Trajes
 
+Role 1d8 para sortear um traje, das roupas de plebeu às da corte.
+
 | 1d8 | Tipo de Traje         |
 | --- | --------------------- |
 | 1   | roupas camufladas     |

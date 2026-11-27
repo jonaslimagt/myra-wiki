@@ -8,12 +8,16 @@ A maior parte dos Elfos de Myra está marcada pela maldição do Esvaecimento É
 
 ---
 
-   1. [Elfo da Lua](elfo-da-lua.md)
-   2. [Elfo das Estrelas](elfo-das-estrelas.md)
-   3. [Elfo do Eclipse](elfo-do-eclipse.md)
-   4. [Elfo do Mar](elfo-do-mar.md)
-   5. [Elfo do Sol](elfo-do-sol.md)
-   6. [Tabela de Elfos](tabela-de-elfos.md)
+<div class="myra-indice" markdown>
+
+- [Elfo da Lua](elfo-da-lua.md)<span class="myra-resumo">Elfos da Lua são o clássico estereótipo de elfos que você normalmente imagina: peles pálidas, corpos esguios e andróginos, longas pernas, cabelos…</span>
+- [Elfo das Estrelas](elfo-das-estrelas.md)<span class="myra-resumo">Elfos das Estrelas são descendentes daqueles que fugiram do plano material para escapar da tragédia do "Esvaecimento Élfico" séculos atrás, ou mesmo…</span>
+- [Elfo do Eclipse](elfo-do-eclipse.md)<span class="myra-resumo">Elfos do Eclipse, também chamados de elfos obscuros, são uma comunidade mais reclusa desta ancestralidade, conhecida por habitar o subsolo em…</span>
+- [Elfo do Mar](elfo-do-mar.md)<span class="myra-resumo">Elfos do Mar são os Elfos habitantes das ilhas e arquipélagos dos oceanos externos de Myra – o Oceano Infindo e o Oceano Vazio. São conhecidos pela…</span>
+- [Elfo do Sol](elfo-do-sol.md)<span class="myra-resumo">Elfos do Sol são os antigos habitantes de Anan'dor. São elfos de pele avermelhada, cabelos lisos e, na maior parte das vezes, negros — embora também…</span>
+- [Tabela de Elfos](tabela-de-elfos.md)
+
+</div>
 
 ---
 

@@ -1,5 +1,7 @@
 # Bolsas e afins
 
+Role 1d8 para sortear algo para guardar e carregar coisas, de uma algibeira a um baú.
+
 | Rolagem | Item          |
 | ------- | ------------- |
 | 1       | uma algibeira |

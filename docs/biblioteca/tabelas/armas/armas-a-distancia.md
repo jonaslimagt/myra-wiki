@@ -1,5 +1,7 @@
 # Armas à Distância
 
+Role 1d3 e 1d10 para sortear uma arma à distância: o 1d3 escolhe o bloco e o 1d10, a arma dentro dele.
+
 | 1d3 | 1d10 |               Arma               |
 | :-: | :--: | :------------------------------: |
 |  1  |  1   |            uma Adaga             |

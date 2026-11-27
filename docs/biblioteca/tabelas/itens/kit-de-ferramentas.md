@@ -1,5 +1,7 @@
 # Kit de Ferramentas
 
+Role 1d2 e 1d8 para sortear um kit de ferramentas: o 1d2 escolhe o bloco e o 1d8, o kit.
+
 | 1d2 | 1d8 | Item                 |
 |-----|-----|----------------------|
 | 1   | 1   | kit de Armeiro       |

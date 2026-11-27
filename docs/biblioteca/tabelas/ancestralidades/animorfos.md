@@ -1,6 +1,8 @@
 # Animorfos
 
-| **Resultado (d20)** | **Raça**                                                                                                              |
+Role 1d20 para sortear o tipo de Animorfo.
+
+| **Resultado (d20)** | **Espécie**                                                                                                              |
 | ------------------- | --------------------------------------------------------------------------------------------------------------------- |
 | 1                   | [Anatino](../../ancestralidades/animorfos/anatino.md) (Moreau do Pato)                                                |
 | 2                   | [Anuro](../../ancestralidades/animorfos/anuro.md)                                                                     |

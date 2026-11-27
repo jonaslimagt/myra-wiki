@@ -1,5 +1,7 @@
 # Armas Exóticas
 
+Role 1d4 e 1d12 para sortear uma arma exótica: um resultado ímpar no 1d4 usa o primeiro bloco, um resultado par usa o segundo, e o 1d12 escolhe a arma.
+
 |    1d4    | 1d12 |               Arma               |
 | :-------: | :--: | :------------------------------: |
 | 1 (ímpar) |  1   |            um Açoite             |

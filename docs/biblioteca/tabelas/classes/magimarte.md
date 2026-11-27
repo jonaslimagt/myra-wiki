@@ -1,5 +1,7 @@
 # Magimarte
 
+Role 1d6 para sortear o arquétipo de um Magimarte.
+
 |1d6|Arquétipo|
 |:-:|:--|
 |1|**Avatar**|
