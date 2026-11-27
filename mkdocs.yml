@@ -40,7 +40,6 @@ nav:
   # >>> publicar.py: Biblioteca
   - Biblioteca:
       - Visão Geral: biblioteca/biblioteca.md
-      - Anais de Myra: biblioteca/anais-de-myra.md
       - Ancestralidades:
           - Introdução: biblioteca/ancestralidades/ancestralidades.md
           - Aberrante: biblioteca/ancestralidades/aberrante.md

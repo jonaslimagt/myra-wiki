@@ -1,10 +1,11 @@
 # Biblioteca
 
+A Biblioteca reúne o conhecimento sobre Myra: seus povos, Arcontes, nações e organizações, e as ferramentas para jogar.
+
 <div class="myra-indice" markdown>
 
-- [Anais de Myra](anais-de-myra.md)<span class="myra-resumo">21.000 AR. Os Elfos de Isin’dor se rebelam contra os Yuanti. Dos sangues dos elfos nasceram os Orcs;</span>
 - [Ancestralidades](ancestralidades/ancestralidades.md)<span class="myra-resumo">O que sua origem diz sobre ancestralidade? O sangue que corre em suas veias lhe dá legados para carregar e presentes para usar em batalha. Ele lhe dá…</span>
-- [Calendário](calendario.md)
+- [Calendário](calendario.md)<span class="myra-resumo">O tempo em Myra é contado em um calendário de treze meses. Contam as lendas que treze guardiões foram escolhidos para garantir o bom fluxo do tempo…</span>
 - [Classes](classes/classes.md)<span class="myra-resumo">Cada classe representa uma identidade central no seu mundo — seja marcial, mágica, divina ou estratégica. Cada classe contém arquétipos que definem a…</span>
 - [Divindades e Entidades](divindades-e-entidades/divindades-e-entidades.md)
 - [Nações e Estados](nacoes-e-estados/nacoes-e-estados.md)<span class="myra-resumo">Águas Livres Albônia Carminvânia Grande Deserto Orque Grandlion Ilhas do Oceano Infindo Império Kizir Liga das Cidades Livres Nijishima Shaoshu Marat…</span>
