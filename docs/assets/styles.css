@@ -492,3 +492,21 @@
   font-size: 0.85em;
   color: var(--md-default-fg-color--light);
 }
+
+/* Imagens no corpo da nota: tamanho parecido com o do Obsidian (largura de leitura ~720px),
+   centralizadas, sem passar da altura da tela. Imagens com |400 etc. mantêm a largura pedida. */
+.md-typeset.md-content__inner > p > img,
+.md-typeset.md-content__inner > p > a > img {
+  display: block;
+  margin: 0.8rem auto;
+  max-width: min(100%, 720px);
+  max-height: 80vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0.3rem;
+}
+.md-typeset.md-content__inner > p > img + em,
+.md-typeset.md-content__inner > p > a:has(> img) + em {
+  text-align: center;
+  margin-top: -0.4rem;
+}
