@@ -18,7 +18,8 @@ import {
   devotionRules,
   focusAbbrev,
   generateAdventurer,
-  preferredAttributes
+  preferredAttributes,
+  traitLabel
 } from './gerador.js';
 
 // As chaves de armazenamento são as mesmas da versão antiga, para manter o histórico.
@@ -35,8 +36,13 @@ const FIELDS = {
   'primary-attribute': 'primary',
   'secondary-attribute': 'secondary',
   devotion: 'devotion',
-  complication: 'complication'
+  complication: 'complication',
+  'trait-0': 'trait0',
+  'trait-1': 'trait1'
 };
+
+// Quantos seletores de características adicionais existem (a espécie com mais tabelas tem 2).
+const TRAIT_SLOTS = 2;
 
 const randomOption = '<option value="random">🎲 Aleatório</option>';
 const option = (value, label) => `<option value="${e(value)}">${e(label)}</option>`;
@@ -70,6 +76,16 @@ function controlsHTML() {
           <select id="subtype-select" class="form-select">${randomOption}</select>
           ${lockButton('subtype')}
         </div>
+      </div>
+      <div id="traits-container" class="subtype-container traits-container" hidden>
+        ${Array.from({ length: TRAIT_SLOTS }, (_, i) => `
+        <div id="trait-${i}-container" hidden>
+          <label for="trait-${i}-select" id="trait-${i}-label">Característica:</label>
+          <div class="control-row">
+            <select id="trait-${i}-select" class="form-select">${randomOption}</select>
+            ${lockButton(`trait-${i}`)}
+          </div>
+        </div>`).join('')}
       </div>
     </div>
 
@@ -179,7 +195,9 @@ function listField(label, items, empty, listClass, extra = '') {
 // Características adicionais da espécie (só aparecem nas espécies que têm tabelas).
 function traitsField(traits) {
   if (!traits?.length) return '';
-  const items = traits.map((t) => `<li>${t.name ? `<strong>${e(t.name)}:</strong> ` : ''}${e(t.value)}</li>`);
+  const items = traits.map((t) =>
+    t.name ? `<li><strong>${e(t.name)}:</strong> ${e(t.value)}</li>` : `<li>${e(capitalize(t.short ?? t.value))}</li>`
+  );
   return field('✨ Características Adicionais', `<ul class="traits-list" style="margin: 0.2em 0 0; padding-left: 1.1em;">${items.join('')}</ul>`);
 }
 
@@ -309,6 +327,18 @@ export function mount(root) {
     fillSelect('subtype', randomOption + subtypes.map((s) => option(s.name, s.name)).join(''));
   }
 
+  function refreshTraits() {
+    const traits = SPECIES[select('race').value]?.traits ?? [];
+    $('#traits-container').hidden = traits.length === 0;
+    for (let i = 0; i < TRAIT_SLOTS; i++) {
+      const trait = traits[i];
+      $(`#trait-${i}-container`).hidden = !trait;
+      $(`#trait-${i}-label`).textContent = `${trait?.name ?? 'Característica'}:`;
+      const labels = trait ? trait.options.map((o) => traitLabel(trait, o)) : [];
+      fillSelect(`trait-${i}`, randomOption + [...new Set(labels)].map((l) => option(l, capitalize(l))).join(''));
+    }
+  }
+
   function refreshArchetypes() {
     const classData = CLASSES[select('class').value];
     fillSelect('archetype', randomOption + (classData?.archetypes ?? []).map((a) => option(a.name, a.name)).join(''));
@@ -342,6 +372,7 @@ export function mount(root) {
 
   function refreshDependents() {
     refreshSubtypes();
+    refreshTraits();
     refreshArchetypes();
     applyLocks();
     refreshDevotions();
@@ -422,6 +453,11 @@ export function mount(root) {
     for (const [name, value] of Object.entries(values)) if (value && !state.locks[name]) select(name).value = value;
     refreshDependents();
     if (!state.locks.subtype && character.race.subtype) select('subtype').value = character.race.subtype;
+    const traits = SPECIES[character.race.id]?.traits ?? [];
+    (character.traits ?? []).forEach((t, i) => {
+      const option = traits[i]?.options.find((o) => o.value === t.value);
+      if (option && !state.locks[`trait-${i}`]) select(`trait-${i}`).value = traitLabel(traits[i], option);
+    });
     if (!state.locks.archetype && character.class.archetype) select('archetype').value = character.class.archetype;
     refreshDevotions();
     refreshAttributeMarks();
@@ -477,7 +513,10 @@ export function mount(root) {
 
   root.addEventListener('change', (event) => {
     const name = event.target.id?.replace(/-select$/, '');
-    if (name === 'race') refreshSubtypes();
+    if (name === 'race') {
+      refreshSubtypes();
+      refreshTraits();
+    }
     if (name === 'class') {
       refreshArchetypes();
       applyLocks();

@@ -3,8 +3,8 @@
 // A chave e o id não devem mudar: o histórico salvo no navegador usa esses ids.
 // article: 'Um' ou 'Uma', usado no início da descrição.
 // traits: características adicionais sorteadas para a espécie (tabelas das notas da Wiki).
-//   Cada uma tem name (opcional) e options. Cada opção tem value (texto completo, mostrado na ficha),
-//   short (forma curta, usada na descrição) e weight (peso no sorteio, padrão 1).
+//   Cada uma tem name (opcional) e options. Cada opção tem value (texto da tabela, usado na descrição completa),
+//   short (forma curta, usada no seletor e na ficha) e weight (peso no sorteio, padrão 1).
 
 export const SPECIES = {
   aberrante: {
@@ -57,7 +57,7 @@ export const SPECIES = {
           { value: 'Seu tom de pele é bem diferente do habitual: azul, vermelho, branco etc.', short: 'cor incomum' },
           { value: 'Inscritos em uma língua exótica, como Celestial ou Infernal, recobrem seu corpo.', short: 'inscrições pelo corpo' },
           { value: 'Você possui chifres. Quantos quiser.', short: 'chifres' },
-          { value: 'Você possui dois polegares em cada mão.', short: 'seis dedos em cada mão' },
+          { value: 'Você possui dois polegares em cada mão.', short: 'polidactilia' },
           { value: 'Seu porte físico é maior e mais largo que o normal.', short: 'porte avantajado' },
           { value: 'Quem encara suas pupilas pode ver as estrelas e as nebulosas do céu.', short: 'estrelas nas pupilas' },
           { value: 'Você possui uma cauda proeminente.', short: 'cauda proeminente' },

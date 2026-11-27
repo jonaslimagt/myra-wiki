@@ -93,13 +93,30 @@ export function focusAbbrev(focus) {
 
 // ---------------------------------------------------------------- características adicionais
 
+// Texto de uma opção no seletor e na ficha: o valor da tabela quando a característica tem nome
+// (Cor: Turquesa), senão a forma curta (quatro olhos).
+export function traitLabel(trait, option) {
+  return trait.name ? option.value : option.short ?? option.value;
+}
+
 // Sorteia as características adicionais da espécie (cor, chifres, núcleo...).
-export function rollTraits(species, random = defaultRandom) {
-  return (species?.traits ?? []).map((trait) => {
-    const options = trait.options.map((o) => (typeof o === 'string' ? { value: o, weight: 1 } : o));
-    const { value, short } = random.weighted(options, (o) => o.weight ?? 1);
-    return { ...(trait.name && { name: trait.name }), value, short: short ?? value };
+// chosen[i] é o texto escolhido no seletor da característica i (ou 'random').
+export function rollTraits(species, random = defaultRandom, chosen = []) {
+  return (species?.traits ?? []).map((trait, i) => {
+    const picked =
+      trait.options.find((o) => isSet(chosen[i]) && traitLabel(trait, o) === chosen[i]) ??
+      random.weighted(trait.options, (o) => o.weight ?? 1);
+    return { ...(trait.name && { name: trait.name }), value: picked.value, short: picked.short ?? picked.value };
   });
+}
+
+// Frase das características na descrição completa: o texto longo da tabela
+// ("Você possui quatro olhos...") ou, nas que têm nome, "Tem pele turquesa e chifres de búfalo."
+export function describeTraits(traits) {
+  const named = traits.filter((t) => t.name).map((t) => t.short);
+  const sentences = traits.filter((t) => !t.name).map((t) => t.value);
+  if (named.length) sentences.unshift(`Tem ${joinList(named)}.`);
+  return sentences.join(' ');
 }
 
 // ---------------------------------------------------------------- personagem
@@ -111,7 +128,7 @@ export function generateAdventurer(choices = {}, random = defaultRandom) {
   const subtype = subtypeNames.length
     ? subtypeNames.includes(choices.subtype) ? choices.subtype : random.pick(subtypeNames)
     : null;
-  const traits = rollTraits(species, random);
+  const traits = rollTraits(species, random, [choices.trait0, choices.trait1]);
 
   const classId = isSet(choices.class) ? choices.class : random.key(CLASSES);
   const classData = CLASSES[classId];
@@ -128,8 +145,7 @@ export function generateAdventurer(choices = {}, random = defaultRandom) {
 
   const description =
     [
-      `${species.article} ${species.name}${subtype ? ` ${subtype}` : ''}` +
-        (traits.length ? ` com ${joinList(traits.map((tr) => tr.short))}` : ''),
+      `${species.article} ${species.name}${subtype ? ` ${subtype}` : ''}`,
       `${classData.name} ${archetype}`,
       `origem ${origin}`,
       devotionId === NONE ? 'sem devoções' : devotionDisplay,
@@ -138,6 +154,7 @@ export function generateAdventurer(choices = {}, random = defaultRandom) {
       .filter(Boolean)
       .join(', ') +
     `. Tem como complicação ${complication}. ` +
+    (traits.length ? `${describeTraits(traits)} ` : '') +
     `${capitalize(gear.equipment.description)}. ${gear.inventory.description}`;
 
   // O formato do objeto é o mesmo das versões antigas, para o histórico salvo continuar abrindo.

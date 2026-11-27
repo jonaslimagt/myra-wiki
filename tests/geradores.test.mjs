@@ -155,10 +155,20 @@ test('espécies: características adicionais e subtipos do Golem', () => {
     assert.deepEqual(c.traits.map((t) => t.name), ['Cor', 'Chifres']);
     assert.ok(SPECIES.oni.traits[0].options.some((o) => o.value === c.traits[0].value && c.traits[0].short.startsWith("pele ")));
     const g = generateAdventurer({ species: 'golem' }, random);
-    assert.match(g.description, /^Um Golem de \S+ com núcleo [^,]+ e tamanho \S+,/);
+    assert.match(g.description, /^Um Golem de \S+, /);
+    assert.match(g.description, /\. Tem núcleo [^.]+ e tamanho \S+\. /);
     counts[g.traits[1].value] = (counts[g.traits[1].value] ?? 0) + 1;
     assert.equal(generateAdventurer({ species: 'humano' }, random).traits.length, 0);
   }
   // Tamanho 1d6: 1 pequeno, 2-5 médio, 6 grande
   assert.ok(counts['Médio'] > counts.Pequeno && counts['Médio'] > counts.Grande, JSON.stringify(counts));
+});
+
+test('espécies: características escolhidas no seletor', () => {
+  const c = generateAdventurer({ species: 'deva', trait0: 'polidactilia' }, random);
+  assert.equal(c.traits[0].short, 'polidactilia');
+  assert.match(c.description, /Você possui dois polegares em cada mão\./);
+  const o = generateAdventurer({ species: 'oni', trait0: 'Turquesa', trait1: 'random' }, random);
+  assert.equal(o.traits[0].value, 'Turquesa');
+  assert.match(o.description, /Tem pele turquesa e /);
 });
