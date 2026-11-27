@@ -1,5 +1,7 @@
 # Ancestralidades
 
+O que sua origem diz sobre ancestralidade? O sangue que corre em suas veias lhe dá legados para carregar e presentes para usar em batalha. Ele lhe dá boas-vindas, mas também lhe traz olhares tortos. Em Myra, os seus ancestrais lhe deixam uma herança e uma história, mas eles não definem a jornada que você tem a percorrer.
+
 1. [Aberrante](aberrante.md)
 2. [Anão](anao.md)
 3. [Animorfos](animorfos/moreau.md)
