@@ -324,7 +324,10 @@ class Publicador:
                 m = re.fullmatch(r"(\d+)(?:x(\d+))?", rotulo.strip())
                 if m:
                     attrs = f'{{ width="{m.group(1)}"' + (f' height="{m.group(2)}"' if m.group(2) else "") + " }"
-                elif rotulo.strip().lower() != "banner":
+                elif rotulo.strip().lower() == "banner":
+                    # vai para o topo da página, antes do título (ver converter)
+                    return f"\x00BANNER {self.imagem(nota, anexo)}\x00"
+                else:
                     alt = rotulo.strip()
             return f"![{alt}]({self.imagem(nota, anexo)}){attrs}"
 
@@ -389,7 +392,9 @@ class Publicador:
             while i < len(linhas) and linhas[i].startswith(">"):
                 corpo.append(re.sub(r"^>\s?", "", linhas[i])); i += 1
             if tipo.startswith("banner"):
-                continue  # ícone do plugin Banners: não existe na Wiki
+                if tipo == "banner-icon" and titulo:
+                    saida.append(f"\x00ICONE {titulo}\x00")  # ícone sobre o banner (ver converter)
+                continue
             if tipo == "infobox":
                 saida.extend(infobox(titulo, corpo))
                 continue
@@ -423,9 +428,22 @@ class Publicador:
             partes[k] = t
         corpo = "".join(partes)
         corpo = re.sub(r"\n{3,}", "\n\n", corpo).strip("\n")
-        # 3) título
+        # 3) banner (imagem ![[x.jpg|banner]] do Obsidian) no topo, antes do título, como no Notion;
+        #    com fade embaixo se a nota tiver a cssclass banner-fade
+        banner = re.search(r"\x00BANNER (.*?)\x00", corpo)
+        icone = re.search(r"\x00ICONE (.*?)\x00", corpo)
+        corpo = re.sub(r"\x00(?:BANNER|ICONE) .*?\x00\n?", "", corpo)
+        corpo = re.sub(r"\n{3,}", "\n\n", corpo).strip("\n")
+        topo = ""
+        if banner:
+            fade = " myra-banner--fade" if "banner-fade" in "\n".join(nota.fm_linhas) else ""
+            topo = (f'<div class="myra-banner{fade}" markdown>\n\n![]({banner.group(1)})\n\n'
+                    + (f'<span class="myra-banner__icone">{icone.group(1)}</span>\n\n' if icone else "")
+                    + "</div>\n\n")
+        # 4) título
         if not re.match(r"#\s", corpo):
             corpo = f"# {nota.nome}\n\n{corpo}" if corpo else f"# {nota.nome}"
+        corpo = topo + corpo
         fm = frontmatter_publicavel(nota.fm_linhas)
         cab = ("---\n" + "\n".join(fm) + "\n---\n") if any(l.strip() for l in fm) else ""
         return cab + corpo + "\n"

@@ -443,3 +443,38 @@
   color: var(--md-default-fg-color--light);
   opacity: 0.75;
 }
+
+/* ===== Banner no topo da nota (imagem |banner do Obsidian), estilo Notion ===== */
+.md-typeset .myra-banner {
+  position: relative;
+  margin: -0.8rem 0 1.6rem;
+  height: 15rem;
+  border-radius: 0.4rem;
+}
+.md-typeset .myra-banner p { margin: 0; height: 100%; }
+.md-typeset .myra-banner img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  border-radius: 0.4rem;
+}
+.md-typeset .myra-banner--fade img {
+  border-radius: 0.4rem 0.4rem 0 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
+}
+.md-typeset .myra-banner__icone {
+  position: absolute;
+  left: 1rem;
+  bottom: -1.2rem;
+  font-size: 3.2rem;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+.md-typeset .myra-banner:has(.myra-banner__icone) + h1 { margin-top: 2rem; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .myra-banner { height: 9rem; margin-top: 0; }
+  .md-typeset .myra-banner__icone { font-size: 2.4rem; bottom: -0.9rem; }
+}

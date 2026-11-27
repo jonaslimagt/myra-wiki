@@ -1,15 +1,19 @@
 ---
 tags: [MOC]
 ---
-# Safimon
+<div class="myra-banner myra-banner--fade" markdown>
 
 ![](../../../../imagens/hoooon-englandport34.jpg)
+
+</div>
+
+# Safimon
 
 <aside class="myra-infobox" markdown>
 
 <div class="ib-titulo" markdown="span">Safimon</div>
 <div class="ib-sub" markdown="span">Cidade Livre da [Liga das Cidades Livres](../liga-das-cidades-livres.md)</div>
-<div class="ib-imagens ib-imagens--duas" markdown="span">![](../../../../imagens/saphimond-flag.png) ![](../../../../imagens/armoria-2024-09-10-19-43-22.png)</div>
+<div class="ib-imagens ib-imagens--duas" markdown="span">![](../../../../imagens/saphimond-flag.png){ width="500" } ![](../../../../imagens/armoria-2024-09-10-19-43-22.png){ width="300" }</div>
 <div class="ib-legenda" markdown="span">Bandeira e brasão de Safimon</div>
 <div class="ib-secao" markdown="span">Informações</div>
 <div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Localização</div><div class="ib-valor" markdown="span">em uma ilha no centro do Oceano Intermédio</div></div>
