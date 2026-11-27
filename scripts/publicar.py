@@ -49,6 +49,7 @@ OCULTAR = [
     "Biblioteca/Classes/T20/**",
     "Biblioteca/Classes/Magicpunk Fantasy Classes.md",
     "Literatura/**/Capítulos/**",
+    "**/Imagens/**",          # pastas que só guardam imagens (as imagens continuam sendo publicadas)
 ]
 
 # Publicar notas vazias? (aparecem no menu só com o título)
