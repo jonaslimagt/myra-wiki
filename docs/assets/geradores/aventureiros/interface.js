@@ -176,6 +176,13 @@ function listField(label, items, empty, listClass, extra = '') {
   return field(`${label} (${items.length})`, extra + list);
 }
 
+// Características adicionais da espécie (só aparecem nas espécies que têm tabelas).
+function traitsField(traits) {
+  if (!traits?.length) return '';
+  const items = traits.map((t) => `<li>${t.name ? `<strong>${e(t.name)}:</strong> ` : ''}${e(t.value)}</li>`);
+  return field('✨ Características Adicionais', `<ul class="traits-list" style="margin: 0.2em 0 0; padding-left: 1.1em;">${items.join('')}</ul>`);
+}
+
 function cardHTML(character) {
   const species = SPECIES[character.race.id];
   const subtype = species?.subtypes.find((s) => s.name === character.race.subtype);
@@ -206,6 +213,7 @@ function cardHTML(character) {
           ${field('🎯 Foco em Atributo(s)', e(focusAbbrev(character.focus)))}
           ${field('🙏 Devoção', devotion)}
           ${field('⚠️ Complicação', e(character.complication))}
+          ${traitsField(character.traits)}
         </div></div>
         <div class="column right-column"><div class="column-content">
           ${listField('⚔️ Equipamento', equipment, 'Nenhum', 'equipment-list')}

@@ -91,6 +91,17 @@ export function focusAbbrev(focus) {
     .join(' + ');
 }
 
+// ---------------------------------------------------------------- características adicionais
+
+// Sorteia as características adicionais da espécie (cor, chifres, núcleo...).
+export function rollTraits(species, random = defaultRandom) {
+  return (species?.traits ?? []).map((trait) => {
+    const options = trait.options.map((o) => (typeof o === 'string' ? { value: o, weight: 1 } : o));
+    const { value, short } = random.weighted(options, (o) => o.weight ?? 1);
+    return { ...(trait.name && { name: trait.name }), value, short: short ?? value };
+  });
+}
+
 // ---------------------------------------------------------------- personagem
 
 export function generateAdventurer(choices = {}, random = defaultRandom) {
@@ -100,6 +111,7 @@ export function generateAdventurer(choices = {}, random = defaultRandom) {
   const subtype = subtypeNames.length
     ? subtypeNames.includes(choices.subtype) ? choices.subtype : random.pick(subtypeNames)
     : null;
+  const traits = rollTraits(species, random);
 
   const classId = isSet(choices.class) ? choices.class : random.key(CLASSES);
   const classData = CLASSES[classId];
@@ -116,7 +128,8 @@ export function generateAdventurer(choices = {}, random = defaultRandom) {
 
   const description =
     [
-      `${species.article} ${species.name}${subtype ? ` ${subtype}` : ''}`,
+      `${species.article} ${species.name}${subtype ? ` ${subtype}` : ''}` +
+        (traits.length ? ` com ${joinList(traits.map((tr) => tr.short))}` : ''),
       `${classData.name} ${archetype}`,
       `origem ${origin}`,
       devotionId === NONE ? 'sem devoções' : devotionDisplay,
@@ -132,6 +145,7 @@ export function generateAdventurer(choices = {}, random = defaultRandom) {
     id: random.id(),
     timestamp: new Date().toISOString(),
     race: { id: speciesId, name: species.name, subtype },
+    traits,
     class: { id: classId, name: classData.name, archetype },
     origin,
     focus,

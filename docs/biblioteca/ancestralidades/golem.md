@@ -9,16 +9,16 @@ Depois de preverem um grande mal ao estudar as estrelas, os [Gnomos](gnomo.md) i
 
 Porém, quando a paz foi alcançada, esses seres mecânicos precisavam buscar uma nova finalidade para sua existência. Se alguns se tornaram protetores de templos ou guildas, outros ganharam espaço na arte artífice, já alguns tantos decidiram conhecer o mundo numa procura filosófica pelo que faz deles um ser vivo.
 
-| 1d8 | Tipo   |
-| --- | ------ |
-| 1   | Barro  |
-| 2   | Bronze |
-| 3   | Carne  |
-| 4   | Ferro  |
-| 5   | Gelo   |
-| 6   | Pedra  |
-| 7   | Sucata |
-| 8   | Vidro  |
+| 1d8 | Tipo      |
+| --- | --------- |
+| 1   | Carne     |
+| 2   | Cristal   |
+| 3   | Gelo      |
+| 4   | Madeira   |
+| 5   | Metal     |
+| 6   | Pedra     |
+| 7   | Porcelana |
+| 8   | Sucata    |
 
 | 1d6 | Núcleo                                         |
 | --- | ---------------------------------------------- |

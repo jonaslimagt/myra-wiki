@@ -140,3 +140,25 @@ test('aventureiro: classe divina com devoção "nenhuma" recebe um arconte permi
     assert.notEqual(paladin.devotion.id, 'none');
   }
 });
+
+test('espécies: características adicionais e subtipos do Golem', () => {
+  assert.deepEqual(
+    SPECIES.golem.subtypes.map((s) => s.name),
+    ['de Carne', 'de Cristal', 'de Gelo', 'de Madeira', 'de Metal', 'de Pedra', 'de Porcelana', 'de Sucata']
+  );
+  for (const s of Object.values(SPECIES)) {
+    for (const trait of s.traits ?? []) assert.ok(trait.options.length, `${s.id}: ${trait.name} sem opções`);
+  }
+  const counts = {};
+  for (let i = 0; i < RUNS; i++) {
+    const c = generateAdventurer({ species: 'oni' }, random);
+    assert.deepEqual(c.traits.map((t) => t.name), ['Cor', 'Chifres']);
+    assert.ok(SPECIES.oni.traits[0].options.some((o) => o.value === c.traits[0].value && c.traits[0].short.startsWith("pele ")));
+    const g = generateAdventurer({ species: 'golem' }, random);
+    assert.match(g.description, /^Um Golem de \S+ com núcleo [^,]+ e tamanho \S+,/);
+    counts[g.traits[1].value] = (counts[g.traits[1].value] ?? 0) + 1;
+    assert.equal(generateAdventurer({ species: 'humano' }, random).traits.length, 0);
+  }
+  // Tamanho 1d6: 1 pequeno, 2-5 médio, 6 grande
+  assert.ok(counts['Médio'] > counts.Pequeno && counts['Médio'] > counts.Grande, JSON.stringify(counts));
+});
