@@ -478,3 +478,17 @@
   .md-typeset .myra-banner { height: 9rem; margin-top: 0; }
   .md-typeset .myra-banner__icone { font-size: 2.4rem; bottom: -0.9rem; }
 }
+
+/* Páginas com banner usam a mesma largura das páginas com infobox: banners do mesmo tamanho em toda a Wiki */
+@media screen and (min-width: 76.25em) {
+  body:has(.myra-banner) .md-grid { max-width: 72rem; }
+}
+
+/* Legenda de imagem: linha *texto* logo abaixo de uma imagem fica embaixo dela, não ao lado */
+.md-typeset p > img + em,
+.md-typeset p > a:has(> img) + em {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.85em;
+  color: var(--md-default-fg-color--light);
+}
