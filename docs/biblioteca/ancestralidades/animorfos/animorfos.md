@@ -24,8 +24,8 @@ Moreaus — também chamados Animorfos — são seres de sangue élfico que se m
 - [Naga](naga.md)<span class="myra-resumo">Nagas são animorfos reptilianos com traços de serpentes. São conhecidos, principalmente no período recente, por sua relação com os chamados "Dois…</span>
 - [Panterino (Moreau do Leão)](panterino.md)<span class="myra-resumo">Panterinos — também chamados de Leoninos, em referência à realeza — são animorfos com traços de grandes felinos, como leões, tigres, leopardos…</span>
 - [Rapinante (Moreau da Coruja)](rapinante.md)<span class="myra-resumo">Rapinantes — também conhecidos como Tengus — são um tipo de animorfo aviário. Suas alcunhas fazem referência às aves cujos traços mais frequentemente…</span>
-- [Sauriano (Povo)](sauriano.md)<span class="myra-resumo">Lagarto</span>
-- [Silurim (Povo)](silurim.md)<span class="myra-resumo">Peixe</span>
+- [Sauriano (Povo-Lagarto)](sauriano.md)<span class="myra-resumo">Saurianos — também chamados de Trogloditas ou Povo-Lagarto — são um tipo de animorfo reptiliano com características de diferentes tipos de lagartos…</span>
+- [Silurim (Povo-Peixe)](silurim.md)<span class="myra-resumo">Silurins — também conhecidos como povo-peixe — são um tipo de animorfo pisciano, normalmente com feições de bagres ou peixes pulmonados. São…</span>
 - [Topolino (Moreau do Camundongo)](topolino.md)<span class="myra-resumo">Topolinos — chamados também de povo-rato ou Mussos — são animorfos roedores com traços de camundongos, como orelhas largas e arredondadas, cauda…</span>
 - [Ursino (Moreau do Urso)](ursino.md)<span class="myra-resumo">Ursinos são um tipo de animorfo robusto com características de ursos — como pardos, pretos, pandas, polares, andinos entre outros. São classificados…</span>
 - [Vanara (Moreau do Macaco)](vanara.md)<span class="myra-resumo">Vanaras são um tipo de animorfo primata dividido em dois grupos: um com traços de macacos, especialmente os do Velho Mundo, mais comuns e…</span>

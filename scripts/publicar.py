@@ -660,7 +660,7 @@ ITEM_CARTAO = re.compile(
     r"(?P<ico>[^\w\s\[*\\|#>!][^\[*|]*?)?[ \t]*"                  # emoji opcional
     r"(?P<b>\*\*)?\[(?P<t>[^\]]+)\]\((?P<h>[^)\s]+)\)(?P=b)?"     # [título](link), talvez em negrito
     r"(?:[ \t]+ou[ \t]+(?P<o>[^–—:\[\]()]+?))?"                    # outro nome opcional ("ou Moreau do Gato")
-    r"[ \t]*(?:[–—:-][ \t]*(?P<d>\S.*?))?[ \t]*$")
+    r"(?:(?:[ \t]*[–—:]|[ \t]+-(?=[ \t]))[ \t]*(?P<d>\S.*?))?[ \t]*$")  # descrição; hífen só com espaços ("Povo-Lagarto" é nome)
 
 
 def texto_simples(t):

@@ -362,7 +362,7 @@ export const SPECIES = {
       { name: 'Ursino [Urso]', wiki: 'biblioteca/ancestralidades/animorfos/ursino.md' },
       { name: 'Vanara [Macaco]', wiki: 'biblioteca/ancestralidades/animorfos/vanara.md' },
       { name: 'Vulpino [Raposa]', wiki: 'biblioteca/ancestralidades/animorfos/vulpino.md' },
-      { name: 'Moreau [Misto]', wiki: 'biblioteca/ancestralidades/animorfos/moreau.md' }
+      { name: 'Viramelo [Misto]', wiki: 'biblioteca/ancestralidades/hibridos/viramelo.md' }
     ],
     lore: 'Um ser com características animais'
   },

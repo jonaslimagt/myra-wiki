@@ -94,6 +94,7 @@ nav:
               - Meio-Elfo: biblioteca/ancestralidades/hibridos/meio-elfo.md
               - Meio-Gênio: biblioteca/ancestralidades/hibridos/meio-genio.md
               - Meio-Orque: biblioteca/ancestralidades/hibridos/meio-orque.md
+              - Viramelo: biblioteca/ancestralidades/hibridos/viramelo.md
           - Humano: biblioteca/ancestralidades/humano.md
           - Jotum: biblioteca/ancestralidades/jotum.md
           - Kobold: biblioteca/ancestralidades/kobold.md
@@ -276,6 +277,9 @@ nav:
               - Redenção Elerin: biblioteca/divindades-e-entidades/zodiaco/redencao-elerin.md
               - Saar: biblioteca/divindades-e-entidades/zodiaco/saar.md
               - Tenji Aotsuki: biblioteca/divindades-e-entidades/zodiaco/tenji-aotsuki.md
+      - História:
+          - Introdução: biblioteca/historia/historia.md
+          - Estilhaçar: biblioteca/historia/estilhacar.md
       - Nações e Estados:
           - Introdução: biblioteca/nacoes-e-estados/nacoes-e-estados.md
           - Águas Livres:
