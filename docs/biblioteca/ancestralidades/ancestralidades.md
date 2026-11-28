@@ -21,7 +21,7 @@ O que sua origem diz sobre ancestralidade? O sangue que corre em suas veias lhe 
 - [Jotum](jotum.md)<span class="myra-resumo">Jotuns são aqueles da linhagem humana que carregam o sangue gigante em suas veias, um pequeno grande lembrete da influência da distante e isolada…</span>
 - [Kobold](kobold.md)<span class="myra-resumo">Kobolds são resilientes. É o primeiro ponto que deve se entender sobre eles. Essas criaturinhas de sangue dracônico aprenderam a se adaptar a todos…</span>
 - [Miconídeo](miconideo.md)<span class="myra-resumo">Miconídeos nada mais são que cogumelos sencientes encontrados nos subterrâneos de Myra. São capazes de usar poderes psiônicos através de seus esporos…</span>
-- [Mirmídone](mirmidone.md)<span class="myra-vazio">Em breve</span>
+- [Mirmídone](mirmidone.md)
 - [Oni](oni.md)<span class="myra-resumo">Quando a Magistrada se exilou no plano material, ela decidiu abraçar um povo perdido, os Onis. Com a benção de sua Arconte, essa civilização alcançou…</span>
 - [Orque](orque.md)<span class="myra-resumo">Há milênios atrás, os Elfos decidiram criar os mais capazes guerreiros para lutar suas guerras e, através de magia e manipulação, criaram os Orques…</span>
 - [Paramorfo](paramorfo.md)<span class="myra-resumo">Duplos são seres que mantiveram a mutabilidade élfica original, dando-lhes a capacidade de assumir a forma que desejarem. Essa cara habilidade…</span>

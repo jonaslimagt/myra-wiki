@@ -22,3 +22,8 @@ Algumas exceções à regra, porém, descem de suas moradas em Celestia e conviv
 |10|Chamas incandescentes parecem queimar entre seus cabelos.|
 |11|Você possui asas vestigiais ou cicatrizes profundas no seu lugar em suas costas.|
 |12|Uma leve auréola de luz ou escuridão sempre circunda sua cabeça.|
+## Etimologia
+
+O termo "deva" vem do sânscrito _deva_, "ser celeste", "divino", de uma raiz que significa "brilhar". Nas tradições hindu e budista, os devas são seres divinos dos planos superiores, e nos jogos de fantasia o nome passou a designar uma classe de anjos, o que combina com a origem celestial dos Devas de Myra.
+
+Em Myra, além de deva, também são usados os termos aasimar, cunhado por Dungeons & Dragons, e aesir.

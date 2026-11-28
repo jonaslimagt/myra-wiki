@@ -33,3 +33,6 @@ Moreaus — também chamados Animorfos — são seres de sangue élfico que se m
 
 </div>
 
+## Etimologia
+
+Os Animorfos também são chamados de Moreaus, em referência ao romance _A Ilha do Doutor Moreau_, de H. G. Wells, em que um cientista louco transforma animais em seres humanoides e sencientes. Daí nomes populares como "Moreau do Gato" ou "Moreau do Lobo".
