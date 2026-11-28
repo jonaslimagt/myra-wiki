@@ -1,7 +1,3 @@
----
-D100: 71-74
-tags: [MOC]
----
 # Híbridos
 
 > *“Caramba! Nunca vi um [Gnomo](../gnomo.md) tão grande quanto você!”* - Puegue, Mercenário e Trapaceiro [Anão](../anao.md), ao conhecer um Meio-Elfo
@@ -13,7 +9,7 @@ Raras vezes surgem, porém, alguns exemplares que desafiam as “leis da naturez
 <div class="myra-indice" markdown>
 
 - [Meio-Elfo](meio-elfo.md)<span class="myra-resumo">Meio-Elfos — frutos da união entre Elfos e Humanos — são o tipo mais comum de híbridos em Myra. São capazes de caminhar entre a nobreza e a tradição…</span>
-- [Meio-Gênio](meio-genio.md)
+- [Meio-Gênio](meio-genio.md)<span class="myra-resumo">São os Meio-Gênios aqueles que carregam o sangue dos grandes lordes elementais, e que têm uma capacidade natural de realizar um grande feito…</span>
 - [Meio-Orque](meio-orque.md)<span class="myra-resumo">Meio-Orques são figuras conhecidas no Grande Deserto ou nas tripulações da Horda do Mar.</span>
 
 </div>

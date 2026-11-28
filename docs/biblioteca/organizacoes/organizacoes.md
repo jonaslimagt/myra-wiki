@@ -19,3 +19,6 @@
 
 </div>
 
+Várias organizações estão espalhadas pelo mundo de Myra, seja para proteger as pessoas de Myra, seja para proteger seus interesses ou defender seus próprios valores e conhecimentos. Nessas organizações podemos encontrar os mais diversos tipos de pessoas, inclusive aventureiros.
+
+Aqueles que se juntam a essas organizações podem receber alguns benefícios em troca de agir sob os interesses do instituição que fazem parte. Num nível mais alto, essas organizações estão envolvidas em uma grande teia de intriga, política, poder e rivalidade.

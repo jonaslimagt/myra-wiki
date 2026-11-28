@@ -1,6 +1,3 @@
----
-D100: 80-81
----
 # Tritão
 
 > *“Meu pai, antes de mim, ergueu seu tridente contra o Abismo. Eu ergo o meu para que meu filho também o possa.”* - Juramento da Armada do Tridente Sagrado

@@ -1,6 +1,3 @@
----
-D100: "48"
----
 # Elefantino
 
 > *"Chegou a hora de incomodar muita gente!"* - Lema do time elefantino de arcanobol

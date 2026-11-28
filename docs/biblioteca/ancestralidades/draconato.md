@@ -1,6 +1,3 @@
----
-D100: 82-84
----
 # Draconato
 
 > *“Dos Dragões só herdamos a maldição de nunca ter um lar e de se viciar pelo poder...”* - Ancião Draconato narrando para crianças de sua vila

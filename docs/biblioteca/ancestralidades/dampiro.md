@@ -1,6 +1,3 @@
----
-D100: "99"
----
 # Dampiro
 
 > *“Para na noite andar sem temer a escuridão, ou louco está ou carrega no sangue a maldição”* - Canção de ninar de [Carminvânia](../nacoes-e-estados/carminvania/carminvania.md)

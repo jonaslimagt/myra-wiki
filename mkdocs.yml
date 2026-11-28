@@ -45,7 +45,6 @@ nav:
           - Aberrante: biblioteca/ancestralidades/aberrante.md
           - Anão: biblioteca/ancestralidades/anao.md
           - Animorfos:
-              - Introdução: biblioteca/ancestralidades/animorfos/moreau.md
               - Adaro: biblioteca/ancestralidades/animorfos/adaro.md
               - Alarim: biblioteca/ancestralidades/animorfos/alarim.md
               - Anatino: biblioteca/ancestralidades/animorfos/anatino.md
@@ -59,13 +58,13 @@ nav:
               - Leporim: biblioteca/ancestralidades/animorfos/leporim.md
               - Lupino: biblioteca/ancestralidades/animorfos/lupino.md
               - Minotauro: biblioteca/ancestralidades/animorfos/minotauro.md
+              - Moreau: biblioteca/ancestralidades/animorfos/moreau.md
               - Naga: biblioteca/ancestralidades/animorfos/naga.md
               - Panterino: biblioteca/ancestralidades/animorfos/panterino.md
               - Rapinante: biblioteca/ancestralidades/animorfos/rapinante.md
               - Sauriano: biblioteca/ancestralidades/animorfos/sauriano.md
               - Silurim: biblioteca/ancestralidades/animorfos/silurim.md
               - Topolino: biblioteca/ancestralidades/animorfos/topolino.md
-              - Troglodita: biblioteca/ancestralidades/animorfos/troglodita.md
               - Ursino: biblioteca/ancestralidades/animorfos/ursino.md
               - Vanara: biblioteca/ancestralidades/animorfos/vanara.md
               - Vulpino: biblioteca/ancestralidades/animorfos/vulpino.md
@@ -419,8 +418,8 @@ nav:
       - Harpia, Marujo, Kobold e Golem:
           - Introdução: literatura/harpia-marujo-kobold-e-golem/harpia-marujo-kobold-e-golem.md
           - Livro 1:
-              - Introdução: literatura/harpia-marujo-kobold-e-golem/livro-1/livro-1.md
               - Escuna Última Carta: literatura/harpia-marujo-kobold-e-golem/livro-1/escuna-ultima-carta.md
+              - "Livro 1 • O Cálice Roubado": literatura/harpia-marujo-kobold-e-golem/livro-1/livro-1-o-calice-roubado.md
               - Personagens:
                   - Introdução: literatura/harpia-marujo-kobold-e-golem/livro-1/personagens/personagens.md
                   - Alix: literatura/harpia-marujo-kobold-e-golem/livro-1/personagens/alix.md

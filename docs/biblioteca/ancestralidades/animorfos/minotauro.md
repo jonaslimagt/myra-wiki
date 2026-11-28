@@ -1,6 +1,3 @@
----
-D100: "49"
----
 # Minotauro
 
 > *“Eu disse que a capa vermelha não era uma boa ideia...”* - diz um empresário para seu lutador depois de ter sido trucidado por um gladiador Minotauro

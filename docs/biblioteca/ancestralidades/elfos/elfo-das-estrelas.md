@@ -1,6 +1,3 @@
----
-D100: "58"
----
 # Elfo das Estrelas
 
 Subtipo de [Elfos](elfos.md).

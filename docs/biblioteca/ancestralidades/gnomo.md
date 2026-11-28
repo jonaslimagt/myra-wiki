@@ -1,6 +1,3 @@
----
-D100: 75-78
----
 # Gnomo
 
 > *“Tudo o que você chama de Magia, para um gnomo é apenas Ciência!”* - Conversa entre acadêmicos nos corredores da Universidade de [Scatania](../nacoes-e-estados/liga-das-cidades-livres/scatania/scatania.md)

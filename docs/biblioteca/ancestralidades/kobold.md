@@ -1,6 +1,3 @@
----
-D100: 85-86
----
 # Kobold
 
 > *“Cabem em qualquer lugar e são leais a quem lhes dá a mão, por isso são os melhores olhos que você pode querer.”* - General Yisu, a Convertida

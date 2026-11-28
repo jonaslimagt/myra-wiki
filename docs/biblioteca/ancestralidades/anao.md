@@ -1,11 +1,4 @@
----
-D100: 59-63
----
 # Anão
-
-Anão
-
-\#Myra #Raças 
 
 > *“Nunca se sabe o que é mais resistente, o martelo de um anão ou a sua cabeça dura.”* - Ditado Dorviano
 

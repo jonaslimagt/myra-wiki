@@ -1,6 +1,3 @@
----
-D100: "95"
----
 # Naga
 
 > *“Foram os dois criados como irmãos: um era uma doce tempestade, a outra era um perigo verde.”* - Lenda de Norato e Cainine

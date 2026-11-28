@@ -1,6 +1,3 @@
----
-D100: 53-54
----
 # Elfo do Sol
 
 Subtipo de [Elfos](elfos.md).

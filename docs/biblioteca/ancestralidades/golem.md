@@ -1,6 +1,3 @@
----
-D100: "97"
----
 # Golem
 
 > *“Parecia só um amassadinho, mas vendo aqui, o problema é na repimboca da parafuseta.”* - Artífice fazendo reparos em um Golem

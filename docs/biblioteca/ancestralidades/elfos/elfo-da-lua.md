@@ -1,6 +1,3 @@
----
-D100: "55"
----
 # Elfo da Lua
 
 Subtipo de [Elfos](elfos.md).

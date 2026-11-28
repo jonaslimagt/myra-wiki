@@ -1,6 +1,3 @@
----
-D100: "96"
----
 # Paramorfo
 
 > *Ninguém é um, todos temos muitas faces... Alguns apenas podem demonstrar isso naturalmente."* - Ensaio Filosófico sobre o Paramorfismo

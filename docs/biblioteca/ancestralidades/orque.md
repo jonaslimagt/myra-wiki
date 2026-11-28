@@ -1,6 +1,3 @@
----
-D100: 64-68
----
 # Orque
 
 > *“Nos expulsaram dos campos férteis, nos rolaram montanha abaixo, mas o Deserto nos manteve mais fortes!”* - Canção de Guerra Orque

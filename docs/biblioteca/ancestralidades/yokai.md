@@ -1,7 +1,8 @@
----
-D100: "92"
----
 # Yokai
+
+> _“Meus olhos carregam a dor e a esperança dos espíritos que querem encontrar a paz.”_ - Atsuko, a Raposa Branca
+
+Os Yokais são seres que estão entre o Além, o plano dos espíritos, Feéria, o plano das fadas, e o nosso mundo, o plano material. Esses indivíduos carregam ao mesmo tempo uma maldição e uma bênção, pois desde jovens precisam lidar com os espíritos que transitam entre o nosso mundo e o outro. Por esse motivo, eles são temidos como aberrações em muitos lugares, mas adorados como semideuses em outros.
 
 | **1d12** | **Característica**                                                                      |
 | -------- | --------------------------------------------------------------------------------------- |

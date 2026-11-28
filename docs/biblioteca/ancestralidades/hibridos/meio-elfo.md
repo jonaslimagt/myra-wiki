@@ -1,6 +1,3 @@
----
-D100: 8-12
----
 # Meio-Elfo
 
 > *“Caramba! Nunca vi um [Gnomo](../gnomo.md) tão grande quanto você!”* - Puegue, Mercenário e Trapaceiro [Anão](../anao.md), ao conhecer um Meio-Elfo

@@ -1,6 +1,3 @@
----
-D100: 8-31
----
 # Oni
 
 > *“Duas vezes caímos e duas vezes Ela nos levantou. Pela Magistrada, não caíamos uma vez mais.”* - Oração Oni

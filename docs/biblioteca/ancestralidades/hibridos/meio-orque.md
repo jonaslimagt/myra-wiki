@@ -1,6 +1,3 @@
----
-D100: 69-70
----
 # Meio-Orque
 
 > *“Nah, eu sou Orque o suficiente!”* - Pirata Meio-Orque tentando ser recrutada por um navio Orque da Horda do Mar
