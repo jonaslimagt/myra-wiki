@@ -1,5 +1,7 @@
 # Liga das Cidades Livres
 
+Em Myra, poder é comércio. A busca por reservas de mana, vindas de fontes extradimensionais, tornou a exploração e as rotas comerciais o centro da disputa entre as nações, e nenhuma se destaca tanto nisso quanto a Liga das Cidades Livres. Fundada em 75 AR por Daluz, Sargo, Astar, Scatania, Alilio e Safimon, a Liga une suas cidades por um pacto de livre comércio e de respeito à soberania de cada porto, e uma Corte independente media as disputas entre elas. Juntas, as Cidades Livres disputam mares e mercados com rivais como a [Companhia dos Portos](../companhia-dos-portos.md), o Triunvirato de [Albônia](../albonia/albonia.md) e o Reino Unido de [Grandlion](../grandlion/grandlion.md).
+
 <div class="myra-indice" markdown>
 
 - [Alilio](alilio/alilio.md)<span class="myra-resumo">Cidade Livre fundada pelo próprio Dragão da Forja, que preside o Conselho da Cidade até hoje, mesmo que praticamente de forma honorável; Um grande centro comercial com grande população humana, draconata, pequenina e meio-elfa;</span>

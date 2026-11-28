@@ -9,6 +9,7 @@ tags: [MOC]
 <div class="ib-sub" markdown="span">Cidade Livre da [Liga das Cidades Livres](../liga-das-cidades-livres.md)</div>
 <div class="ib-secao" markdown="span">Informações</div>
 <div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Clima</div><div class="ib-valor" markdown="span">Mediterrâneo Seco</div></div>
+<div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Governo</div><div class="ib-valor" markdown="span">Conselho da Cidade, presidido de forma honorária pelo Dragão da Forja</div></div>
 <div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Padroeiro</div><div class="ib-valor" markdown="span">[Artífice](../../../divindades-e-entidades/panteao/artifice.md)</div></div>
 <div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Ave símbolo</div><div class="ib-valor" markdown="span">Milhafre Real</div></div>
 <div class="ib-secao" markdown="span">Epítetos</div>
