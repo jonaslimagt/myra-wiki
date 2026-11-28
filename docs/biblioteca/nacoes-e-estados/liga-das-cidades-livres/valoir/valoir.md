@@ -28,6 +28,11 @@ tags: [MOC]
 
 A Cidade Fortaleza sede da [Ordem da Espada Arcana de Athar](../../../organizacoes/ordem-de-athar/ordem-de-athar.md), Valoir se localiza numa ilha no Dente Quebrado do Tridente. Uma cidade completamente planejada, feita em formato de anéis em volta da grande Torre Central. É a única Cidade Livre que não é protegida pela [Guarda Rapina](../guarda-rapina.md), pois os próprios Cavaleiros Atharins cuidam dessa função, sendo comandados pelo Prefeito, um membro de alta posição escolhido diretamente pelo Grão Mestre da Ordem;
 
+## Brasão de Valoir
+
+![](../../../../imagens/armoria-2024-11-09-23-01-59.png){ width="500" }
+*Brasão de Valoir*
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Liga das Cidades Livres](../liga-das-cidades-livres.md)</div>

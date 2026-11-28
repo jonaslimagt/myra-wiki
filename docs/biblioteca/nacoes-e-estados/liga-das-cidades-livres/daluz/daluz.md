@@ -36,6 +36,9 @@ Daluz, cujo nome significa "da luz", é uma das Cidades Livres de Myra, no sul d
 
 A bandeira de Daluz representa a luz do farol à noite. A lua é o símbolo de Farol, a Arconte da noite. A estrela azul representa a Arcanista e a estrela amarela, o Menestrel.
 
+![](../../../../imagens/daluz-flag-v16.png){ width="500" }
+*Bandeira de Daluz*
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Liga das Cidades Livres](../liga-das-cidades-livres.md)</div>

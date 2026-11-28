@@ -2,7 +2,7 @@
 
 - Notas publicadas: **322**
 - Notas ocultas: **32**
-- Imagens copiadas: **47**
+- Imagens copiadas: **48**
 - Notas com avisos: **7**
 
 ## Avisos por nota

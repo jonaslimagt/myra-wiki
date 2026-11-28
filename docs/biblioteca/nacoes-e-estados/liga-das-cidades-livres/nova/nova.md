@@ -1,3 +1,9 @@
+<div class="myra-banner myra-banner--fade" markdown>
+
+![](../../../../imagens/nova-2.jpg)
+
+</div>
+
 # Nova
 
 <aside class="myra-infobox" markdown>
