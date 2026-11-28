@@ -4,4 +4,4 @@
 
 Anuros — também chamados de Tabrachis em determinadas regiões — são um tipo de animorfo anfíbio com características de diferentes espécies de sapos, rãs e pererecas. Tendem a viver próximos de lugares úmidos, especialmente em regiões tropicais, o que os torna extremamente comuns em antigas regiões de Anan'dor, como [Pindoria](../../nacoes-e-estados/pindoria/pindoria.md). São considerados de tamanho mediano, embora sejam, em sua maioria, mais baixos que a média geral dos humanoides.
 
-Em Myra, também é considerado um [Moreau](moreau.md).
+Em Myra, também é considerado um [Animorfos](animorfos.md).

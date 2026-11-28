@@ -4,4 +4,4 @@
 
 Anatinos são um tipo de animorfo aviário com características principalmente de patos, mas também cisnes, gansos, marrecos ou similares. Mesmo sendo animorfos aviários, Anatinos, em sua maioria, não são capazes de voar, apenas planar durante investidas ou breves corridas. São considerados de tamanho mediano, embora sejam majoritariamente mais baixos que a média geral dos humanoides.
 
-Em Myra, também é considerado um [Moreau](moreau.md).
+Em Myra, também é considerado um [Animorfos](animorfos.md).

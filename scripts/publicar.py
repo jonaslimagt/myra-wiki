@@ -659,6 +659,7 @@ ITEM_CARTAO = re.compile(
     r"^[ \t]{0,3}(?:(?:[-+]|\*(?=\s)|\d+[.)])[ \t]+)?"            # marcador opcional
     r"(?P<ico>[^\w\s\[*\\|#>!][^\[*|]*?)?[ \t]*"                  # emoji opcional
     r"(?P<b>\*\*)?\[(?P<t>[^\]]+)\]\((?P<h>[^)\s]+)\)(?P=b)?"     # [título](link), talvez em negrito
+    r"(?:[ \t]+ou[ \t]+(?P<o>[^–—:\[\]()]+?))?"                    # outro nome opcional ("ou Moreau do Gato")
     r"[ \t]*(?:[–—:-][ \t]*(?P<d>\S.*?))?[ \t]*$")
 
 
@@ -724,7 +725,8 @@ def cartoes(texto, resumo):
                 ini = f'<span class="myra-icone{" myra-icone--duplo" if duplo else ""}">{ico}</span>'
             fim = (f'<span class="myra-resumo">{r}</span>' if r
                    else '<span class="myra-vazio">Em breve</span>' if r is None else "")
-            saida.append(f"- {ini}[{m.group('t').strip()}]({m.group('h')}){fim}")
+            titulo = m.group('t').strip() + (f" ({m.group('o').strip()})" if m.group('o') else "")
+            saida.append(f"- {ini}[{titulo}]({m.group('h')}){fim}")
         saida += ["", "</div>", ""]
         i = j
     return re.sub(r"\n{3,}", "\n\n", "\n".join(saida))

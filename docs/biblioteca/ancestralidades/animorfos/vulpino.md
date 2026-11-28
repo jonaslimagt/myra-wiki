@@ -4,4 +4,4 @@
 
 Vulpinos são animorfos canídeos com características de pequenos carnívoros como raposas e fenecos, tais quais focinho longo, orelhas pontudas e cauda de pelagem espessa. São classificados como humanoides de tamanho mediano, embora sejam, em sua maioria, um pouco mais baixos que a média geral dos humanoides. São seres conhecidos por sua astúcia.
 
-Em Myra, também é considerado um [Moreau](moreau.md).  
+Em Myra, também é considerado um [Animorfos](animorfos.md).  

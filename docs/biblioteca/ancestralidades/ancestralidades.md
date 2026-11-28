@@ -6,7 +6,7 @@ O que sua origem diz sobre ancestralidade? O sangue que corre em suas veias lhe 
 
 - [Aberrante](aberrante.md)<span class="myra-vazio">Em breve</span>
 - [Anão](anao.md)<span class="myra-resumo">Um dia, do fundo das montanhas, seres atarracados e resistentes saíram para exigir que suas terras fossem respeitadas. Porém, quando as montanhas não…</span>
-- [Animorfos](animorfos/moreau.md)<span class="myra-resumo">Moreaus — também chamados Animorfos — são seres de sangue élfico que se mesclaram com a fauna deste mundo e se espalharam por todos os seus cantos…</span>
+- [Animorfos](animorfos/animorfos.md)<span class="myra-resumo">Moreaus — também chamados Animorfos — são seres de sangue élfico que se mesclaram com a fauna deste mundo e se espalharam por todos os seus cantos…</span>
 - [Centauro](centauro.md)<span class="myra-resumo">Centauro é a denominação mais comum para um tipo de ancestralidade com torso humanoide e corpo inferior com quatro patas de casco. Sua forma mais…</span>
 - [Dampiro](dampiro.md)<span class="myra-resumo">Nas noites góticas de alguns lugares de Myra, grandes lordes vampíricos lançam sua influência sobre outras criaturas. Da linhagem desses seres…</span>
 - [Deva](deva.md)<span class="myra-resumo">Criados quando a Magistrada, em seu exílio, presenteou alguns seres dos planos superiores com livre arbítrio, os Deva são criaturas divididas entre a…</span>

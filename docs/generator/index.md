@@ -6,14 +6,18 @@ Bem-vindo à seção de geradores da wiki de Myra! Aqui você encontrará ferram
 
 ## 🎭 Geradores Disponíveis
 
-1. [Gerador de Aventureiros](gerador-de-aventureiros.md)
-2. [Gerador de Equipamentos](gerador-de-equipamentos.md)
+<div class="myra-indice myra-indice--icones" markdown>
+
+- <span class="myra-icone">🎭</span>[Gerador de Aventureiros](gerador-de-aventureiros.md)<span class="myra-resumo">Crie personagens com espécie, classe, arquétipo e características aleatórias, travando o que quiser manter.</span>
+- <span class="myra-icone">🎒</span>[Gerador de Equipamentos](gerador-de-equipamentos.md)<span class="myra-resumo">Sorteie armas, itens de aventura e outros equipamentos para seus personagens.</span>
+
+</div>
 
 ---
 
 ## 🚀 Próximos Geradores Planejados
 
-3. **Gerador de NPCs** - Crie personagens não-jogadores
+- **Gerador de NPCs**: crie personagens não-jogadores.
 
 ## 🔧 Tecnologia
 

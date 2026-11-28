@@ -4,4 +4,4 @@
 
 Lupinos são animorfos com características de caninos, extremamente comuns por toda Myra. Sua aparência tende a mimetizar a de caninos selvagens nativos de sua região de origem — como lobos, coiotes, chacais e similares —, ou mesmo de cães domésticos, especialmente em regiões urbanas.
 
-Em Myra, também é considerado um [Moreau](moreau.md).  
+Em Myra, também é considerado um [Animorfos](animorfos.md).  
