@@ -4,6 +4,7 @@ site_url: https://saint-lemon.codeberg.page/myra-wiki/
 
 theme:
   name: material
+  custom_dir: overrides
   language: pt
   palette:
     - scheme: slate
@@ -450,6 +451,7 @@ nav:
 extra_css:
   - assets/styles.css
   - assets/geradores/geradores.css
+  - assets/cabecalho.css
 
 extra_javascript:
   - assets/geradores/carregar.js

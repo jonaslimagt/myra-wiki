@@ -1,0 +1,185 @@
+/* ==========================================================
+   Myra: cabeçalho "Lombada com marcadores" + fundo do tema claro
+   Usa overrides/partials/header.html (custom_dir: overrides).
+   ========================================================== */
+
+:root {
+  --myra-azul: #4051b5;
+  --myra-azul-escuro: #303f9f;
+  --myra-azul-noite: #26337f;
+  --myra-azul-claro: #8bb9dd;
+  --myra-laranja: #ff6e42;
+  --myra-fita: 0.7rem;          /* altura da fita ornamental */
+  --myra-barra: 2.4rem;         /* altura da barra (celular) */
+}
+
+@media screen and (min-width: 76.25em) {
+  :root { --myra-barra: 3.4rem; } /* barra mais alta no computador */
+}
+
+/* ---------- Fundo do tema claro (papel) ---------- */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #ece6da;
+  --md-default-bg-color--light: #ece6dab3;
+  --md-default-bg-color--lighter: #ece6da4d;
+  --md-default-bg-color--lightest: #ece6da1f;
+  --md-code-bg-color: #f4efe4;
+}
+
+/* ---------- Faixa do cabeçalho ---------- */
+.md-header {
+  background-color: var(--myra-azul-escuro);
+  color: #fff;
+  box-shadow: none;
+}
+
+.md-header--shadow {
+  box-shadow: 0 0 .2rem #0000001a, 0 .2rem .4rem #0003;
+}
+
+/* Fita ornamental com losangos laranja */
+.myra-fita {
+  height: var(--myra-fita);
+  background-color: var(--myra-azul-noite);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='14'%3E%3Cpath d='M0 7h14M26 7h14' stroke='%238BB9DD' stroke-opacity='.6'/%3E%3Cpath d='M20 2l5 5-5 5-5-5z' fill='%23FF6E42'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: center;
+  background-size: auto 100%;
+}
+
+.md-header__inner {
+  height: var(--myra-barra);
+}
+
+.md-header__title {
+  height: var(--myra-barra);
+  line-height: 1;
+}
+
+.md-header__topic {
+  height: 100%;
+  align-items: center;
+}
+
+/* Nome + subtítulo */
+.myra-marca {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .15rem;
+  white-space: nowrap;
+}
+
+.myra-marca__nome {
+  font-family: "DM Serif Display", serif;
+  font-size: 1.15rem;
+  line-height: 1;
+  letter-spacing: .02em;
+}
+
+.myra-marca__sub {
+  display: none;
+  font-family: "IBM Plex Serif", serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: .62rem;
+  letter-spacing: 0;
+  color: #dde2f6;
+}
+
+/* Título da página (aparece ao rolar) */
+.md-header__topic + .md-header__topic {
+  font-size: 1.1em;
+}
+
+@media screen and (min-width: 76.25em) {
+  .md-header__topic:first-child { font-size: 1em; }
+  .myra-marca__nome { font-size: 1.9rem; }
+  .myra-marca__sub { display: block; }
+
+  /* Emblema: círculo azul com anel laranja */
+  .md-header__button.md-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    margin: 0 .5rem 0 .2rem;
+    padding: 0;
+    border-radius: 50%;
+    background: var(--myra-azul);
+    box-shadow: 0 0 0 2px var(--myra-azul-escuro), 0 0 0 4px var(--myra-laranja);
+  }
+
+  .md-header__button.md-logo img,
+  .md-header__button.md-logo svg {
+    height: 1.35rem;
+    width: auto;
+  }
+
+  /* Busca em formato de pílula */
+  .md-search__form {
+    border-radius: 1.2rem;
+    border: 1px solid #ffffff47;
+  }
+
+  [data-md-toggle="search"]:checked ~ .md-header .md-search__form {
+    border-radius: .4rem .4rem 0 0;
+  }
+}
+
+/* Barras laterais e âncoras abaixo do cabeçalho mais alto */
+.md-sidebar {
+  top: calc(var(--myra-fita) + var(--myra-barra));
+}
+
+:target {
+  --md-scroll-margin: calc(var(--myra-fita) + var(--myra-barra) + 1.2rem);
+}
+
+@media screen and (max-width: 59.984375em) {
+  .md-search__output { top: var(--myra-barra); }
+}
+
+/* ---------- Abas de marcador ---------- */
+.md-tabs {
+  background-color: var(--myra-azul-escuro);
+  color: #fff;
+}
+
+.md-tabs__list {
+  display: flex;
+  gap: .3rem;
+  margin-left: .2rem;
+}
+
+.md-tabs__item {
+  height: auto;
+  padding: 0;
+}
+
+.md-tabs__link {
+  display: block;
+  margin-top: .4rem;
+  padding: .5rem 1.1rem .55rem;
+  border-top: 3px solid transparent;
+  border-radius: .4rem .4rem 0 0;
+  background-color: var(--myra-azul);
+  color: #fff;
+  font-size: .75rem;
+  opacity: 1;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link:focus {
+  color: #fff;
+  background-color: #5161c4;
+}
+
+.md-tabs__item--active .md-tabs__link,
+.md-tabs__item--active .md-tabs__link:hover {
+  background-color: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+  border-top-color: var(--myra-laranja);
+  font-weight: 700;
+}
