@@ -325,7 +325,7 @@ export const SPECIES = {
           { value: 'Possui caninos proeminentes como presas de animais selvagens.', short: 'presas proeminentes' },
           { value: 'Possui uma ou mais caudas.', short: 'cauda' },
           { value: 'Seus cabelos e roupa estão sempre ao vento como se uma leve brisa os estivesse balançando.', short: 'cabelos ao vento' },
-          { value: 'Sua temperatura corporal é mais baixa e sua pele é fria ao toque.', short: 'Sua temperatura corporal é mais baixa e sua pele é fria ao toque.', phrase: 'pele fria' },
+          { value: 'Sua temperatura corporal é mais baixa e sua pele é fria ao toque.', short: 'pele fria' },
           { value: 'Sua sombra projeta uma imagem diferente da sua forma aparente.', short: 'sombra viva' }
         ]
       }

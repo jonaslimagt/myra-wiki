@@ -169,6 +169,9 @@ test('espécies: características escolhidas no seletor', () => {
   assert.equal(c.traits[0].short, 'polidactilia');
   assert.match(c.description, /Possui dois polegares em cada mão\./);
   assert.doesNotMatch(JSON.stringify(SPECIES), /[Vv]ocê/);
+  const longShorts = Object.values(SPECIES).flatMap((s) => s.traits ?? []).flatMap((t) => t.options)
+    .map((o) => o.short ?? o.value).filter((s) => s.length > 25);
+  assert.deepEqual(longShorts, [], 'opções sem versão curta para o seletor');
   const o = generateAdventurer({ species: 'oni', trait0: 'Turquesa', trait1: 'random' }, random);
   assert.equal(o.traits[0].value, 'Turquesa');
   assert.match(o.description, /Tem pele turquesa e /);
