@@ -101,6 +101,8 @@
 .md-typeset > p {
   text-align: justify;
   text-justify: distribute;
+  hyphens: auto;              /* hifeniza em português: menos buracos no texto justificado */
+  -webkit-hyphens: auto;
 }
 
 /* Override anchor colors only in dark mode */
@@ -296,7 +298,7 @@
   --ib-faixa: color-mix(in srgb, var(--md-primary-fg-color) 14%, var(--md-default-bg-color));
   float: right;
   clear: right;
-  width: 18rem;
+  width: 16rem;
   margin: 0 0 1.2rem 1.6rem;
   border: 1px solid var(--ib-borda);
   border-radius: 0.4rem;
@@ -386,9 +388,10 @@
 
 .md-typeset .myra-infobox p { margin: 0; }
 
-/* Páginas com infobox ficam um pouco mais largas, para o texto não espremer ao lado da caixa */
+/* Largura única para toda a Wiki (cabeçalho, menus e texto no mesmo lugar em todas as páginas).
+   Um pouco mais larga que o padrão do Material (61rem) para o texto não espremer ao lado do infobox. */
 @media screen and (min-width: 76.25em) {
-  body:has(.myra-infobox) .md-grid { max-width: 72rem; }
+  .md-grid { max-width: 66rem; }
 }
 
 /* Celular e tablet: a caixa ocupa a largura toda, logo abaixo do título */
@@ -477,11 +480,6 @@
 @media screen and (max-width: 44.9375em) {
   .md-typeset .myra-banner { height: 9rem; margin-top: 0; }
   .md-typeset .myra-banner__icone { font-size: 2.4rem; bottom: -0.9rem; }
-}
-
-/* Páginas com banner usam a mesma largura das páginas com infobox: banners do mesmo tamanho em toda a Wiki */
-@media screen and (min-width: 76.25em) {
-  body:has(.myra-banner) .md-grid { max-width: 72rem; }
 }
 
 /* Legenda de imagem: linha *texto* logo abaixo de uma imagem fica embaixo dela, não ao lado */
