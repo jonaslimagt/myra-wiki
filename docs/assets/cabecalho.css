@@ -183,3 +183,46 @@
   border-top-color: var(--myra-laranja);
   font-weight: 700;
 }
+
+/* ---------- Índice recolhível (barra lateral de navegação) ---------- */
+.myra-indice-botao { display: none; }
+
+@media screen and (min-width: 76.25em) {
+  .md-tabs > .md-grid {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .myra-indice-botao {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    margin: .4rem .2rem .45rem auto;
+    padding: .35rem .9rem;
+    border: 1px solid #ffffff59;
+    border-radius: 1rem;
+    background: transparent;
+    color: #fff;
+    font: inherit;
+    font-size: .7rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .myra-indice-botao:hover,
+  .myra-indice-botao:focus-visible {
+    border-color: var(--myra-laranja);
+    background: #ffffff1a;
+  }
+
+  .myra-indice-botao[aria-pressed="true"] {
+    border-color: var(--myra-laranja);
+    background: var(--myra-laranja);
+    color: #1f1a17;
+  }
+
+  /* fechado por padrão: o conteúdo usa a mesma largura em toda a wiki */
+  html:not(.myra-indice-aberto) .md-sidebar--primary {
+    display: none;
+  }
+}

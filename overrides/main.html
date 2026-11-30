@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    /* Myra: lembra se o leitor deixou o Índice (barra lateral) aberto */
+    try {
+      if (localStorage.getItem("myra-indice") === "aberto")
+        document.documentElement.classList.add("myra-indice-aberto");
+    } catch (e) {}
+  </script>
+{% endblock %}
+
+{% block scripts %}
+  {{ super() }}
+  <script>
+    /* Myra: botão "Índice" na barra de abas abre e fecha a navegação lateral */
+    (function () {
+      var raiz = document.documentElement;
+      function sincronizar(botao) {
+        var aberto = raiz.classList.contains("myra-indice-aberto");
+        botao.setAttribute("aria-pressed", aberto ? "true" : "false");
+        botao.title = aberto ? "Fechar o índice da seção" : "Abrir o índice da seção";
+      }
+      function montar() {
+        var grade = document.querySelector(".md-tabs > .md-grid");
+        var barra = document.querySelector(".md-sidebar--primary");
+        if (!grade) return;
+        var botao = grade.querySelector(".myra-indice-botao");
+        var temIndice = barra && !barra.hasAttribute("hidden");
+        if (!temIndice) { if (botao) botao.remove(); return; }
+        if (!botao) {
+          botao = document.createElement("button");
+          botao.type = "button";
+          botao.className = "myra-indice-botao";
+          botao.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z"/></svg><span>Índice</span>';
+          botao.addEventListener("click", function () {
+            var aberto = raiz.classList.toggle("myra-indice-aberto");
+            try { localStorage.setItem("myra-indice", aberto ? "aberto" : "fechado"); } catch (e) {}
+            sincronizar(botao);
+          });
+          grade.appendChild(botao);
+        }
+        sincronizar(botao);
+      }
+      if (typeof document$ !== "undefined") document$.subscribe(montar);
+      else document.addEventListener("DOMContentLoaded", montar);
+    })();
+  </script>
+{% endblock %}
