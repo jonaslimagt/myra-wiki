@@ -55,6 +55,13 @@ OCULTAR = [
 # Publicar notas vazias? (aparecem no menu só com o título)
 PUBLICAR_VAZIAS = True
 
+# Página da Biblioteca desenhada como estante: cada volume (cartão) ganha ícone
+# (docs/assets/icones/<pasta>.svg/png, ligado no styles.css) e exemplos tirados
+# das notas da própria pasta. A faixa "O tempo em Myra" usa ANO_CORRENTE.
+ESTANTE_PAGINA = "biblioteca/biblioteca.md"
+ESTANTE_EXEMPLOS = 4
+ANO_CORRENTE = 436
+
 # Rótulo da nota de pasta no menu (ex.: "Elfos/Elfos.md").
 ROTULO_NOTA_DE_PASTA = "Introdução"
 ROTULO_NOTA_DE_SECAO = "Visão Geral"
@@ -747,6 +754,92 @@ def aplicar_cartoes(notas, convertidas):
     return resultado
 
 
+ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
+ITEM_INDICE = re.compile(r'^- (?:<span class="myra-icone[^"]*">.*?</span>)?\[(?P<t>[^\]]+)\]\((?P<h>[^)\s]+)\)'
+                         r'(?:<span class="myra-resumo">(?P<r>.*?)</span>|<span class="myra-vazio">.*?</span>)?$')
+
+
+def _titulo_md(md, padrao):
+    m = re.search(r"(?m)^#\s+(.+)$", md)
+    return m.group(1).strip() if m else padrao
+
+
+def _url_pasta(pagina, alvo_md):
+    """Endereço (use_directory_urls) de alvo_md visto a partir da página pagina."""
+    def pasta(md):
+        return md[:-len("index.md")] if md.endswith("index.md") else md[:-3] + "/"
+    return posixpath.relpath(pasta(alvo_md), pasta(pagina)) + "/"
+
+
+def aplicar_estante(convertidas):
+    """Redesenha a Visão Geral da Biblioteca como estante (lombadas + cartões com ícone)."""
+    pag = ESTANTE_PAGINA
+    if pag not in convertidas:
+        return convertidas
+    texto = convertidas[pag]
+    bloco = re.search(r'<div class="myra-indice[^"]*" markdown>\n(.*?)\n</div>', texto, re.S)
+    if not bloco:
+        return convertidas
+    base = posixpath.dirname(pag)
+    volumes = []
+    for linha in bloco.group(1).splitlines():
+        m = ITEM_INDICE.match(linha.strip())
+        if not m:
+            continue
+        alvo = posixpath.normpath(posixpath.join(base, unquote(m.group("h").split("#")[0])))
+        pasta = posixpath.dirname(alvo)
+        chave_ico = posixpath.basename(pasta) if pasta != base else posixpath.basename(alvo)[:-3]
+        exemplos = []
+        if pasta != base:
+            for k in sorted(convertidas, key=lambda k: chave(k)):
+                rel = posixpath.relpath(k, pasta)
+                partes = rel.split("/")
+                if k == alvo or rel.startswith(".."):
+                    continue
+                if len(partes) == 1 or (len(partes) == 2 and partes[1] == partes[0] + ".md"):
+                    exemplos.append((_titulo_md(convertidas[k], partes[0][:-3]), k))
+        volumes.append(dict(titulo=m.group("t"), alvo=alvo, ico=chave_ico, resumo=m.group("r") or "",
+                            exemplos=exemplos[:ESTANTE_EXEMPLOS]))
+    if not volumes:
+        return convertidas
+    esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+    alturas = [12.5, 11, 13.1, 11.9, 10, 12.8, 11.5, 10.7]
+    h = ['<div class="myra-biblioteca">',
+         '<label class="mb-busca" for="__search"><span class="mi-icone mi-icone--busca" aria-hidden="true"></span>'
+         'Buscar na Biblioteca…</label>',
+         '<nav class="mb-estante" aria-label="Volumes da Biblioteca">']
+    for i, v in enumerate(volumes):
+        h.append(f'<a class="mb-lombada mb-lombada--{i % 8}" style="--mb-altura:{alturas[i % len(alturas)]}rem" '
+                 f'href="{_url_pasta(pag, v["alvo"])}" title="{esc(v["titulo"])}">'
+                 f'<span class="mb-lombada__n">{ROMANOS[i] if i < len(ROMANOS) else i + 1}</span>'
+                 f'<span class="mb-lombada__nome">{esc(v["titulo"])}</span>'
+                 f'<span class="mi-icone mi-icone--{v["ico"]}" aria-hidden="true"></span></a>')
+    h.append(f'<p class="mb-estante__dica">{len(volumes)} volumes na estante. Puxe um para abrir.</p></nav>')
+    h.append('<div class="mb-volumes">')
+    for i, v in enumerate(volumes):
+        ex = "".join(f'<a href="{_url_pasta(pag, k)}">{esc(t)}</a>' for t, k in v["exemplos"])
+        h.append(f'<article class="mb-volume mb-volume--{i % 8}"><span class="mb-volume__fita"></span><div class="mb-volume__corpo">'
+                 f'<a class="mb-volume__titulo" href="{_url_pasta(pag, v["alvo"])}">'
+                 f'<span class="mi-icone mi-icone--{v["ico"]}" aria-hidden="true"></span>{esc(v["titulo"])}</a>'
+                 + (f'<p>{v["resumo"]}</p>' if v["resumo"] else "")
+                 + (f'<div class="mb-exemplos">{ex}</div>' if ex else "") + '</div></article>')
+    h.append('</div>')
+    cal = next((v for v in volumes if v["ico"] == "calendario"), None)
+    if cal:
+        h.append('<section class="mb-tempo"><div class="mb-tempo__texto"><p class="mb-tempo__titulo">O tempo em Myra</p>'
+                 f'<p>Um calendário de treze meses, em honra aos treze guardiões do Zodíaco. '
+                 f'<a href="{_url_pasta(pag, cal["alvo"])}">Ver o Calendário ›</a></p></div><div class="mb-tempo__numeros">'
+                 '<div><b>13</b>meses</div><div><b>28</b>dias por mês</div><div><b>364</b>dias no ano</div>'
+                 f'<div class="mb-tempo__ano"><b>{ANO_CORRENTE}</b>ano corrente</div></div></section>')
+    h.append('</div>')
+    novo = texto[:bloco.start()] + "\n".join(h) + texto[bloco.end():]
+    if not novo.startswith("---\n"):
+        novo = "---\nhide:\n  - navigation\n  - toc\n---\n\n" + novo
+    convertidas = dict(convertidas)
+    convertidas[pag] = novo
+    return convertidas
+
+
 def main():
     ap = argparse.ArgumentParser(description="Publica o vault de Myra na Wiki.")
     ap.add_argument("--vault", default=VAULT)
@@ -767,6 +860,7 @@ def main():
     convertidas = {n.saida: pub.converter(n) for n in publicadas}
     convertidas = aplicar_cartoes(publicadas, convertidas)
     convertidas = aplicar_navbox(publicadas, convertidas)
+    convertidas = aplicar_estante(convertidas)
 
     blocos = {}
     for secao_vault, secao_docs in SECOES.items():
