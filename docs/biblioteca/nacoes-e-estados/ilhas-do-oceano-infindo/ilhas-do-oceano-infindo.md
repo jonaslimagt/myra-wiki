@@ -1,3 +1,7 @@
+---
+title: "Ilhas do Oceano Infindo"
+---
+
 # Ilhas do Oceano Infindo
 
 O Oceano Infindo guarda incontáveis ilhas e arquipélagos, cada um com suas próprias riquezas e perigos. Perdidos no meio do mar existem portos e vilas pescadoras, mas também ruínas, covis de piratas, tesouros esquecidos e, dizem, até brechas para outros planos e outros mundos.

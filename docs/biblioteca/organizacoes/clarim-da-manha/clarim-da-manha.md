@@ -1,3 +1,7 @@
+---
+title: "Clarim da Manhã"
+---
+
 # Clarim da Manhã
 
 Se sabe muito pouco sobre a origem do Clarim da Manhã e o pouco que sabemos diz que qualquer pessoa de qualquer linhagem e lugar que esteja disposto a ajudar outros que desejem fazer desse mundo um lugar melhor e que seja bem sucedido em um criterioso escrutínio pode fazer parte da organização.

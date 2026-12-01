@@ -1,3 +1,7 @@
+---
+title: "História"
+---
+
 <p class="ms-trilha"><a href="../../biblioteca/">Biblioteca</a></p>
 
 <div class="ms-rosto ms-vol--historia mi-icone--historia" markdown>

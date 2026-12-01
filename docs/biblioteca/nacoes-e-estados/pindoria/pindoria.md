@@ -1,3 +1,7 @@
+---
+title: "Pindoria"
+---
+
 # Pindoria
 
 Pindoria é uma terra de florestas densas e clima tropical, entrecortada por grandes rios e vastos sertões, no centro de Nessan'dor. É uma das terras mais vivas de Myra: suas matas são ricas em mana, madeiras e temperos cobiçados por todo o mundo, suas lendas falam de encantados e assombrações que rondam a floresta, e suas festas e folias atravessam o ano inteiro.

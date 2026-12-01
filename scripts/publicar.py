@@ -107,6 +107,7 @@ import argparse
 import fnmatch
 import os
 import posixpath
+import json
 import re
 import shutil
 import subprocess
@@ -1010,6 +1011,32 @@ def aplicar_salas(notas, convertidas):
     return convertidas
 
 
+def aplicar_titulos(notas, convertidas):
+    """Notas de pasta aparecem no menu como "Introdução"/"Visão Geral"; o cabeçalho e a aba
+    do navegador usam o nome da nota (frontmatter title). Nomes repetidos ganham o da pasta
+    de cima ("Tabelas · Alilio"), exceto o mais raso deles."""
+    capas = [n for n in notas if n.nota_de_pasta and n.saida in convertidas]
+    profundidade = {}
+    for n in notas:
+        d = n.rel.count("/")
+        profundidade[n.nome] = min(profundidade.get(n.nome, d), d)
+    repetidos = {nome for nome in profundidade if sum(1 for n in notas if n.nome == nome) > 1}
+    for n in capas:
+        titulo = n.nome
+        partes = n.rel.split("/")
+        if titulo in repetidos and n.rel.count("/") > profundidade[titulo] and len(partes) >= 3:
+            titulo += " · " + partes[-3]
+        texto = convertidas[n.saida]
+        linha = "title: " + json.dumps(titulo, ensure_ascii=False) + "\n"
+        if texto.startswith("---\n"):
+            if not re.match(r"---\n(?:.*\n)*?title:", texto.split("\n---", 1)[0] + "\n"):
+                texto = "---\n" + linha + texto[4:]
+        else:
+            texto = "---\n" + linha + "---\n\n" + texto
+        convertidas[n.saida] = texto
+    return convertidas
+
+
 def aplicar_estante(convertidas):
     """Redesenha a Visão Geral da Biblioteca como estante (lombadas + cartões com ícone)."""
     pag = ESTANTE_PAGINA
@@ -1101,6 +1128,7 @@ def main():
     convertidas = aplicar_navbox(publicadas, convertidas)
     convertidas = aplicar_salas(publicadas, convertidas)
     convertidas = aplicar_estante(convertidas)
+    convertidas = aplicar_titulos(publicadas, convertidas)
 
     blocos = {}
     for secao_vault, secao_docs in SECOES.items():

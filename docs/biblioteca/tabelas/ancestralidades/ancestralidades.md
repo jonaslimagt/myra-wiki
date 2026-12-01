@@ -1,3 +1,7 @@
+---
+title: "Ancestralidades · Tabelas"
+---
+
 <p class="ms-trilha"><a href="../../../biblioteca/">Biblioteca</a> <span aria-hidden="true">›</span> <a href="../../tabelas/">Tabelas</a></p>
 
 <div class="ms-rosto ms-vol--tabelas mi-icone--tabelas" markdown>

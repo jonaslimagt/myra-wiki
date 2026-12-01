@@ -1,3 +1,7 @@
+---
+title: "Sargo"
+---
+
 # Sargo
 
 <aside class="myra-infobox" markdown>

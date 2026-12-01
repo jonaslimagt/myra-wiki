@@ -1,3 +1,7 @@
+---
+title: "Adaga da Montanha"
+---
+
 # Adaga da Montanha
 
 Nas montanhas centrais da [Yardânia](../../nacoes-e-estados/yardania/yardania.md) um grupo de [Onis](../../ancestralidades/oni.md) se uniu com o intuito de libertar seu povo da influência da divindade conhecida como “[O Usurpador](../../divindades-e-entidades/panteao/usurpador.md)” sob o juramento de lutar até as últimas consequências. Após a libertação, a Adaga da Montanha resolveu continuar sua luta, estendendo sua atuação contra todo tipo de opressão, de acordo com seu ponto de vista, abrindo suas fileiras para membros de outras ancestralidades.

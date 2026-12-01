@@ -1,3 +1,7 @@
+---
+title: "Shaoshu"
+---
+
 # Shaoshu
 
 O Império de Shaoshu é governado pelo Dragão do Sol, também chamado de Dragão Imperador Sol: um dragão oriental dourado e um dos poucos dragões que sobreviveram à Extinção. As Muralhas de Shaoshu são conhecidas em toda Myra.

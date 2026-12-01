@@ -1,3 +1,7 @@
+---
+title: "Albônia"
+---
+
 # Albônia
 
 O Triunvirato de Albônia é um vasto império colonial, uma das grandes potências de Myra e uma das principais rivais da [Liga das Cidades Livres](../liga-das-cidades-livres/liga-das-cidades-livres.md). É governado por três monarcas que representam seus três povos fundadores: [Humanos](../../ancestralidades/humano.md), [Pequeninos](../../ancestralidades/pequenino.md) e [Minotauros](../../ancestralidades/animorfos/minotauro.md). O poder dividido entre os três tronos é a marca da nação, que se orgulha de suas instituições, de suas leis e da disciplina de suas tropas.

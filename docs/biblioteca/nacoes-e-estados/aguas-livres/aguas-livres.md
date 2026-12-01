@@ -1,3 +1,7 @@
+---
+title: "Águas Livres"
+---
+
 # Águas Livres
 
 As Águas Livres são as rotas, ilhas, arquipélagos e porções dos mares de Myra controladas pela [Liga das Cidades Livres](../liga-das-cidades-livres/liga-das-cidades-livres.md). Não formam uma nação própria: são a extensão marítima da Liga, o espaço por onde circulam os navios, o comércio e as notícias que mantêm unidas cidades espalhadas por continentes e ilhas diferentes.

@@ -1446,3 +1446,9 @@
 @media screen and (min-width: 76.25em) {
   html:not(.myra-indice-aberto) .md-typeset .ms-gavetas--lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* ---------- Myra: páginas dos geradores (folha de rosto) ---------- */
+.ms-vol--geradores { --ms-cor: #303f9f; }
+.md-typeset .mesa-atalhos { margin: .8rem 0 0 !important; color: var(--md-default-fg-color--light); font-size: .66rem; }
+.md-typeset .mesa-atalhos kbd { font-size: .62rem; }
+.md-typeset .mesa-ajuda h2.mg-secao { margin-top: 2rem; }

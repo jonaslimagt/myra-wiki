@@ -1,3 +1,7 @@
+---
+title: "Grande Deserto Orque"
+---
+
 # Grande Deserto Orque
 
 O Grande Deserto Orque é a terra dos [Orques](../../ancestralidades/orque.md), um território árido e hostil que se tornou o lar desse povo depois de muito tempo de exílio. Criados pelos [Elfos](../../ancestralidades/elfos/elfos.md) como guerreiros e depois rejeitados por suas cortes, os Orques partiram para as montanhas, mas encontraram os [Anões](../../ancestralidades/anao.md) já instalados ali. Restou a eles o deserto, e foi o deserto que moldou quem eles são.

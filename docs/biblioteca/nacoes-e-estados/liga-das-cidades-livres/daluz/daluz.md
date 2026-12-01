@@ -1,4 +1,5 @@
 ---
+title: "Daluz"
 tags: [MOC]
 ---
 <div class="myra-banner myra-banner--fade" markdown>

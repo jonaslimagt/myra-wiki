@@ -1,3 +1,7 @@
+---
+title: "Armada do Tridente Sagrado"
+---
+
 # Armada do Tridente Sagrado
 
 Quando os [Tritões](../../ancestralidades/tritao.md) iniciaram sua exploração subaquática, encontraram aberturas para o Abismo e se depararam com criaturas extraplanares terríveis e enlouquecedoras. Para lutar contra esses seres, os Tritões fundaram a Armada do Tridente Sagrado. Quando a Era dos Rasgos chegou, a Armada foi a defesa da Aliança nos mares de Myra.

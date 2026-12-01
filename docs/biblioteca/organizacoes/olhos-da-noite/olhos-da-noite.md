@@ -1,3 +1,7 @@
+---
+title: "Olhos da Noite"
+---
+
 # Olhos da Noite
 
 Onde há o dia, há a noite. E isso também é válido entre as organizações de Myra. Se para a sociedade livre existe o [Clarim da Manhã](../clarim-da-manha/clarim-da-manha.md), para o submundo existe os Olhos da Noite, um grupo de origem tão misteriosa e antiga como o outro e que apenas aceita nos seus círculos aqueles gatunos astutos, mas que ainda mantêm um código de conduta elevado.

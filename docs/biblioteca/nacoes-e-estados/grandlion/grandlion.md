@@ -1,3 +1,7 @@
+---
+title: "Grandlion"
+---
+
 # Grandlion
 
 O Reino Unido de Grandlion é um império marítimo formado em maioria por [Humanos](../../ancestralidades/humano.md) e [Animorfos](../../tabelas/ancestralidades/animorfos.md) e governado pela realeza [Leonina](../../ancestralidades/animorfos/panterino.md), hoje sob a coroa de Anna, a Leoa Coroada. É uma das nações que disputam com a [Liga das Cidades Livres](../liga-das-cidades-livres/liga-das-cidades-livres.md) o comércio e a exploração de Myra, e faz isso à sua maneira: em vez de conquistar tudo à força, Grandlion vende proteção. Reinos menores, territórios distantes e rotas comerciais pagam à coroa para navegar sob a sua bandeira, e quem se recusa descobre que os mares podem ficar perigosos.

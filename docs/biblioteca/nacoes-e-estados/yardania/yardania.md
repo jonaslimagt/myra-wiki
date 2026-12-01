@@ -1,3 +1,7 @@
+---
+title: "Yardânia"
+---
+
 # Yardânia
 
 A Yardânia é uma terra de altas montanhas e vales férteis cercada por desertos, um refúgio verde em meio às areias. É um dos territórios ocupados pelos [Onis](../../ancestralidades/oni.md), que ao longo do tempo se espalharam por diversas regiões e hoje estão presentes em várias nações de Myra.

@@ -1,3 +1,7 @@
+---
+title: "Irmão Renegado"
+---
+
 # Irmão Renegado
 
 Para [Anões](../../ancestralidades/anao.md) e [Orques](../../ancestralidades/orque.md), o clã sempre significa muito. Porém existem aqueles que envergonham sua linhagem e são expulsos de seus círculos. Foram entre esses uns que se formou o maior grupo mercenários, uma casa para aqueles que foram considerados indignos das suas.

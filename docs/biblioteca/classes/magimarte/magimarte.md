@@ -1,3 +1,7 @@
+---
+title: "Magimarte"
+---
+
 <p class="ms-trilha"><a href="../../../biblioteca/">Biblioteca</a> <span aria-hidden="true">›</span> <a href="../../classes/">Classes</a></p>
 
 <div class="ms-rosto ms-vol--classes mi-icone--classes" markdown>

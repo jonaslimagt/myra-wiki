@@ -1,3 +1,7 @@
+---
+title: "Marat"
+---
+
 # Marat
 
 Marat é uma região formada por diferentes domínios, cada um com seus próprios governantes, costumes e templos. Seu nome vem de tempos antigos, quando um rei unificou todo o território e o batizou em homenagem à sua esposa homônima. O reino unificado não durou, e a terra voltou a se dividir entre muitos senhores, mas o nome da rainha permaneceu.

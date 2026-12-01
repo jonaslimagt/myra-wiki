@@ -22,6 +22,7 @@ function layoutHTML() {
         <span class="icon">▼</span><span class="text">Mostrar Controles</span>
       </button>
     </div>
+    <div class="generator-layout">
     <div class="generator-controls">
       <div class="controls-grid equipment-controls">
         <div class="control-group side-by-side">
@@ -63,20 +64,13 @@ function layoutHTML() {
     <div class="output-content" data-role="output">
       <p class="placeholder">Clique em "Gerar" para começar!</p>
     </div>
+    </div>
     <div class="generator-history">
       <div class="history-header">
         <h3>📜 Histórico</h3>
         <button type="button" class="btn btn-danger equip-clear-btn" data-action="clear">🗑️ Limpar</button>
       </div>
       <div class="history-list" data-role="history"></div>
-    </div>
-    <div class="generator-info">
-      <h4>📝 Sobre este Gerador</h4>
-      <p>Este gerador cria descrições completas no formato:</p>
-      <ul>
-        <li><strong>Com classe:</strong> "Um [Classe] usando [equipamento]. Carrega [recipiente] com [4 itens] e [dinheiro]."</li>
-        <li><strong>Apenas inventário:</strong> "Um aventureiro que carrega [recipiente] com [4 itens] e [dinheiro]."</li>
-      </ul>
     </div>`;
 }
 

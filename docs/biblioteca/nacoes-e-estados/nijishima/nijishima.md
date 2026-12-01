@@ -1,3 +1,7 @@
+---
+title: "Nijishima"
+---
+
 # Nijishima
 
 Nijishima, as "Ilhas do Arco-Íris", é um arquipélago de sete ilhas separado do continente por uma tempestade quase perpétua. Essa barreira impediu que o Dragão do Sol estendesse o Império de [Shaoshu](../shaoshu/shaoshu.md) até as ilhas, e protegidas por ela as ilhas desenvolveram sua própria cultura e seu próprio governo. Se outras terras se orgulham do sol nascente, Nijishima é a "terra do arco-íris depois da tempestade".

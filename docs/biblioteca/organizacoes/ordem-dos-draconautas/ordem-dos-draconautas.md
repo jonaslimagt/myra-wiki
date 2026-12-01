@@ -1,3 +1,7 @@
+---
+title: "Ordem dos Draconautas"
+---
+
 # Ordem dos Draconautas
 
 Depois da “Extinção”, bestas e criaturas de sangue dracônico sobreviventes se espalharam pelo mundo de Myra. Esses seres eram predadores ferozes e perigosos até um grupo de aventureiros e estudiosos desenvolver uma forma de adestrar essas feras mágicas. Esses domadores de “dragões” foram chamados de Draconautas, protetores dos céus de Myra.

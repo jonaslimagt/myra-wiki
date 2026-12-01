@@ -1,4 +1,5 @@
 ---
+title: Geradores
 hide:
   - navigation
   - toc

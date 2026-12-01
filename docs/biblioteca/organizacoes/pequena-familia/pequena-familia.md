@@ -1,3 +1,7 @@
+---
+title: "Pequena Família"
+---
+
 # Pequena Família
 
 Já citamos aqui que os [Pequeninos](../../ancestralidades/pequenino.md) aos poucos foram aprendendo que sua boa relação com todos lhes rendia favores e bons negócios. Essa rede de vínculos controla um ecossistema próprio de serviços e influência. Debaixo da faixada das tavernas e lojas de membros da Família, todo tipo de serviço lícito ou escuso pode ser oferecido.

@@ -1,3 +1,7 @@
+---
+title: "Ordem de Athar"
+---
+
 # Ordem de Athar
 
 Quando as criaturas do Caos saíram de dentro dos Rasgos levando destruição por toda Myra, um grupo de heróis chamados Os Nove se levantaram para unir diversas nações na Aliança e fundar a Ordem dos Cavaleiros da Espada Arcana Athar, chamada mais simplificadamente de a Ordem de Athar ou a Espada Arcana, para lutar contra os invasores extraplanares.

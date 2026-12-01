@@ -1,3 +1,7 @@
+---
+title: "Organizações"
+---
+
 <p class="ms-trilha"><a href="../../biblioteca/">Biblioteca</a></p>
 
 <div class="ms-rosto ms-vol--organizacoes mi-icone--organizacoes" markdown>

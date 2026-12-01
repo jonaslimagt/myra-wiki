@@ -1,3 +1,7 @@
+---
+title: "Guilda do Aço Dracônico"
+---
+
 # Guilda do Aço Dracônico
 
 Contam as canções dos bardos que um dia o Dragão do Aço se desentendeu com o Dragão Imperador Sol, o senhor que reina sobre o [Império de Shaoshu](../../nacoes-e-estados/shaoshu/shaoshu.md). O dragão aventureiro discordava dos métodos como seu semelhante lidava com os mortais e fez uma aposta com o soberano que poderia um dia encontrar mais riquezas e ter uma legião de seguidores mais formidáveis que qualquer tropa do exército do outro dragão.

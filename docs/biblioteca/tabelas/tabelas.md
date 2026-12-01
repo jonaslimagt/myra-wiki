@@ -1,3 +1,7 @@
+---
+title: "Tabelas"
+---
+
 <p class="ms-trilha"><a href="../../biblioteca/">Biblioteca</a></p>
 
 <div class="ms-rosto ms-vol--tabelas mi-icone--tabelas" markdown>

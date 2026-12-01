@@ -1,3 +1,7 @@
+---
+title: "Nova"
+---
+
 <div class="myra-banner myra-banner--fade" markdown>
 
 ![](../../../../imagens/nova-2.jpg)

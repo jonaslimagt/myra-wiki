@@ -1,3 +1,7 @@
+---
+title: "Companhia dos Portos"
+---
+
 # Companhia dos Portos
 
 A Companhia dos Portos é uma das grandes potências comerciais de Myra e uma das principais rivais da [Liga das Cidades Livres](../liga-das-cidades-livres/liga-das-cidades-livres.md). Nascida como uma confederação de cidades portuárias, ela não se considera uma nação, mas uma companhia livre. Ainda assim, é reconhecida como um Estado soberano, com seus próprios portos, sua própria guarda e suas próprias leis. Sua sede fica em Porto Capital, mas o coração de seus negócios é Porto Tulipa, a capital financeira da Companhia, e em [Pindoria](../pindoria/pindoria.md) sua principal cidade é Porto Santo.

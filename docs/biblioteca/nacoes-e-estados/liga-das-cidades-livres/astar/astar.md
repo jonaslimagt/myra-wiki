@@ -1,3 +1,7 @@
+---
+title: "Astar"
+---
+
 # Astar
 
 <aside class="myra-infobox" markdown>

@@ -1,3 +1,7 @@
+---
+title: "Cortes Élficas da Lua"
+---
+
 # Cortes Élficas da Lua
 
 As Cortes Élficas da Lua são os reinos dos [Elfos da Lua](../../ancestralidades/elfos/elfo-da-lua.md), herdeiros de uma das civilizações mais antigas de Myra. Antes do [Estilhaçar](../../historia/estilhacar.md), seu povo vivia em Isin'dor, cujo nome significa "terra da lua" em élfico. Quando o mundo foi despedaçado e rearranjado, suas terras se espalharam por novos continentes, e hoje as Cortes ocupam terras de Sincordia e do sul de Nessan'dor e avançam também sobre antigos territórios dos [Elfos do Sol](../../ancestralidades/elfos/elfo-do-sol.md) em Dexordia.

@@ -1,3 +1,7 @@
+---
+title: "Igreja do Fim"
+---
+
 # Igreja do Fim
 
 Quando os Rasgos surgiram uma vez, muitos se uniram para impedir que o Caos derrotasse a Ordem e levasse tudo ao fim. Mas nem todos em Myra acreditam nessa versão dos fatos. Alguns acham que a Ordem queria que o Caos vencesse, que o fim é inevitável e que nós estamos inutilmente tentando evita-lo. São os discípulos da Igreja do Fim.
