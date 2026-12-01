@@ -1,21 +1,19 @@
+<p class="ms-trilha"><a href="../../../biblioteca/">Biblioteca</a> <span aria-hidden="true">›</span> <a href="../../tabelas/">Tabelas</a></p>
+
+<div class="ms-rosto ms-vol--tabelas mi-icone--tabelas" markdown>
+
 # Classes
 
-Role 1d3 e 1d10 para sortear a classe de um personagem: o 1d3 escolhe o bloco e o 1d10, a classe. Depois, role na tabela da classe sorteada para definir o arquétipo.
+Tabelas para sortear a classe e o arquétipo de um personagem. Comece pela tabela geral e depois role na tabela da classe sorteada.
 
-| 1d3 | 1d10 | Classe                                                         |
-| :-: | :--: | :------------------------------------------------------------- |
-|  1  | 1–2  | **[Arcanista](arcanista.md)**                                  |
-|  1  | 3–4  | **[Artífice](artifice.md)**                                    |
-|  1  | 5–6  | **[Atirador](atirador.md)**                                    |
-|  1  | 7–8  | **[Bárbaro](barbaro.md)**                                      |
-|  1  | 9–10 | **[Bardo](bardo.md)**                                          |
-|  2  | 1–2  | **[Cavaleiro](cavaleiro.md)**                                  |
-|  2  | 3–4  | **[Clérigo](clerigo.md)**                                      |
-|  2  | 5–6  | **[Druida](druida.md)**                                        |
-|  2  | 7–8  | **[Guerreiro](guerreiro.md)**                                  |
-|  2  | 9–10 | **[Ladino](ladino.md)**                                        |
-|  3  | 1–2  | **[Lutador](lutador.md)**                                      |
-|  3  | 3–4  | **[Magimarte](magimarte.md)**                                  |
-|  3  | 5–6  | **[Nobre](nobre.md)**                                          |
-|  3  | 7–8  | **[Patrulheiro](patrulheiro.md)**                              |
-|  3  | 9–10 | **Escolha ou rerrole na tabela**                               |
+<p class="ms-contagem"><span><b>15</b> páginas</span><label class="ms-filtro"><span class="mi-icone mi-icone--busca" aria-hidden="true"></span><input type="search" placeholder="Filtrar esta seção…" aria-label="Filtrar esta seção"></label></p>
+
+</div>
+
+<div class="myra-sala myra-sala--grade">
+<div class="ms-cards ms-cards--destaque"><a class="ms-card ms-card--destaque" href="../tabela-geral-de-classes/" data-nome="tabela geral de classes"><span class="ms-selo">T</span><span class="ms-card__texto"><span class="ms-card__nome">Tabela Geral de Classes</span><span class="ms-card__resumo">Role 1d3 e 1d10 para sortear a classe de um personagem: o 1d3 escolhe o bloco e o 1d10, a classe. Depois, role na tabela da classe sorteada para…</span><span class="ms-card__status ms-card__status--destaque">Comece por aqui</span></span></a></div>
+<p class="ms-rotulo">Tabelas menores</p>
+<div class="ms-cards"><a class="ms-card" href="../arcanista/" data-nome="arcanista"><span class="ms-selo">A</span><span class="ms-card__texto"><span class="ms-card__nome">Arcanista</span><span class="ms-card__resumo">Role 1d10 para sortear o arquétipo de um Arcanista.</span></span></a><a class="ms-card" href="../artifice/" data-nome="artífice"><span class="ms-selo">A</span><span class="ms-card__texto"><span class="ms-card__nome">Artífice</span><span class="ms-card__resumo">Role 1d6 para sortear o arquétipo de um Artífice.</span></span></a><a class="ms-card" href="../atirador/" data-nome="atirador"><span class="ms-selo">A</span><span class="ms-card__texto"><span class="ms-card__nome">Atirador</span><span class="ms-card__resumo">Role 1d10 para sortear o arquétipo de um Atirador.</span></span></a><a class="ms-card" href="../barbaro/" data-nome="bárbaro"><span class="ms-selo">B</span><span class="ms-card__texto"><span class="ms-card__nome">Bárbaro</span><span class="ms-card__resumo">Role 1d8 para sortear o arquétipo de um Bárbaro. No 8, escolha o arquétipo ou role de novo.</span></span></a><a class="ms-card" href="../bardo/" data-nome="bardo"><span class="ms-selo">B</span><span class="ms-card__texto"><span class="ms-card__nome">Bardo</span><span class="ms-card__resumo">Role 1d6 para sortear o arquétipo de um Bardo.</span></span></a><a class="ms-card" href="../cavaleiro/" data-nome="cavaleiro"><span class="ms-selo">C</span><span class="ms-card__texto"><span class="ms-card__nome">Cavaleiro</span><span class="ms-card__resumo">Role 1d8 para sortear o arquétipo de um Cavaleiro. No 8, escolha o arquétipo ou role de novo.</span></span></a><a class="ms-card" href="../clerigo/" data-nome="clérigo"><span class="ms-selo">C</span><span class="ms-card__texto"><span class="ms-card__nome">Clérigo</span><span class="ms-card__resumo">Role 1d10 para sortear o arquétipo de um Clérigo.</span></span></a><a class="ms-card" href="../druida/" data-nome="druida"><span class="ms-selo">D</span><span class="ms-card__texto"><span class="ms-card__nome">Druida</span><span class="ms-card__resumo">Role 1d10 para sortear o arquétipo de um Druida.</span></span></a><a class="ms-card" href="../guerreiro/" data-nome="guerreiro"><span class="ms-selo">G</span><span class="ms-card__texto"><span class="ms-card__nome">Guerreiro</span><span class="ms-card__resumo">Role 1d8 para sortear o arquétipo de um Guerreiro. No 8, escolha o arquétipo ou role de novo.</span></span></a><a class="ms-card" href="../ladino/" data-nome="ladino"><span class="ms-selo">L</span><span class="ms-card__texto"><span class="ms-card__nome">Ladino</span><span class="ms-card__resumo">Role 1d8 para sortear o arquétipo de um Ladino. No 8, escolha o arquétipo ou role de novo.</span></span></a><a class="ms-card" href="../lutador/" data-nome="lutador"><span class="ms-selo">L</span><span class="ms-card__texto"><span class="ms-card__nome">Lutador</span><span class="ms-card__resumo">Role 1d6 para sortear o arquétipo de um Lutador.</span></span></a><a class="ms-card" href="../magimarte/" data-nome="magimarte"><span class="ms-selo">M</span><span class="ms-card__texto"><span class="ms-card__nome">Magimarte</span><span class="ms-card__resumo">Role 1d6 para sortear o arquétipo de um Magimarte.</span></span></a><a class="ms-card" href="../nobre/" data-nome="nobre"><span class="ms-selo">N</span><span class="ms-card__texto"><span class="ms-card__nome">Nobre</span><span class="ms-card__resumo">Role 1d10 para sortear o arquétipo de um Nobre.</span></span></a><a class="ms-card" href="../patrulheiro/" data-nome="patrulheiro"><span class="ms-selo">P</span><span class="ms-card__texto"><span class="ms-card__nome">Patrulheiro</span><span class="ms-card__resumo">Role 1d6 para sortear o arquétipo de um Patrulheiro.</span></span></a></div>
+<p class="ms-nada" hidden>Nada encontrado com esse nome.</p>
+</div>
+

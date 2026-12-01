@@ -376,12 +376,14 @@ nav:
               - Animorfos: biblioteca/tabelas/ancestralidades/animorfos.md
               - Goblinoides: biblioteca/tabelas/ancestralidades/goblinoides.md
               - Híbridos: biblioteca/tabelas/ancestralidades/hibridos.md
+              - Tabela Geral de Ancestralidades: biblioteca/tabelas/ancestralidades/tabela-geral-de-ancestralidades.md
           - Armas:
               - Introdução: biblioteca/tabelas/armas/armas.md
               - Armas à Distância: biblioteca/tabelas/armas/armas-a-distancia.md
               - Armas de Fogo: biblioteca/tabelas/armas/armas-de-fogo.md
               - Armas Exóticas: biblioteca/tabelas/armas/armas-exoticas.md
               - Armas Leves: biblioteca/tabelas/armas/armas-leves.md
+              - Tabela Geral de Armas: biblioteca/tabelas/armas/tabela-geral-de-armas.md
           - Classes:
               - Introdução: biblioteca/tabelas/classes/classes.md
               - Arcanista: biblioteca/tabelas/classes/arcanista.md
@@ -398,6 +400,7 @@ nav:
               - Magimarte: biblioteca/tabelas/classes/magimarte.md
               - Nobre: biblioteca/tabelas/classes/nobre.md
               - Patrulheiro: biblioteca/tabelas/classes/patrulheiro.md
+              - Tabela Geral de Classes: biblioteca/tabelas/classes/tabela-geral-de-classes.md
           - Elementos: biblioteca/tabelas/elementos.md
           - Itens:
               - Introdução: biblioteca/tabelas/itens/itens.md

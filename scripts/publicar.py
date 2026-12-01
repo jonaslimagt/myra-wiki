@@ -67,7 +67,11 @@ ANO_CORRENTE = 436
 # com menos: lista de cartões largos. Notas de pasta curtas, sem links para as
 # próprias subpáginas, ganham os cartões automaticamente.
 SALA_GRADE = 8
-SALA_AUTO_LIMITE = 600   # caracteres de texto (sem o título) para gerar cartões automáticos
+SALA_AUTO_LIMITE = 600
+# Item em negrito na lista da nota de pasta = destaque (cartão largo no topo, "Comece por aqui").
+# Rótulos das partes da sala, por volume (pasta de primeiro nível da Biblioteca).
+SALA_ROTULOS = {"tabelas": ("Grupos de tabelas", "Tabelas avulsas", "Tabelas menores")}
+SALA_ROTULOS_PADRAO = ("Grupos", "Verbetes", "Outras páginas")   # caracteres de texto (sem o título) para gerar cartões automáticos
 
 # Rótulo da nota de pasta no menu (ex.: "Elfos/Elfos.md").
 ROTULO_NOTA_DE_PASTA = "Introdução"
@@ -740,7 +744,8 @@ def cartoes(texto, resumo, minimo=CARTOES_MINIMO):
             fim = (f'<span class="myra-resumo">{r}</span>' if r
                    else '<span class="myra-vazio">Em breve</span>' if r is None else "")
             titulo = m.group('t').strip() + (f" ({m.group('o').strip()})" if m.group('o') else "")
-            saida.append(f"- {ini}[{titulo}]({m.group('h')}){fim}")
+            dest = '<span class="myra-destaque"></span>' if m.group("b") else ""
+            saida.append(f"- {ini}[{titulo}]({m.group('h')}){dest}{fim}")
         saida += ["", "</div>", ""]
         i = j
     return re.sub(r"\n{3,}", "\n\n", "\n".join(saida))
@@ -763,6 +768,7 @@ def aplicar_cartoes(notas, convertidas):
 
 ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 ITEM_INDICE = re.compile(r'^- (?:<span class="myra-icone[^"]*">(?P<ico>.*?)</span>)?\[(?P<t>[^\]]+)\]\((?P<h>[^)\s]+)\)'
+                         r'(?P<dest><span class="myra-destaque"></span>)?'
                          r'(?:<span class="myra-resumo">(?P<r>.*?)</span>|<span class="myra-vazio">.*?</span>)?$')
 
 
@@ -841,20 +847,27 @@ def _cartao(md, v, convertidas, grade):
     else:
         selo = f'<span class="ms-selo">{_esc(v["titulo"][:1])}</span>'
     status = ""
-    if v["vazio"]:
+    if v.get("destaque"):
+        status = '<span class="ms-card__status ms-card__status--destaque">Comece por aqui</span>'
+    elif v["vazio"]:
         status = '<span class="ms-card__status">Em breve</span>'
     elif v["filhos"]:
         n = len(v["filhos"])
         status = f'<span class="ms-card__status ms-card__status--pasta">{n} {"página" if n == 1 else "páginas"}</span>'
     resumo = v["resumo"] or ("Esta página ainda está sendo escrita." if v["vazio"] else "")
-    return (f'<a class="ms-card{" ms-card--vazio" if v["vazio"] else ""}" href="{url}" data-nome="{_esc(v["titulo"].lower())}">'
+    return (f'<a class="ms-card{" ms-card--vazio" if v["vazio"] else ""}{" ms-card--destaque" if v.get("destaque") else ""}" href="{url}" data-nome="{_esc(v["titulo"].lower())}">'
             f'{selo}<span class="ms-card__texto"><span class="ms-card__nome">{_esc(v["titulo"])}</span>'
             + (f'<span class="ms-card__resumo">{resumo}</span>' if resumo else "") + status + '</span></a>')
 
 
-def _gaveta(md, v):
-    amostra = "".join(f"<span>{_esc(t)}</span>" for t, _ in v["filhos"][:4])
-    mais = len(v["filhos"]) - 4
+DESTAQUES = set()   # caminhos marcados em negrito em alguma nota de pasta
+
+
+def _gaveta(md, v, limite=4):
+    filhos = sorted(v["filhos"], key=lambda f: f[1] not in DESTAQUES)
+    amostra = "".join(f'<span{" class=\"ms-gaveta__destaque\"" if k in DESTAQUES else ""}>{_esc(t)}</span>'
+                      for t, k in filhos[:limite])
+    mais = len(filhos) - limite
     return (f'<a class="ms-gaveta" href="{_url_pasta(md, v["alvo"])}" data-nome="{_esc(v["titulo"].lower())}">'
             f'<span class="ms-gaveta__topo"><span class="ms-gaveta__nome">{_esc(v["titulo"])}</span>'
             f'<span class="ms-gaveta__n">{len(v["filhos"])} páginas</span></span>'
@@ -874,28 +887,49 @@ def _sala(md, linhas_bloco, convertidas):
         filhos = _filhos(alvo, convertidas) if _eh_pasta(alvo) and alvo != md else []
         vazio = m.group("r") is None and 'myra-vazio' in linha
         vols.append(dict(titulo=m.group("t"), alvo=alvo, ico=(m.group("ico") or "").strip(),
-                         resumo=m.group("r") or "", vazio=vazio, filhos=filhos))
+                         resumo=m.group("r") or "", vazio=vazio, filhos=filhos, destaque=bool(m.group("dest"))))
     if not vols:
         return None, None
     grade = len(vols) >= SALA_GRADE
+    r_grupos, r_soltos, r_resto = SALA_ROTULOS.get(_volume(md), SALA_ROTULOS_PADRAO)
     h = [f'<div class="myra-sala myra-sala--{"grade" if grade else "lista"}">']
+    destaques = [v for v in vols if v["destaque"]]
+    if len(destaques) == len(vols):   # tudo em negrito = só estilo, sem destaque
+        for v in vols:
+            v["destaque"] = False
+        destaques = []
+    if destaques:
+        vols = [v for v in vols if not v["destaque"]]
+        h.append('<div class="ms-cards ms-cards--destaque">' + "".join(_cartao(md, v, convertidas, False) for v in destaques) + '</div>')
+        if vols:
+            h.append(f'<p class="ms-rotulo">{r_resto}</p>')
+    lista_grupos = [v for v in vols if len(v["filhos"]) >= 2]
+    hibrido = not grade and len(vols) >= 3 and bool(lista_grupos) and len(lista_grupos) < len(vols)
     if grade:
         grupos = [v for v in vols if len(v["filhos"]) >= 3]
         soltos = [v for v in vols if len(v["filhos"]) < 3]
         soltos = [v for v in soltos if not v["vazio"]] + [v for v in soltos if v["vazio"]]
         if grupos:
-            h.append('<p class="ms-rotulo">Grupos</p>')
+            h.append(f'<p class="ms-rotulo">{r_grupos}</p>')
             h.append('<div class="ms-gavetas">' + "".join(_gaveta(md, v) for v in grupos) + '</div>')
-            h.append('<p class="ms-rotulo">Verbetes</p>')
+            h.append(f'<p class="ms-rotulo">{r_soltos}</p>')
         h.append('<div class="ms-cards">' + "".join(_cartao(md, v, convertidas, True) for v in soltos) + '</div>')
         h.append('<p class="ms-nada" hidden>Nada encontrado com esse nome.</p>')
-    else:
+    elif hibrido:
+        # híbrido: grupos como gavetas largas (com as tabelas de dentro), depois as páginas avulsas
+        soltos = [v for v in vols if v not in lista_grupos]
+        h.append(f'<p class="ms-rotulo">{r_grupos}</p>')
+        h.append('<div class="ms-gavetas ms-gavetas--lista">' + "".join(_gaveta(md, v, 8) for v in lista_grupos) + '</div>')
+        h.append(f'<p class="ms-rotulo">{r_soltos}</p>')
+        h.append('<div class="ms-cards">' + "".join(_cartao(md, v, convertidas, False) for v in soltos) + '</div>')
+    elif vols:
         h.append('<div class="ms-cards">' + "".join(_cartao(md, v, convertidas, False) for v in vols) + '</div>')
     h.append("</div>")
-    n_grupos = sum(1 for v in vols if len(v["filhos"]) >= 3)
+    n_grupos = sum(1 for v in vols if len(v["filhos"]) >= (3 if grade else 2))
+    vols = destaques + vols
     n_breve = sum(1 for v in vols if v["vazio"])
     cont = [f"<span><b>{len(vols)}</b> {'página' if len(vols) == 1 else 'páginas'}</span>"]
-    if grade and n_grupos:
+    if n_grupos and (grade or hibrido):
         cont.append(f"<span><b>{n_grupos}</b> {'grupo' if n_grupos == 1 else 'grupos'}</span>")
     if n_breve:
         cont.append(f'<span class="ms-contagem__breve"><b>{n_breve}</b> em breve</span>')
@@ -939,6 +973,14 @@ def aplicar_salas(notas, convertidas):
     """Notas de pasta com cartões viram telas de escolha no padrão da Biblioteca."""
     convertidas = dict(convertidas)
     NOMES.update({n.saida: n.nome for n in notas})
+    for n in notas:
+        if n.nota_de_pasta and n.saida in convertidas:
+            itens = [m for m in map(ITEM_INDICE.match, map(str.strip, convertidas[n.saida].splitlines())) if m]
+            if all(m.group("dest") for m in itens):
+                continue
+            for m in itens:
+                if m.group("dest"):
+                    DESTAQUES.add(posixpath.normpath(posixpath.join(posixpath.dirname(n.saida), unquote(m.group("h").split("#")[0]))))
     for n in notas:
         md = n.saida
         if not n.nota_de_pasta or md == ESTANTE_PAGINA or md not in convertidas:

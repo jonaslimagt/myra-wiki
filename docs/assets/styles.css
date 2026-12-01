@@ -1427,3 +1427,22 @@
   .md-typeset .ms-rosto::after { top: .5rem; left: 1rem; }
   .md-typeset .ms-filtro { flex: 1 1 100%; margin-left: 0; }
 }
+
+/* ---------- Myra: destaque e lista híbrida (grupos + avulsas) ---------- */
+.md-typeset .ms-cards--destaque { grid-template-columns: 1fr !important; margin-bottom: .4rem; }
+.md-typeset .myra-sala .ms-card--destaque {
+  padding: 1.1rem 1.3rem;
+  background: var(--mi-papel2);
+  border: 1px solid var(--mi-linha);
+  border-left: .45rem solid #ff6e42;
+  box-shadow: 0 .4rem 1rem #3a2e1a1f;
+}
+.md-typeset .ms-card--destaque .ms-selo { width: 3.2rem; height: 3.2rem; background: #ff6e42; color: #1f1a17; }
+.md-typeset .ms-card--destaque .ms-card__nome { font-size: 1.5rem; }
+.md-typeset .ms-card--destaque .ms-card__resumo { -webkit-line-clamp: unset; display: block; font-size: .74rem; }
+.ms-card__status--destaque { background: #ff6e42; color: #1f1a17; }
+.md-typeset .ms-gavetas--lista { grid-template-columns: 1fr; }
+.md-typeset .ms-gaveta__amostra .ms-gaveta__destaque { background: #ff6e42; border-color: #ff6e42; color: #1f1a17; }
+@media screen and (min-width: 76.25em) {
+  html:not(.myra-indice-aberto) .md-typeset .ms-gavetas--lista { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
