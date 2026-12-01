@@ -16,24 +16,6 @@ function loadScript(url) {
   });
 }
 
-// Troca os links por texto simples enquanto a imagem é gerada e depois os devolve.
-async function withoutLinks(element, task) {
-  const swaps = [...element.querySelectorAll('a')].map((a) => {
-    const span = document.createElement('span');
-    span.append(...a.childNodes);
-    a.replaceWith(span);
-    return [a, span];
-  });
-  try {
-    return await task();
-  } finally {
-    swaps.forEach(([a, span]) => {
-      a.append(...span.childNodes);
-      span.replaceWith(a);
-    });
-  }
-}
-
 function download(href, filename) {
   const link = document.createElement('a');
   link.href = href;
@@ -165,19 +147,81 @@ export function exportPDF(character, element) {
   };
 }
 
+// A imagem é sempre montada numa moldura fixa, com o layout de computador,
+// fora da tela: o resultado é o mesmo no celular, no tablet ou no computador.
+const LARGURA_IMAGEM = 1080;
+const MARGEM_IMAGEM = 36;
+
+function molduraDaImagem(element) {
+  const moldura = document.createElement('div');
+  moldura.className = 'md-typeset mesa-exportar';
+  moldura.setAttribute('aria-hidden', 'true');
+  moldura.style.cssText = `position:fixed;left:-20000px;top:0;width:${LARGURA_IMAGEM}px;padding:${MARGEM_IMAGEM}px;box-sizing:border-box;`;
+  const mesa = document.createElement('div');
+  mesa.className = 'myra-generator myra-mesa';
+  const clone = element.cloneNode(true);
+  clone.removeAttribute('id');
+  clone.querySelectorAll('.character-buttons, .export-menu, button').forEach((el) => el.remove());
+  clone.querySelectorAll('a').forEach((a) => {
+    const span = document.createElement('span');
+    span.className = 'mesa-exportar__link';
+    span.append(...a.childNodes);
+    a.replaceWith(span);
+  });
+  mesa.append(clone);
+  moldura.append(mesa);
+  document.body.append(moldura);
+  return moldura;
+}
+
+// Fontes da ficha embutidas na imagem (DM Serif no nome, IBM Plex Serif na descrição).
+let fontesCSS;
+async function fontesDaImagem() {
+  if (fontesCSS !== undefined) return fontesCSS;
+  const fontes = [
+    ['DM Serif Display', 'normal', 'DM_Serif_Display/DMSerifDisplay-Regular.ttf'],
+    ['IBM Plex Serif', 'italic', 'IBM_Plex_Serif/IBMPlexSerif-Italic.ttf'],
+    ['IBM Plex Serif', 'normal', 'IBM_Plex_Serif/IBMPlexSerif-Regular.ttf']
+  ];
+  try {
+    const regras = await Promise.all(fontes.map(async ([familia, estilo, arquivo]) => {
+      const blob = await (await fetch(FONTE(arquivo))).blob();
+      const dados = await new Promise((resolve) => {
+        const leitor = new FileReader();
+        leitor.onload = () => resolve(leitor.result);
+        leitor.readAsDataURL(blob);
+      });
+      return `@font-face{font-family:"${familia}";font-style:${estilo};src:url(${dados}) format("truetype");}`;
+    }));
+    fontesCSS = regras.join('');
+  } catch (error) {
+    fontesCSS = '';
+  }
+  return fontesCSS;
+}
+
 export async function exportPNG(character, element) {
+  let moldura;
   try {
     if (!window.htmlToImage) await loadScript(HTML_TO_IMAGE);
-    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 50)));
-    const dataUrl = await withoutLinks(element, () => window.htmlToImage.toPng(element, {
+    moldura = molduraDaImagem(element);
+    if (document.fonts?.ready) await document.fonts.ready;
+    await new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 80)));
+    const fundo = getComputedStyle(document.body).backgroundColor || '#fff';
+    const dataUrl = await window.htmlToImage.toPng(moldura, {
       pixelRatio: 2,
-      backgroundColor: getComputedStyle(document.body).backgroundColor || '#fff',
-      skipFonts: true
-    }));
+      width: LARGURA_IMAGEM,
+      height: moldura.offsetHeight,
+      backgroundColor: fundo,
+      style: { position: 'static', left: '0', top: '0' },
+      fontEmbedCSS: await fontesDaImagem()
+    });
     download(dataUrl, `${character.id}.png`);
   } catch (error) {
     console.error('Erro ao gerar a imagem:', error);
     toast('Erro ao gerar a imagem.', 'warning');
+  } finally {
+    moldura?.remove();
   }
 }
 

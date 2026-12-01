@@ -2861,3 +2861,15 @@ button * {
 .md-typeset .myra-mesa .character-buttons .btn-small,
 .md-typeset .myra-mesa .export-menu > .btn-small { width: auto !important; min-width: 0 !important; flex: 0 0 auto !important; margin: 0 !important; padding: .3rem .7rem !important; }
 .md-typeset .myra-mesa .export-menu { position: relative; width: auto !important; margin: 0 !important; }
+
+/* exportar imagem: moldura fixa com o layout de computador, em qualquer tela */
+.mesa-exportar { font-size: 20px; }
+.mesa-exportar .myra-generator.myra-mesa { margin: 0; }
+.mesa-exportar .myra-mesa .character-card { box-shadow: none; }
+.mesa-exportar .myra-mesa .character-card-header { flex-wrap: nowrap !important; justify-content: space-between !important; align-items: center !important; }
+.mesa-exportar .myra-mesa .two-column-layout { grid-template-columns: 1fr 1fr !important; gap: 0 1.6rem !important; }
+.mesa-exportar .myra-mesa .two-column-layout .column + .column { margin-top: 0 !important; padding-top: 0 !important; border-top: 0 !important; }
+.mesa-exportar .myra-mesa .character-card-footer { padding: .5rem 1.3rem; }
+.mesa-exportar .myra-mesa .character-actions { justify-content: flex-end; }
+.mesa-exportar__link { border-bottom: 2px dotted currentColor; }
+.mesa-exportar .character-card-header h3 .mesa-exportar__link { border-bottom-color: var(--mesa-laranja); }
