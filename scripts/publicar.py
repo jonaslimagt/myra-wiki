@@ -62,6 +62,13 @@ ESTANTE_PAGINA = "biblioteca/biblioteca.md"
 ESTANTE_EXEMPLOS = 4
 ANO_CORRENTE = 436
 
+# Telas de escolha (notas de pasta com cartões): padrão "sala".
+# Com SALA_GRADE itens ou mais: grade com filtro e grupos (subpastas) primeiro;
+# com menos: lista de cartões largos. Notas de pasta curtas, sem links para as
+# próprias subpáginas, ganham os cartões automaticamente.
+SALA_GRADE = 8
+SALA_AUTO_LIMITE = 600   # caracteres de texto (sem o título) para gerar cartões automáticos
+
 # Rótulo da nota de pasta no menu (ex.: "Elfos/Elfos.md").
 ROTULO_NOTA_DE_PASTA = "Introdução"
 ROTULO_NOTA_DE_SECAO = "Visão Geral"
@@ -701,7 +708,7 @@ def resumo_da_nota(md, limite=CARTOES_RESUMO):
     return ""
 
 
-def cartoes(texto, resumo):
+def cartoes(texto, resumo, minimo=CARTOES_MINIMO):
     """Troca grupos de linhas-link por <div class="myra-indice">. resumo(href) -> str | None."""
     linhas, saida, i, cerca = texto.split("\n"), [], 0, False
     while i < len(linhas):
@@ -718,7 +725,7 @@ def cartoes(texto, resumo):
                 j += 1
             else:
                 break
-        if len(grupo) < CARTOES_MINIMO:
+        if len(grupo) < minimo:
             saida.append(linhas[i]); i += 1; continue
         icones = any(m.group("ico") for m in grupo)
         classe = "myra-indice myra-indice--icones" if icones else "myra-indice"
@@ -750,12 +757,12 @@ def aplicar_cartoes(notas, convertidas):
         def resumo(href, n=n):
             alvo = posixpath.normpath(posixpath.join(posixpath.dirname(n.saida), unquote(href.split("#")[0])))
             return resumo_da_nota(convertidas[alvo]) if alvo in convertidas else None
-        resultado[n.saida] = cartoes(texto, resumo)
+        resultado[n.saida] = cartoes(texto, resumo, 1 if n.nota_de_pasta else CARTOES_MINIMO)
     return resultado
 
 
 ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
-ITEM_INDICE = re.compile(r'^- (?:<span class="myra-icone[^"]*">.*?</span>)?\[(?P<t>[^\]]+)\]\((?P<h>[^)\s]+)\)'
+ITEM_INDICE = re.compile(r'^- (?:<span class="myra-icone[^"]*">(?P<ico>.*?)</span>)?\[(?P<t>[^\]]+)\]\((?P<h>[^)\s]+)\)'
                          r'(?:<span class="myra-resumo">(?P<r>.*?)</span>|<span class="myra-vazio">.*?</span>)?$')
 
 
@@ -769,6 +776,196 @@ def _url_pasta(pagina, alvo_md):
     def pasta(md):
         return md[:-len("index.md")] if md.endswith("index.md") else md[:-3] + "/"
     return posixpath.relpath(pasta(alvo_md), pasta(pagina)) + "/"
+
+
+def _esc(t):
+    return t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
+
+
+def _filhos(pasta_md, convertidas):
+    """Subpáginas diretas de uma nota de pasta: (título, caminho)."""
+    pasta = posixpath.dirname(pasta_md)
+    out = []
+    for k in convertidas:
+        if k == pasta_md or not k.startswith(pasta + "/"):
+            continue
+        partes = posixpath.relpath(k, pasta).split("/")
+        if len(partes) == 1 or (len(partes) == 2 and partes[1] == partes[0] + ".md"):
+            out.append((_titulo_md(convertidas[k], partes[0][:-3]), k))
+    return sorted(out, key=lambda x: chave(x[0]))
+
+
+def _eh_pasta(md):
+    return posixpath.basename(md)[:-3] == posixpath.basename(posixpath.dirname(md))
+
+
+def _imagem_da_nota(md, convertidas):
+    """Primeira imagem da nota (bandeira tem preferência), relativa a docs/."""
+    imgs = [posixpath.normpath(posixpath.join(posixpath.dirname(md), h))
+            for h in re.findall(r"!\[[^\]]*\]\(([^)\s]+)\)", convertidas.get(md, ""))]
+    imgs = [i for i in imgs if not i.startswith("..")]
+    if not imgs:
+        return None
+    return next((i for i in imgs if re.search(r"flag|bandeira", i, re.I)), imgs[0])
+
+
+def _volume(md):
+    partes = md.split("/")
+    return partes[1] if partes[0] == "biblioteca" and len(partes) > 2 else partes[0]
+
+
+NOMES = {}   # saida -> nome da nota no vault (preenchido em aplicar_salas)
+
+
+def _trilha(md, convertidas):
+    partes = md.split("/")[:-1]
+    if _eh_pasta(md):
+        partes = partes[:-1]
+    itens = []
+    for i in range(1, len(partes) + 1):
+        pasta = "/".join(partes[:i])
+        nota = pasta + "/" + partes[i - 1] + ".md"
+        if nota in convertidas:
+            itens.append(f'<a href="{_url_pasta(md, nota)}">{_esc(NOMES.get(nota) or _titulo_md(convertidas[nota], partes[i - 1]))}</a>')
+    return '<p class="ms-trilha">' + ' <span aria-hidden="true">›</span> '.join(itens) + "</p>" if itens else ""
+
+
+def _cartao(md, v, convertidas, grade):
+    url = _url_pasta(md, v["alvo"])
+    img = _imagem_da_nota(v["alvo"], convertidas)
+    if img:
+        dir_pag = md[:-3] if not md.endswith("index.md") else posixpath.dirname(md)
+        selo = f'<span class="ms-selo ms-selo--imagem"><img src="{posixpath.relpath(img, dir_pag)}" alt="" loading="lazy"></span>'
+    elif v["ico"]:
+        selo = f'<span class="ms-selo ms-selo--emoji">{v["ico"]}</span>'
+    else:
+        selo = f'<span class="ms-selo">{_esc(v["titulo"][:1])}</span>'
+    status = ""
+    if v["vazio"]:
+        status = '<span class="ms-card__status">Em breve</span>'
+    elif v["filhos"]:
+        n = len(v["filhos"])
+        status = f'<span class="ms-card__status ms-card__status--pasta">{n} {"página" if n == 1 else "páginas"}</span>'
+    resumo = v["resumo"] or ("Esta página ainda está sendo escrita." if v["vazio"] else "")
+    return (f'<a class="ms-card{" ms-card--vazio" if v["vazio"] else ""}" href="{url}" data-nome="{_esc(v["titulo"].lower())}">'
+            f'{selo}<span class="ms-card__texto"><span class="ms-card__nome">{_esc(v["titulo"])}</span>'
+            + (f'<span class="ms-card__resumo">{resumo}</span>' if resumo else "") + status + '</span></a>')
+
+
+def _gaveta(md, v):
+    amostra = "".join(f"<span>{_esc(t)}</span>" for t, _ in v["filhos"][:4])
+    mais = len(v["filhos"]) - 4
+    return (f'<a class="ms-gaveta" href="{_url_pasta(md, v["alvo"])}" data-nome="{_esc(v["titulo"].lower())}">'
+            f'<span class="ms-gaveta__topo"><span class="ms-gaveta__nome">{_esc(v["titulo"])}</span>'
+            f'<span class="ms-gaveta__n">{len(v["filhos"])} páginas</span></span>'
+            + (f'<span class="ms-card__resumo">{v["resumo"]}</span>' if v["resumo"] else "")
+            + f'<span class="ms-gaveta__amostra">{amostra}'
+            + (f'<span class="ms-gaveta__mais">+ {mais} outras</span>' if mais > 0 else "") + '</span></a>')
+
+
+def _sala(md, linhas_bloco, convertidas):
+    base = posixpath.dirname(md)
+    vols = []
+    for linha in linhas_bloco:
+        m = ITEM_INDICE.match(linha.strip())
+        if not m:
+            continue
+        alvo = posixpath.normpath(posixpath.join(base, unquote(m.group("h").split("#")[0])))
+        filhos = _filhos(alvo, convertidas) if _eh_pasta(alvo) and alvo != md else []
+        vazio = m.group("r") is None and 'myra-vazio' in linha
+        vols.append(dict(titulo=m.group("t"), alvo=alvo, ico=(m.group("ico") or "").strip(),
+                         resumo=m.group("r") or "", vazio=vazio, filhos=filhos))
+    if not vols:
+        return None, None
+    grade = len(vols) >= SALA_GRADE
+    h = [f'<div class="myra-sala myra-sala--{"grade" if grade else "lista"}">']
+    if grade:
+        grupos = [v for v in vols if len(v["filhos"]) >= 3]
+        soltos = [v for v in vols if len(v["filhos"]) < 3]
+        soltos = [v for v in soltos if not v["vazio"]] + [v for v in soltos if v["vazio"]]
+        if grupos:
+            h.append('<p class="ms-rotulo">Grupos</p>')
+            h.append('<div class="ms-gavetas">' + "".join(_gaveta(md, v) for v in grupos) + '</div>')
+            h.append('<p class="ms-rotulo">Verbetes</p>')
+        h.append('<div class="ms-cards">' + "".join(_cartao(md, v, convertidas, True) for v in soltos) + '</div>')
+        h.append('<p class="ms-nada" hidden>Nada encontrado com esse nome.</p>')
+    else:
+        h.append('<div class="ms-cards">' + "".join(_cartao(md, v, convertidas, False) for v in vols) + '</div>')
+    h.append("</div>")
+    n_grupos = sum(1 for v in vols if len(v["filhos"]) >= 3)
+    n_breve = sum(1 for v in vols if v["vazio"])
+    cont = [f"<span><b>{len(vols)}</b> {'página' if len(vols) == 1 else 'páginas'}</span>"]
+    if grade and n_grupos:
+        cont.append(f"<span><b>{n_grupos}</b> {'grupo' if n_grupos == 1 else 'grupos'}</span>")
+    if n_breve:
+        cont.append(f'<span class="ms-contagem__breve"><b>{n_breve}</b> em breve</span>')
+    if grade:
+        cont.append('<label class="ms-filtro"><span class="mi-icone mi-icone--busca" aria-hidden="true"></span>'
+                    '<input type="search" placeholder="Filtrar esta seção…" aria-label="Filtrar esta seção"></label>')
+    return "\n".join(h), '<p class="ms-contagem">' + "".join(cont) + "</p>"
+
+
+FICHA = re.compile(r"^[-*+][ \t]+\*\*(?P<c>[^*]+?):?\*\*:?[ \t]*(?P<v>.+)$")
+
+
+def _rosto(md, texto, contagem, convertidas):
+    """Envolve título + primeiro parágrafo (+ ficha) numa folha de rosto."""
+    m = re.search(r"(?m)^# .+\n", texto)
+    if not m:
+        return texto
+    resto = texto[m.end():]
+    blocos = re.split(r"\n\s*\n", resto.lstrip("\n"), maxsplit=0)
+    intro, ficha, usados = [], [], 0
+    for b in blocos:
+        bs = b.strip()
+        if not intro and bs and not bs.startswith(("#", "<", "|", "!", ">", "-", "*", "+", "`")) and not re.match(r"\d+[.)]\s", bs):
+            intro.append(bs); usados += 1; continue
+        linhas = bs.splitlines()
+        if intro and not ficha and linhas and all(FICHA.match(l.strip()) for l in linhas):
+            ficha = [FICHA.match(l.strip()) for l in linhas]; usados += 1; continue
+        break
+    vol = _volume(md)
+    partes = [_trilha(md, convertidas), "",
+              f'<div class="ms-rosto ms-vol--{vol} mi-icone--{vol}" markdown>', "", m.group(0).rstrip("\n"), ""]
+    partes += intro + [""] if intro else []
+    if ficha:
+        partes += ['<p class="ms-ficha">' + "".join(f"<span><b>{_esc(f.group('c').strip())}</b> {f.group('v').strip()}</span>" for f in ficha) + "</p>", ""]
+    partes += [contagem, "", "</div>", ""]
+    restante = "\n\n".join(blocos[usados:])
+    return texto[:m.start()] + "\n".join(partes) + "\n" + restante
+
+
+def aplicar_salas(notas, convertidas):
+    """Notas de pasta com cartões viram telas de escolha no padrão da Biblioteca."""
+    convertidas = dict(convertidas)
+    NOMES.update({n.saida: n.nome for n in notas})
+    for n in notas:
+        md = n.saida
+        if not n.nota_de_pasta or md == ESTANTE_PAGINA or md not in convertidas:
+            continue
+        texto = convertidas[md]
+        bloco = re.search(r'<div class="myra-indice[^"]*" markdown>\n(.*?)\n</div>', texto, re.S)
+        if not bloco:
+            # nota de pasta curta e sem links para as subpáginas: cartões automáticos
+            filhos = _filhos(md, convertidas)
+            corpo = re.sub(r"(?m)^# .*$", "", re.sub(r"^---\n.*?\n---\n", "", texto, flags=re.S))
+            if (len(filhos) < 2 or len(texto_simples(corpo)) > SALA_AUTO_LIMITE
+                    or any(posixpath.basename(k)[:-3] in texto for _, k in filhos)):
+                continue
+            linhas = []
+            for t, k in filhos:
+                r = resumo_da_nota(convertidas[k])
+                linhas.append(f"- [{t}]({posixpath.relpath(k, posixpath.dirname(md))})"
+                              + (f'<span class="myra-resumo">{r}</span>' if r else '<span class="myra-vazio">Em breve</span>' if r is None else ""))
+            texto = texto.rstrip("\n") + '\n\n<div class="myra-indice" markdown>\n' + "\n".join(linhas) + "\n</div>\n"
+            bloco = re.search(r'<div class="myra-indice[^"]*" markdown>\n(.*?)\n</div>', texto, re.S)
+        sala, contagem = _sala(md, bloco.group(1).splitlines(), convertidas)
+        if not sala:
+            continue
+        texto = texto[:bloco.start()] + sala + texto[bloco.end():]
+        texto = _rosto(md, texto, contagem, convertidas)
+        convertidas[md] = texto
+    return convertidas
 
 
 def aplicar_estante(convertidas):
@@ -860,6 +1057,7 @@ def main():
     convertidas = {n.saida: pub.converter(n) for n in publicadas}
     convertidas = aplicar_cartoes(publicadas, convertidas)
     convertidas = aplicar_navbox(publicadas, convertidas)
+    convertidas = aplicar_salas(publicadas, convertidas)
     convertidas = aplicar_estante(convertidas)
 
     blocos = {}

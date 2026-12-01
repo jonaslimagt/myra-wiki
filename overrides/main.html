@@ -43,7 +43,26 @@
         }
         sincronizar(botao);
       }
-      if (typeof document$ !== "undefined") document$.subscribe(montar);
+      /* Myra: filtro das telas de escolha */
+      function filtros() {
+        document.querySelectorAll(".ms-filtro input").forEach(function (campo) {
+          if (campo.dataset.ligado) return;
+          campo.dataset.ligado = "1";
+          campo.addEventListener("input", function () {
+            var q = campo.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            var total = 0;
+            document.querySelectorAll(".myra-sala .ms-card, .myra-sala .ms-gaveta").forEach(function (c) {
+              var nome = (c.dataset.nome || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+              var ok = !q || nome.indexOf(q) !== -1;
+              c.hidden = !ok; if (ok) total++;
+            });
+            document.querySelectorAll(".myra-sala .ms-rotulo").forEach(function (r) { r.hidden = !!q; });
+            var nada = document.querySelector(".myra-sala .ms-nada");
+            if (nada) nada.hidden = total > 0;
+          });
+        });
+      }
+      if (typeof document$ !== "undefined") document$.subscribe(function () { montar(); filtros(); });
       else document.addEventListener("DOMContentLoaded", montar);
     })();
   </script>

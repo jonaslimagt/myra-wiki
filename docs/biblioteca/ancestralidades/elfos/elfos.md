@@ -1,4 +1,12 @@
+<p class="ms-trilha"><a href="../../../biblioteca/">Biblioteca</a> <span aria-hidden="true">›</span> <a href="../../ancestralidades/">Ancestralidades</a></p>
+
+<div class="ms-rosto ms-vol--ancestralidades mi-icone--ancestralidades" markdown>
+
 # Elfos
+
+<p class="ms-contagem"><span><b>6</b> páginas</span></p>
+
+</div>
 
 > *“Do que vale a nossa quase imortalidade, se não conseguimos impedir os outros de errar onde já erramos.”* - Elisen Morsen, Arquidruida Eladrin
 
@@ -8,15 +16,8 @@ A maior parte dos Elfos de Myra está marcada pela maldição do Esvaecimento É
 
 ---
 
-<div class="myra-indice" markdown>
-
-- [Elfo da Lua](elfo-da-lua.md)<span class="myra-resumo">Elfos da Lua são o clássico estereótipo de elfos que você normalmente imagina: peles pálidas, corpos esguios e andróginos, longas pernas, cabelos…</span>
-- [Elfo das Estrelas](elfo-das-estrelas.md)<span class="myra-resumo">Elfos das Estrelas são descendentes daqueles que fugiram do plano material para escapar da tragédia do "Esvaecimento Élfico" séculos atrás, ou mesmo…</span>
-- [Elfo do Eclipse](elfo-do-eclipse.md)<span class="myra-resumo">Elfos do Eclipse, também chamados de elfos obscuros, são uma comunidade mais reclusa desta ancestralidade, conhecida por habitar o subsolo em…</span>
-- [Elfo do Mar](elfo-do-mar.md)<span class="myra-resumo">Elfos do Mar são os Elfos habitantes das ilhas e arquipélagos dos oceanos externos de Myra – o Oceano Infindo e o Oceano Vazio. São conhecidos pela…</span>
-- [Elfo do Sol](elfo-do-sol.md)<span class="myra-resumo">Elfos do Sol são os antigos habitantes de Anan'dor. São elfos de pele avermelhada, cabelos lisos e, na maior parte das vezes, negros — embora também…</span>
-- [Tabela de Elfos](tabela-de-elfos.md)
-
+<div class="myra-sala myra-sala--lista">
+<div class="ms-cards"><a class="ms-card" href="../elfo-da-lua/" data-nome="elfo da lua"><span class="ms-selo">E</span><span class="ms-card__texto"><span class="ms-card__nome">Elfo da Lua</span><span class="ms-card__resumo">Elfos da Lua são o clássico estereótipo de elfos que você normalmente imagina: peles pálidas, corpos esguios e andróginos, longas pernas, cabelos…</span></span></a><a class="ms-card" href="../elfo-das-estrelas/" data-nome="elfo das estrelas"><span class="ms-selo">E</span><span class="ms-card__texto"><span class="ms-card__nome">Elfo das Estrelas</span><span class="ms-card__resumo">Elfos das Estrelas são descendentes daqueles que fugiram do plano material para escapar da tragédia do "Esvaecimento Élfico" séculos atrás, ou mesmo…</span></span></a><a class="ms-card" href="../elfo-do-eclipse/" data-nome="elfo do eclipse"><span class="ms-selo">E</span><span class="ms-card__texto"><span class="ms-card__nome">Elfo do Eclipse</span><span class="ms-card__resumo">Elfos do Eclipse, também chamados de elfos obscuros, são uma comunidade mais reclusa desta ancestralidade, conhecida por habitar o subsolo em…</span></span></a><a class="ms-card" href="../elfo-do-mar/" data-nome="elfo do mar"><span class="ms-selo">E</span><span class="ms-card__texto"><span class="ms-card__nome">Elfo do Mar</span><span class="ms-card__resumo">Elfos do Mar são os Elfos habitantes das ilhas e arquipélagos dos oceanos externos de Myra – o Oceano Infindo e o Oceano Vazio. São conhecidos pela…</span></span></a><a class="ms-card" href="../elfo-do-sol/" data-nome="elfo do sol"><span class="ms-selo">E</span><span class="ms-card__texto"><span class="ms-card__nome">Elfo do Sol</span><span class="ms-card__resumo">Elfos do Sol são os antigos habitantes de Anan'dor. São elfos de pele avermelhada, cabelos lisos e, na maior parte das vezes, negros — embora também…</span></span></a><a class="ms-card" href="../tabela-de-elfos/" data-nome="tabela de elfos"><span class="ms-selo">T</span><span class="ms-card__texto"><span class="ms-card__nome">Tabela de Elfos</span></span></a></div>
 </div>
 
 ---
