@@ -157,18 +157,17 @@ function controlsHTML() {
 
 function layoutHTML() {
   return `
-    <div class="generator-header">
-      <h2>Gerador de Personagens</h2>
-      <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
-        <span class="icon">▼</span><span class="text">Mostrar Controles</span>
-      </button>
-    </div>
     <div class="generator-layout">
+      <div class="action-buttons mesa-gerar">
+        <button type="button" class="btn btn-primary generate-btn" data-action="generate">✨ Gerar Personagem</button>
+        <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
+          <span class="icon">▼</span><span class="text">Mostrar opções</span>
+        </button>
+      </div>
       <div class="generator-controls">
         <div class="controls-grid generator-bundle-controls">${controlsHTML()}</div>
       </div>
-      <div class="action-buttons generator-bundle-actions">
-        <button type="button" class="btn btn-primary generate-btn" data-action="generate">✨ Gerar Personagem</button>
+      <div class="action-buttons mesa-guardar">
         <button type="button" class="btn btn-secondary save-btn" data-action="save">💾 Salvar</button>
         <button type="button" class="btn btn-danger clear-btn" data-action="clear">🗑️ Limpar Tudo</button>
       </div>
@@ -478,7 +477,7 @@ export function mount(root) {
     const controls = $('.generator-controls');
     const open = controls.classList.toggle('show');
     $('.toggle-controls-btn .icon').textContent = open ? '▲' : '▼';
-    $('.toggle-controls-btn .text').textContent = open ? 'Ocultar Controles' : 'Mostrar Controles';
+    $('.toggle-controls-btn .text').textContent = open ? 'Esconder opções' : 'Mostrar opções';
   }
 
   function renderHistory(entries = history.list()) {

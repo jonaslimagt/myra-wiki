@@ -2496,20 +2496,19 @@ button * {
 }
 @media screen and (min-width: 60em) {
   .md-typeset .myra-mesa .generator-header { display: none; }
-  .md-typeset .myra-mesa .generator-controls { display: block !important; }
 }
 
 /* grade: opções | ficha */
 .md-typeset .myra-mesa .generator-layout {
   display: grid;
   grid-template-columns: minmax(15rem, 19rem) minmax(0, 1fr);
-  grid-template-areas: "opcoes ficha" "acoes ficha" ". ficha";
+  grid-template-areas: "acoes ficha" "opcoes ficha" ". ficha";
   grid-template-rows: auto auto 1fr;
   gap: .9rem 1.4rem;
   align-items: start;
 }
 @media screen and (max-width: 59.9375em) {
-  .md-typeset .myra-mesa .generator-layout { grid-template-columns: 1fr; grid-template-areas: "opcoes" "acoes" "ficha"; }
+  .md-typeset .myra-mesa .generator-layout { grid-template-columns: 1fr; grid-template-areas: "acoes" "ficha" "opcoes"; }
 }
 .md-typeset .myra-mesa .generator-controls { grid-area: opcoes; margin: 0; padding: 0; background: none; border: 0; }
 .md-typeset .myra-mesa .action-buttons { grid-area: acoes; }
@@ -2530,7 +2529,7 @@ button * {
   box-shadow: 0 .4rem 1rem #3a2e1a14;
 }
 .md-typeset .myra-mesa .controls-grid::before {
-  content: "Sorteio";
+  content: "Opções";
   position: absolute; top: .75rem; left: 1rem;
   font-family: "DM Serif Display", serif; font-size: 1.05rem; color: var(--md-default-fg-color);
 }
@@ -2737,14 +2736,6 @@ button * {
 .md-typeset .myra-mesa .history-card-body p,
 .md-typeset .myra-mesa .history-item-body p { margin: .1rem 0; font-size: .62rem; color: var(--md-default-fg-color--light); }
 
-/* ajustes contra regras antigas com !important */
-.md-typeset .myra-mesa .character-card-header h3 { font-family: "DM Serif Display", serif !important; font-weight: 400 !important; font-size: 1.8rem !important; color: var(--md-default-fg-color) !important; }
-.md-typeset .myra-mesa .description-text,
-.md-typeset .myra-mesa .description-text p,
-.md-typeset .myra-mesa .unified-description { font-family: "DM Serif Display", serif !important; font-size: .95rem !important; font-weight: 400 !important; font-style: normal !important; background: none !important; }
-.md-typeset .myra-mesa .field-value li { padding: .15rem .55rem !important; margin: 0 !important; border-bottom: 1px solid var(--mesa-linha) !important; }
-.md-typeset .myra-mesa .type-tag { background: none !important; color: var(--mesa-azul) !important; }
-[data-md-color-scheme="slate"] .md-typeset .myra-mesa .type-tag { color: #8bb9dd !important; border-color: #8bb9dd; }
 .md-typeset .myra-mesa .action-buttons .btn-secondary:last-child { grid-column: 1 / -1; }
 .md-typeset .myra-mesa .action-buttons .btn-primary { color: #fff !important; background: var(--mesa-azul) !important; }
 .md-typeset .myra-mesa .action-buttons .btn-secondary { color: var(--md-default-fg-color) !important; background: var(--mesa-papel) !important; }
@@ -2760,6 +2751,113 @@ button * {
 .md-typeset .myra-mesa .load-history-btn:hover,
 .md-typeset .myra-mesa .btn-history-load:hover { border-color: var(--mesa-laranja); }
 .md-typeset .myra-mesa .history-card-footer small { color: var(--md-default-fg-color--light); font-size: .58rem; }
-.md-typeset .myra-mesa .character-class { background: var(--mesa-azul) !important; color: #fff !important; }
-.md-typeset .myra-mesa .character-class a { color: #fff !important; }
 .md-typeset .myra-mesa .character-buttons { flex-wrap: wrap; }
+
+/* Gerar sempre à mão: botões no topo da coluna, ao lado da ficha; no celular a ficha vem logo abaixo */
+@media screen and (min-width: 60em) {
+  .md-typeset .myra-mesa .generator-layout { grid-template-rows: auto 1fr; grid-template-areas: "acoes ficha" "opcoes ficha"; }
+}
+
+/* ajustes contra regras antigas com !important */
+.md-typeset .myra-mesa .character-card-header h3 { font-family: "DM Serif Display", serif !important; font-weight: 400 !important; font-size: 1.8rem !important; color: var(--md-default-fg-color) !important; }
+.md-typeset .myra-mesa .description-text,
+.md-typeset .myra-mesa .description-text p,
+.md-typeset .myra-mesa .unified-description { font-family: "DM Serif Display", serif !important; font-size: .95rem !important; font-weight: 400 !important; font-style: normal !important; background: none !important; }
+.md-typeset .myra-mesa .field-value li { padding: .15rem .55rem !important; margin: 0 !important; border-bottom: 1px solid var(--mesa-linha) !important; }
+.md-typeset .myra-mesa .type-tag { background: none !important; color: var(--mesa-azul) !important; }
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .type-tag { color: #8bb9dd !important; border-color: #8bb9dd; }
+.md-typeset .myra-mesa .character-class { background: var(--mesa-azul) !important; color: #fff !important; }
+
+/* v0.9.28: elementos da ficha original dentro do card renovado (pedido do Jonas) */
+/* 1. descrição em IBM Plex Serif itálico */
+.md-typeset .myra-mesa .description-text,
+.md-typeset .myra-mesa .description-text p,
+.md-typeset .myra-mesa .unified-description {
+  font-family: "IBM Plex Serif", serif !important; font-style: italic !important; font-size: .82rem !important; line-height: 1.65 !important;
+}
+/* 2. itens em lista, com os ícones de antes */
+.md-typeset .myra-mesa .field-value ul,
+.md-typeset .myra-mesa ul.equipment-item,
+.md-typeset .myra-mesa ul.unified-items-list,
+.md-typeset .myra-mesa ul.equipment-list,
+.md-typeset .myra-mesa ul.inventory-list { display: block; margin: .3rem 0 0; padding: 0; list-style: none; }
+.md-typeset .myra-mesa .field-value li {
+  display: flex; align-items: baseline; gap: .5rem;
+  padding: .35rem .1rem !important; margin: 0 !important;
+  border: 0 !important; border-bottom: 1px dotted var(--mesa-linha) !important; border-radius: 0;
+  background: none !important; font-size: .74rem; line-height: 1.4;
+}
+.md-typeset .myra-mesa .field-value li:last-child { border-bottom: 0 !important; }
+.md-typeset .myra-mesa ul.equipment-list li::before,
+.md-typeset .myra-mesa ul.equipment-item li::before { content: "🗡️"; display: inline; position: static; font-size: .66rem; }
+.md-typeset .myra-mesa ul.inventory-list li::before,
+.md-typeset .myra-mesa ul.unified-items-list li::before { content: "📦"; display: inline; position: static; font-size: .66rem; }
+/* 3 e 4. classe e arquétipo numa caixa quadrada maior, com link pontilhado */
+.md-typeset .myra-mesa .character-class {
+  padding: .35rem .8rem !important; border-radius: .15rem !important;
+  background: var(--mesa-papel) !important; border: 2px solid var(--mesa-azul) !important;
+  color: var(--mesa-azul) !important; font-size: .82rem !important; font-weight: 700;
+}
+.md-typeset .myra-mesa .character-class a {
+  color: var(--mesa-azul) !important; text-decoration: none !important;
+  border-bottom: 2px dotted currentColor;
+}
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .character-class,
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .character-class a { color: #8bb9dd !important; border-color: #8bb9dd !important; }
+.md-typeset .myra-mesa .character-card-header h3 a { border-bottom: 2px dotted var(--mesa-laranja); }
+.md-typeset .myra-mesa .field-value li { position: static !important; padding-left: .1rem !important; }
+.md-typeset .myra-mesa .field-value li::before { position: static !important; left: auto !important; top: auto !important; margin: 0 !important; transform: none !important; }
+@media screen and (max-width: 44.9375em) {
+  .md-typeset .myra-mesa .two-column-layout .column + .column { margin-top: .4rem; padding-top: .6rem; border-top: 1px dotted var(--mesa-linha); }
+}
+
+/* v0.9.28: Gerar no topo, Salvar/Limpar abaixo do sorteio, sorteio recolhível */
+.md-typeset .myra-mesa .generator-layout,
+.md-typeset .myra-mesa .generator-layout { grid-template-rows: auto auto auto 1fr !important; grid-template-areas: "gerar ficha" "opcoes ficha" "guardar ficha" ". ficha" !important; }
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .myra-mesa .generator-layout { grid-template-columns: 1fr !important; grid-template-rows: auto !important; grid-template-areas: "gerar" "opcoes" "guardar" "ficha" !important; }
+}
+.md-typeset .myra-mesa .generator-controls { display: none; max-height: none !important; opacity: 1 !important; padding: 0 !important; margin: 0 !important; border: 0 !important; overflow: visible !important; }
+.md-typeset .myra-mesa .generator-controls.show { display: block; }
+.md-typeset .myra-mesa .mesa-gerar { grid-area: gerar; display: flex; gap: .5rem; margin: 0; padding: 0; }
+.md-typeset .myra-mesa .mesa-gerar .btn-primary { flex: 1; grid-column: auto; }
+.md-typeset .myra-mesa .mesa-guardar { grid-area: guardar; display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0; padding: 0; }
+.md-typeset .myra-mesa .mesa-guardar .btn { padding: .55rem .6rem; }
+.md-typeset .myra-mesa .mesa-guardar .btn-secondary:last-child { grid-column: 1 / -1; }
+.md-typeset .myra-mesa .mesa-gerar .toggle-controls-btn {
+  flex: none; display: flex; align-items: center; gap: .3rem;
+  margin: 0; padding: 0 .7rem; border: 1px solid var(--mesa-linha); border-radius: .3rem;
+  background: var(--mesa-papel); color: var(--md-default-fg-color--light); font-size: .62rem; font-weight: 600; box-shadow: none; cursor: pointer;
+}
+.md-typeset .myra-mesa .mesa-gerar .toggle-controls-btn:hover { border-color: var(--mesa-laranja); color: var(--md-default-fg-color); }
+.md-typeset .myra-mesa .mesa-gerar .toggle-controls-btn .icon { font-size: .55rem; }
+
+/* mais respiro entre os grupos do sorteio (espécie, classe, origem…) */
+.md-typeset .myra-mesa .controls-grid { gap: 0 !important; }
+.md-typeset .myra-mesa .controls-grid > .control-group { padding: 1rem 0 !important; border-top: 1px dotted var(--mesa-linha) !important; }
+.md-typeset .myra-mesa .controls-grid > .control-group:first-child { padding-top: 0 !important; border-top: 0 !important; }
+.md-typeset .myra-mesa .controls-grid > .control-group:last-child { padding-bottom: 0 !important; }
+
+/* caixa de classe e arquétipo: azul com texto claro (claro); clara com texto escuro (escuro) */
+.md-typeset .myra-mesa .character-class {
+  background: var(--mesa-azul) !important; border: 2px solid var(--mesa-azul) !important; color: #fff !important;
+}
+.md-typeset .myra-mesa .character-class a { color: #fff !important; border-bottom: 2px dotted #ffffffb3; }
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .character-class {
+  background: #e8ecf8 !important; border-color: #e8ecf8 !important; color: #26337f !important;
+}
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .character-class a { color: #26337f !important; border-bottom-color: #26337fb3; }
+
+/* v0.9.28b: caixa da classe com o mesmo raio dos outros elementos; respiro entre nome e classe */
+.md-typeset .myra-mesa .character-class { border-radius: .3rem !important; }
+.md-typeset .myra-mesa .character-card-header { row-gap: .8rem !important; }
+.md-typeset .myra-mesa .generator-layout:has(.generator-controls:not(.show)) { grid-template-rows: auto auto 1fr !important; grid-template-areas: "gerar ficha" "guardar ficha" ". ficha" !important; }
+@media screen and (max-width: 59.9375em) {
+  .md-typeset .myra-mesa .generator-layout:has(.generator-controls:not(.show)) { grid-template-rows: auto !important; grid-template-areas: "gerar" "guardar" "ficha" !important; }
+}
+/* botões da ficha no celular: tamanho do conteúdo, lado a lado */
+.md-typeset .myra-mesa .character-actions { justify-content: space-between; }
+.md-typeset .myra-mesa .character-buttons { display: flex !important; flex-direction: row !important; flex-wrap: wrap; gap: .4rem; width: auto !important; }
+.md-typeset .myra-mesa .character-buttons .btn-small,
+.md-typeset .myra-mesa .export-menu > .btn-small { width: auto !important; min-width: 0 !important; flex: 0 0 auto !important; margin: 0 !important; padding: .3rem .7rem !important; }
+.md-typeset .myra-mesa .export-menu { position: relative; width: auto !important; margin: 0 !important; }

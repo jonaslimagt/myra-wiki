@@ -16,13 +16,13 @@ const option = (value, label) => `<option value="${e(value)}">${e(label)}</optio
 
 function layoutHTML() {
   return `
-    <div class="generator-header">
-      <h2>🎒⚔️ Equipamento & Inventário</h2>
-      <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
-        <span class="icon">▼</span><span class="text">Mostrar Controles</span>
-      </button>
-    </div>
     <div class="generator-layout">
+    <div class="action-buttons mesa-gerar">
+      <button type="button" class="btn btn-primary" data-action="generate">🎲 Gerar</button>
+      <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
+          <span class="icon">▼</span><span class="text">Mostrar opções</span>
+        </button>
+    </div>
     <div class="generator-controls">
       <div class="controls-grid equipment-controls">
         <div class="control-group side-by-side">
@@ -50,15 +50,14 @@ function layoutHTML() {
           </div>
         </div>
         <div class="control-group">
-          <h3>⚙️ Opções</h3>
+          <h3>⚙️ Exibição</h3>
           <div class="control-row">
             <label class="checkbox-label"><input type="checkbox" id="show-details" checked> Mostrar detalhes completos</label>
           </div>
         </div>
       </div>
     </div>
-    <div class="action-buttons">
-      <button type="button" class="btn btn-primary" data-action="generate">🎲 Gerar</button>
+    <div class="action-buttons mesa-guardar">
       <button type="button" class="btn btn-secondary" data-action="save">💾 Salvar</button>
     </div>
     <div class="output-content" data-role="output">
@@ -211,7 +210,7 @@ export function mount(root) {
   function toggleControls() {
     const open = $('.generator-controls').classList.toggle('show');
     $('.toggle-controls-btn .icon').textContent = open ? '▲' : '▼';
-    $('.toggle-controls-btn .text').textContent = open ? 'Ocultar Controles' : 'Mostrar Controles';
+    $('.toggle-controls-btn .text').textContent = open ? 'Esconder opções' : 'Mostrar opções';
   }
 
   root.addEventListener('click', (event) => {

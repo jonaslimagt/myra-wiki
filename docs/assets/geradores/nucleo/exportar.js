@@ -3,6 +3,7 @@
 import { toast } from './avisos.js';
 import { escapeHtml } from './texto.js';
 
+const FONTE = (arquivo) => new URL(`../../fonts/${arquivo}`, import.meta.url).href;
 const HTML_TO_IMAGE = new URL('../../../vendor/html-to-image.min.js', import.meta.url);
 
 function loadScript(url) {
@@ -67,203 +68,76 @@ export function exportPDF(character, element) {
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>${escapeHtml(character.race.name)} ${escapeHtml(character.class.name)} - Ficha Myra T20</title>
       <style>
-        /* Importar fontes */
-        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+        @font-face { font-family: "DM Serif Display"; src: url("${FONTE('DM_Serif_Display/DMSerifDisplay-Regular.ttf')}") format("truetype"); }
+        @font-face { font-family: "IBM Plex Serif"; font-style: italic; src: url("${FONTE('IBM_Plex_Serif/IBMPlexSerif-Italic.ttf')}") format("truetype"); }
+        @font-face { font-family: "IBM Plex Serif"; font-style: normal; src: url("${FONTE('IBM_Plex_Serif/IBMPlexSerif-Regular.ttf')}") format("truetype"); }
 
-        /* Reset e configurações de página */
-        * {
-          margin: 0;
-          padding: 0;
-          box-sizing: border-box;
-        }
+        /* Sempre o layout do modo claro, sem preenchimento de fundo (economiza tinta) */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html, body { background: transparent; }
+        body { font-family: 'Open Sans', sans-serif; font-size: 10.5pt; line-height: 1.5; color: #1f1a17; padding: 15mm; }
+        a { color: inherit; text-decoration: none; }
 
-        body {
-          font-family: 'Open Sans', sans-serif;
-          font-size: 11pt;
-          line-height: 1.5;
-          color: #333;
-          background: white;
-          padding: 20mm;
-          width: 210mm;
-          min-height: 297mm;
-        }
-
-        /* Container principal */
         .character-card {
-          background: white;
-          border: 1px solid #ddd;
-          border-radius: 8px;
+          background: transparent;
+          border: 1px solid #dcd3c2;
+          border-top: 5px solid #ff6e42;
+          border-radius: 6px;
           overflow: hidden;
-          box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+          -webkit-print-color-adjust: exact; print-color-adjust: exact;
         }
-
-        /* Header */
         .character-card-header {
-          background: #4051b5;
-          color: white;
-          padding: 15px 20px;
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
+          display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px;
+          padding: 18px 22px 6px;
         }
-
         .character-card-header h3 {
-          font-family: 'Open Sans', sans-serif;
-          font-size: 18pt;
-          font-weight: 700;
-          margin: 0;
+          font-family: "DM Serif Display", serif; font-weight: 400; font-size: 26pt; line-height: 1.1; color: #1f1a17;
         }
-
+        .character-card-header h3 span { border-bottom: 2px dotted #ff6e42; }
         .character-class {
-          background: white;
-          color: #4051b5;
-          padding: 6px 12px;
-          border-radius: 4px;
-          font-weight: 600;
-          font-size: 12pt;
+          padding: 6px 12px; border-radius: 6px; border: 2px solid #303f9f;
+          background: #303f9f; color: #fff; font-weight: 700; font-size: 12pt;
+          -webkit-print-color-adjust: exact; print-color-adjust: exact;
         }
-
-        /* Descrição */
-        .character-description {
-          padding: 15px 20px;
-          border-bottom: 1px solid #eee;
-        }
-
-        .character-description strong {
-          display: block;
-          font-family: 'Open Sans', sans-serif;
-          font-size: 11pt;
-          color: #4051b5;
-          margin-bottom: 8px;
-        }
-
+        .character-description { padding: 8px 22px 14px; }
+        .character-description > strong { display: none; }
         .description-text {
-          font-family: 'IBM Plex Serif', serif;
-          font-style: italic;
-          font-size: 12pt;
-          line-height: 1.6;
-          color: #444;
-          margin: 0;
-          padding-left: 10px;
-          border-left: 3px solid #4051b5;
+          margin: 4px 0 0; padding: 2px 0 2px 14px; border-left: 3px solid #ff6e42;
+          font-family: 'IBM Plex Serif', serif; font-style: italic; font-size: 12pt; line-height: 1.65; color: #1f1a17;
         }
-
-        /* Corpo com duas colunas */
-        .character-card-body {
-          padding: 20px;
-        }
-
-        .two-column-layout {
-          display: flex;
-          gap: 30px;
-        }
-
-        .column {
-          flex: 1;
-        }
-
-        .column-content {
-          display: flex;
-          flex-direction: column;
-          gap: 15px;
-        }
-
-        /* Campos */
-        .character-field {
-          padding-bottom: 12px;
-          border-bottom: 1px solid #eee;
-        }
-
-        .character-field:last-child {
-          border-bottom: none;
-        }
-
+        .description-text p { margin: 0; }
+        .character-card-body { margin: 0 22px; padding: 14px 0 6px; border-top: 1px solid #dcd3c2; }
+        .two-column-layout { display: flex; gap: 32px; }
+        .column { flex: 1; min-width: 0; }
+        .character-field { margin: 0 0 12px; padding: 0 0 9px; border-bottom: 1px dotted #dcd3c2; break-inside: avoid; }
+        .character-field:last-child { border-bottom: 0; }
         .field-label {
-          font-family: 'Open Sans', sans-serif;
-          font-weight: 600;
-          font-size: 10pt;
-          color: #4051b5;
-          margin-bottom: 4px;
-          display: block;
+          display: block; margin: 0 0 3px; color: #6b6259;
+          font-size: 8pt; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
         }
+        .field-value { font-size: 10.5pt; color: #1f1a17; }
+        .field-value ul { list-style: none; margin: 4px 0 0; padding: 0; }
+        .field-value li { display: flex; gap: 8px; padding: 4px 0; border-bottom: 1px dotted #dcd3c2; font-size: 10.5pt; }
+        .field-value li:last-child { border-bottom: 0; }
+        .equipment-list li::before { content: "🗡️"; font-size: 9pt; }
+        .inventory-list li::before { content: "📦"; font-size: 9pt; }
+        .money-breakdown strong { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 14pt; color: #b8860b; }
+        .money-breakdown div + div { color: #6b6259; font-size: 9pt; }
+        .character-card-footer { display: none; }
 
-        .field-value {
-          font-family: 'Open Sans', sans-serif;
-          font-size: 11pt;
-          color: #333;
-          line-height: 1.4;
-        }
+        .character-id { margin-top: 10px; color: #6b6259; font-size: 8pt; text-align: center; }
 
-        /* Listas */
-        .equipment-list,
-        .inventory-list {
-          list-style: none;
-          margin: 5px 0;
-          padding-left: 20px;
-        }
-
-        .equipment-list li,
-        .inventory-list li {
-          padding: 3px 0;
-          font-size: 10pt;
-          position: relative;
-        }
-
-        .equipment-list li:before,
-        .inventory-list li:before {
-          content: "•";
-          color: #4051b5;
-          font-weight: bold;
-          position: absolute;
-          left: -15px;
-        }
-
-        /* Dinheiro */
-        .money-section {
-          background: #f8f9fa;
-          padding: 10px;
-          border-radius: 4px;
-          border-left: 3px solid #28a745;
-        }
-
-        .money-breakdown {
-          font-size: 10pt;
-        }
-
-        /* ID no rodapé */
-        .character-id {
-          font-family: 'Open Sans', sans-serif;
-          font-size: 9pt;
-          color: #666;
-          text-align: center;
-          padding: 10px;
-          border-top: 1px solid #eee;
-          margin-top: 20px;
-        }
-
-        /* Controles de impressão */
         @media print {
-          body {
-            padding: 15mm;
-          }
-
-          .character-card {
-            box-shadow: none;
-            border: 1px solid #ccc;
-          }
-
-          @page {
-            size: A4;
-            margin: 15mm;
-          }
+          body { padding: 0; }
+          @page { size: A4; margin: 15mm; }
         }
       </style>
     </head>
     <body>
       ${clone.outerHTML}
       <div class="character-id">
-        ID: ${character.id} | Gerado em ${new Date().toLocaleDateString('pt-BR')}
-        | Myra T20 Character Generator v${character.version || '4.0'}
+        ID: ${escapeHtml(character.id)} · Gerado em ${new Date().toLocaleDateString('pt-BR')} · Myra, Gerador de Aventureiros
       </div>
     </body>
     </html>
