@@ -66,4 +66,120 @@
       else document.addEventListener("DOMContentLoaded", montar);
     })();
   </script>
+  <script>
+    /* Myra: rolador das tabelas aleatórias (colunas iniciais com dados, como "1d12" ou "d100") */
+    (function () {
+      var DADO = /\b(\d*)d(\d+)\b/i;
+      function texto(el) { return (el ? el.textContent : "").replace(/\s+/g, " ").trim(); }
+      function cabe(celula, valor) {
+        var t = celula.toLowerCase();
+        if (/ímpar|impar/.test(t)) return valor % 2 === 1;
+        if (/\bpar\b/.test(t)) return valor % 2 === 0;
+        var m = t.match(/(\d+)\s*[-–—]\s*(\d+)/);
+        if (m) return valor >= +m[1] && valor <= +m[2];
+        m = t.match(/(\d+)/);
+        return !!m && +m[1] === valor;
+      }
+      function rolar(lados) { return 1 + Math.floor(Math.random() * lados); }
+      function preparar(tabela) {
+        if (tabela.dataset.rolador) return;
+        var ths = tabela.querySelectorAll("thead th");
+        var dados = [];
+        for (var i = 0; i < ths.length; i++) {
+          var m = texto(ths[i]).match(DADO);
+          if (!m) break;
+          dados.push({ qtd: +(m[1] || 1), lados: +m[2], rotulo: (m[1] || "1") + "d" + m[2] });
+        }
+        if (!dados.length || dados.length >= ths.length) return;
+        tabela.dataset.rolador = "1";
+        tabela.classList.add("mt-aleatoria");
+        var linhas = Array.prototype.slice.call(tabela.querySelectorAll("tbody tr"));
+        var anteriores = [];
+        var valores = linhas.map(function (tr) {
+          return dados.map(function (_, j) {
+            var c = texto(tr.cells[j]);
+            if (c) anteriores[j] = c;
+            return anteriores[j] || "";
+          });
+        });
+        dados.forEach(function (_, j) { ths[j].classList.add("mt-dado"); linhas.forEach(function (tr) { if (tr.cells[j]) tr.cells[j].classList.add("mt-dado"); }); });
+        var caixa = document.createElement("div");
+        caixa.className = "mt-rolador";
+        caixa.innerHTML = '<button type="button" class="mt-rolar"><span class="mi-icone mi-icone--dado" aria-hidden="true"></span>Rolar ' +
+          dados.map(function (d) { return d.rotulo; }).join(" + ") + '</button><output class="mt-resultado" aria-live="polite"></output>';
+        var alvo = tabela.closest(".md-typeset__scrollwrap") || tabela;
+        alvo.parentNode.insertBefore(caixa, alvo);
+        var saida = caixa.querySelector("output");
+        caixa.querySelector("button").addEventListener("click", function () {
+          for (var tentativa = 0; tentativa < 20; tentativa++) {
+            var rolagens = dados.map(function (d) { var s = 0; for (var k = 0; k < d.qtd; k++) s += rolar(d.lados); return s; });
+            var achou = -1;
+            for (var r = 0; r < linhas.length && achou < 0; r++) {
+              if (rolagens.every(function (v, j) { return cabe(valores[r][j], v); })) achou = r;
+            }
+            if (achou < 0) continue;
+            linhas.forEach(function (tr) { tr.classList.remove("mt-sorteada"); });
+            var tr = linhas[achou];
+            tr.classList.add("mt-sorteada");
+            var resultado = [];
+            for (var c = dados.length; c < tr.cells.length; c++) {
+              var cel = tr.cells[c].innerHTML.trim();
+              if (!cel) continue;
+              var nome = ths[c] && ths.length - dados.length > 1 ? '<span class="mt-resultado__rotulo">' + texto(ths[c]) + "</span> " : "";
+              resultado.push('<span class="mt-resultado__item">' + nome + cel + "</span>");
+            }
+            saida.innerHTML = rolagens.map(function (v, j) { return '<span class="mt-resultado__dado" title="' + dados[j].rotulo + '">' + v + "</span>"; }).join("") +
+              '<span class="mt-resultado__seta" aria-hidden="true">→</span>' + resultado.join("");
+            saida.classList.remove("mt-resultado--novo"); void saida.offsetWidth; saida.classList.add("mt-resultado--novo");
+            if (alvo.scrollHeight > alvo.clientHeight) alvo.scrollTop = tr.offsetTop - alvo.clientHeight / 2;
+            return;
+          }
+          saida.textContent = "Nenhuma linha corresponde à rolagem.";
+        });
+      }
+      var LARGO = window.matchMedia("(min-width: 45em)");
+      /* Divide as linhas em duas metades lado a lado (tabelas estreitas, com pelo menos 4 linhas) */
+      function dividir(tabela) {
+        if (tabela.dataset.dividida || tabela.closest(".myra-generator, .mt-duas")) return;
+        var corpo = tabela.tBodies[0], cab = tabela.tHead;
+        if (!corpo || !cab) return;
+        var linhas = Array.prototype.slice.call(corpo.rows);
+        var colunas = cab.rows[0] ? cab.rows[0].cells.length : 0;
+        if (linhas.length < 4 || colunas < 1 || colunas > 3) return;
+        if (tabela.querySelector("[rowspan]:not([rowspan='1']), [colspan]:not([colspan='1'])")) return;
+        var bloco = tabela.closest(".md-typeset__scrollwrap") || tabela;
+        tabela.dataset.dividida = "1";
+        var copia = bloco.cloneNode(false), alvoCopia = copia;
+        if (bloco !== tabela) {
+          var interno = tabela.parentNode.cloneNode(false);
+          copia.appendChild(interno); alvoCopia = interno;
+        }
+        var t2 = tabela.cloneNode(false);
+        t2.dataset.dividida = "1";
+        t2.appendChild(cab.cloneNode(true));
+        var corpo2 = corpo.cloneNode(false);
+        t2.appendChild(corpo2);
+        alvoCopia.appendChild(t2);
+        var grade = document.createElement("div");
+        grade.className = "mt-duas";
+        bloco.parentNode.insertBefore(grade, bloco);
+        grade.appendChild(bloco); grade.appendChild(copia);
+        var metade = linhas.slice(Math.ceil(linhas.length / 2));
+        function ajustar() {
+          var largo = LARGO.matches;
+          metade.forEach(function (tr) { (largo ? corpo2 : corpo).appendChild(tr); });
+          grade.classList.toggle("mt-duas--juntas", !largo);
+        }
+        ajustar();
+        LARGO.addEventListener ? LARGO.addEventListener("change", ajustar) : LARGO.addListener(ajustar);
+      }
+      function iniciar() {
+        var tabelas = Array.prototype.slice.call(document.querySelectorAll(".md-typeset table"));
+        tabelas.forEach(preparar);
+        tabelas.forEach(dividir);
+      }
+      if (typeof document$ !== "undefined") document$.subscribe(iniciar);
+      else document.addEventListener("DOMContentLoaded", iniciar);
+    })();
+  </script>
 {% endblock %}
