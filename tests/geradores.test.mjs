@@ -9,7 +9,7 @@ import { devotionRules, generateAdventurer } from '../docs/assets/geradores/aven
 import { CLASSES } from '../docs/assets/geradores/dados/classes.js';
 import { EQUIPMENT_PATTERNS, WEAPON_CATEGORIES } from '../docs/assets/geradores/dados/equipamentos.js';
 import { SPECIES } from '../docs/assets/geradores/dados/especies.js';
-import { ARCONTES, ATTRIBUTES, DRUID_ARCONTES } from '../docs/assets/geradores/dados/personagem.js';
+import { ARCONTES, ATTRIBUTES, COMPLICATIONS, CRAFTS, DRUID_ARCONTES, ORGANIZATIONS, ORIGINS, SKILLS } from '../docs/assets/geradores/dados/personagem.js';
 import {
   equipmentItems,
   expandPattern,
@@ -57,7 +57,8 @@ test('dados: links da Wiki apontam para arquivos que existem', (t) => {
   const paths = [
     ...Object.values(SPECIES).flatMap((s) => [s.wiki, ...s.subtypes.map((st) => st.wiki)]),
     ...Object.values(CLASSES).map((c) => c.wiki),
-    ...ARCONTES.map((a) => a.wiki)
+    ...ARCONTES.map((a) => a.wiki),
+    ...ORGANIZATIONS.map((o) => o.wiki)
   ].filter(Boolean);
   const missing = paths.filter((p) => !existsSync(new URL(p.split('#')[0], docs)));
   assert.deepEqual(missing, []);
@@ -152,13 +153,13 @@ test('espécies: características adicionais e subtipos do Golem', () => {
   const counts = {};
   for (let i = 0; i < RUNS; i++) {
     const c = generateAdventurer({ species: 'oni' }, random);
-    assert.deepEqual(c.traits.map((t) => t.name), ['Cor', 'Chifres']);
+    assert.deepEqual(c.traits.map((t) => t.name), ['Cor', 'Chifres', 'Sangue Elemental']);
     assert.ok(SPECIES.oni.traits[0].options.some((o) => o.value === c.traits[0].value && c.traits[0].phrase.startsWith("pele ")));
     const g = generateAdventurer({ species: 'golem' }, random);
     assert.match(g.description, /^Um Golem de \S+, /);
     assert.match(g.description, /\. Tem núcleo [^.]+ e tamanho \S+\. /);
     counts[g.traits[1].value] = (counts[g.traits[1].value] ?? 0) + 1;
-    assert.equal(generateAdventurer({ species: 'humano' }, random).traits.length, 0);
+    assert.equal(generateAdventurer({ species: 'anão' }, random).traits.length, 0);
   }
   // Tamanho 1d6: 1 pequeno, 2-5 médio, 6 grande
   assert.ok(counts['Médio'] > counts.Pequeno && counts['Médio'] > counts.Grande, JSON.stringify(counts));
@@ -174,5 +175,86 @@ test('espécies: características escolhidas no seletor', () => {
   assert.deepEqual(longShorts, [], 'opções sem versão curta para o seletor');
   const o = generateAdventurer({ species: 'oni', trait0: 'Turquesa', trait1: 'random' }, random);
   assert.equal(o.traits[0].value, 'Turquesa');
-  assert.match(o.description, /Tem pele turquesa e /);
+  assert.match(o.description, /Tem pele turquesa, /);
+});
+
+test('origens: Prisioneiro no lugar de Escravo e complicação Vagaroso', () => {
+  assert.ok(ORIGINS.includes('Prisioneiro'));
+  assert.ok(!ORIGINS.includes('Escravo'));
+  assert.ok(COMPLICATIONS.includes('ser Vagaroso'));
+});
+
+test('origens: Membro de Organização só com a opção ligada, metade dos sorteios de guilda', () => {
+  let guild = 0;
+  let org = 0;
+  for (let i = 0; i < 4000; i++) {
+    const off = generateAdventurer({}, random);
+    assert.notEqual(off.originBase, 'Membro de Organização');
+    const on = generateAdventurer({ useOrganizations: true }, random);
+    if (on.origin === 'Membro de Guilda') guild++;
+    if (on.originBase === 'Membro de Organização') {
+      org++;
+      assert.match(on.origin, /^(Membro|Ex-membro) (da|do|dos) /);
+      assert.ok(on.description.includes(`origem ${on.origin},`));
+    }
+  }
+  assert.ok(org > 0 && guild > 0 && Math.abs(org - guild) < Math.max(org, guild) * 0.6, `${org} x ${guild}`);
+});
+
+test('origens: Igreja do Fim nunca tem devoção', () => {
+  const base = { useOrganizations: true, origin: 'Membro de Organização' };
+  for (let i = 0; i < 200; i++) {
+    const c = generateAdventurer(base, random);
+    if (c.organization.id === 'igreja-do-fim') assert.equal(c.devotion.id, 'none');
+    const cleric = generateAdventurer({ ...base, class: 'clérigo' }, random);
+    assert.notEqual(cleric.organization.id, 'igreja-do-fim');
+    assert.notEqual(cleric.devotion.id, 'none');
+  }
+  const forced = generateAdventurer({ ...base, organization: 'igreja-do-fim', class: 'clérigo' }, random);
+  assert.notEqual(forced.organization.id, 'igreja-do-fim');
+  assert.equal(forced.warnings.length, 1);
+  const chosen = generateAdventurer({ ...base, organization: 'igreja-do-fim', class: 'ladino', devotion: 'trapaceiro' }, random);
+  assert.equal(chosen.organization.id, 'igreja-do-fim');
+  assert.equal(chosen.devotion.id, 'none');
+  assert.match(chosen.description, /origem (Membro|Ex-membro) da Igreja do Fim, sem devoções/);
+});
+
+test('espécies: modo tabela segue a Tabela Geral de Ancestralidades', () => {
+  const total = Object.values(SPECIES).reduce((sum, s) => sum + s.tableWeight, 0);
+  assert.ok(Math.abs(total - 100) < 1e-9, `soma ${total}`);
+  const counts = {};
+  for (let i = 0; i < 6000; i++) {
+    const c = generateAdventurer({ speciesMode: 'tabela' }, random);
+    counts[c.race.id] = (counts[c.race.id] ?? 0) + 1;
+  }
+  assert.ok(counts.humano > 500 && counts.humano < 950, `humano ${counts.humano}`);
+  assert.ok((counts.golem ?? 0) < 40, `golem ${counts.golem}`);
+  assert.ok(!SPECIES.animorfo.subtypes.some((s) => s.name.includes('Viramelo')));
+  assert.equal(SPECIES.viramelo.name, 'Animorfo Viramelo');
+});
+
+test('espécies: Humano treinado em perícia e Meio-Elfo herda', () => {
+  assert.equal(SKILLS.length, 29);
+  assert.ok(SKILLS.includes('Misticismo'));
+  let oficio = 0;
+  for (let i = 0; i < 600; i++) {
+    const h = generateAdventurer({ species: 'humano' }, random);
+    const t = h.traits[0];
+    assert.equal(t.name, 'Treinado em');
+    assert.ok(h.description.includes(`É treinado em ${t.value}.`));
+    if (t.base === 'Ofício') {
+      oficio++;
+      assert.match(t.value, new RegExp(`^Ofício \\((${CRAFTS.join('|')})\\)$`));
+    }
+    const m = generateAdventurer({ species: 'meio-elfo' }, random);
+    assert.ok(m.description.includes(`Herda ${m.traits[0].value}.`));
+    if (m.traits[0].base === 'Tradição Mercante') assert.match(m.traits[0].value, /^Tradição Mercante \(Ofício: \S+\)$/);
+    if (m.traits[0].base === 'Adaptabilidade') assert.match(m.traits[0].value, /^Adaptabilidade \(.+\)$/);
+  }
+  // Ofício tem peso 2 em 30: cerca de 40 em 600
+  assert.ok(oficio > 15 && oficio < 75, `ofício ${oficio}`);
+  const lua = generateAdventurer({ species: 'meio-elfo', trait0: 'Elfo da Lua' }, random);
+  assert.equal(lua.traits[0].value, 'Herança Élfica Lunar');
+  const fogo = generateAdventurer({ species: 'oni', trait2: 'Fogo' }, random);
+  assert.match(fogo.description, /e sangue elemental do fogo\./);
 });

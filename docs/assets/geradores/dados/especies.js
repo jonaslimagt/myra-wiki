@@ -7,10 +7,18 @@
 //   short (forma curta, usada no seletor), phrase (nas que têm nome: trecho da descrição completa,
 //   ex.: 'pele turquesa') e weight (peso no sorteio, padrão 1).
 
+//   detail (opcional): 'oficio' sorteia o ofício na lista de kits; 'pericia' sorteia uma perícia (como a do Humano).
+// trait.sentence (opcional): frase própria na descrição, com {} no lugar do valor ('É treinado em {}.').
+// tableWeight: chance na Tabela Geral de Ancestralidades (em pontos do d100), usada quando a opção
+//   "Seguir a tabela de ancestralidades" está marcada. Nos subtipos, é o peso dentro da tabela do grupo.
+
+import { SKILLS } from './personagem.js';
+
 export const SPECIES = {
   aberrante: {
     id: 'aberrante',
     name: 'Aberrante',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/aberrante.md',
     subtypes: [],
@@ -19,6 +27,7 @@ export const SPECIES = {
   'anão': {
     id: 'anão',
     name: 'Anão',
+    tableWeight: 7,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/anao.md',
     subtypes: [],
@@ -27,6 +36,7 @@ export const SPECIES = {
   centauro: {
     id: 'centauro',
     name: 'Centauro',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/centauro.md',
     subtypes: [],
@@ -35,6 +45,7 @@ export const SPECIES = {
   dampiro: {
     id: 'dampiro',
     name: 'Dampiro',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/dampiro.md',
     subtypes: [],
@@ -43,6 +54,7 @@ export const SPECIES = {
   deva: {
     id: 'deva',
     name: 'Deva',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/deva.md',
     subtypes: [
@@ -72,6 +84,7 @@ export const SPECIES = {
   draconato: {
     id: 'draconato',
     name: 'Draconato',
+    tableWeight: 4,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/draconato.md',
     subtypes: [
@@ -91,6 +104,7 @@ export const SPECIES = {
   gnomo: {
     id: 'gnomo',
     name: 'Gnomo',
+    tableWeight: 4,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/gnomo.md',
     subtypes: [],
@@ -99,6 +113,7 @@ export const SPECIES = {
   golem: {
     id: 'golem',
     name: 'Golem',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/golem.md',
     subtypes: [
@@ -141,6 +156,7 @@ export const SPECIES = {
   harpia: {
     id: 'harpia',
     name: 'Harpia',
+    tableWeight: 2,
     article: 'Uma',
     wiki: 'biblioteca/ancestralidades/harpia.md',
     subtypes: [],
@@ -149,14 +165,26 @@ export const SPECIES = {
   humano: {
     id: 'humano',
     name: 'Humano',
+    tableWeight: 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/humano.md',
     subtypes: [],
-    lore: 'Um ser versátil e adaptável de Myra'
+    lore: 'Um ser versátil e adaptável de Myra',
+    traits: [
+      {
+        name: 'Treinado em',
+        sentence: 'É treinado em {}.',
+        // Ofício tem o dobro de chance e sorteia o ofício na lista de kits.
+        options: SKILLS.map((skill) =>
+          skill === 'Ofício' ? { value: skill, short: skill, weight: 2, detail: 'oficio' } : { value: skill, short: skill }
+        )
+      }
+    ]
   },
   jotum: {
     id: 'jotum',
     name: 'Jotum',
+    tableWeight: 2,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/jotum.md',
     subtypes: [],
@@ -165,6 +193,7 @@ export const SPECIES = {
   kobold: {
     id: 'kobold',
     name: 'Kobold',
+    tableWeight: 4,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/kobold.md',
     subtypes: [
@@ -184,6 +213,7 @@ export const SPECIES = {
   miconideo: {
     id: 'miconideo',
     name: 'Miconídeo',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/miconideo.md',
     subtypes: [],
@@ -192,6 +222,7 @@ export const SPECIES = {
   mirmidone: {
     id: 'mirmidone',
     name: 'Mirmidone',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/mirmidone.md',
     subtypes: [],
@@ -200,6 +231,7 @@ export const SPECIES = {
   oni: {
     id: 'oni',
     name: 'Oni',
+    tableWeight: 5,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/oni.md',
     subtypes: [],
@@ -238,12 +270,22 @@ export const SPECIES = {
           { value: 'Chifres longos laterais para baixo', short: 'Longos para baixo', phrase: 'chifres longos laterais para baixo' },
           { value: 'Chifres assimétricos', short: 'Assimétricos', phrase: 'chifres assimétricos' }
         ]
+      },
+      {
+        name: 'Sangue Elemental',
+        options: [
+          { value: 'Água', short: 'Água', phrase: 'sangue elemental da água' },
+          { value: 'Ar', short: 'Ar', phrase: 'sangue elemental do ar' },
+          { value: 'Fogo', short: 'Fogo', phrase: 'sangue elemental do fogo' },
+          { value: 'Terra', short: 'Terra', phrase: 'sangue elemental da terra' }
+        ]
       }
     ]
   },
   orque: {
     id: 'orque',
     name: 'Orque',
+    tableWeight: 5,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/orque.md',
     subtypes: [],
@@ -252,6 +294,7 @@ export const SPECIES = {
   paramorfo: {
     id: 'paramorfo',
     name: 'Paramorfo',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/paramorfo.md',
     subtypes: [],
@@ -260,6 +303,7 @@ export const SPECIES = {
   pequenino: {
     id: 'pequenino',
     name: 'Pequenino',
+    tableWeight: 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/pequenino.md',
     subtypes: [],
@@ -268,6 +312,7 @@ export const SPECIES = {
   plasmoide: {
     id: 'plasmoide',
     name: 'Plasmoide',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/plasmoide.md',
     subtypes: [],
@@ -276,6 +321,7 @@ export const SPECIES = {
   revivido: {
     id: 'revivido',
     name: 'Revivido',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/revivido.md',
     subtypes: [],
@@ -284,6 +330,7 @@ export const SPECIES = {
   satiro: {
     id: 'satiro',
     name: 'Sátiro',
+    tableWeight: 2,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/satiro.md',
     subtypes: [],
@@ -292,6 +339,7 @@ export const SPECIES = {
   'sílfide': {
     id: 'sílfide',
     name: 'Sílfide',
+    tableWeight: 1 / 12,
     article: 'Uma',
     wiki: 'biblioteca/ancestralidades/silfide.md',
     subtypes: [],
@@ -300,6 +348,7 @@ export const SPECIES = {
   tritao: {
     id: 'tritao',
     name: 'Tritão',
+    tableWeight: 7,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/tritao.md',
     subtypes: [],
@@ -308,6 +357,7 @@ export const SPECIES = {
   yokai: {
     id: 'yokai',
     name: 'Yokai',
+    tableWeight: 1 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/yokai.md',
     subtypes: [],
@@ -334,12 +384,13 @@ export const SPECIES = {
   animorfo: {
     id: 'animorfo',
     name: 'Animorfo',
+    tableWeight: 12,
     article: 'Um',
     wiki: 'biblioteca/tabelas/ancestralidades/animorfos.md',
     subtypes: [
-      { name: 'Adaro [Tubarão]', wiki: 'biblioteca/ancestralidades/animorfos/adaro.md' },
+      { name: 'Adaro [Tubarão]', tableWeight: 0.5, wiki: 'biblioteca/ancestralidades/animorfos/adaro.md' },
       { name: 'Anatino [Pato]', wiki: 'biblioteca/ancestralidades/animorfos/anatino.md' },
-      { name: 'Alarim [Canguru]', wiki: 'biblioteca/ancestralidades/animorfos/alarim.md' },
+      { name: 'Alarim [Canguru]', tableWeight: 0.5, wiki: 'biblioteca/ancestralidades/animorfos/alarim.md' },
       { name: 'Anuro [Sapo]', wiki: 'biblioteca/ancestralidades/animorfos/anuro.md' },
       { name: 'Cerato [Rinoceronte]', wiki: 'biblioteca/ancestralidades/animorfos/cerato.md' },
       {
@@ -347,7 +398,7 @@ export const SPECIES = {
         wiki: 'biblioteca/ancestralidades/animorfos/elefantino.md'
       },
       { name: 'Felinato [Gato]', wiki: 'biblioteca/ancestralidades/animorfos/felinato.md' },
-      { name: 'Gnoll [Hiena]', wiki: 'biblioteca/ancestralidades/animorfos/gnoll.md' },
+      { name: 'Gnoll [Hiena]', tableWeight: 0.5, wiki: 'biblioteca/ancestralidades/animorfos/gnoll.md' },
       { name: 'Leporim [Coelho]', wiki: 'biblioteca/ancestralidades/animorfos/leporim.md' },
       { name: 'Lupino [Lobo]', wiki: 'biblioteca/ancestralidades/animorfos/lupino.md' },
       { name: 'Kaiman [Crocodilo]', wiki: 'biblioteca/ancestralidades/animorfos/kaiman.md' },
@@ -357,32 +408,33 @@ export const SPECIES = {
       { name: 'Panterino [Leão]', wiki: 'biblioteca/ancestralidades/animorfos/panterino.md' },
       { name: 'Rapinante [Coruja]', wiki: 'biblioteca/ancestralidades/animorfos/rapinante.md' },
       { name: 'Sauriano [Lagarto]', wiki: 'biblioteca/ancestralidades/animorfos/sauriano.md' },
-      { name: 'Silurim [Peixe]', wiki: 'biblioteca/ancestralidades/animorfos/silurim.md' },
+      { name: 'Silurim [Peixe]', tableWeight: 0.5, wiki: 'biblioteca/ancestralidades/animorfos/silurim.md' },
       { name: 'Topolino [Camundongo]', wiki: 'biblioteca/ancestralidades/animorfos/topolino.md' },
       { name: 'Ursino [Urso]', wiki: 'biblioteca/ancestralidades/animorfos/ursino.md' },
       { name: 'Vanara [Macaco]', wiki: 'biblioteca/ancestralidades/animorfos/vanara.md' },
-      { name: 'Vulpino [Raposa]', wiki: 'biblioteca/ancestralidades/animorfos/vulpino.md' },
-      { name: 'Viramelo [Misto]', wiki: 'biblioteca/ancestralidades/hibridos/viramelo.md' }
+      { name: 'Vulpino [Raposa]', wiki: 'biblioteca/ancestralidades/animorfos/vulpino.md' }
     ],
     lore: 'Um ser com características animais'
   },
   elfo: {
     id: 'elfo',
     name: 'Elfo',
+    tableWeight: 7,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/elfos/elfos.md',
     subtypes: [
-      { name: 'da Lua', wiki: 'biblioteca/ancestralidades/elfos/elfo-da-lua.md' },
-      { name: 'das Estrelas', wiki: 'biblioteca/ancestralidades/elfos/elfo-das-estrelas.md' },
-      { name: 'do Eclipse', wiki: 'biblioteca/ancestralidades/elfos/elfo-do-eclipse.md' },
-      { name: 'do Mar', wiki: 'biblioteca/ancestralidades/elfos/elfo-do-mar.md' },
-      { name: 'do Sol', wiki: 'biblioteca/ancestralidades/elfos/elfo-do-sol.md' }
+      { name: 'da Lua', tableWeight: 3, wiki: 'biblioteca/ancestralidades/elfos/elfo-da-lua.md' },
+      { name: 'das Estrelas', tableWeight: 1, wiki: 'biblioteca/ancestralidades/elfos/elfo-das-estrelas.md' },
+      { name: 'do Eclipse', tableWeight: 2, wiki: 'biblioteca/ancestralidades/elfos/elfo-do-eclipse.md' },
+      { name: 'do Mar', tableWeight: 3, wiki: 'biblioteca/ancestralidades/elfos/elfo-do-mar.md' },
+      { name: 'do Sol', tableWeight: 3, wiki: 'biblioteca/ancestralidades/elfos/elfo-do-sol.md' }
     ],
     lore: 'Um ser gracioso e longevo da natureza'
   },
   gobelim: {
     id: 'gobelim',
     name: 'Gobelim',
+    tableWeight: 7 * 4 / 10,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/goblinoides/gobelim.md',
     subtypes: [],
@@ -391,6 +443,7 @@ export const SPECIES = {
   hobelim: {
     id: 'hobelim',
     name: 'Hobelim',
+    tableWeight: 7 * 3 / 10,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/goblinoides/hobelim.md',
     subtypes: [],
@@ -399,6 +452,7 @@ export const SPECIES = {
   'manjaléu': {
     id: 'manjaléu',
     name: 'Manjaléu',
+    tableWeight: 7 * 2 / 10,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/goblinoides/manjaleu.md',
     subtypes: [],
@@ -407,6 +461,7 @@ export const SPECIES = {
   troll: {
     id: 'troll',
     name: 'Troll',
+    tableWeight: 7 * 1 / 10,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/goblinoides/troll.md',
     subtypes: [],
@@ -415,14 +470,35 @@ export const SPECIES = {
   'meio-elfo': {
     id: 'meio-elfo',
     name: 'Meio-Elfo',
+    tableWeight: 7 * 6 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/hibridos/meio-elfo.md',
     subtypes: [],
-    lore: 'Um descendente de humano e elfo'
+    lore: 'Um descendente de humano e elfo',
+    traits: [
+      {
+        name: 'Herda',
+        sentence: 'Herda {}.',
+        // Nomes temáticos: Diplomática = Diplomacia, Mercante = Ofício, Naval = Pilotagem, Adaptabilidade = perícia livre.
+        options: [
+          { value: 'Herança Élfica Astral', short: 'Elfo das Estrelas' },
+          { value: 'Herança Élfica Lunar', short: 'Elfo da Lua' },
+          { value: 'Herança Élfica Oceânica', short: 'Elfo do Mar' },
+          { value: 'Herança Élfica Oculta', short: 'Elfo do Eclipse' },
+          { value: 'Herança Élfica Solar', short: 'Elfo do Sol' },
+          { value: 'Espírito Humano Indômito', short: 'Espírito Humano' },
+          { value: 'Tradição Diplomática', short: 'Tradição Diplomática' },
+          { value: 'Tradição Mercante', short: 'Tradição Mercante', detail: 'oficio' },
+          { value: 'Tradição Naval', short: 'Tradição Naval' },
+          { value: 'Adaptabilidade', short: 'Adaptabilidade', detail: 'pericia' }
+        ]
+      }
+    ]
   },
   'meio-genio': {
     id: 'meio-genio',
     name: 'Meio-Gênio',
+    tableWeight: 7 * 2 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/hibridos/meio-genio.md',
     subtypes: [
@@ -436,9 +512,19 @@ export const SPECIES = {
   'meio-orque': {
     id: 'meio-orque',
     name: 'Meio-Orque',
+    tableWeight: 7 * 3 / 12,
     article: 'Um',
     wiki: 'biblioteca/ancestralidades/hibridos/meio-orque.md',
     subtypes: [],
     lore: 'Um descendente de humano e orque'
+  },
+  viramelo: {
+    id: 'viramelo',
+    name: 'Animorfo Viramelo',
+    tableWeight: 7 * 1 / 12,
+    article: 'Um',
+    wiki: 'biblioteca/ancestralidades/hibridos/viramelo.md',
+    subtypes: [],
+    lore: 'Um animorfo sem herança definida, de traços misturados e pelagem castanha'
   }
 };

@@ -3,7 +3,16 @@
 
 import { CLASSES } from '../dados/classes.js';
 import { SPECIES } from '../dados/especies.js';
-import { ARCONTES, ATTRIBUTES, COMPLICATIONS, ORIGINS } from '../dados/personagem.js';
+import {
+  ARCONTES,
+  ATTRIBUTES,
+  COMPLICATIONS,
+  GUILD_ORIGIN,
+  ORGANIZATION_ORIGIN,
+  ORGANIZATION_STATUS,
+  ORGANIZATIONS,
+  ORIGINS
+} from '../dados/personagem.js';
 import { createHistory, createStore } from '../nucleo/armazenamento.js';
 import { copyText, toast } from '../nucleo/avisos.js';
 import { exportCharacter } from '../nucleo/exportar.js';
@@ -14,6 +23,7 @@ import { wikiUrl } from '../nucleo/wiki.js';
 import {
   NONE,
   RANDOM,
+  SPECIES_TABLE,
   arconteLabel,
   devotionRules,
   focusAbbrev,
@@ -24,6 +34,8 @@ import {
 
 // As chaves de armazenamento são as mesmas da versão antiga, para manter o histórico.
 const settings = createStore('myraCharacterGenerator', { locks: {}, lockedValues: {} });
+// Opções de caixa de marcar. Padrão: espécies todas iguais; organizações de Myra ligadas.
+const DEFAULT_OPTIONS = { speciesTable: false, organizations: true };
 const history = createHistory('myraCharacterHistory');
 
 // Campo da tela -> nome da escolha em generateAdventurer().
@@ -37,12 +49,23 @@ const FIELDS = {
   'secondary-attribute': 'secondary',
   devotion: 'devotion',
   complication: 'complication',
+  organization: 'organization',
+  'organization-status': 'organizationStatus',
   'trait-0': 'trait0',
-  'trait-1': 'trait1'
+  'trait-1': 'trait1',
+  'trait-2': 'trait2'
 };
 
-// Quantos seletores de características adicionais existem (a espécie com mais tabelas tem 2).
-const TRAIT_SLOTS = 2;
+// Quantos seletores de características adicionais existem (a espécie com mais tabelas, o Oni, tem 3).
+const TRAIT_SLOTS = 3;
+
+// Origens no seletor: Membro de Organização aparece logo depois de Membro de Guilda quando ligada.
+const originOptions = (useOrganizations) =>
+  ORIGINS.flatMap((o) => (o === GUILD_ORIGIN && useOrganizations ? [o, ORGANIZATION_ORIGIN] : [o]))
+    .map((o) => option(o, capitalize(o)))
+    .join('');
+const checkbox = (id, label) =>
+  `<label class="attribute-helper-text generator-option"><input type="checkbox" id="${id}"> ${label}</label>`;
 
 const randomOption = '<option value="random">🎲 Aleatório</option>';
 const option = (value, label) => `<option value="${e(value)}">${e(label)}</option>`;
@@ -70,6 +93,7 @@ function controlsHTML() {
           .join('')}</select>
         ${lockButton('race')}
       </div>
+      ${checkbox('option-species-table', 'Seguir a tabela de ancestralidades (espécies comuns aparecem mais)')}
       <div id="subtype-container" class="subtype-container" hidden>
         <label for="subtype-select">Subtipo:</label>
         <div class="control-row">
@@ -109,8 +133,22 @@ function controlsHTML() {
     <div class="control-group origin-group">
       <h3>🎭 Origem</h3>
       <div class="control-row">
-        <select id="origin-select" class="form-select">${randomOption}${ORIGINS.map((o) => option(o, capitalize(o))).join('')}</select>
+        <select id="origin-select" class="form-select">${randomOption}${originOptions(true)}</select>
         ${lockButton('origin')}
+      </div>
+      ${checkbox('option-organizations', 'Usar as Organizações de Myra')}
+      <div id="organization-container" class="subtype-container" hidden>
+        <label for="organization-select">Organização:</label>
+        <div class="control-row">
+          <select id="organization-select" class="form-select">${randomOption}${ORGANIZATIONS.map((o) => option(o.id, o.name)).join('')}</select>
+          ${lockButton('organization')}
+        </div>
+        <label for="organization-status-select">Vínculo:</label>
+        <div class="control-row">
+          <select id="organization-status-select" class="form-select">${randomOption}${ORGANIZATION_STATUS.map((st) => option(st.id, st.label)).join('')}</select>
+          ${lockButton('organization-status')}
+        </div>
+        <span class="attribute-helper-text">Membros da Igreja do Fim nunca são devotos.</span>
       </div>
     </div>
 
@@ -213,6 +251,10 @@ function cardHTML(character) {
   const devotion = arconte
     ? character.devotionDisplay.replace(arconte.name, link(arconte.wiki, arconte.name))
     : e(character.devotionDisplay || 'Sem devoções');
+  const organization = ORGANIZATIONS.find((o) => o.id === character.organization?.id);
+  const origin = organization
+    ? e(character.origin).replace(e(organization.name), link(organization.wiki, organization.name))
+    : e(character.origin);
 
   return `
     <div class="character-card" id="character-sheet" data-export>
@@ -226,7 +268,7 @@ function cardHTML(character) {
       </div>
       <div class="character-card-body two-column-layout">
         <div class="column left-column"><div class="column-content">
-          ${field('🎭 Origem', e(character.origin))}
+          ${field('🎭 Origem', origin)}
           ${field('🎯 Foco em Atributo(s)', e(focusAbbrev(character.focus)))}
           ${field('🙏 Devoção', devotion)}
           ${field('⚠️ Complicação', e(character.complication))}
@@ -299,6 +341,7 @@ export function mount(root) {
   const select = (name) => $(`#${name}-select`);
   const output = $('[data-role="output"]');
   let state = settings.load();
+  state.options = { ...DEFAULT_OPTIONS, ...state.options };
   let current = null;
 
   // Versões antigas guardavam o histórico junto com as travas.
@@ -308,7 +351,7 @@ export function mount(root) {
     settings.save(state);
   }
 
-  const saveSettings = () => settings.save({ locks: state.locks, lockedValues: state.lockedValues });
+  const saveSettings = () => settings.save({ locks: state.locks, lockedValues: state.lockedValues, options: state.options });
 
   // ---- opções que dependem de outro campo
 
@@ -336,6 +379,17 @@ export function mount(root) {
       const labels = trait ? trait.options.map((o) => traitLabel(trait, o)) : [];
       fillSelect(`trait-${i}`, randomOption + [...new Set(labels)].map((l) => option(l, capitalize(l))).join(''));
     }
+  }
+
+  function refreshOrigins() {
+    fillSelect('origin', randomOption + originOptions(state.options.organizations));
+    refreshOrganization();
+  }
+
+  function refreshOrganization() {
+    const origin = select('origin').value;
+    $('#organization-container').hidden =
+      !state.options.organizations || !(origin === ORGANIZATION_ORIGIN || origin === RANDOM);
   }
 
   function refreshArchetypes() {
@@ -370,6 +424,7 @@ export function mount(root) {
   }
 
   function refreshDependents() {
+    refreshOrigins();
     refreshSubtypes();
     refreshTraits();
     refreshArchetypes();
@@ -427,7 +482,11 @@ export function mount(root) {
   function generate() {
     const choices = {};
     for (const [name, choice] of Object.entries(FIELDS)) choices[choice] = select(name).value;
-    show(generateAdventurer(choices));
+    choices.speciesMode = state.options.speciesTable ? SPECIES_TABLE : 'igual';
+    choices.useOrganizations = state.options.organizations;
+    const character = generateAdventurer(choices);
+    show(character);
+    for (const warning of character.warnings ?? []) toast(warning, 'warning');
   }
 
   function save() {
@@ -443,7 +502,9 @@ export function mount(root) {
     const values = {
       race: character.race.id,
       class: character.class.id,
-      origin: character.origin,
+      origin: character.originBase ?? character.origin,
+      organization: character.organization?.id,
+      'organization-status': character.organization?.status,
       complication: character.complication,
       'primary-attribute': character.focus?.[0],
       'secondary-attribute': character.focus?.[1] || NONE,
@@ -454,7 +515,7 @@ export function mount(root) {
     if (!state.locks.subtype && character.race.subtype) select('subtype').value = character.race.subtype;
     const traits = SPECIES[character.race.id]?.traits ?? [];
     (character.traits ?? []).forEach((t, i) => {
-      const option = traits[i]?.options.find((o) => o.value === t.value);
+      const option = traits[i]?.options.find((o) => o.value === (t.base ?? t.value));
       if (option && !state.locks[`trait-${i}`]) select(`trait-${i}`).value = traitLabel(traits[i], option);
     });
     if (!state.locks.archetype && character.class.archetype) select('archetype').value = character.class.archetype;
@@ -465,10 +526,13 @@ export function mount(root) {
 
   function clearAll() {
     if (!confirm('Tem certeza que deseja limpar todos os dados? Isso removerá o histórico e as travas.')) return;
-    state = { locks: {}, lockedValues: {} };
+    state = { locks: {}, lockedValues: {}, options: { ...DEFAULT_OPTIONS } };
     settings.clear();
     history.clear();
     renderHistory([]);
+    $('#option-species-table').checked = state.options.speciesTable;
+    $('#option-organizations').checked = state.options.organizations;
+    refreshOrigins();
     applyLocks();
     toast('Todos os dados foram limpos!', 'success');
   }
@@ -511,7 +575,15 @@ export function mount(root) {
   });
 
   root.addEventListener('change', (event) => {
+    if (event.target.id === 'option-species-table' || event.target.id === 'option-organizations') {
+      state.options.speciesTable = $('#option-species-table').checked;
+      state.options.organizations = $('#option-organizations').checked;
+      saveSettings();
+      refreshOrigins();
+      return applyLocks();
+    }
     const name = event.target.id?.replace(/-select$/, '');
+    if (name === 'origin') refreshOrganization();
     if (name === 'race') {
       refreshSubtypes();
       refreshTraits();
@@ -531,6 +603,8 @@ export function mount(root) {
   for (const name of ['race', 'class']) {
     if (state.locks[name]) select(name).value = state.lockedValues[name];
   }
+  $('#option-species-table').checked = state.options.speciesTable;
+  $('#option-organizations').checked = state.options.organizations;
   refreshDependents();
   renderHistory();
   toggleControls(); // controles começam abertos, como antes

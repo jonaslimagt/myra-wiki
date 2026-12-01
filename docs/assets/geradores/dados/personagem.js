@@ -12,10 +12,57 @@ export const ATTRIBUTES = {
 export const ORIGINS = [
   'Acólito', 'Amigo dos Animais', 'Amnésico', 'Aristocrata', 'Artesão', 'Artista',
   'Assistente de Laboratório', 'Batedor', 'Capanga', 'Charlatão', 'Circense', 'Criminoso',
-  'Curandeiro', 'Eremita', 'Escravo', 'Estudioso', 'Fazendeiro', 'Forasteiro', 'Gladiador',
+  'Curandeiro', 'Eremita', 'Estudioso', 'Fazendeiro', 'Forasteiro', 'Gladiador',
   'Guarda', 'Herdeiro', 'Herói Camponês', 'Marujo', 'Mateiro', 'Membro de Guilda', 'Mercador',
-  'Minerador', 'Nômade', 'Pivete', 'Refugiado', 'Seguidor', 'Selvagem', 'Soldado', 'Taverneiro',
+  'Minerador', 'Nômade', 'Pivete', 'Prisioneiro', 'Refugiado', 'Seguidor', 'Selvagem', 'Soldado', 'Taverneiro',
   'Trabalhador'
+];
+
+// Perícias do Ventura RPG (para o Humano "É treinado em" e a Adaptabilidade do Meio-Elfo).
+export const SKILLS = [
+  'Acrobacia', 'Adestramento', 'Atletismo', 'Atuação', 'Cavalgar', 'Conhecimento', 'Cura', 'Diplomacia',
+  'Enganação', 'Fortitude', 'Furtividade', 'Guerra', 'Iniciativa', 'Intimidação', 'Intuição', 'Investigação',
+  'Jogatina', 'Ladinagem', 'Luta', 'Misticismo', 'Nobreza', 'Ofício', 'Percepção', 'Pilotagem', 'Pontaria',
+  'Reflexos', 'Religião', 'Sobrevivência', 'Vontade'
+];
+
+// Ofícios, um para cada kit da tabela Kit de Ferramentas. Disfarce, ladrão e medicamentos ficam de fora:
+// são ferramentas de Enganação, Ladinagem e Cura.
+export const CRAFTS = [
+  'Armeiro', 'Artesão', 'Alquimista', 'Pedreiro', 'Alfaiate', 'Escriba', 'Carpinteiro', 'Cartógrafo',
+  'Cozinheiro', 'Engenhoqueiro', 'Joalheiro', 'Pintor', 'Pescador'
+];
+
+// Membro de Organização é a variante de Membro de Guilda com as organizações de Myra.
+// Com a opção "Usar as Organizações de Myra" ligada, o sorteio que cair em Membro de Guilda
+// vira Membro de Organização com 50% de chance (as duas juntas valem o mesmo que uma origem).
+export const GUILD_ORIGIN = 'Membro de Guilda';
+export const ORGANIZATION_ORIGIN = 'Membro de Organização';
+export const ORGANIZATION_CHANCE = 0.5;
+
+// preposition: "Membro da Ordem Postal", "Ex-membro dos Olhos da Noite".
+// noDevotion: membros dessa organização nunca são devotos.
+export const ORGANIZATIONS = [
+  { id: 'adaga-da-montanha', name: 'Adaga da Montanha', preposition: 'da', wiki: 'biblioteca/organizacoes/adaga-da-montanha/adaga-da-montanha.md' },
+  { id: 'armada-do-tridente-sagrado', name: 'Armada do Tridente Sagrado', preposition: 'da', wiki: 'biblioteca/organizacoes/armada-do-tridente-sagrado/armada-do-tridente-sagrado.md' },
+  { id: 'clarim-da-manha', name: 'Clarim da Manhã', preposition: 'do', wiki: 'biblioteca/organizacoes/clarim-da-manha/clarim-da-manha.md' },
+  { id: 'guilda-do-aco-draconico', name: 'Guilda do Aço Dracônico', preposition: 'da', wiki: 'biblioteca/organizacoes/guilda-do-aco-draconico/guilda-do-aco-draconico.md' },
+  { id: 'guilda-do-caixeiro-viajante', name: 'Guilda do Caixeiro Viajante', preposition: 'da', wiki: 'biblioteca/organizacoes/guilda-do-caixeiro-viajante/guilda-do-caixeiro-viajante.md' },
+  { id: 'horda-do-mar', name: 'Horda do Mar', preposition: 'da', wiki: 'biblioteca/organizacoes/horda-do-mar/horda-do-mar.md' },
+  { id: 'igreja-do-fim', name: 'Igreja do Fim', preposition: 'da', wiki: 'biblioteca/organizacoes/igreja-do-fim/igreja-do-fim.md', noDevotion: true },
+  { id: 'irmao-renegado', name: 'Irmão Renegado', preposition: 'do', wiki: 'biblioteca/organizacoes/irmao-renegado/irmao-renegado.md' },
+  { id: 'olhos-da-noite', name: 'Olhos da Noite', preposition: 'dos', wiki: 'biblioteca/organizacoes/olhos-da-noite/olhos-da-noite.md' },
+  { id: 'ordem-de-athar', name: 'Ordem de Athar', preposition: 'da', wiki: 'biblioteca/organizacoes/ordem-de-athar/ordem-de-athar.md' },
+  { id: 'ordem-dos-draconautas', name: 'Ordem dos Draconautas', preposition: 'da', wiki: 'biblioteca/organizacoes/ordem-dos-draconautas/ordem-dos-draconautas.md' },
+  { id: 'ordem-postal', name: 'Ordem Postal', preposition: 'da', wiki: 'biblioteca/organizacoes/ordem-postal/ordem-postal.md' },
+  { id: 'pequena-familia', name: 'Pequena Família', preposition: 'da', wiki: 'biblioteca/organizacoes/pequena-familia/pequena-familia.md' },
+  { id: 'rosa-azul', name: 'Rosa Azul', preposition: 'da', wiki: 'biblioteca/organizacoes/rosa-azul/rosa-azul.md' }
+];
+
+// Vínculo com a organização: membro ativo (peso 2) ou ex-membro (peso 1).
+export const ORGANIZATION_STATUS = [
+  { id: 'membro', label: 'Membro', weight: 2 },
+  { id: 'ex-membro', label: 'Ex-membro', weight: 1 }
 ];
 
 // Texto completa a frase "Tem como complicação ...".
@@ -33,7 +80,7 @@ export const COMPLICATIONS = [
   'ser Inculto', 'ser Indefeso', 'ser Indolente', 'ser Ingênuo', 'ser Matuto', 'ser Mentiroso',
   'ser Míope', 'ser Mutilado', 'ser Paranoico', 'ter um Ponto Fraco', 'ser Preguiçoso',
   'ser Procurado', 'ter um Rival', 'ser Temeroso', 'ser Tolo', 'ser Auxiliado por um Utensílio',
-  'ser Vagaro'
+  'ser Vagaroso'
 ];
 
 // gender define a preposição: o = "devoto do", a = "devoto da", e = "devoto de".
