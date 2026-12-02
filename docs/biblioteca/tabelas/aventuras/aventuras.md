@@ -22,7 +22,7 @@ Há dois jeitos de usar:
 Se quiser amarrar a aventura a um personagem, use a [Missão](../caracteristicas/missao.md) ou os [Objetivos](../caracteristicas/objetivos.md) dele como ponto de partida.
 
 <div class="myra-sala myra-sala--lista">
-<div class="ms-cards"><a class="ms-card" href="../eventos/" data-nome="eventos"><span class="ms-selo">E</span><span class="ms-card__texto"><span class="ms-card__nome">Eventos</span><span class="ms-card__resumo">Eventos são coisas que acontecem com o grupo e que ele não controla. Role 1d10 para complicar uma viagem, dar vida a uma cena parada ou decidir o que…</span></span></a></div>
+<div class="ms-cards"><a class="ms-card" href="../enredos/" data-nome="enredos"><span class="ms-selo">E</span><span class="ms-card__texto"><span class="ms-card__nome">Enredos</span><span class="ms-card__resumo">Role 1d10 para o enredo da aventura. Ele dá a estrutura da história, o objetivo do grupo e as peças de que ela precisa (elenco, ameaças, locais…</span></span></a></div>
 </div>
 
 ## Referências
