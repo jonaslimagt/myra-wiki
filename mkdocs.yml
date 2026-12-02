@@ -384,11 +384,16 @@ nav:
               - Armas Exóticas: biblioteca/tabelas/armas/armas-exoticas.md
               - Armas Leves: biblioteca/tabelas/armas/armas-leves.md
               - Tabela Geral de Armas: biblioteca/tabelas/armas/tabela-geral-de-armas.md
+          - Aventuras:
+              - Introdução: biblioteca/tabelas/aventuras/aventuras.md
+              - Eventos: biblioteca/tabelas/aventuras/eventos.md
           - Características:
               - Introdução: biblioteca/tabelas/caracteristicas/caracteristicas.md
               - Complicações: biblioteca/tabelas/caracteristicas/complicacoes.md
               - Descritores: biblioteca/tabelas/caracteristicas/descritores.md
               - Idade: biblioteca/tabelas/caracteristicas/idade.md
+              - Missão: biblioteca/tabelas/caracteristicas/missao.md
+              - Objetivos: biblioteca/tabelas/caracteristicas/objetivos.md
               - Personalidade: biblioteca/tabelas/caracteristicas/personalidade.md
               - Porte: biblioteca/tabelas/caracteristicas/porte.md
           - Classes:
