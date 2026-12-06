@@ -386,7 +386,14 @@ nav:
               - Tabela Geral de Armas: biblioteca/tabelas/armas/tabela-geral-de-armas.md
           - Aventuras:
               - Introdução: biblioteca/tabelas/aventuras/aventuras.md
+              - Ameaças: biblioteca/tabelas/aventuras/ameacas.md
+              - Boatos: biblioteca/tabelas/aventuras/boatos.md
+              - Elenco: biblioteca/tabelas/aventuras/elenco.md
               - Enredos: biblioteca/tabelas/aventuras/enredos.md
+              - Eventos: biblioteca/tabelas/aventuras/eventos.md
+              - Ganchos: biblioteca/tabelas/aventuras/ganchos.md
+              - Locais: biblioteca/tabelas/aventuras/locais.md
+              - Objetos: biblioteca/tabelas/aventuras/objetos.md
           - Características:
               - Introdução: biblioteca/tabelas/caracteristicas/caracteristicas.md
               - Complicações: biblioteca/tabelas/caracteristicas/complicacoes.md
