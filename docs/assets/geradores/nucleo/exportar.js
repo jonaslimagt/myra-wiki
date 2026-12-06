@@ -51,6 +51,7 @@ export function exportPDF(character, element) {
       <title>${escapeHtml(character.race.name)} ${escapeHtml(character.class.name)} - Ficha Myra T20</title>
       <style>
         @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
+        @font-face { font-family: "Ventura Pulp DM"; src: url("${FONTE('Ventura_Pulp_DM/VenturaPulpDM-Regular.woff2')}") format("woff2"); }
         @font-face { font-family: "DM Serif Display"; src: url("${FONTE('DM_Serif_Display/DMSerifDisplay-Regular.ttf')}") format("truetype"); }
         @font-face { font-family: "IBM Plex Serif"; font-style: italic; src: url("${FONTE('IBM_Plex_Serif/IBMPlexSerif-Italic.ttf')}") format("truetype"); }
         @font-face { font-family: "IBM Plex Serif"; font-style: normal; src: url("${FONTE('IBM_Plex_Serif/IBMPlexSerif-Regular.ttf')}") format("truetype"); }
@@ -74,7 +75,7 @@ export function exportPDF(character, element) {
           padding: 18px 22px 6px;
         }
         .character-card-header h3 {
-          font-family: "DM Serif Display", serif; font-weight: 400; font-size: 26pt; line-height: 1.1; color: #1f1a17;
+          font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-weight: 400; font-size: 26pt; line-height: 1.1; color: #1f1a17;
         }
         .character-card-header h3 span { border-bottom: 2px dotted #ff6e42; }
         .character-class {
@@ -104,7 +105,7 @@ export function exportPDF(character, element) {
         .field-value li:last-child { border-bottom: 0; }
         .equipment-list li::before { content: "🗡️"; font-size: 9pt; }
         .inventory-list li::before { content: "📦"; font-size: 9pt; }
-        .money-breakdown strong { font-family: "DM Serif Display", serif; font-weight: 400; font-size: 14pt; color: #b8860b; }
+        .money-breakdown strong { font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-weight: 400; font-size: 14pt; color: #b8860b; }
         .money-breakdown div + div { color: #6b6259; font-size: 9pt; }
         .character-card-footer { display: none; }
 
@@ -174,11 +175,12 @@ function molduraDaImagem(element) {
   return moldura;
 }
 
-// Fontes da ficha embutidas na imagem (DM Serif no nome, IBM Plex Serif na descrição).
+// Fontes da ficha embutidas na imagem (Ventura Pulp DM no nome, IBM Plex Serif na descrição).
 let fontesCSS;
 async function fontesDaImagem() {
   if (fontesCSS !== undefined) return fontesCSS;
   const fontes = [
+    ['Ventura Pulp DM', 'normal', 'Ventura_Pulp_DM/VenturaPulpDM-Regular.woff2'],
     ['DM Serif Display', 'normal', 'DM_Serif_Display/DMSerifDisplay-Regular.ttf'],
     ['IBM Plex Serif', 'italic', 'IBM_Plex_Serif/IBMPlexSerif-Italic.ttf'],
     ['IBM Plex Serif', 'normal', 'IBM_Plex_Serif/IBMPlexSerif-Regular.ttf']
@@ -191,7 +193,7 @@ async function fontesDaImagem() {
         leitor.onload = () => resolve(leitor.result);
         leitor.readAsDataURL(blob);
       });
-      return `@font-face{font-family:"${familia}";font-style:${estilo};src:url(${dados}) format("truetype");}`;
+      return `@font-face{font-family:"${familia}";font-style:${estilo};src:url(${dados}) format("${arquivo.endsWith('.woff2') ? 'woff2' : 'truetype'}");}`;
     }));
     fontesCSS = regras.join('');
   } catch (error) {

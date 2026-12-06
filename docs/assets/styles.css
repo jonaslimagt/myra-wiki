@@ -37,6 +37,22 @@
 }
 
 @font-face {
+  font-family: "Ventura Pulp DM";
+  src: url("fonts/Ventura_Pulp_DM/VenturaPulpDM-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ventura Pulp DM";
+  src: url("fonts/Ventura_Pulp_DM/VenturaPulpDM-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "DM Serif Display";
   src: url("fonts//DM_Serif_Display/DMSerifDisplay-Regular.ttf") format("truetype");
   font-weight: 400;
@@ -54,7 +70,7 @@
 .md-header__title,
 .md-header__topic,
 .md-header__topic strong {
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-weight: 400;
   letter-spacing: 0.04em;
   font-synthesis: none;
@@ -71,7 +87,7 @@
 .md-typeset h4,
 .md-typeset h5,
 .md-typeset h6 {
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   letter-spacing: 0.02em;
 }
 
@@ -371,7 +387,7 @@
 }
 /* o cartão inteiro é clicável */
 .md-typeset .myra-indice > ul > li > a {
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1rem;
   line-height: 1.2;
   letter-spacing: .02em;
@@ -456,7 +472,7 @@
   padding: 0.55rem 0.8rem 0.45rem;
   background: var(--md-primary-fg-color);
   color: var(--md-primary-bg-color);
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1.15rem;
   letter-spacing: 0.03em;
   text-align: center;
@@ -509,7 +525,7 @@
   margin-top: 0.2rem;
   padding: 0.3rem 0.8rem;
   background: var(--ib-faixa);
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 0.8rem;
   letter-spacing: 0.04em;
   text-align: center;
@@ -560,7 +576,7 @@
 .md-typeset .myra-navbox .nb-titulo {
   padding: 0.4rem 0.8rem;
   background: color-mix(in srgb, var(--md-primary-fg-color) 14%, var(--md-default-bg-color));
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 0.85rem;
   letter-spacing: 0.04em;
   text-align: center;
@@ -769,7 +785,7 @@
 .md-typeset .mi-abertura h1 {
   margin: 0;
   color: var(--mi-tinta);
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-weight: 400;
   font-size: clamp(2.8rem, 7vw, 4.6rem);
   line-height: .95;
@@ -868,7 +884,7 @@
 }
 .mi-portal__nome {
   color: var(--mi-tinta);
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1.5rem;
   line-height: 1.05;
 }
@@ -896,7 +912,7 @@
 .md-typeset .mi-mundo h2 {
   margin: 0 0 .7rem;
   color: var(--mi-tinta);
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-weight: 400;
   font-size: 2rem;
   line-height: 1.1;
@@ -939,7 +955,7 @@
 .md-typeset .mi-nota p { margin: 0; }
 .md-typeset .mi-nota__titulo {
   color: var(--mi-tinta);
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1.2rem;
   line-height: 1.15;
 }
@@ -1013,7 +1029,7 @@
 }
 .md-typeset .mb-lombada:hover,
 .md-typeset .mb-lombada:focus-visible { color: var(--mb-texto); transform: translateY(-.5rem); }
-.mb-lombada__n { font-family: "DM Serif Display", serif; font-size: .9rem; }
+.mb-lombada__n { font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-size: .9rem; }
 .mb-lombada__nome {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
@@ -1061,7 +1077,7 @@
   align-items: center;
   gap: .6rem;
   color: var(--mi-tinta);
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1.3rem;
   line-height: 1.1;
 }
@@ -1108,7 +1124,7 @@
 .md-typeset .mb-tempo .mb-tempo__titulo {
   margin-bottom: .4rem;
   color: #fff;
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1.5rem;
   line-height: 1.1;
 }
@@ -1129,7 +1145,7 @@
   display: block;
   margin-bottom: .3rem;
   color: #fff;
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 2rem;
   font-weight: 400;
   line-height: 1;
@@ -1170,7 +1186,7 @@
   background: var(--mg-cor);
   color: var(--mg-texto);
 }
-.mg-cartao__n { font-family: "DM Serif Display", serif; font-size: 1.4rem; line-height: 1; }
+.mg-cartao__n { font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-size: 1.4rem; line-height: 1; }
 .md-typeset .mg-cartao__aba .mi-icone { width: 1.4rem; height: 1.4rem; background-color: var(--mg-texto); }
 .mg-cartao__corpo { display: flex; flex-direction: column; gap: .5rem; }
 .md-typeset .mg-cartao h2 {
@@ -1276,7 +1292,7 @@
   font-size: .65rem;
   font-weight: 700;
 }
-.mg-embreve__nome { color: var(--mi-tinta); font-family: "DM Serif Display", serif; font-size: 1.3rem; }
+.mg-embreve__nome { color: var(--mi-tinta); font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-size: 1.3rem; }
 .mg-embreve__texto { color: var(--mi-texto2); }
 
 .md-typeset .mg-rodape {
@@ -1380,7 +1396,7 @@
 .md-typeset .ms-contagem b {
   margin-right: .15rem;
   color: var(--md-default-fg-color);
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1.15rem;
   font-weight: 400;
 }
@@ -1424,7 +1440,7 @@
   align-items: center;
   gap: .6rem;
   margin: 1.4rem 0 .8rem;
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1.25rem;
 }
 .md-typeset .ms-rotulo::after { content: ""; flex: 1; height: 1px; background: var(--mi-linha); }
@@ -1473,7 +1489,7 @@
   border-radius: 50%;
   background: #4051b5;
   color: #fff;
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1.1rem;
 }
 .md-typeset .ms-card--vazio .ms-selo { background: var(--mi-linha); color: var(--md-default-fg-color--light); }
@@ -1489,7 +1505,7 @@
 
 .ms-card__texto { display: flex; flex-direction: column; gap: .2rem; min-width: 0; }
 .ms-card__nome {
-  font-family: "DM Serif Display", serif;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif;
   font-size: 1.05rem;
   line-height: 1.15;
 }
@@ -1537,7 +1553,7 @@
   transition: border-color .2s, transform .2s;
 }
 .ms-gaveta__topo { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .6rem; }
-.ms-gaveta__nome { font-family: "DM Serif Display", serif; font-size: 1.35rem; line-height: 1.05; }
+.ms-gaveta__nome { font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-size: 1.35rem; line-height: 1.05; }
 .ms-gaveta__n {
   padding: .05rem .5rem;
   border-radius: 1rem;
