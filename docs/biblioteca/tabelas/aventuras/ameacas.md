@@ -93,7 +93,7 @@ Quem toma pela força o que quer: o lado conquistador do Império Kizir, o barba
 
 ### Guildas & Organizações
 
-Quando o caminho do grupo cruza o de um grupo organizado, pequeno ou grande: uma guilda local, uma ordem, uma companhia de comércio, uma sociedade secreta. Raramente atacam de frente; usam leis, contratos, dinheiro e influência.
+Quando o caminho do grupo cruza o de um grupo organizado, pequeno ou grande: uma guilda local, uma ordem, uma companhia de comércio, uma sociedade secreta. Raramente atacam de frente; usam leis, contratos, dinheiro e influência. Para criar uma, use [Facções](faccoes.md).
 
 | Patamar | Exemplos |
 |---------|----------|
@@ -115,7 +115,7 @@ Em Myra, magia é tecnologia, e a tecnologia também ameaça: golens, autômatos
 
 ### Feras & Bestas Mágicas
 
-Animais, monstros e bestas mágicas: predadores, espiões, montarias e guardiões. Também o lugar onde vivem, como um ninho, uma toca ou areia movediça.
+Animais, monstros e bestas mágicas: predadores, espiões, montarias e guardiões. Também o lugar onde vivem, como um ninho, uma toca ou areia movediça. Para dar forma a uma criatura, use [Feras e Monstros](feras-e-monstros.md).
 
 | Patamar | Exemplos |
 |---------|----------|

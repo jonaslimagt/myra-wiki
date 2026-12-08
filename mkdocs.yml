@@ -391,18 +391,29 @@ nav:
               - Elenco: biblioteca/tabelas/aventuras/elenco.md
               - Enredos: biblioteca/tabelas/aventuras/enredos.md
               - Eventos: biblioteca/tabelas/aventuras/eventos.md
+              - Facções: biblioteca/tabelas/aventuras/faccoes.md
+              - Feras e Monstros: biblioteca/tabelas/aventuras/feras-e-monstros.md
               - Ganchos: biblioteca/tabelas/aventuras/ganchos.md
               - Locais: biblioteca/tabelas/aventuras/locais.md
               - Objetos: biblioteca/tabelas/aventuras/objetos.md
+              - Recompensas: biblioteca/tabelas/aventuras/recompensas.md
           - Características:
               - Introdução: biblioteca/tabelas/caracteristicas/caracteristicas.md
               - Complicações: biblioteca/tabelas/caracteristicas/complicacoes.md
               - Descritores: biblioteca/tabelas/caracteristicas/descritores.md
+              - Eventos de Vida: biblioteca/tabelas/caracteristicas/eventos-de-vida.md
+              - Fé: biblioteca/tabelas/caracteristicas/fe.md
               - Idade: biblioteca/tabelas/caracteristicas/idade.md
+              - Manias: biblioteca/tabelas/caracteristicas/manias.md
+              - Marca Distintiva: biblioteca/tabelas/caracteristicas/marca-distintiva.md
               - Missão: biblioteca/tabelas/caracteristicas/missao.md
               - Objetivos: biblioteca/tabelas/caracteristicas/objetivos.md
+              - Origem: biblioteca/tabelas/caracteristicas/origem.md
+              - Peculiaridades: biblioteca/tabelas/caracteristicas/peculiaridades.md
               - Personalidade: biblioteca/tabelas/caracteristicas/personalidade.md
               - Porte: biblioteca/tabelas/caracteristicas/porte.md
+              - Rosto: biblioteca/tabelas/caracteristicas/rosto.md
+              - Vestimenta: biblioteca/tabelas/caracteristicas/vestimenta.md
           - Classes:
               - Introdução: biblioteca/tabelas/classes/classes.md
               - Arcanista: biblioteca/tabelas/classes/arcanista.md
@@ -423,15 +434,19 @@ nav:
           - Elementos: biblioteca/tabelas/elementos.md
           - Itens:
               - Introdução: biblioteca/tabelas/itens/itens.md
+              - Armas e Armaduras Notáveis: biblioteca/tabelas/itens/armas-e-armaduras-notaveis.md
               - Bebidas Comuns: biblioteca/tabelas/itens/bebidas-comuns.md
               - Bolsas e afins: biblioteca/tabelas/itens/bolsas-e-afins.md
               - Bugigangas: biblioteca/tabelas/itens/bugigangas.md
+              - Componentes Mágicos: biblioteca/tabelas/itens/componentes-magicos.md
+              - Focos Arcanos: biblioteca/tabelas/itens/focos-arcanos.md
               - Instrumentos Musicais Aleatórios: biblioteca/tabelas/itens/instrumentos-musicais-aleatorios.md
               - Itens Aleatórios: biblioteca/tabelas/itens/itens-aleatorios.md
               - Itens Culinários: biblioteca/tabelas/itens/itens-culinarios.md
               - Itens de Aventura: biblioteca/tabelas/itens/itens-de-aventura.md
               - Kit de Ferramentas: biblioteca/tabelas/itens/kit-de-ferramentas.md
               - Kit de Jogos: biblioteca/tabelas/itens/kit-de-jogos.md
+              - Quinquilharias: biblioteca/tabelas/itens/quinquilharias.md
               - Trajes: biblioteca/tabelas/itens/trajes.md
           - Metais Aleatórios: biblioteca/tabelas/metais-aleatorios.md
   # <<< publicar.py: Biblioteca

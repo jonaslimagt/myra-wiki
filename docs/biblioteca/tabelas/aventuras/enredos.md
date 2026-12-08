@@ -7,9 +7,9 @@ Role 1d2 e 1d8 para o enredo da aventura. Ele dá a estrutura da história, o ob
 | 1 | 1 | **Trabalho de Aventureiro** | Alguém contrata o grupo para acabar com um problema local |
 | 1 | 2 | **Jornada** | Chegar a um lugar distante; o caminho importa mais que o destino |
 | 1 | 3 | **Resgate** | Entrar em território inimigo, pegar algo ou alguém e voltar inteiro |
-| 1 | 4 | **Perseguição** | Caçar uma presa ou fugir de um caçador |
+| 1 | 4 | **Perseguição** | Alcançar quem já está à vista, ou escapar de quem está nos calcanhares |
 | 1 | 5 | **Conflito** | Facções prestes a se enfrentar; o grupo pode decidir o resultado |
-| 1 | 6 | **Diplomacia** | Um problema que não se resolve na força, só com conversa |
+| 1 | 6 | **Diplomacia** | Um problema que não se resolve na força: um conselho, um baile, um julgamento |
 | 1 | 7 | **Mistério** | Algo ruim aconteceu; descobrir como, por quê e quem foi |
 | 1 | 8 | **Golpe** | Tirar algo muito bem guardado de onde está, ou entrar onde não se deve, sem ser pego |
 | 2 | 1 | **Resistência** | Aguentar um ataque ou um desastre até o perigo passar ou a ajuda chegar |
@@ -17,9 +17,9 @@ Role 1d2 e 1d8 para o enredo da aventura. Ele dá a estrutura da história, o ob
 | 2 | 3 | **Competição** | Vencer rivais num torneio, numa corrida ou numa caça ao tesouro |
 | 2 | 4 | **Obra** | Construir, forjar ou fazer acontecer algo que outros querem impedir |
 | 2 | 5 | **Expurgo** | Retomar um lugar tomado por algo e garantir que não volte |
-| 2 | 6 | **Julgamento** | Reunir provas para mostrar a inocência ou a culpa de alguém |
-| 2 | 7 | **A DEFINIR** | |
-| 2 | 8 | **A DEFINIR** | |
+| 2 | 6 | **Fuga** | Sair de onde o grupo está preso: uma cela, uma emboscada, uma cidade hostil |
+| 2 | 7 | **Caçada** | Descobrir, rastrear e encontrar um alvo que ninguém sabe onde está |
+| 2 | 8 | **Duelo** | Um desafio aceito, e pouco tempo para se preparar |
 
 ### 1. Trabalho de Aventureiro
 
@@ -47,7 +47,7 @@ Algo ou alguém está preso em território hostil. O grupo entra, pega e volta. 
 
 ### 4. Perseguição
 
-Dois lados: um foge, o outro persegue. Role 1d6: no ímpar, o grupo é o caçador; no par, é a presa. É uma aventura de movimento e pressão constante. A presa está sempre um passo à frente; o caçador está sempre nos calcanhares.
+Dois lados: um foge, o outro persegue. Role 1d6: no ímpar, o grupo é o caçador; no par, é a presa. É uma cena contínua, de movimento e pressão constante, em que o alvo já está à vista: ninguém precisa descobrir onde ele está, só alcançá-lo ou escapar dele, trecho após trecho. A presa está sempre um passo à frente; o caçador está sempre nos calcanhares.
 
 - **Objetivo:** capturar (se o grupo caça) ou escapar (se o grupo foge).
 - **Peças:** o outro lado ×1 (Elenco ou Ameaças). O motivo ×1 (Objetos, algo que a presa carrega; ou Eventos, algo que a presa causou ou pode resolver). Locais ×3 (por onde a perseguição passa; se a presa sair do último, está a salvo). Elenco ×2 (gente pelo caminho; qualquer um pode ajudar ou entregar o grupo).
@@ -65,9 +65,12 @@ Duas ou mais facções disputam o mesmo lugar ou a mesma coisa e estão a um pas
 
 O problema não se resolve com armas. Um julgamento, um conselho de nobres, um baile onde é preciso arrancar um segredo ou cair nas graças de alguém. Há farpas, chantagem e boatos, mas qualquer violência põe tudo a perder.
 
-- **Objetivo:** convencer alguém ou impedir que algo aconteça.
+Num julgamento, alguém foi acusado e o veredito se aproxima: num tribunal, numa assembleia de anciãos, diante de um conselho de magos ou de uma multidão com tochas. O grupo reúne provas e testemunhas para mostrar a inocência ou a culpa do acusado, enquanto alguém tenta calar uma testemunha ou plantar uma prova falsa.
+
+- **Objetivo:** convencer alguém, provar a inocência ou a culpa de alguém, ou impedir que algo aconteça.
 - **Peças:** o que está em jogo ×1 (Elenco, inocentar ou conquistar alguém; Objetos, conseguir algo; Eventos, reunir apoio contra um problema). Elenco ×1d4 (quem se opõe ao grupo). Locais ×1 (o terreno neutro onde todos se encontram).
-- **Arco:** *Investigar* os interesses e os segredos de cada um. *Desafio* nos bastidores. *Clímax* na sessão, na votação ou no baile.
+- **Num julgamento:** Elenco ×3 (o acusado; quem acusa; quem julga). Eventos ×1 (o fato em julgamento). Provas ×3 (role 1d3 para cada: 1 Elenco, uma testemunha; 2 Objetos, uma prova; 3 Locais, onde o fato aconteceu).
+- **Arco:** *Investigar* os interesses e os segredos de cada um. *Desafio* nos bastidores. *Clímax* na sessão, na votação, no baile ou no veredito.
 
 ### 7. Mistério
 
@@ -125,10 +128,26 @@ Algo tomou um lugar que já foi de alguém: mortos-vivos numa abadia, uma praga 
 - **Peças:** Locais ×1 (o lugar tomado). Ameaças ×2 (o que ocupa o lugar; a fonte, o que mantém a ocupação viva). Elenco ×1 (quem quer o lugar de volta, ou quem o perdeu). Objetos ×1 (a chave do problema: o que sela, bane ou atrai a ameaça).
 - **Arco:** *Investigar* a história do lugar e o que aconteceu ali. *Desafio* nas partes tomadas. *Clímax* na fonte.
 
-### 14. Julgamento
+### 14. Fuga
 
-Alguém foi acusado, e o veredito se aproxima: num tribunal, numa assembleia de anciãos, diante de um conselho de magos ou de uma multidão com tochas. O grupo reúne provas e testemunhas para mostrar a inocência ou a culpa do acusado, enquanto alguém tenta calar uma testemunha e plantar uma prova falsa. A diferença para o Mistério é que aqui o suspeito já tem nome; o que importa é descobrir a verdade e convencer quem julga.
+O grupo está preso: numa cela, numa emboscada sem saída, numa cidade que se voltou contra ele, numa masmorra que se fechou, num trabalho que foi obrigado a aceitar. Ficar custa caro, e sair exige plano, aliados e o momento certo. A diferença para a Perseguição é que a aventura começa num lugar fechado: o desafio é sair, não correr.
 
-- **Objetivo:** provar.
-- **Peças:** Elenco ×3 (o acusado; quem acusa; quem julga). Eventos ×1 (o fato em julgamento). Provas ×3 (role 1d3 para cada: 1 Elenco, uma testemunha; 2 Objetos, uma prova; 3 Locais, onde o fato aconteceu). Ameaças ×1 (quem tenta sumir com as provas).
-- **Arco:** *Investigar* as provas. *Desafio* quando alguém ataca uma testemunha ou uma prova. *Clímax* no julgamento, quando a última prova aparece.
+- **Objetivo:** escapar.
+- **Peças:** Locais ×1 (a prisão: o lugar ou a situação que prende o grupo). Elenco ×2 (o carcereiro, contra; alguém lá dentro, a favor). Ameaças ×1 (quem vigia a saída). Objetos ×1 (o que o grupo precisa para sair: uma chave, um mapa, o equipamento confiscado). Eventos ×1 (a brecha, o momento em que a fuga fica possível).
+- **Arco:** *Investigar* a prisão e as saídas. *Desafio* para juntar os meios e os aliados. *Clímax* na saída, quando a brecha se abre.
+
+### 15. Caçada
+
+O grupo tem um alvo: uma fera que causa problemas, algo que serve de ingrediente, uma espécie invasora, um criminoso procurado, uma entidade importante que precisa ser escondida, ou alguém que está sendo caçado e precisa de proteção. Ninguém sabe ao certo onde ele está, nem tudo o que ele é capaz de fazer. O grupo precisa descobrir as características do alvo e como neutralizá-las, explorar o território, seguir o rastro e chegar até ele, enquanto outros grupos correm atrás do mesmo alvo para caçá-lo, capturá-lo ou extraí-lo antes. Ao encontrá-lo, cumpre o que veio fazer. A diferença para a Perseguição é que aqui o alvo não está à vista: a aventura é a busca, não a corrida.
+
+- **Objetivo:** encontrar o alvo antes dos outros, e abatê-lo, capturá-lo, levá-lo a outro lugar ou protegê-lo.
+- **Peças:** o alvo ×1 (Elenco ou Ameaças). Pistas ×3 (role 1d3 para cada: 1 Elenco, quem sabe algo sobre o alvo; 2 Objetos, o que revela uma força ou uma fraqueza dele; 3 Locais, onde ele passou). Locais ×1 (o território onde ele se esconde). Rivais ×1d3 (Elenco ou Ameaças: outros grupos atrás do mesmo alvo, ou quem o protege). Se o alvo precisa ser levado a outro lugar, Locais +1 (o destino).
+- **Arco:** *Investigar* quem é o alvo e do que é capaz. *Desafio* ao rastreá-lo pelo território, preparando-se contra as suas forças. *Clímax* no encontro, ou na entrega, se o alvo precisa chegar a outro lugar.
+
+### 16. Duelo
+
+Alguém desafia o grupo, ou um dos personagens: um rival, um campeão, um nobre ofendido, uma criatura que só respeita a força. A data e as regras estão marcadas e, até lá, o grupo se prepara: treina, procura uma arma, estuda o oponente e descobre quem quer roubar no jogo. A diferença para a Competição é que há um só adversário, e é pessoal.
+
+- **Objetivo:** vencer, ou sair do duelo com honra.
+- **Peças:** Elenco ×2 (o desafiante; quem testemunha ou julga o duelo). Objetos ×1 (o que pode virar o jogo: uma arma, um segredo do oponente). Locais ×2 (onde o grupo se prepara; o campo do duelo). Ameaças ×1 (quem quer garantir o resultado na trapaça).
+- **Arco:** *Investigar* o oponente. *Desafio* na preparação e contra as sabotagens. *Clímax* no duelo.

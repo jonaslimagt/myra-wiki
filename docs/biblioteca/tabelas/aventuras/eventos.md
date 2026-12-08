@@ -32,7 +32,7 @@ Algo dá errado sem culpa de ninguém, na pior hora possível. Raramente decide 
 
 ### 2. Anomalia
 
-O mundo deixa de seguir as próprias regras: um dia que se repete, a gravidade que some, corpos trocados. Em Myra quase sempre há uma causa, como mana instável, um Rasgo ou a Feéria vazando.
+O mundo deixa de seguir as próprias regras: um dia que se repete, a gravidade que some, corpos trocados. Outras formas: uma noite sem fim, sombras que se soltam dos donos, estradas que mudam de lugar, os mortos que voltam a falar. Em Myra quase sempre há uma causa, como mana instável, um Rasgo ou a Feéria vazando.
 
 | Patamar | Exemplos |
 |---------|----------|
@@ -54,7 +54,7 @@ Uma festa, uma coroação, um torneio, um casamento, até um funeral. Muita gent
 
 ### 4. Chegada
 
-Alguém ou algo novo entra em cena e muda o equilíbrio. Não é bom nem ruim de saída: depende do que traz.
+Alguém ou algo novo entra em cena e muda o equilíbrio. Também vale o contrário, quando muita gente parte de uma vez: um êxodo, uma expulsão, um povo inteiro que se muda. Não é bom nem ruim de saída: depende do que traz, ou do que leva.
 
 | Patamar | Exemplos |
 |---------|----------|
@@ -65,7 +65,7 @@ Alguém ou algo novo entra em cena e muda o equilíbrio. Não é bom nem ruim de
 
 ### 5. Conflito
 
-Lados se enfrentam, e o grupo fica no meio: de uma briga de rua a uma guerra entre nações. Obriga a pensar em escala maior e fecha caminhos.
+Lados se enfrentam, e o grupo fica no meio: de uma briga de rua a uma guerra entre nações. Obriga a pensar em escala maior e fecha caminhos. Às vezes o conflito é entre quem manda e quem obedece: um decreto (toque de recolher, proibição de magia, de armas ou de festas, um imposto novo, um alistamento) ou uma onda de crimes (roubos, assassinatos, uma fuga em massa da prisão, um matador em série).
 
 | Patamar | Exemplos |
 |---------|----------|
@@ -87,7 +87,7 @@ Algo a favor do grupo: um item, um abrigo, um aliado, uma oportunidade. Dá ao g
 
 ### 7. Fenômeno Natural
 
-Tempestade, terremoto, nevasca, enchente, incêndio. Algo fora de controle, que lembra que o grupo é mortal.
+Tempestade, terremoto, nevasca, enchente, incêndio, e também o estranho: chuva de peixes, aurora fora de época, nuvem de cinzas. Algo fora de controle, que lembra que o grupo é mortal.
 
 | Patamar | Exemplos |
 |---------|----------|
@@ -109,7 +109,7 @@ Os dois lados querem algo e precisam ceder: um leilão, um tratado, um suborno, 
 
 ### 9. Praga
 
-Uma doença, maldição ou veneno impessoal, que se espalha. Não se vence com espada, e pode ser o objetivo de toda a aventura.
+Uma doença, maldição ou veneno impessoal, que se espalha. Também pode ser a falta do que não podia faltar: grãos, água, sal, remédio, mana. Não se vence com espada, e pode ser o objetivo de toda a aventura.
 
 | Patamar | Exemplos |
 |---------|----------|

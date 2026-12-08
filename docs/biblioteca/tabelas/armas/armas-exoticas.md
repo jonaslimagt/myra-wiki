@@ -1,30 +1,36 @@
 # Armas Exóticas
 
-Role 1d4 e 1d12 para sortear uma arma exótica: um resultado ímpar no 1d4 usa o primeiro bloco, um resultado par usa o segundo, e o 1d12 escolhe a arma.
+Role 1d3 e 1d10 para sortear uma arma exótica: o 1d3 escolhe o bloco e o 1d10, a arma dentro dele.
 
-|    1d4    | 1d12 |               Arma               |
-| :-------: | :--: | :------------------------------: |
-| 1 (ímpar) |  1   |            um Açoite             |
-| 1 (ímpar) |  2   |             um Arpão             |
-| 1 (ímpar) |  3   |           uma Balestra           |
-| 1 (ímpar) |  4   |     uma Corrente de Espinhos     |
-| 1 (ímpar) |  5   |            um Chakram            |
-| 1 (ímpar) |  6   |            um Chicote            |
-| 1 (ímpar) |  7   |         um Dardo e Corda         |
-| 1 (ímpar) |  8   |       uma Espada Bastarda        |
-| 1 (ímpar) |  9   |        uma Espada Canora         |
-| 1 (ímpar) |  10  |      uma Espada de Execução      |
-| 1 (ímpar) |  11  |       uma Lança de Falange       |
-| 1 (ímpar) |  12  |            uma Katana            |
-|  2 (par)  |  1   |            uma Kopesh            |
-|  2 (par)  |  2   |        uma Maça de Guerra        |
-|  2 (par)  |  3   |         um Machado Anão          |
-|  2 (par)  |  4   |       um Machado de Haste        |
-|  2 (par)  |  5   |        um Machado Táurico        |
-|  2 (par)  |  6   |            um Marrão             |
-|  2 (par)  |  7   |        um Martelo Meteoro        |
-|  2 (par)  |  8   |           uma Rapieira           |
-|  2 (par)  |  9   |             uma Rede             |
-|  2 (par)  |  10  |         um Sabre Élfico          |
-|  2 (par)  |  11  |          uma Wakizashi           |
-|  2 (par)  |  12  | **Escolha ou rerrole na tabela** |
+| 1d3 | 1d10 | Arma |
+| :-: | :--: | :--: |
+| 1 | 1 | um Açoite |
+| 1 | 2 | um Arpão |
+| 1 | 3 | uma Balestra |
+| 1 | 4 | um Bastão de Três Partes |
+| 1 | 5 | um Chakram |
+| 1 | 6 | um Chicote |
+| 1 | 7 | uma Clava Cravejada |
+| 1 | 8 | uma Corrente de Espinhos |
+| 1 | 9 | um Dardo e Corda |
+| 1 | 10 | uma Espada Bastarda |
+| 2 | 1 | uma Espada Canora |
+| 2 | 2 | uma Espada de Execução |
+| 2 | 3 | um Kanabo |
+| 2 | 4 | uma Katana |
+| 2 | 5 | uma Katar |
+| 2 | 6 | uma Kopesh |
+| 2 | 7 | uma Lança de Falange |
+| 2 | 8 | uma Maça de Guerra |
+| 2 | 9 | um Machado Anão |
+| 2 | 10 | um Machado de Haste |
+| 3 | 1 | um Machado Táurico |
+| 3 | 2 | um Marrão |
+| 3 | 3 | um Martelo Meteoro |
+| 3 | 4 | um Nunchaku |
+| 3 | 5 | uma Rapieira |
+| 3 | 6 | uma Rede |
+| 3 | 7 | um Sabre Élfico |
+| 3 | 8 | um Sai |
+| 3 | 9 | uma Tonfa |
+| 3 | 10 | uma Wakizashi |

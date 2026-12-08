@@ -49,7 +49,7 @@ O gancho é a ideia que puxa o grupo para a história. Depois de rolar os [Enred
 | 2 | **Fracasso** | Um erro custa caro |
 | 3 | **Roubo** | Algo é tirado do grupo |
 | 4 | **Recompensa** | Há um preço pela cabeça de alguém |
-| 5 | **Caçada** | Alguém precisa ser trazido de volta |
+| 5 | **Flagrante** | O grupo pega alguém no ato |
 | 6 | **Segredo** | Saber demais é perigoso |
 | 7 | **Pegadas** | Marcas recentes levam a alguém |
 | 8 | **Afronta** | Alguém fez mal ao grupo e fugiu |
@@ -72,7 +72,7 @@ O gancho é a ideia que puxa o grupo para a história. Depois de rolar os [Enred
 | 1d8 | Gancho | Em poucas palavras |
 |-----|--------|--------------------|
 | 1 | **Pacto** | Uma promessa prende alguém |
-| 2 | **Ultimato** | Uma das partes deu um prazo |
+| 2 | **Acusação** | Alguém precisa provar a inocência |
 | 3 | **Convite** | Uma porta se abre para o grupo |
 | 4 | **Representação** | O grupo fala em nome de outro |
 | 5 | **Aliança** | Algo importante está por um fio |
@@ -171,15 +171,41 @@ O gancho é a ideia que puxa o grupo para a história. Depois de rolar os [Enred
 | 7 | **Profanação** | Alguém do grupo acordou o que estava lá |
 | 8 | **Último desejo** | Alguém morreu pedindo que o lugar fosse libertado |
 
-### 14. Julgamento
+### 14. Fuga
 
 | 1d8 | Gancho | Em poucas palavras |
 |-----|--------|--------------------|
-| 1 | **Defesa** | O acusado pede ajuda ao grupo |
-| 2 | **Banco dos réus** | Alguém do grupo é o acusado |
-| 3 | **Clamor** | A vítima quer justiça, e ninguém escuta |
-| 4 | **Depoimento** | O grupo viu algo e é chamado a falar |
-| 5 | **Júri** | O grupo é chamado a julgar |
-| 6 | **Injustiça** | O veredito já foi dado, e está errado |
-| 7 | **Suborno** | Alguém paga para o grupo achar o culpado que ele quer |
-| 8 | **Forca** | O condenado morre ao amanhecer |
+| 1 | **Captura** | O grupo acorda preso |
+| 2 | **Cerco** | Uma emboscada fecha todas as saídas |
+| 3 | **Hostilidade** | A cidade inteira se volta contra o grupo |
+| 4 | **Desabamento** | O caminho de volta se fechou |
+| 5 | **Servidão** | O grupo é obrigado a trabalhar para alguém |
+| 6 | **Sentença** | O grupo foi condenado, e a execução tem data |
+| 7 | **Companheiro** | Alguém preso junto com o grupo conhece uma saída |
+| 8 | **Exílio** | O grupo foi levado para longe, sem meios de voltar |
+
+### 15. Caçada
+
+| 1d8 | Gancho | Em poucas palavras |
+|-----|--------|--------------------|
+| 1 | **Flagelo** | O alvo está causando problemas |
+| 2 | **Ingrediente** | O alvo é a cura ou a chave para algo |
+| 3 | **Deslocado** | O alvo está no lugar errado e precisa ir para outro |
+| 4 | **Foragido** | O alvo é perigoso e está à solta |
+| 5 | **Desertor** | O alvo quer mudar de lado, e todos o procuram |
+| 6 | **Caçado** | O alvo é importante, e os caçadores estão mais perto |
+| 7 | **Extração** | Outros já estão a caminho para levar o alvo |
+| 8 | **Sumiço** | O alvo desapareceu sem deixar rastro |
+
+### 16. Duelo
+
+| 1d8 | Gancho | Em poucas palavras |
+|-----|--------|--------------------|
+| 1 | **Ofensa** | Alguém do grupo ofendeu quem não devia |
+| 2 | **Honra** | O grupo defende a honra de alguém |
+| 3 | **Campeão** | O grupo luta em nome de outro |
+| 4 | **Revanche** | Um inimigo derrotado volta para outra luta |
+| 5 | **Costume** | Uma tradição local exige o duelo |
+| 6 | **Prova** | Vencer abre uma porta: uma ordem, um título, um direito |
+| 7 | **Herança** | Um duelo marcado há uma geração cai sobre o grupo |
+| 8 | **Fama** | Alguém quer o nome do grupo |
