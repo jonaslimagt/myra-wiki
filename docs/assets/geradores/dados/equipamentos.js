@@ -3,85 +3,92 @@
 // Categorias de armas e objetos usadas nos padrões de equipamento.
 export const WEAPON_CATEGORIES = {
   armas_leve: [
-    'Açoite', 'Adaga', 'Azagaia', 'Besta Leve', 'Besta Pesada', 'Bordão', 'Boleadeira',
-    'Broquel', 'Bumerangue', 'Cassetete', 'Chakram', 'Chicote', 'Cimitarra', 'Clava',
-    'Escudo Leve', 'Espada Canora', 'Espada Curta', 'Espada Longa', 'Foice', 'Funda', 'Gancho',
-    'Garrucha', 'Gládio', 'Katana', 'Katar', 'Kopesh', 'Lança', 'Maça', 'Maça-Estrela',
-    'Maça de Guerra', 'Machadinha', 'Machado de Batalha', 'Machado de Lenha', 'Mangual',
-    'Manopla', 'Neko-te', 'Nunchaku', 'Picareta', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor',
-    'Porrete', 'Punhal', 'Punho de Macaco', 'Rapieira', 'Sabre', 'Soqueira', 'Shuriken',
-    'Wakizashi'
+    'Açoite', 'Adaga', 'Adaga de Soco', 'Adaga Oposta', 'Azagaia', 'Besta Leve', 'Besta Pesada',
+    'Boleadeira', 'Bordão', 'Broquel', 'Bumerangue', 'Cassetete', 'Chakram', 'Chicote',
+    'Cimitarra', 'Cinquedea', 'Clava', 'Escudo Leve', 'Espada Canora', 'Espada Curta',
+    'Espada Longa', 'Florete', 'Foice', 'Funda', 'Gancho', 'Garrucha', 'Gládio', 'Katana',
+    'Khanjar', 'Kopesh', 'Lança', 'Maça', 'Maça de Guerra', 'Maça-Estrela', 'Machadinha',
+    'Machado de Batalha', 'Machado de Lenha', 'Mangual', 'Manopla', 'Neko-te', 'Picareta',
+    'Pistola', 'Pistola-Punhal', 'Pistola-Tambor', 'Porrete', 'Punhal', 'Punho de Macaco',
+    'Rapieira', 'Sabre Élfico', 'Shuriken', 'Soqueira', 'Traque', 'Wakizashi'
   ],
   armas: [
-    'Açoite', 'Adaga', 'Alabarda', 'Alfange', 'Arcabuz', 'Arco Curto', 'Arco Longo',
-    'Aríete Portátil', 'Arpão', 'Azagaia', 'Bacamarte', 'Baioneta', 'Balestra', 'Bazuca',
-    'Besta Dupla', 'Besta Leve', 'Besta Pesada', 'Besta de Repetição', 'Bico de Corvo', 'Bo',
-    'Boleadeira', 'Bordão', 'Broquel', 'Bumerangue', 'Cassetete', 'Canhão Portátil', 'Chakram',
-    'Chicote', 'Cimitarra', 'Clava', 'Corrente de Espinhos', 'Dardo e Corda', 'Escudo Leve',
-    'Escudo Pesado', 'Espada Bastarda', 'Espada Canora', 'Espada Curta', 'Espada Longa',
-    'Estilingue', 'Foice', 'Funda', 'Gadanho', 'Gancho', 'Garrucha', 'Gládio', 'Katana', 'Katar',
-    'Kopesh', 'Lança', 'Lança-Chamas', 'Lança de Cavalaria', 'Maça', 'Maça-Estrela',
-    'Maça de Guerra', 'Machadinha', 'Machado de Batalha', 'Machado de Guerra',
-    'Machado de Haste', 'Machado de Lenha', 'Malho', 'Mangual', 'Manopla', 'Marrão', 'Marreta',
-    'Martelo de Guerra', 'Martelo Longo', 'Martelo Meteoro', 'Montante', 'Mosquete', 'Neko-te',
-    'Nunchaku', 'Picareta', 'Pique', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor', 'Porrete',
-    'Punhal', 'Punho de Macaco', 'Rapieira', 'Rede', 'Sabre', 'Shuriken', 'Tacape', 'Tetsubo',
-    'Wakizashi', 'Zarabatana'
+    'Açoite', 'Adaga', 'Adaga de Soco', 'Adaga Oposta', 'Alabarda', 'Arcabuz', 'Arco Curto',
+    'Arco de Guerra', 'Arco Longo', 'Arpão', 'Azagaia', 'Bacamarte', 'Baioneta', 'Balestra',
+    'Bastão de Três Partes', 'Bazuca', 'Besta de Repetição', 'Besta Dupla', 'Besta Leve',
+    'Besta Pesada', 'Bico de Corvo', 'Boleadeira', 'Bordão', 'Broquel', 'Bumerangue',
+    'Canhão Portátil', 'Cassetete', 'Chakram', 'Chicote', 'Cimitarra', 'Cinquedea', 'Clava',
+    'Clava Cravejada', 'Corrente de Espinhos', 'Dardo e Corda', 'Escudo Leve', 'Escudo Pesado',
+    'Espada Bastarda', 'Espada Canora', 'Espada Curta', 'Espada de Execução', 'Espada Longa',
+    'Estilingue', 'Florete', 'Foice', 'Funda', 'Gadanho', 'Gancho', 'Garrucha', 'Gládio', 'Kanabo',
+    'Katana', 'Khanjar', 'Kopesh', 'Lança', 'Lança de Falange', 'Lança Montada', 'Lança-Chamas',
+    'Maça', 'Maça de Guerra', 'Maça-Estrela', 'Machadinha', 'Machado Anão', 'Machado de Batalha',
+    'Machado de Guerra', 'Machado de Haste', 'Machado de Lenha', 'Machado Táurico', 'Malho',
+    'Mangual', 'Manopla', 'Marrão', 'Marreta', 'Martelo de Guerra', 'Martelo Longo',
+    'Martelo Meteoro', 'Montante', 'Mosquete', 'Neko-te', 'Nunchaku', 'Picareta', 'Pique',
+    'Pistola', 'Pistola-Punhal', 'Pistola-Tambor', 'Porrete', 'Punhal', 'Punho de Macaco',
+    'Rapieira', 'Rede', 'Sabre Élfico', 'Sai', 'Shuriken', 'Soqueira', 'Tacape', 'Tetsubo',
+    'Tonfa', 'Traque', 'Wakizashi', 'Zarabatana'
   ],
   armas_melee: [
-    'Açoite', 'Adaga', 'Alabarda', 'Alfange', 'Aríete Portátil', 'Baioneta', 'Bico de Corvo',
-    'Bo', 'Bordão', 'Broquel', 'Cassetete', 'Chicote', 'Cimitarra', 'Clava',
-    'Corrente de Espinhos', 'Escudo Leve', 'Escudo Pesado', 'Espada Bastarda', 'Espada Canora',
-    'Espada Curta', 'Espada Longa', 'Foice', 'Gadanho', 'Gancho', 'Gládio', 'Katana', 'Katar',
-    'Kopesh', 'Lança', 'Lança de Cavalaria', 'Maça', 'Maça-Estrela', 'Maça de Guerra',
-    'Machadinha', 'Machado de Batalha', 'Machado de Guerra', 'Machado de Haste',
-    'Machado de Lenha', 'Malho', 'Mangual', 'Manopla', 'Marrão', 'Marreta', 'Martelo de Guerra',
-    'Martelo Longo', 'Martelo Meteoro', 'Montante', 'Neko-te', 'Nunchaku', 'Picareta', 'Pique',
-    'Porrete', 'Punhal', 'Punho de Macaco', 'Rapieira', 'Sabre', 'Tacape', 'Tetsubo',
-    'Wakizashi'
+    'Açoite', 'Adaga', 'Adaga de Soco', 'Adaga Oposta', 'Alabarda', 'Baioneta',
+    'Bastão de Três Partes', 'Bico de Corvo', 'Bordão', 'Broquel', 'Cassetete', 'Chicote',
+    'Cimitarra', 'Cinquedea', 'Clava', 'Clava Cravejada', 'Corrente de Espinhos', 'Escudo Leve',
+    'Escudo Pesado', 'Espada Bastarda', 'Espada Canora', 'Espada Curta', 'Espada de Execução',
+    'Espada Longa', 'Florete', 'Foice', 'Gadanho', 'Gancho', 'Gládio', 'Kanabo', 'Katana', 'Katar',
+    'Khanjar', 'Kopesh', 'Lança', 'Lança de Falange', 'Lança Montada', 'Maça', 'Maça de Guerra',
+    'Maça-Estrela', 'Machadinha', 'Machado Anão', 'Machado de Batalha', 'Machado de Guerra',
+    'Machado de Haste', 'Machado de Lenha', 'Machado Táurico', 'Malho', 'Mangual', 'Manopla',
+    'Marrão', 'Marreta', 'Martelo de Guerra', 'Martelo Longo', 'Martelo Meteoro', 'Montante',
+    'Neko-te', 'Nunchaku', 'Picareta', 'Pique', 'Porrete', 'Punhal', 'Punho de Macaco', 'Rapieira',
+    'Sabre Élfico', 'Sai', 'Soqueira', 'Tacape', 'Tetsubo', 'Tonfa', 'Wakizashi'
   ],
   armas_pesadas: [
-    'Alabarda', 'Aríete Portátil', 'Baioneta', 'Bico de Corvo', 'Clava', 'Corrente de Espinhos',
-    'Escudo Pesado', 'Espada Bastarda', 'Gadanho', 'Lança', 'Lança de Cavalaria',
-    'Maça de Guerra', 'Machado de Guerra', 'Machado de Haste', 'Malho', 'Marreta',
-    'Martelo de Guerra', 'Martelo Longo', 'Martelo Meteoro', 'Montante', 'Pique', 'Tetsubo'
+    'Alabarda', 'Baioneta', 'Bico de Corvo', 'Clava', 'Clava Cravejada', 'Corrente de Espinhos',
+    'Escudo Pesado', 'Espada Bastarda', 'Espada de Execução', 'Gadanho', 'Kanabo', 'Lança',
+    'Lança Montada', 'Maça de Guerra', 'Machado Anão', 'Machado de Guerra', 'Machado de Haste',
+    'Machado Táurico', 'Malho', 'Marreta', 'Martelo de Guerra', 'Martelo Longo', 'Martelo Meteoro',
+    'Montante', 'Pique', 'Tetsubo'
   ],
   laminas: [
-    'Adaga', 'Alfange', 'Cimitarra', 'Espada Bastarda', 'Espada Canora', 'Espada Curta',
-    'Espada Longa', 'Foice', 'Gládio', 'Katana', 'Katar', 'Kopesh', 'Montante', 'Punhal',
-    'Rapieira', 'Sabre', 'Wakizashi'
+    'Adaga', 'Adaga de Soco', 'Adaga Oposta', 'Cimitarra', 'Cinquedea', 'Espada Bastarda',
+    'Espada Canora', 'Espada Curta', 'Espada de Execução', 'Espada Longa', 'Florete', 'Foice',
+    'Gládio', 'Katana', 'Katar', 'Khanjar', 'Kopesh', 'Montante', 'Punhal', 'Rapieira',
+    'Sabre Élfico', 'Wakizashi'
   ],
   armas_haste: [
-    'Alabarda', 'Bico de Corvo', 'Lança', 'Lança de Cavalaria', 'Machado de Haste',
+    'Alabarda', 'Bico de Corvo', 'Lança', 'Lança de Falange', 'Lança Montada', 'Machado de Haste',
     'Martelo Longo', 'Pique'
   ],
   armas_exoticas: [
-    'Açoite', 'Arpão', 'Balestra', 'Corrente de Espinhos', 'Chakram', 'Chicote', 'Dardo e Corda',
-    'Espada Bastarda', 'Espada Canora', 'Lança de Falange', 'Katana', 'Katar', 'Kopesh',
-    'Maça de Guerra', 'Machado de Haste', 'Marrão', 'Martelo Meteoro', 'Nunchaku', 'Rede',
-    'Sabre', 'Wakizashi'
+    'Açoite', 'Arpão', 'Balestra', 'Bastão de Três Partes', 'Chakram', 'Chicote',
+    'Clava Cravejada', 'Corrente de Espinhos', 'Dardo e Corda', 'Espada Bastarda', 'Espada Canora',
+    'Espada de Execução', 'Kanabo', 'Katana', 'Katar', 'Kopesh', 'Lança de Falange',
+    'Maça de Guerra', 'Machado Anão', 'Machado de Haste', 'Machado Táurico', 'Marrão',
+    'Martelo Meteoro', 'Nunchaku', 'Rapieira', 'Rede', 'Sabre Élfico', 'Sai', 'Tonfa', 'Wakizashi'
   ],
   armas_monge: [
-    'Adaga', 'Alabarda', 'Alfange', 'Bo', 'Bordão', 'Cassetete', 'Chakram', 'Dardo e Corda',
-    'Escudo Leve', 'Espada Curta', 'Foice', 'Katana', 'Katar', 'Kopesh', 'Lança', 'Maça',
-    'Mangual', 'Manopla', 'Martelo Meteoro', 'Neko-te', 'Nunchaku', 'Porrete', 'Punhal',
-    'Punho de Macaco', 'Sabre', 'Shuriken', 'Tetsubo', 'Wakizashi'
+    'Adaga', 'Adaga de Soco', 'Alabarda', 'Bastão de Três Partes', 'Bordão', 'Cassetete',
+    'Chakram', 'Cimitarra', 'Dardo e Corda', 'Escudo Leve', 'Espada Curta', 'Foice', 'Katana',
+    'Katar', 'Kopesh', 'Lança', 'Maça', 'Mangual', 'Manopla', 'Martelo Meteoro', 'Neko-te',
+    'Nunchaku', 'Porrete', 'Punhal', 'Punho de Macaco', 'Sabre Élfico', 'Sai', 'Shuriken',
+    'Tetsubo', 'Tonfa', 'Wakizashi'
   ],
   armas_distancia: [
     'Adaga', 'Arcabuz', 'Arco Curto', 'Arco de Guerra', 'Arco Longo', 'Arpão', 'Azagaia',
     'Bacamarte', 'Baioneta', 'Balestra', 'Bazuca', 'Besta Dupla', 'Besta Leve', 'Besta Pesada',
     'Besta de Repetição', 'Boleadeira', 'Bumerangue', 'Canhão Portátil', 'Chakram', 'Estilingue',
-    'Garrucha', 'Lança-Chamas', 'Machadinha', 'Mosquete', 'Pistola', 'Pistola-Punhal',
-    'Pistola-Tambor', 'Shuriken', 'Zarabatana'
+    'Garrucha', 'Lança-Chamas', 'Machadinha', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor',
+    'Shuriken', 'Traque', 'Zarabatana'
   ],
   armas_long_range: [
-    'Arcabuz', 'Arco de Guerra', 'Arco Longo', 'Bacamarte', 'Baioneta', 'Balestra',
-    'Besta Pesada', 'Mosquete'
+    'Arcabuz', 'Arco de Guerra', 'Arco Longo', 'Bacamarte', 'Baioneta', 'Balestra', 'Besta Pesada',
+    'Mosquete'
   ],
   bestas: ['Besta Dupla', 'Besta Leve', 'Besta Pesada', 'Besta de Repetição'],
   armas_fogo: [
     'Arcabuz', 'Bacamarte', 'Baioneta', 'Bazuca', 'Canhão Portátil', 'Garrucha', 'Lança-Chamas',
-    'Mosquete', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor'
+    'Mosquete', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor', 'Traque'
   ],
   pistolas: ['Garrucha', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor'],
   escudos: ['Broquel', 'Escudo de Couro', 'Escudo Leve', 'Escudo Pesado', 'Escudo Torre', 'Escudo Prancha'],
@@ -362,9 +369,9 @@ export const EQUIPMENT_PATTERNS = {
     'usando {armas_fogo} e {armas_leve}'
   ],
   ginete: [
-    'usando uma Lança de Cavalaria e {armas_leve}',
-    'usando uma Lança de Cavalaria e {armas}',
-    'usando uma Lança de Cavalaria e {escudos}'
+    'usando uma Lança Montada e {armas_leve}',
+    'usando uma Lança Montada e {armas}',
+    'usando uma Lança Montada e {escudos}'
   ],
   samurai: [
     'usando uma Katana e {armas_leve}',
