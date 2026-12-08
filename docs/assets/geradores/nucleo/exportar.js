@@ -23,7 +23,9 @@ function download(href, filename) {
   link.click();
 }
 
-export function exportPDF(character, element) {
+// opcoes.css: estilos a mais para a ficha; opcoes.origem: nome do gerador no rodapé;
+// opcoes.titulo: título da janela de impressão.
+export function exportPDF(character, element, opcoes = {}) {
   if (!element) return;
 
   // Clonar o elemento para manipulação
@@ -48,7 +50,7 @@ export function exportPDF(character, element) {
     <head>
       <meta charset="UTF-8">
       <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>${escapeHtml(character.race.name)} ${escapeHtml(character.class.name)} - Ficha Myra T20</title>
+      <title>${escapeHtml(opcoes.titulo ?? `${character.race?.name} ${character.class?.name} - Ficha Myra T20`)}</title>
       <style>
         @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&display=swap');
         @font-face { font-family: "Ventura Pulp DM"; src: url("${FONTE('Ventura_Pulp_DM/VenturaPulpDM-Regular.woff2')}") format("woff2"); }
@@ -108,8 +110,21 @@ export function exportPDF(character, element) {
         .money-breakdown strong { font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-weight: 400; font-size: 14pt; color: #b8860b; }
         .money-breakdown div + div { color: #6b6259; font-size: 9pt; }
         .character-card-footer { display: none; }
+        .character-details { margin: 0 22px; padding: 10px 0 0; border-top: 1px solid #dcd3c2; }
+        .details-title { display: block; font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-weight: 400; font-size: 14pt; color: #303f9f; }
+        .character-details .character-card-body { margin: 0; border-top: 0; padding-top: 6px; }
+        .detail-phrase { display: block; font-family: 'IBM Plex Serif', serif; font-style: italic; font-size: 9.5pt; color: #6b6259; }
+        .detail-note { font-size: 9pt; color: #ff6e42; }
 
         .character-id { margin-top: 10px; color: #6b6259; font-size: 8pt; text-align: center; }
+
+        /* Quebras de página: nunca separar um título do que vem logo depois,
+           nem cortar um campo ou um cartão no meio. */
+        h1, h2, h3, h4, .field-label, .details-title { break-after: avoid; page-break-after: avoid; }
+        .character-card-header, .character-description, .character-field, li { break-inside: avoid; page-break-inside: avoid; }
+        .character-card { overflow: visible; }
+
+        ${opcoes.css ?? ''}
 
         @media print {
           body { padding: 0; }
@@ -120,7 +135,7 @@ export function exportPDF(character, element) {
     <body>
       ${clone.outerHTML}
       <div class="character-id">
-        ID: ${escapeHtml(character.id)} · Gerado em ${new Date().toLocaleDateString('pt-BR')} · Myra, Gerador de Aventureiros
+        ID: ${escapeHtml(character.id)} · Gerado em ${new Date().toLocaleDateString('pt-BR')} · Myra, ${escapeHtml(opcoes.origem ?? 'Gerador de Aventureiros')}
       </div>
     </body>
     </html>
@@ -234,8 +249,34 @@ export function exportJSON(character) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function exportCharacter(type, character, element) {
-  if (type === 'pdf') exportPDF(character, element);
+export function exportCharacter(type, character, element, opcoes) {
+  if (type === 'pdf') exportPDF(character, element, opcoes);
   if (type === 'png') exportPNG(character, element);
   if (type === 'json') exportJSON(character);
+}
+
+// Botão "📤 Exportar" (PDF, imagem e JSON), o mesmo da ficha de aventureiro.
+export const MENU_EXPORTAR = `
+            <div class="export-menu">
+              <button type="button" class="btn btn-small" data-action="export-menu">📤 Exportar</button>
+              <div class="export-dropdown" hidden>
+                <button type="button" data-export="pdf">📄 PDF</button>
+                <button type="button" data-export="png">🖼️ Imagem</button>
+                <button type="button" data-export="json">🧬 JSON</button>
+              </div>
+            </div>`;
+
+// Trata um clique no menu. `obter()` devolve { dados, elemento, opcoes } do resultado atual.
+// Devolve true quando o clique era do menu.
+export function cliqueExportar(botao, obter) {
+  if (botao.dataset.action === 'export-menu') {
+    const menu = botao.nextElementSibling;
+    menu.hidden = !menu.hidden;
+    return true;
+  }
+  if (!botao.dataset.export) return false;
+  botao.closest('.export-dropdown').hidden = true;
+  const atual = obter();
+  if (atual?.dados) exportCharacter(botao.dataset.export, atual.dados, atual.elemento, atual.opcoes);
+  return true;
 }

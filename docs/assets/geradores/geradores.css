@@ -2873,3 +2873,106 @@ button * {
 .mesa-exportar .myra-mesa .character-actions { justify-content: flex-end; }
 .mesa-exportar__link { border-bottom: 2px dotted currentColor; }
 .mesa-exportar .character-card-header h3 .mesa-exportar__link { border-bottom-color: var(--mesa-laranja); }
+
+/* v0.10.6: Detalhes do Aventureiro (tabelas de Características) */
+.md-typeset .myra-mesa .character-details { margin: 0 1.3rem; padding: .9rem 0 0; border-top: 1px solid var(--mesa-linha); }
+.md-typeset .myra-mesa .details-title {
+  display: block; color: var(--mesa-azul); font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-size: 1.1rem; font-weight: 400;
+}
+.md-typeset .myra-mesa .character-details .character-card-body.two-column-layout { margin: 0; padding: .6rem 0 .4rem; border-top: 0; }
+.md-typeset .myra-mesa .character-details .field-label a { color: inherit; border-bottom: 1px dotted currentColor; text-decoration: none; }
+.md-typeset .myra-mesa .detail-phrase {
+  display: block; margin-top: .1rem; color: var(--md-default-fg-color--light);
+  font-family: "IBM Plex Serif", serif; font-size: .7rem; font-style: italic; line-height: 1.4;
+}
+.md-typeset .myra-mesa .detail-note { color: var(--mesa-laranja); font-size: .64rem; font-style: normal; }
+.md-typeset .myra-mesa .details-group select { width: 100%; }
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .details-title { color: #9fa8da; }
+
+
+/* Gerador de Monstros: lista de características com cadeado */
+.md-typeset .myra-mesa ul.monster-traits { display: grid; gap: .35rem; margin: .3rem 0 0; padding: 0; list-style: none; }
+.md-typeset .myra-mesa ul.monster-traits li.monster-trait {
+  display: flex; align-items: center; gap: .5rem; margin: 0; padding: .2rem .5rem .2rem .25rem;
+  border: 1px solid var(--mesa-linha); border-radius: .3rem; background: var(--mesa-papel2);
+}
+.md-typeset .myra-mesa .monster-trait .attribute-lock-btn { width: 1.5rem; height: 1.5rem; font-size: .65rem; }
+.md-typeset .myra-mesa .monster-trait__nome { flex: 1; font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-size: .9rem; }
+.md-typeset .myra-mesa .monster-trait__nome a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--mesa-laranja); }
+.md-typeset .myra-mesa .monster-trait__grupo { color: var(--md-default-fg-color--light); font-size: .58rem; white-space: nowrap; }
+.md-typeset .myra-mesa .monster-dica { color: var(--md-default-fg-color--light); font-size: .64rem; }
+.md-typeset .myra-mesa .monster-controls .control-group h3 { margin-top: 0; }
+
+/* ==========================================================
+   Gerador de Aventuras: peças da aventura em duas colunas
+   ========================================================== */
+.md-typeset .myra-mesa .aventura-card .character-field .field-label { display: flex; align-items: center; gap: .3rem; }
+.md-typeset .myra-mesa .aventura-card .field-label a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.md-typeset .myra-mesa .aventura-rolar {
+  margin-left: auto; padding: 0 .3rem; border: 1px solid transparent; border-radius: .25rem;
+  background: none; font-size: .7rem; line-height: 1.4; cursor: pointer; filter: grayscale(1); opacity: .55;
+}
+.md-typeset .myra-mesa .aventura-rolar:hover,
+.md-typeset .myra-mesa .aventura-rolar:focus-visible { border-color: var(--mesa-laranja); filter: none; opacity: 1; }
+.md-typeset .myra-mesa .aventura-boato { margin: 0; font-family: "IBM Plex Serif", serif; font-style: italic; }
+.md-typeset .myra-mesa .aventura-junto { color: var(--md-default-fg-color--light); font-size: .68rem; }
+.md-typeset .myra-mesa .aventura-pecas { margin: 0 1.3rem; padding: .9rem 0 1.1rem; border-top: 1px solid var(--mesa-linha); }
+.md-typeset .myra-mesa .aventura-pecas__titulo {
+  margin: 0 0 .7rem; color: var(--md-default-fg-color); font-family: "Ventura Pulp DM", "DM Serif Display", serif;
+  font-size: 1.15rem !important; font-weight: 400 !important; letter-spacing: 0; text-transform: none;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif !important;
+}
+.md-typeset .myra-mesa .aventura-pecas__grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: .7rem; }
+.md-typeset .myra-mesa .aventura-peca {
+  margin: 0; padding: .6rem .75rem .65rem; break-inside: avoid;
+  background: var(--mesa-papel2); border: 1px solid var(--mesa-linha); border-left: 3px solid var(--mesa-azul); border-radius: .3rem;
+}
+.md-typeset .myra-mesa .aventura-peca--elenco { border-left-color: var(--mesa-laranja); }
+.md-typeset .myra-mesa .aventura-peca--ameacas { border-left-color: #c62828; }
+.md-typeset .myra-mesa .aventura-peca--locais { border-left-color: #2e7d32; }
+.md-typeset .myra-mesa .aventura-peca--objetos { border-left-color: #b8860b; }
+.md-typeset .myra-mesa .aventura-peca--eventos { border-left-color: #6a1b9a; }
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .aventura-peca--eventos { border-left-color: #b085d6; }
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .aventura-peca--locais { border-left-color: #66bb6a; }
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .aventura-peca--ameacas { border-left-color: #ef5350; }
+.md-typeset .myra-mesa .aventura-peca header { display: flex; align-items: flex-start; gap: .4rem; margin: 0; padding: 0; }
+.md-typeset .myra-mesa .aventura-peca__papel {
+  color: var(--md-default-fg-color--light); font-size: .58rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.35;
+}
+.md-typeset .myra-mesa .aventura-peca__papel small { display: block; font-weight: 600; letter-spacing: .02em; text-transform: none; font-size: .6rem; }
+.md-typeset .myra-mesa .aventura-peca__nome {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .4rem; margin: .2rem 0 0;
+  font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-size: 1.05rem; line-height: 1.25;
+}
+.md-typeset .myra-mesa .aventura-peca__nome a { color: inherit; text-decoration: none; border-bottom: 2px dotted var(--mesa-laranja); }
+.md-typeset .myra-mesa .aventura-peca__nome small { margin-left: auto; font-family: var(--md-text-font-family); font-size: .56rem; }
+.md-typeset .myra-mesa .aventura-peca__nome small a { color: var(--md-default-fg-color--light); border-bottom: 1px dotted currentColor; }
+.md-typeset .myra-mesa .aventura-lado {
+  padding: .05rem .4rem; border-radius: .2rem; font-family: var(--md-text-font-family); font-size: .56rem; font-weight: 700;
+  border: 1px solid currentColor;
+}
+.md-typeset .myra-mesa .aventura-lado--favor { color: #2e7d32; }
+.md-typeset .myra-mesa .aventura-lado--contra { color: #c62828; }
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .aventura-lado--favor { color: #81c784; }
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .aventura-lado--contra { color: #ef9a9a; }
+.md-typeset .myra-mesa .aventura-peca__exemplo {
+  margin: .25rem 0 0; color: var(--md-default-fg-color--light); font-family: "IBM Plex Serif", serif; font-style: italic; font-size: .66rem; line-height: 1.45;
+}
+.md-typeset .myra-mesa ul.aventura-detalhes { margin: .35rem 0 0; padding: 0; list-style: none; }
+.md-typeset .myra-mesa ul.aventura-detalhes li {
+  margin: 0; padding: .2rem 0; border-top: 1px dotted var(--mesa-linha); font-size: .68rem; line-height: 1.4;
+}
+.md-typeset .myra-mesa ul.aventura-detalhes li::before { content: none; }
+.md-typeset .myra-mesa .aventura-detalhe__rotulo {
+  margin-right: .25rem; color: var(--md-default-fg-color--light); font-size: .56rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+}
+.md-typeset .myra-mesa .aventura-detalhe__rotulo a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.md-typeset .myra-mesa .aventura-aviso { color: #c62828; }
+[data-md-color-scheme="slate"] .md-typeset .myra-mesa .aventura-aviso { color: #ef9a9a; }
+.md-typeset .myra-mesa .history-card-footer .btn-history-delete { margin-left: auto; }
+.mesa-exportar .myra-mesa .aventura-pecas__grade { grid-template-columns: 1fr 1fr !important; }
+
+/* ---------- Gerador de NPCs ---------- */
+.md-typeset .myra-mesa .npc-dica { color: var(--md-default-fg-color--light); font-size: .64rem; }
+.md-typeset .myra-mesa .npc-controls .control-group h3 { margin-top: 0; }
+.md-typeset .myra-mesa .npc-controls .control-row + .control-row { margin-top: .35rem; }

@@ -20,6 +20,7 @@ import { bindShortcuts } from '../nucleo/teclado.js';
 import { capitalize, escapeHtml as e } from '../nucleo/texto.js';
 import { bindPreviews } from '../nucleo/previa.js';
 import { wikiUrl } from '../nucleo/wiki.js';
+import { DETAIL_MODES, generateDetails } from './detalhes.js';
 import {
   NONE,
   RANDOM,
@@ -34,8 +35,8 @@ import {
 
 // As chaves de armazenamento são as mesmas da versão antiga, para manter o histórico.
 const settings = createStore('myraCharacterGenerator', { locks: {}, lockedValues: {} });
-// Opções de caixa de marcar. Padrão: espécies todas iguais; organizações de Myra ligadas.
-const DEFAULT_OPTIONS = { speciesTable: false, organizations: true };
+// Opções. Padrão: espécies todas iguais; organizações de Myra ligadas; detalhes básicos.
+const DEFAULT_OPTIONS = { speciesTable: false, organizations: true, details: 'basico' };
 const history = createHistory('myraCharacterHistory');
 
 // Campo da tela -> nome da escolha em generateAdventurer().
@@ -190,6 +191,12 @@ function controlsHTML() {
         <select id="complication-select" class="form-select">${randomOption}${COMPLICATIONS.map((c) => option(c, capitalize(c))).join('')}</select>
         ${lockButton('complication')}
       </div>
+    </div>
+
+    <div class="control-group details-group">
+      <h3>📜 Detalhes do Aventureiro</h3>
+      <select id="details-mode" class="form-select">${DETAIL_MODES.map((m) => option(m.id, m.label)).join('')}</select>
+      <span class="attribute-helper-text">Rola nas ${link('biblioteca/tabelas/caracteristicas/caracteristicas.md', 'tabelas de Características')}. Os detalhes só dão cor: nunca repetem a complicação, a origem ou a devoção.</span>
     </div>`;
 }
 
@@ -237,6 +244,36 @@ function traitsField(traits) {
   );
   return field('✨ Características Adicionais', `<ul class="traits-list" style="margin: 0.2em 0 0; padding-left: 1.1em;">${items.join('')}</ul>`);
 }
+
+// Detalhes do Aventureiro: cada campo leva à tabela de Características de onde saiu.
+function detailValue(d) {
+  const phrase = d.phrase ? ` <span class="detail-phrase">${e(d.phrase)}</span>` : '';
+  const note = d.note ? ` <em class="detail-note">(${e(d.note)})</em>` : '';
+  return `<strong>${e(d.value)}</strong>${phrase}${note}`;
+}
+
+function detailsHTML(details) {
+  if (!details?.items?.length) return '';
+  const fields = details.items.map((d) => {
+    const value = d.list
+      ? `<ul class="details-list">${d.list
+          .map((l) => `<li title="${e(l.phrase ?? '')}">${l.label ? `${e(l.label)}: ` : ''}<strong>${e(l.value)}</strong>${l.note ? ` <em class="detail-note">(${e(l.note)})</em>` : ''}</li>`)
+          .join('')}</ul>`
+      : detailValue(d);
+    return field(link(d.wiki, d.label), value);
+  });
+  const half = Math.ceil(fields.length / 2);
+  return `
+      <div class="character-details">
+        <strong class="details-title">📜 Detalhes do Aventureiro</strong>
+        <div class="character-card-body two-column-layout details-body">
+          <div class="column left-column"><div class="column-content">${fields.slice(0, half).join('')}</div></div>
+          <div class="column right-column"><div class="column-content">${fields.slice(half).join('')}</div></div>
+        </div>
+      </div>`;
+}
+
+const fullText = (character) => [character.description, character.details?.text].filter(Boolean).join('\n\n');
 
 function cardHTML(character) {
   const species = SPECIES[character.race.id];
@@ -290,10 +327,12 @@ function cardHTML(character) {
           }
         </div></div>
       </div>
+      ${detailsHTML(character.details)}
       <div class="character-card-footer">
         <div class="character-actions">
           <div class="character-buttons">
             <button type="button" class="btn btn-small" data-action="copy">📋 Copiar Descrição</button>
+            <button type="button" class="btn btn-small" data-action="reroll-details" title="Rola só os detalhes de novo, sem mudar o resto">🎲 Novos detalhes</button>
             <div class="export-menu">
               <button type="button" class="btn btn-small" data-action="export-menu">📤 Exportar</button>
               <div class="export-dropdown" hidden>
@@ -484,9 +523,21 @@ export function mount(root) {
     for (const [name, choice] of Object.entries(FIELDS)) choices[choice] = select(name).value;
     choices.speciesMode = state.options.speciesTable ? SPECIES_TABLE : 'igual';
     choices.useOrganizations = state.options.organizations;
+    choices.details = state.options.details;
     const character = generateAdventurer(choices);
     show(character);
     for (const warning of character.warnings ?? []) toast(warning, 'warning');
+  }
+
+  // Rola só os Detalhes do Aventureiro de novo (no modo escolhido; em "Sem detalhes", usa o básico).
+  function rerollDetails() {
+    if (!current) return;
+    const mode = state.options.details === 'none' ? 'basico' : state.options.details;
+    const details = generateDetails(
+      { complication: current.complication, origin: current.originBase ?? current.origin, devotionId: current.devotion?.id },
+      mode
+    );
+    show({ ...current, details });
   }
 
   function save() {
@@ -532,6 +583,7 @@ export function mount(root) {
     renderHistory([]);
     $('#option-species-table').checked = state.options.speciesTable;
     $('#option-organizations').checked = state.options.organizations;
+    $('#details-mode').value = state.options.details;
     refreshOrigins();
     applyLocks();
     toast('Todos os dados foram limpos!', 'success');
@@ -566,7 +618,8 @@ export function mount(root) {
       case 'clear': return clearAll();
       case 'toggle-controls': return toggleControls();
       case 'load': return load(Number(target.dataset.index));
-      case 'copy': return copyText(current.description);
+      case 'copy': return copyText(fullText(current));
+      case 'reroll-details': return rerollDetails();
       case 'export-menu': {
         const menu = target.nextElementSibling;
         menu.hidden = !menu.hidden;
@@ -575,6 +628,10 @@ export function mount(root) {
   });
 
   root.addEventListener('change', (event) => {
+    if (event.target.id === 'details-mode') {
+      state.options.details = event.target.value;
+      return saveSettings();
+    }
     if (event.target.id === 'option-species-table' || event.target.id === 'option-organizations') {
       state.options.speciesTable = $('#option-species-table').checked;
       state.options.organizations = $('#option-organizations').checked;
@@ -605,6 +662,7 @@ export function mount(root) {
   }
   $('#option-species-table').checked = state.options.speciesTable;
   $('#option-organizations').checked = state.options.organizations;
+  $('#details-mode').value = state.options.details;
   refreshDependents();
   renderHistory();
   toggleControls(); // controles começam abertos, como antes

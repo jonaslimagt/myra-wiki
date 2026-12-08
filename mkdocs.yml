@@ -449,12 +449,38 @@ nav:
               - Quinquilharias: biblioteca/tabelas/itens/quinquilharias.md
               - Trajes: biblioteca/tabelas/itens/trajes.md
           - Metais Aleatórios: biblioteca/tabelas/metais-aleatorios.md
+          - Profissões:
+              - Introdução: biblioteca/tabelas/profissoes/profissoes.md
+              - Classe Social e Profissão: biblioteca/tabelas/profissoes/classe-social-e-profissao.md
+              - Patamar do NPC: biblioteca/tabelas/profissoes/patamar-do-npc.md
+              - Profissões da Aventura: biblioteca/tabelas/profissoes/profissoes-da-aventura.md
+              - Profissões da Casa: biblioteca/tabelas/profissoes/profissoes-da-casa.md
+              - Profissões da Corte: biblioteca/tabelas/profissoes/profissoes-da-corte.md
+              - Profissões da Cura: biblioteca/tabelas/profissoes/profissoes-da-cura.md
+              - Profissões da Estrada: biblioteca/tabelas/profissoes/profissoes-da-estrada.md
+              - Profissões da Fé: biblioteca/tabelas/profissoes/profissoes-da-fe.md
+              - Profissões da Lei: biblioteca/tabelas/profissoes/profissoes-da-lei.md
+              - Profissões da Oficina: biblioteca/tabelas/profissoes/profissoes-da-oficina.md
+              - Profissões da Taverna: biblioteca/tabelas/profissoes/profissoes-da-taverna.md
+              - Profissões do Ateliê: biblioteca/tabelas/profissoes/profissoes-do-atelie.md
+              - Profissões do Campo: biblioteca/tabelas/profissoes/profissoes-do-campo.md
+              - Profissões do Exército: biblioteca/tabelas/profissoes/profissoes-do-exercito.md
+              - Profissões do Mar: biblioteca/tabelas/profissoes/profissoes-do-mar.md
+              - Profissões do Mercado: biblioteca/tabelas/profissoes/profissoes-do-mercado.md
+              - Profissões do Palco: biblioteca/tabelas/profissoes/profissoes-do-palco.md
+              - Profissões do Saber: biblioteca/tabelas/profissoes/profissoes-do-saber.md
+              - Profissões do Submundo: biblioteca/tabelas/profissoes/profissoes-do-submundo.md
+              - Tabela Geral de Profissões: biblioteca/tabelas/profissoes/tabela-geral-de-profissoes.md
+              - Tempo de Ofício: biblioteca/tabelas/profissoes/tempo-de-oficio.md
   # <<< publicar.py: Biblioteca
 
   - Geradores: 
       - Visão Geral: generator/index.md
       - Gerador de Aventureiros: generator/gerador-de-aventureiros.md
       - Gerador de Equipamentos: generator/gerador-de-equipamentos.md
+      - Gerador de Monstros: generator/gerador-de-monstros.md
+      - Gerador de Aventuras: generator/gerador-de-aventuras.md
+      - Gerador de NPCs: generator/gerador-de-npcs.md
 
   # >>> publicar.py: Literatura
   - Literatura:

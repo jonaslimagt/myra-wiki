@@ -258,3 +258,79 @@ test('espécies: Humano treinado em perícia e Meio-Elfo herda', () => {
   const fogo = generateAdventurer({ species: 'oni', trait2: 'Fogo' }, random);
   assert.match(fogo.description, /e sangue elemental do fogo\./);
 });
+
+// ---------------------------------------------------------------- Detalhes do Aventureiro
+
+import { DETAIL_MODES, generateDetails } from '../docs/assets/geradores/aventureiros/detalhes.js';
+import { DESCRIPTOR_COMPLICATIONS, DETAIL_WIKI } from '../docs/assets/geradores/dados/caracteristicas.js';
+
+test('detalhes: links das tabelas de Características existem', (t) => {
+  const docs = new URL('../docs/', import.meta.url);
+  if (!existsSync(new URL('biblioteca/', docs))) return t.skip('docs/biblioteca ainda não foi gerado');
+  const missing = Object.values(DETAIL_WIKI).filter((p) => !existsSync(new URL(p, docs)));
+  assert.deepEqual(missing, []);
+});
+
+test('detalhes: sem detalhes, básico e avançado', () => {
+  assert.deepEqual(DETAIL_MODES.map((m) => m.id), ['none', 'basico', 'avancado']);
+  assert.equal(generateAdventurer({ details: 'none' }, random).details, undefined);
+  assert.equal(generateAdventurer({}, random).details, undefined);
+  const basic = generateAdventurer({ details: 'basico' }, random).details;
+  assert.deepEqual(basic.items.map((i) => i.id), ['idade', 'porte', 'personalidade', 'objetivos']);
+  for (let i = 0; i < RUNS; i++) {
+    const c = generateAdventurer({ details: 'avancado' }, random);
+    assert.equal(c.details.items.length, 14);
+    assert.doesNotMatch(c.details.text, /undefined|null|\s{2}|\n|\(\)/);
+    for (const item of c.details.items) {
+      assert.ok(item.wiki, item.id);
+      assert.ok(item.value || item.list?.length, item.id);
+    }
+  }
+});
+
+test('detalhes: o mesmo personagem sem detalhes não muda o resto da ficha', () => {
+  const a = generateAdventurer({}, createRandom(seeded(7)));
+  const b = generateAdventurer({ details: 'avancado' }, createRandom(seeded(7)));
+  assert.equal(a.description, b.description);
+});
+
+test('detalhes: regras da complicação, da origem e da devoção', () => {
+  const find = (d, id) => d.items.find((i) => i.id === id);
+  for (let i = 0; i < 100; i++) {
+    const icon = generateDetails({ complication: 'ser Iconoclasta', devotionId: 'none' }, 'avancado', random);
+    assert.equal(find(icon, 'fe').value, 'Cético');
+    assert.notEqual(find(icon, 'objetivos').value, 'Fé');
+    assert.ok(!/Devoto|Fanático/.test(find(icon, 'descritores').value));
+
+    const franz = generateDetails({ complication: 'ser Franzino' }, 'basico', random);
+    assert.equal(find(franz, 'porte').list[1].value, 'Esguio, quase frágil');
+    const fraco = generateDetails({ complication: 'ser Fracote' }, 'basico', random);
+    assert.doesNotMatch(find(fraco, 'porte').list[1].value, /Atlético|Musculoso/);
+    const baixo = generateDetails({ complication: 'ser Baixinho' }, 'avancado', random);
+    assert.match(find(baixo, 'porte').list[0].value, /^(Muito baixo|Baixo)$/);
+    assert.equal(find(baixo, 'marca').list[0].value, 'Baixinho');
+
+    const distraido = generateDetails({ complication: 'ser Distraído' }, 'avancado', random);
+    assert.ok(!/Avoado|Esquecido/.test(find(distraido, 'descritores').value));
+    assert.notEqual(find(distraido, 'peculiaridades').value, 'Distraído');
+
+    const devoto = generateDetails({ devotionId: 'navegante' }, 'avancado', random);
+    assert.equal(find(devoto, 'fe').note, 'com devoção');
+
+    const nobre = generateDetails({ origin: 'Aristocrata' }, 'avancado', random);
+    assert.equal(find(nobre, 'origem').list[1].value, 'Nobre');
+    const amnesico = generateDetails({ origin: 'Amnésico' }, 'avancado', random);
+    assert.equal(find(amnesico, 'origem').list[0].value, 'Não se lembra');
+
+    const eventos = find(generateDetails({}, 'avancado', random), 'eventos').list;
+    assert.equal(new Set(eventos.map((e) => e.value)).size, eventos.length);
+  }
+  assert.ok(Object.keys(DESCRIPTOR_COMPLICATIONS).length > 0);
+});
+
+test('aventureiro: iconoclasta só tem devoção quando a classe exige', () => {
+  for (let i = 0; i < 200; i++) {
+    const c = generateAdventurer({ class: 'guerreiro', complication: 'ser Iconoclasta' }, random);
+    assert.equal(c.devotion.id, 'none');
+  }
+});

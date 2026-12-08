@@ -4,7 +4,10 @@
 (function () {
   var GENERATORS = {
     'character-generator': 'aventureiros/interface.js',
-    'equipment-generator': 'equipamentos/interface.js'
+    'equipment-generator': 'equipamentos/interface.js',
+    'monster-generator': 'monstros/interface.js',
+    'adventure-generator': 'aventuras/interface.js',
+    'npc-generator': 'npcs/interface.js'
   };
   var base = document.currentScript.src;
 

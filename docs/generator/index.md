@@ -31,18 +31,42 @@ Bem-vindo à seção de geradores da wiki de Myra! Aqui você encontrará ferram
 <a class="mg-botao" href="gerador-de-equipamentos/">Abrir o gerador ›</a>
 </div>
 </article>
+<article class="mg-cartao">
+<div class="mg-cartao__aba"><span class="mg-cartao__n">3</span><span class="mi-icone mi-icone--tabelas" aria-hidden="true"></span></div>
+<div class="mg-cartao__corpo">
+<h2 id="gerador-de-monstros">Gerador de Monstros</h2>
+<p>Dê forma a uma fera ou besta mágica juntando características da tabela Feras e Monstros, com o lugar onde ela vive e o seu covil.</p>
+<p class="mg-rotulo">O que ele sorteia</p>
+<div class="mg-chips"><span>Características</span><span>Onde vive</span><span>Covil</span><span>Inspiração por patamar</span></div>
+<a class="mg-botao" href="gerador-de-monstros/">Abrir o gerador ›</a>
+</div>
+</article>
+<article class="mg-cartao">
+<div class="mg-cartao__aba"><span class="mg-cartao__n">4</span><span class="mi-icone mi-icone--historia" aria-hidden="true"></span></div>
+<div class="mg-cartao__corpo">
+<h2 id="gerador-de-aventuras">Gerador de Aventuras</h2>
+<p>Monte o esqueleto de uma aventura a partir de um enredo, com gancho, ameaça, elenco, locais e objetos, mais facções, boatos e recompensas se quiser.</p>
+<p class="mg-rotulo">O que ele sorteia</p>
+<div class="mg-chips"><span>Enredo</span><span>Gancho</span><span>Peças da aventura</span><span>Facções</span><span>Boato</span><span>Recompensa</span></div>
+<a class="mg-botao" href="gerador-de-aventuras/">Abrir o gerador ›</a>
+</div>
+</article>
+<article class="mg-cartao">
+<div class="mg-cartao__aba"><span class="mg-cartao__n">5</span><span class="mi-icone mi-icone--npc" aria-hidden="true"></span></div>
+<div class="mg-cartao__corpo">
+<h2 id="gerador-de-npcs">Gerador de NPCs</h2>
+<p>Dê um ofício e um rosto a quem o grupo encontra, ajustado ao lugar, à família e à idade, com uma classe de aventureiro para os mais raros.</p>
+<p class="mg-rotulo">O que ele sorteia</p>
+<div class="mg-chips"><span>Profissão</span><span>Tempo de ofício</span><span>Família</span><span>Patamar e classe</span><span>Espécie</span><span>Personalidade</span></div>
+<a class="mg-botao" href="gerador-de-npcs/">Abrir o gerador ›</a>
+</div>
+</article>
 </div>
 <h2 class="mg-secao" id="como-funciona">Como funciona</h2>
 <div class="mg-passos">
 <div class="mg-passo"><span class="mg-passo__ico"><span class="mi-icone mi-icone--opcoes" aria-hidden="true"></span><b>1</b></span><div><p class="mg-passo__titulo">Escolha as opções</p><p>Deixe tudo em aleatório ou fixe uma ancestralidade, classe ou devoção.</p></div></div>
 <div class="mg-passo"><span class="mg-passo__ico"><span class="mi-icone mi-icone--dado" aria-hidden="true"></span><b>2</b></span><div><p class="mg-passo__titulo">Role e trave</p><p>Role de novo quantas vezes quiser, travando o que já gostou.</p></div></div>
 <div class="mg-passo"><span class="mg-passo__ico"><span class="mi-icone mi-icone--exportar" aria-hidden="true"></span><b>3</b></span><div><p class="mg-passo__titulo">Leve para a mesa</p><p>Exporte o resultado em PNG ou PDF.</p></div></div>
-</div>
-<div class="mg-embreve">
-<span class="mi-icone mi-icone--npc" aria-hidden="true"></span>
-<span class="mg-embreve__selo">Em breve</span>
-<span class="mg-embreve__nome">Gerador de NPCs</span>
-<span class="mg-embreve__texto">Crie personagens não-jogadores.</span>
 </div>
 <div class="mg-rodape">
 <div>

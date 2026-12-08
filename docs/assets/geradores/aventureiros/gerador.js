@@ -21,6 +21,7 @@ import {
   SKILLS
 } from '../dados/personagem.js';
 import { generateComplete } from '../equipamentos/gerador.js';
+import { generateDetails } from './detalhes.js';
 import { random as defaultRandom } from '../nucleo/aleatorio.js';
 import { capitalize, joinList } from '../nucleo/texto.js';
 
@@ -55,11 +56,13 @@ export function describeDevotion(devotionId, classId) {
   return `devoto ${preposition} ${arconte.name}`;
 }
 
-function resolveDevotion(choice, classId, archetype, random, forbidden = false) {
+// Iconoclastas não confiam nos arcontes: no sorteio, só têm devoção se a classe exigir.
+function resolveDevotion(choice, classId, archetype, random, forbidden = false, iconoclast = false) {
   const { required, options } = devotionRules(classId, archetype);
   if (forbidden) return NONE;
   if (isSet(choice) && !(required && choice === NONE)) return choice;
   if (required) return random.pick(options).id;
+  if (iconoclast) return NONE;
   return random.chance(DEVOTION_CHANCE) ? random.pick(ARCONTES).id : NONE;
 }
 
@@ -224,10 +227,13 @@ export function generateAdventurer(choices = {}, random = defaultRandom) {
   const origin = organization ? organization.label : originBase;
   const complication = isSet(choices.complication) ? choices.complication : random.pick(COMPLICATIONS);
   const focus = resolveFocus(choices.primary, choices.secondary, classId, archetype, random);
-  const devotionId = resolveDevotion(choices.devotion, classId, archetype, random, organization?.noDevotion);
+  const devotionId = resolveDevotion(choices.devotion, classId, archetype, random, organization?.noDevotion,
+    complication.includes('Iconoclasta'));
   const devotionDisplay = describeDevotion(devotionId, classId);
 
   const gear = generateComplete(classId, archetype, random);
+  // Detalhes do Aventureiro (tabelas de Características): só com choices.details 'basico' ou 'avancado'.
+  const details = generateDetails({ complication, origin: originBase, devotionId }, choices.details, random);
 
   const description =
     [
@@ -262,6 +268,7 @@ export function generateAdventurer(choices = {}, random = defaultRandom) {
     equipmentData: gear.equipment,
     inventoryData: gear.inventory,
     description,
+    ...(details && { details }),
     ...(warnings.length && { warnings })
   };
 }
