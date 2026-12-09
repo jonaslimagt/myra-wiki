@@ -27,6 +27,10 @@ Duas antigas entidades irmãs decidiram abraçar a vida pensante, os animais e o
 
 - **Poderes Concedidos:** Descanso Natural, Voz da Natureza, Urro Divino;
 
+## História Conhecida do Pastor
+
+Quando as Entidades Primordiais ainda guerreavam entre si, o Pastor e sua irmã, a [Indomável](indomavel.md), vieram do plano da Terra e encontraram o Plano Material. Ali criaram os dragões, que o Pastor abençoou com coragem e sabedoria e a irmã presenteou com fúria e ambição. Para protegê-los da inveja de outras deidades, os dois criaram ainda os sete [Dragões Celestiais](../dragoes-celestiais/dragoes-celestiais.md) e os ofereceram a Celestia como servos e protetores dos planos superiores. Após a luta contra a irmã, foi acolhido pela [Jardineira](jardineira.md), com quem teve a [Coletora](coletora.md) e as entidades gêmeas [Arrebol](arrebol.md) e [Farol](farol.md).
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

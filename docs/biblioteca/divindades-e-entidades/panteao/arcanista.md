@@ -30,6 +30,12 @@ Aquela que mesmo mortal conseguiu fascinar os deuses e derrotar sua antecessora.
 
 - **Poderes Concedidos:** Centelha Mágica, Conhecimento Enciclopédico, Escudo Mágico, Teurgista Místico.
 
+## História Conhecida da Arcanista
+
+Antes de ascender, a Arcanista era Celina, a Maga, uma feiticeira mortal que viajava ao lado de Bartô, um semideus banido em jornada de redenção. Juntos, desafiaram a [Ocultista](ocultista.md), então senhora absoluta da magia, e a derrotaram. Celina recebeu a essência da magia arcana pura de Myra e tomou o lugar da antiga Arconte, enquanto Bartô assumiu o posto de [Menestrel](menestrel.md) e se tornou seu esposo.
+
+Segundo as lendas, a dupla fundou a Cidade Livre de [Daluz](../../nacoes-e-estados/liga-das-cidades-livres/daluz/daluz.md), no sul de Afor, erguendo um grande farol em honra a [Farol](farol.md). Hoje, o farol orna o Palácio Sagrado dos dois Arcontes, o Templo da Arcanista tem um representante no conselho que governa a cidade e a estrela azul da bandeira de Daluz representa a Arcanista. Graças aos seus padroeiros, Daluz se tornou um dos principais centros de estudiosos e pesquisadores de Myra, a Cidade Biblioteca.
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

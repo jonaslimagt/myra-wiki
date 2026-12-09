@@ -27,6 +27,10 @@ A regente do plano da vida, Feéria, é a protetora da vida vegetal, das florest
 
 - **Poderes Concedidos:** Aura Restauradora, Curandeira Perfeita, Dedo Verde, Descanso Natural;
 
+## História Conhecida da Jardineira
+
+Foi a Jardineira quem acolheu o [Pastor](pastor.md), ferido após sua luta contra a [Indomável](indomavel.md). Os dois se tornaram consortes e, juntos, espalharam suas dádivas pelo mundo depois da "Extinção". De sua união vieram a [Coletora](coletora.md), herdeira de Feéria, e as entidades gêmeas [Arrebol](arrebol.md) e [Farol](farol.md). Em Myra, a Jardineira é a padroeira da Cidade Livre de [Haeluran](../../nacoes-e-estados/liga-das-cidades-livres/haeluran/haeluran.md), erguida sob a sombra da Árvore Mãe, em [Pindoria](../../nacoes-e-estados/pindoria/pindoria.md).
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

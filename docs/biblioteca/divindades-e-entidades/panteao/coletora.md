@@ -29,6 +29,10 @@ A Arconte Tríplice controla os domínios da morte, da guerra e da fertilidade e
 
 - **Poderes Concedidos:** Carícia Sombria, Inimigo de Tenembra, Visão nas Trevas.
 
+## História Conhecida da Coletora
+
+Filha do [Pastor](pastor.md) e da [Jardineira](jardineira.md) e herdeira de Feéria, a Coletora foi pupila do [Primeiro Coletor](../entidades-mortas-ou-perdidas/o-primeiro-coletor.md), o antigo Arconte da Morte, e herdou seu posto quando o mestre desapareceu ou, como dizem alguns, se "aposentou". Senhora do Além, ela conta com a devoção dos [Elfos do Eclipse](../../ancestralidades/elfos/elfo-do-eclipse.md), cujas Grandes Matriarcas acumulam as funções de chefe e suma sacerdotisa, e que servem à Arconte Trina até mesmo em seus domínios no pós-vida. Também foi sob sua bênção que [Eleanor](../zodiaco/eleanor.md), antes uma alma perdida no Além, passou a guiar outras almas aos seus destinos e chegou a ser Guardiã do [Zodíaco](../zodiaco/zodiaco.md).
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

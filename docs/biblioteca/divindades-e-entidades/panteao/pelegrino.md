@@ -25,6 +25,10 @@ O Pelegrino é o protetor dos viajantes, do comércio e dos ventos, também é a
 
 - **Poderes Concedidos:** Golpista Divino, Liberdade Divina, Voz da Civilização.
 
+## História Conhecida do Pelegrino
+
+Conta-se que um [hárpico](../../ancestralidades/harpia.md) chamado [Saar](../zodiaco/saar.md), o Falcão, conseguiu roubar uma moeda do próprio Pelegrino. Como prêmio e punição por seu feito, o Arconte o tornou seu servo por toda a eternidade, e mais tarde o indicou como Guardião do [Zodíaco](../zodiaco/zodiaco.md). Algumas lendas afirmam ainda que foram os [Meio-Elfos](../../ancestralidades/hibridos/meio-elfo.md) que ensinaram ao Pelegrino a arte do comércio e da barganha. Em Myra, ele é o padroeiro da Cidade Sagrada de [Astar](../../nacoes-e-estados/liga-das-cidades-livres/astar/astar.md), onde fica a grande Casa de Hospitalaria do Pelegrino, um templo que acolhe e cuida de viajantes e desprovidos.
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

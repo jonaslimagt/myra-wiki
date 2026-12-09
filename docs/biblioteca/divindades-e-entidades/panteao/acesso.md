@@ -27,6 +27,10 @@ Numa realidade tão frágil como a que vivemos, o papel do Arconte dos Portais e
 
 - **Poderes Concedidos:** Benção de Mana, Dom da Profecia, Percepção Temporal.
 
+## História Conhecida do Acesso
+
+Antes de ser Arconte, o Acesso foi o mais poderoso dos Guardiões do [Zodíaco](../zodiaco/zodiaco.md). Ao fim da Crise dos Rasgos, foi ascendido a Arconte e herdou o posto do [Segundo Marechal](../entidades-mortas-ou-perdidas/o-segundo-marechal.md), já morto, que por sua vez havia herdado o posto de Marechal quando a [Superiora](superiora.md) assumiu a liderança do Panteão. Como os domínios de um Arconte em Myra não são fixos, o Acesso não governa a Estratégia, e sim os Portais e as Passagens, e segue ligado ao Conselho dos Treze, que preside junto de [Arrebol](arrebol.md) e [Farol](farol.md).
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

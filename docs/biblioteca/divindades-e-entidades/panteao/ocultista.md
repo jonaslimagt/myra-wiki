@@ -29,6 +29,12 @@ Alguns séculos atrás, antes de uma mortal e um semideus a desafiarem, a Oculti
 
 - **Poderes Concedidos:** Centelha Mágica, Farsa do Fingidor, Teurgista Místico, Transmissão da Loucura.
 
+## História Conhecida da Ocultista
+
+Durante o reinado do [Augusto](../entidades-mortas-ou-perdidas/o-augusto.md), a Ocultista foi uma das Arcontes que abusavam dos mortais protegidas pelo líder do Panteão, longe das sanções da [Magistrada](magistrada.md). Senhora absoluta da magia, só oferecia suas dádivas a quem julgasse digno, até ser desafiada por uma dupla improvável: Celina, uma feiticeira mortal, e Bartô, um semideus banido. Contra todas as probabilidades, os dois a derrubaram. Celina recebeu a essência da magia arcana pura e ascendeu como a [Arcanista](arcanista.md), e Bartô se tornou o [Menestrel](menestrel.md). Pouco depois de sua queda, a revolução da Marechal derrubou o Augusto e levou a [Superiora](superiora.md) ao trono.
+
+Ainda poderosa, a Ocultista mantém cultos espalhados por Myra, inclusive nas [Cidades Livres](../../nacoes-e-estados/liga-das-cidades-livres/liga-das-cidades-livres.md), que buscam recuperar seu posto e devolver a magia à sua tutela. Um de seus devotos, o [Dealer](../zodiaco/dealer.md), coleciona segredos por todos os planos e chegou a ocupar um lugar entre os Guardiões do [Zodíaco](../zodiaco/zodiaco.md).
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

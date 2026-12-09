@@ -27,6 +27,10 @@ Farol, além de dividir a liderança o Zodíaco, o Conselho dos Treze, e dos cé
 
 - **Poderes Concedidos:** Khai Divino, Manto da Penumbra, Visão nas Trevas;
 
+## História Conhecida de Farol
+
+Segundo as lendas, foi em honra a Farol que uma feiticeira e um semideus ergueram um grande farol no sul de Afor, dando origem à Cidade Livre de [Daluz](../../nacoes-e-estados/liga-das-cidades-livres/daluz/daluz.md). Os dois ascenderam e se tornaram a [Arcanista](arcanista.md) e o [Menestrel](menestrel.md), e o farol passou a ornar o Palácio Sagrado dos dois Arcontes, mas Daluz ainda tem Farol como uma de suas padroeiras, e a lua de sua bandeira é o símbolo da Arconte da noite.
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

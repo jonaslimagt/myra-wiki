@@ -27,6 +27,10 @@ A Arconte da família, do amor e da paixão, a Zelosa é uma das entidades mais 
 
 - **Poderes Concedidos:** Ataque Piedoso, Dom da Ressureição, Palavras de Bondade.
 
+## História Conhecida da Zelosa
+
+A Zelosa é irmã da [Graciosa](../entidades-mortas-ou-perdidas/graciosa.md), a primeira esposa do [Augusto](../entidades-mortas-ou-perdidas/o-augusto.md). Depois da morte da irmã, cuja verdade o Augusto escondeu por muito tempo, ela se casou com o líder do Panteão e criou a filha da Graciosa, a futura [Superiora](superiora.md), ao lado de seu filho, o [Valente](../entidades-mortas-ou-perdidas/valente.md), Arconte da Bravura. Viu o marido ser derrubado pela enteada na revolução que pôs fim ao seu reinado e, mais tarde, perdeu o filho, morto ao tentar fechar o Rasgo que se abriu sobre a ilha de [Safimon](../../nacoes-e-estados/liga-das-cidades-livres/safimon/safimon.md) no [Estilhaçar](../../historia/estilhacar.md). Em Safimon, um memorial ao Valente fica junto ao Novo Templo do Mar, e peregrinos ainda percorrem a Rota do Arconte Morto até o lugar onde ele se sacrificou.
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

@@ -32,6 +32,12 @@ Conta-se uma história de uma divindade menor que foi enganada e banida para viv
 
 - **Poderes Concedidos:** Coragem Total, Poder Oculto, Talento Artístico.
 
+## História Conhecida do Menestrel
+
+Antes de ser Arconte, o Menestrel era Bartô, uma divindade menor que foi enganada e banida para viver entre os mortais. Em sua jornada de redenção, foi guiado e abençoado pelo [Primeiro Menestrel](../entidades-mortas-ou-perdidas/o-primeiro-menestrel.md), o antigo Arconte das Histórias, e viajou ao lado de Celina, uma feiticeira mortal. Os dois derrubaram a [Ocultista](ocultista.md): Celina ascendeu como a [Arcanista](arcanista.md), e o Primeiro Menestrel, ascendido, deixou seu lugar para o pupilo.
+
+Segundo as lendas, Bartô e Celina fundaram a Cidade Livre de [Daluz](../../nacoes-e-estados/liga-das-cidades-livres/daluz/daluz.md), no sul de Afor, e ergueram ali um grande farol em honra a [Farol](farol.md). O farol hoje orna o Palácio Sagrado dos dois Arcontes, e a estrela amarela da bandeira de Daluz representa o Menestrel.
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

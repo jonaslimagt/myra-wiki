@@ -28,6 +28,12 @@ Todos aqueles que precisam atravessar os oceanos de Myra não deixam de prestar 
 
 - **Poderes Concedidos:** Anfíbio, Arsenal das Profundezas, Habitante do Deserto, Mestre dos Mares.
 
+## História Conhecida da Navegante
+
+Antes de assumir o posto, a Navegante era conhecida como Kalina. Ela herdou o domínio do mar do [Primeiro Navegante](../entidades-mortas-ou-perdidas/oceano.md), um dos Arcontes que abusaram dos mortais durante o reinado do [Augusto](../entidades-mortas-ou-perdidas/o-augusto.md) e que morreu na revolução que levou a [Superiora](superiora.md) ao trono.
+
+No [Estilhaçar](../../historia/estilhacar.md), quando o esforço para fechar o Rasgo aberto sobre [Safimon](../../nacoes-e-estados/liga-das-cidades-livres/safimon/safimon.md) arrancou terras inteiras do lugar, a Navegante conteve as águas para proteger a cidade e outros lugares tocados pela costa. Desde então, é a padroeira de Safimon: o Novo Templo do Mar foi reconstruído com pedaços do antigo templo, do porto e das embarcações afundadas para lembrar sua misericórdia, o Mercado das Pérolas nasceu das lojas de oferendas em sua honra e a bandeira da cidade leva suas cores, o azul-marinho e o turquesa. Também é cultuada pelos [Elfos do Mar](../../ancestralidades/elfos/elfo-do-mar.md) das [Ilhas do Oceano Infindo](../../nacoes-e-estados/ilhas-do-oceano-infindo/ilhas-do-oceano-infindo.md) e pelos [Silurins](../../ancestralidades/animorfos/silurim.md).
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

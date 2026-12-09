@@ -4,9 +4,13 @@
 - Notas ocultas: **32**
 - Notas secretas (nomes não listados): **1**
 - Imagens copiadas: **48**
-- Notas com avisos: **7**
+- Notas com avisos: **8**
 
 ## Avisos por nota
+
+### Biblioteca/Divindades e Entidades/Panteão/Artífice.md
+
+- anexo não encontrado: `A.L.P.H.A.`
 
 ### Literatura/Harpia, Marujo, Kobold e Golem/Livro 1/Personagens/Alix.md
 

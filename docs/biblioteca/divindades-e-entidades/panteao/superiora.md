@@ -31,6 +31,16 @@ Aquela que desafiou o próprio pai e Senhor dos Céus e venceu. Aquela que lider
 
 - **Poderes Concedidos:** Armas da Ambição, Coragem Total, Mente Analítica.
 
+## História Conhecida da Superiora
+
+A Superiora é filha da [Graciosa](../entidades-mortas-ou-perdidas/graciosa.md), a primeira esposa do [Augusto](../entidades-mortas-ou-perdidas/o-augusto.md), então senhor de Celestia e líder do Panteão. Por muito tempo, contou-se que a menina havia nascido abrindo a barriga da mãe, de forma valente, mas matando-a no processo. A verdade era outra: movido por uma profecia, uma revelação sobre o futuro, o próprio Augusto perfurou a esposa grávida com uma lança e arrancou de seu ventre duas crianças, um menino natimorto e uma menina viva. Para esconder o crime da [Magistrada](magistrada.md), ele desposou a irmã da Graciosa, a [Zelosa](zelosa.md), e a menina cresceu ao lado dos filhos da madrasta, entre eles o [Valente](../entidades-mortas-ou-perdidas/valente.md).
+
+Quando cresceram, os herdeiros do Augusto receberam do pai as bênçãos da guerra. A primogênita recebeu o Conhecimento e ficou conhecida como a Marechal, Arconte da Estratégia, e o Valente recebeu a Bravura. Enquanto ela ascendia no Panteão, o Augusto governava sendo conivente com os abusos que outros Arcontes cometiam contra os mortais, como a [Ocultista](ocultista.md) e o [Primeiro Navegante](../entidades-mortas-ou-perdidas/oceano.md), blindando-os das sanções da Magistrada e se aproveitando ele próprio do Plano Material mais do que deveria. Desconfiada, a Marechal buscou entender o que havia por trás desse comportamento, descobriu a verdade sobre o próprio nascimento.
+
+Sentindo-se enganada, ela reuniu Arcontes e divindades menores em uma conspiração para que a justiça fosse feita. Entre os primeiros a apoiá-la estava o [Artífice](artifice.md), que forjou armas capazes de atingir os pontos fracos da antiga geração. Logo após a queda da Ocultista, e com a bênção da Magistrada, a revolução terminou com a cabeça do Augusto fincada na mesma lança com que ele havia matado a primeira esposa, e o Primeiro Navegante também caiu. A Marechal herdou o trono de Celestia e a liderança dos vinte Arcontes, passou a ser chamada de a Superiora e deixou seu antigo posto para [O Segundo Marechal](../entidades-mortas-ou-perdidas/o-segundo-marechal.md).
+
+Seu reinado foi posto à prova na Crise dos Rasgos. Pouco depois do surgimento dos primeiros Rasgos, uma brecha se abriu sobre a ilha de [Safimon](../../nacoes-e-estados/liga-das-cidades-livres/safimon/safimon.md), e o Valente morreu ao tentar fechá-la com as próprias mãos, no que ficou conhecido como o [Estilhaçar](../../historia/estilhacar.md). Diante da ameaça, a Superiora cedeu e firmou uma aliança com os mortais para proteger a realidade. Ao fim da crise, o [Acesso](acesso.md) ascendeu de Guardião a Arconte e herdou o posto do Segundo Marechal, já morto. Seu aprendiz, o [Escriba](../zodiaco/escriba.md), guarda hoje o maior acervo de registros de toda a criação.
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

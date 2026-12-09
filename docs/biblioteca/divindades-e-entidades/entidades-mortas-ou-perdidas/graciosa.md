@@ -11,7 +11,7 @@
 
 </aside>
 
-A Graciosa foi a primeira esposa do [Augusto](o-augusto.md) e mãe da [Superiora](../panteao/superiora.md). Temendo a profecia de que seu primogênito tomaria seu lugar, o Augusto a matou com uma lança enquanto ela ainda estava grávida e tirou de seu ventre duas crianças: um menino natimorto e uma menina viva. Para esconder o crime, ele espalhou que a filha havia nascido abrindo a barriga da mãe. Foi ao descobrir a verdade sobre a morte da Graciosa que a Marechal se voltou contra o pai.
+A Graciosa foi a primeira esposa do [Augusto](o-augusto.md) e mãe da [Superiora](../panteao/superiora.md). Movido por uma profecia, uma revelação sobre o futuro, o Augusto a matou com uma lança enquanto ela ainda estava grávida e tirou de seu ventre duas crianças: um menino natimorto e uma menina viva. Para esconder o crime, ele espalhou que a filha havia nascido abrindo a barriga da mãe. Foi ao descobrir a verdade sobre a morte da Graciosa que a Marechal se voltou contra o pai.
 
 <nav class="myra-navbox" markdown>
 

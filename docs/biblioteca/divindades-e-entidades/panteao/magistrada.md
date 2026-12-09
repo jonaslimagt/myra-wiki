@@ -30,6 +30,12 @@ Antes de ocupar uma posição no Panteão de Myra, a herdeira dos Deuses Ancestr
 
 - **Poderes Concedidos:** Ataque Piedoso, Espada Justiceira, Dom da Verdade.
 
+## História Conhecida da Magistrada
+
+Antes de receber esse título, a Magistrada era conhecida como Layla, herdeira dos Deuses Ancestrais e esposa de [Ad](../entidades-mortas-ou-perdidas/ad.md), o Primeiro Monarca de Celestia. Traída por seus pares, ela se exilou no Plano Material. Foi nesse exílio que presenteou alguns seres dos planos superiores com livre-arbítrio, dando origem aos [Devas](../../ancestralidades/deva.md), e que abraçou um povo perdido, os [Onis](../../ancestralidades/oni.md), que sob sua bênção alcançaram um alto nível de desenvolvimento. Também foi ainda exilada que ela derrotou o insurgente da Revolta do [Usurpador](usurpador.md), aproveitando-se da resistência comandada pelo jovem regente de Celestia, o futuro [Augusto](../entidades-mortas-ou-perdidas/o-augusto.md).
+
+Quando a Magistrada retornou aos planos superiores, os Onis caíram sob a influência do Usurpador, até se libertarem com a luta da [Adaga da Montanha](../../organizacoes/adaga-da-montanha/adaga-da-montanha.md) e da [Rosa Azul](../../organizacoes/rosa-azul/rosa-azul.md), que guardou seus ensinamentos por gerações. No Panteão, ela recusou o posto de líder dos Arcontes. Durante o reinado do Augusto, viu Arcontes que abusavam dos mortais serem blindados de suas sanções pelo próprio líder, e mais tarde abençoou a revolução que levou a [Superiora](superiora.md) ao trono. Na Crise dos Rasgos, apareceu em sonho a uma jovem Oni azul e lhe deu a missão de trazer de volta o equilíbrio à criação: era [Redenção](../zodiaco/redencao-elerin.md), uma d'Os Nove, mais tarde elevada a Guardiã do [Zodíaco](../zodiaco/zodiaco.md) como uma graça da Magistrada.
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>

@@ -25,6 +25,10 @@ Senhor dos subsolos e Mestre da Inovação, o Artífice foi um dos primeiros a a
 
 - **Poderes Concedidos:** Conjurar Arma, Espada Solar, Sangue de Ferro.
 
+## História Conhecida do Artífice
+
+Na revolução que derrubou [O Augusto](../entidades-mortas-ou-perdidas/o-augusto.md), o Artífice foi um dos primeiros a apoiar a Marechal, futura [Superiora](superiora.md), forjando as armas capazes de atingir os pontos fracos da antiga geração de deuses. Também foi ele quem criou A.L.P.H.A., um construto feito para mapear e compreender as estrelas e o tempo, que mais tarde se tornou um dos Guardiões do [Zodíaco](../zodiaco/zodiaco.md). Em Myra, é o padroeiro da Cidade Livre de [Alilio](../../nacoes-e-estados/liga-das-cidades-livres/alilio/alilio.md), a Cidade da Forja.
+
 <nav class="myra-navbox" markdown>
 
 <div class="nb-titulo" markdown="span">[Panteão](panteao.md)</div>
