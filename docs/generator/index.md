@@ -75,7 +75,7 @@ Bem-vindo à seção de geradores da wiki de Myra! Aqui você encontrará ferram
 </div>
 <div>
 <h3 id="contribuindo">Contribuindo</h3>
-<p>Encontrou um bug? Tem uma sugestão? <a href="https://codeberg.org/saint-lemon/myra-wiki/issues">Abra uma issue</a> no repositório da wiki!</p>
+<p>Encontrou um bug? Tem uma sugestão? <a href="https://github.com/jonaslimagt/myra-wiki/issues">Abra uma issue</a> no repositório da wiki!</p>
 </div>
 </div>
 <p class="mg-proverbio">“A aleatoriedade é a mãe da criatividade” – Provérbio de Myra</p>
