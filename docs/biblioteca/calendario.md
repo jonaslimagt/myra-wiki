@@ -1,6 +1,6 @@
 # Calendário
 
-📅 **[Calendário](https://fantasy-calendar.com/calendar.php?action=view&id=f83499b40b9da1e1753893f2fcbfd484)**
+<span class="myra-ico myra-ico--calendario" aria-hidden="true"></span> **[Calendário](https://fantasy-calendar.com/calendar.php?action=view&id=f83499b40b9da1e1753893f2fcbfd484)**
 
 O tempo em Myra é contado em um calendário de treze meses. Contam as lendas que treze guardiões foram escolhidos para garantir o bom fluxo do tempo, e o calendário foi dividido em sua honra. Esses guardiões formam o [Zodíaco](divindades-e-entidades/zodiaco/zodiaco.md), o Conselho dos Treze, com um Guardião para cada mês do ano.
 

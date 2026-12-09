@@ -6,7 +6,7 @@ title: "Classes"
 
 <div class="ms-rosto ms-vol--classes mi-icone--classes" markdown>
 
-# 🧭 Classes de Fantasia Magicpunk
+# <span class="myra-ico myra-ico--bussola" aria-hidden="true"></span> Classes de Fantasia Magicpunk
 
 Cada classe representa uma identidade central no seu mundo — seja marcial, mágica, divina ou estratégica. Cada classe contém **arquétipos** que definem a especialização e o estilo do personagem. Todas as classes compartilham um sistema de poder unificado baseado em mana, onde os pontos de mana são recursos que os personagens gastam para ativar habilidades, lançar magias, fortalecer ataques, etc.
 

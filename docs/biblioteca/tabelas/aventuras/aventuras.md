@@ -46,6 +46,8 @@ Estas tabelas foram inspiradas pelos materiais abaixo. Todo o texto é original 
 - *Baralho de Aventuras*, de Tormenta20 (Jambô Editora).
 - *Mythic Game Master Emulator*, 2ª edição (Word Mill Games).
 - *Darker Dungeons*, versão 4 (Giffyglyph).
+- *Knave*, 2ª edição, de Ben Milton (Questing Beast).
+- *The Monster Overhaul*, de Skerples.
 - O tarot, nos significados tradicionais do baralho Rider-Waite-Smith.
 - Os 12 Arquétipos, de Carol S. Pearson e Margaret Mark (*O Herói e o Fora-da-Lei*), a partir dos arquétipos de Carl Jung.
 - As 16 Personalidades, baseadas na tipologia de Myers-Briggs (veja a tabela [Personalidade](../caracteristicas/personalidade.md)).
