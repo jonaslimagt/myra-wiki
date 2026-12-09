@@ -21,6 +21,8 @@ ARQ = {
  "pata":"paw-print","estrela":"star-formation","medalha":"rank-3","patamar":"rank-3","especie":"elf-ear","organizacao":"vertical-banner","monstros":"spiked-dragon-head","classes":"sword-in-stone","divindades":"holy-grail","organizacoes":"knight-banner","equipamentos":"knapsack","aventuras":"treasure-map","caverna":"cave-entrance","ideia":"light-bulb",
  "vila":"village","ferramentas":"hammer-nails","pessoa":"person","ampulheta":"hourglass","casa":"house",
  "etiqueta":"price-tag","escudo":"shield","conversa":"conversation","calendario":"calendar","bussola":"compass",
+ # Arcontes (cartões do Panteão): "pasta/nota"
+ "panteao/acesso":"double-face-mask", "panteao/arcanista":"star-swirl", "panteao/arrebol":"sun", "panteao/artifice":"anvil", "panteao/coletora":"raven", "panteao/farol":"old-lantern", "panteao/flagelador":"scythe", "panteao/indomavel":"dragon-shield", "panteao/jardineira":"tree-growth", "panteao/magistrada":"scales", "panteao/menestrel":"lyre", "panteao/navegante":"oyster-pearl", "panteao/negociador":"shaking-hands", "panteao/ocultista":"heptagram", "panteao/pastor":"shepherds-crook", "panteao/pelegrino":"wingfoot", "panteao/superiora":"sun-spear", "panteao/trapaceiro":"snake-tongue", "panteao/usurpador":"horned-skull", "panteao/zelosa":"rose",
  # arquétipos
  "a-bruxo":"pointy-hat","a-feiticeiro":"fire-ray","a-invocador":"minions","a-mago":"spell-book","a-pactuado":"chained-heart",
  "a-alquimista":"potion-ball","a-canhoneiro":"cannon","a-engenheiro":"spanner","a-ferreiro-de-batalha":"anvil-impact","a-medico":"health-normal","a-piloto":"mecha-head",
@@ -55,7 +57,10 @@ for chave, nome in ARQ.items():
     corpo = re.sub(r'\sfill="#000"', '', corpo)
     assert '#fff' not in corpo, (nome, corpo[:200])
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">{corpo}</svg>\n'
-    if chave.startswith('a-'):
+    if '/' in chave:
+        os.makedirs(os.path.join(saida, os.path.dirname(chave)), exist_ok=True)
+        open(os.path.join(saida, chave + '.svg'), 'w').write(svg)
+    elif chave.startswith('a-'):
         open(os.path.join(saida, 'arquetipos', chave[2:] + '.svg'), 'w').write(svg)
     else:
         open(os.path.join(saida, chave + '.svg'), 'w').write(svg)
@@ -95,6 +100,6 @@ css = ["/* Gerado: ícones game-icons.net (CC BY 3.0) como máscara. Cor = color
        "  -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;",
        "}"]
 for chave in sorted(ARQ):
-    arq = ("arquetipos/" + chave[2:]) if chave.startswith("a-") else chave
-    css.append(f'.myra-ico--{chave} {{ --ico: url("{arq}.svg"); }}')
+    arq = chave if "/" in chave else ("arquetipos/" + chave[2:]) if chave.startswith("a-") else chave
+    css.append(f'.myra-ico--{chave.replace("/", "-")} {{ --ico: url("{arq}.svg"); }}')
 open(os.path.join(saida, 'icones.css'), 'w').write("\n".join(css) + "\n")

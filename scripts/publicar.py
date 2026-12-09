@@ -110,6 +110,7 @@ EMOJI_ICONES = {
 }
 ICONES_GI = "assets/icones/gi"   # relativo a docs/
 ICONES_NOTAS = set()             # slugs com ícone próprio em gi/arquetipos (preenchido em main)
+ICONES_PASTAS = set()            # "pasta/nota" com ícone em gi/<pasta>/<nota>.svg, ex.: panteao/farol (vence o de arquétipo)
 
 CARTOES_MINIMO = 3
 CARTOES_RESUMO = 150   # tamanho máximo do resumo puxado da nota de destino
@@ -1280,6 +1281,9 @@ EMOJI_RE = re.compile("(" + "|".join(sorted(map(re.escape, EMOJI_ICONES), key=le
 
 def _icone_da_nota(md):
     s = posixpath.splitext(posixpath.basename(md or ""))[0]
+    pai = posixpath.basename(posixpath.dirname(md or ""))
+    if f"{pai}/{s}" in ICONES_PASTAS:
+        return f"{pai}-{s}"
     return f"a-{s}" if s in ICONES_NOTAS else ""
 
 
@@ -1329,6 +1333,10 @@ def main():
     pasta_ico = os.path.join(docs, *ICONES_GI.split("/"), "arquetipos")
     if os.path.isdir(pasta_ico):
         ICONES_NOTAS.update(f[:-4] for f in os.listdir(pasta_ico) if f.endswith(".svg"))
+    raiz_ico = os.path.dirname(pasta_ico)
+    for d in (os.listdir(raiz_ico) if os.path.isdir(raiz_ico) else []):
+        if d != "arquetipos" and os.path.isdir(os.path.join(raiz_ico, d)):
+            ICONES_PASTAS.update(f"{d}/{f[:-4]}" for f in os.listdir(os.path.join(raiz_ico, d)) if f.endswith(".svg"))
     v = Vault(a.vault)
     pub = Publicador(v, docs)
     publicadas = sorted((n for n in v.notas.values() if n.publicar), key=lambda n: n.rel)
