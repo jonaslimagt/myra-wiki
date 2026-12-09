@@ -101,12 +101,15 @@
 .myra-ico--caneca { --ico: url("caneca.svg"); }
 .myra-ico--casa { --ico: url("casa.svg"); }
 .myra-ico--caverna { --ico: url("caverna.svg"); }
+.myra-ico--classes { --ico: url("classes.svg"); }
 .myra-ico--conversa { --ico: url("conversa.svg"); }
 .myra-ico--copiar { --ico: url("copiar.svg"); }
 .myra-ico--dado { --ico: url("dado.svg"); }
 .myra-ico--dados-json { --ico: url("dados-json.svg"); }
+.myra-ico--divindades { --ico: url("divindades.svg"); }
 .myra-ico--dna { --ico: url("dna.svg"); }
 .myra-ico--engrenagem { --ico: url("engrenagem.svg"); }
+.myra-ico--equipamentos { --ico: url("equipamentos.svg"); }
 .myra-ico--escudo { --ico: url("escudo.svg"); }
 .myra-ico--espada { --ico: url("espada.svg"); }
 .myra-ico--espadas { --ico: url("espadas.svg"); }
@@ -127,6 +130,7 @@
 .myra-ico--monstros { --ico: url("monstros.svg"); }
 .myra-ico--oracao { --ico: url("oracao.svg"); }
 .myra-ico--organizacao { --ico: url("organizacao.svg"); }
+.myra-ico--organizacoes { --ico: url("organizacoes.svg"); }
 .myra-ico--pagina { --ico: url("pagina.svg"); }
 .myra-ico--pata { --ico: url("pata.svg"); }
 .myra-ico--patamar { --ico: url("patamar.svg"); }

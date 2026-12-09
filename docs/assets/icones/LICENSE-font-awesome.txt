@@ -1,0 +1,2 @@
+pena-fa.svg: "feather-alt" do Font Awesome Free 5 (https://fontawesome.com), por Fonticons/FortAwesome,
+licença CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Obtido em https://www.svgrepo.com/svg/352012/feather-alt

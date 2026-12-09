@@ -710,19 +710,19 @@
 }
 .mi-icone--biblioteca { --mi-svg: url("icones/livro.svg"); }
 .mi-icone--geradores  { --mi-svg: url("icones/d20.svg"); }
-.mi-icone--literatura { --mi-svg: url("icones/pena.svg"); }
+.mi-icone--literatura { --mi-svg: url("icones/pena-fa.svg"); }
 .mi-icone--tacha      { --mi-svg: url("icones/tacha.svg"); }
 .mi-icone--busca      { --mi-svg: url("icones/busca.svg"); }
 .mi-icone--ancestralidades { --mi-svg: url("icones/ancestralidades.svg"); }
 .mi-icone--calendario { --mi-svg: url("icones/calendario.svg"); }
-.mi-icone--classes    { --mi-svg: url("icones/classes.svg"); }
-.mi-icone--divindades-e-entidades { --mi-svg: url("icones/divindades-e-entidades.png"); }
+.mi-icone--classes    { --mi-svg: url("icones/gi/classes.svg"); }
+.mi-icone--divindades-e-entidades { --mi-svg: url("icones/gi/divindades.svg"); }
 .mi-icone--historia   { --mi-svg: url("icones/historia.svg"); }
 .mi-icone--nacoes-e-estados { --mi-svg: url("icones/nacoes-e-estados.png"); }
-.mi-icone--organizacoes { --mi-svg: url("icones/organizacoes.png"); }
+.mi-icone--organizacoes { --mi-svg: url("icones/gi/organizacoes.svg"); }
 .mi-icone--tabelas    { --mi-svg: url("icones/tabelas.svg"); }
 .mi-icone--aventureiros { --mi-svg: url("icones/aventureiros.svg"); }
-.mi-icone--equipamentos { --mi-svg: url("icones/equipamentos.svg"); }
+.mi-icone--equipamentos { --mi-svg: url("icones/gi/equipamentos.svg"); }
 .mi-icone--opcoes     { --mi-svg: url("icones/opcoes.svg"); }
 .mi-icone--dado       { --mi-svg: url("icones/dado.svg"); }
 .mi-icone--exportar   { --mi-svg: url("icones/exportar.svg"); }
@@ -1329,7 +1329,7 @@
 .ms-vol--calendario, .ms-vol--nacoes-e-estados, .ms-vol--literatura { --ms-cor: #303f9f; }
 .ms-vol--divindades-e-entidades, .ms-vol--tabelas { --ms-cor: #26337f; }
 .ms-vol--historia { --ms-cor: #ff6e42; --ms-cor-texto: #1f1a17; }
-.mi-icone--literatura { --mi-svg: url("icones/pena.svg"); }
+.mi-icone--literatura { --mi-svg: url("icones/pena-fa.svg"); }
 
 .md-typeset .ms-trilha {
   margin: 0 0 .5rem;

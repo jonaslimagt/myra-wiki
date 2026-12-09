@@ -1,7 +1,7 @@
 site_name: Myra — Wiki Oficial
 site_description: Enciclopédia do mundo de Myra
 site_url: https://jonaslimagt.github.io/myra-wiki/
-copyright: 'Ícones: <a href="https://game-icons.net">game-icons.net</a> (CC BY 3.0), AT Icons (MIT), Skymon (CC0) e Minimal Icons (SunGraphica) · <a href="https://github.com/jonaslimagt/myra-wiki/blob/main/docs/assets/icones/gi/CREDITOS.txt">créditos</a>'
+copyright: 'Ícones: <a href="https://game-icons.net">game-icons.net</a> (CC BY 3.0), Font Awesome (CC BY 4.0), AT Icons (MIT), Skymon (CC0) e Minimal Icons (SunGraphica) · <a href="https://github.com/jonaslimagt/myra-wiki/blob/main/docs/assets/icones/gi/CREDITOS.txt">créditos</a>'
 
 theme:
   name: material
