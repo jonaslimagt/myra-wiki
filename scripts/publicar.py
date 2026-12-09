@@ -17,6 +17,18 @@ Regras de conteúdo oculto (não vai para a Wiki):
   * trechos entre %% ... %% (comentários do Obsidian);
   * links para notas ocultas viram texto simples (sem link).
 
+Segredos (informação não revelada no mundo de Myra) somem por completo:
+  * nota inteira:  segredo: true  no frontmatter. A nota some e o nome dela
+    também: itens de infobox, linhas de lista e linhas de índice que apontam
+    para ela são apagados. Se o nome ainda aparecer em qualquer página
+    publicada, nos dados dos geradores ou no menu, a publicação PARA e mostra
+    onde (o nome da nota, os aliases e os termos em  segredo-termos:).
+  * seção:  ## Título #segredo   (some até o próximo título do mesmo nível);
+  * bloco:  > [!segredo]  (callout; no Obsidian aparece como uma caixa);
+  * trecho curto: parênteses que dizem "não revelado/a" ou "ainda não
+    contado/a" somem; num campo de infobox com itens separados por ";",
+    o item inteiro some (e o campo, se ficar vazio).
+
 Grupos de 3 ou mais linhas que são só um link (lista, numerada ou solta,
 com emoji e "– descrição" opcionais) viram cartões na Wiki, com um resumo
 tirado do primeiro parágrafo da nota de destino. No Obsidian continuam listas.
@@ -78,12 +90,15 @@ ROTULO_NOTA_DE_PASTA = "Introdução"
 ROTULO_NOTA_DE_SECAO = "Visão Geral"
 
 # Chaves do frontmatter do Obsidian que não vão para a Wiki.
-FRONTMATTER_REMOVER = {"cssclasses", "cssclass", "banner", "banner_icon", "aliases", "wiki", "publicar", "cartoes", "cartões", "navbox"}
+FRONTMATTER_REMOVER = {"cssclasses", "cssclass", "banner", "banner_icon", "aliases", "wiki", "publicar", "cartoes", "cartões", "navbox", "segredo", "segredo-termos"}
 
 # Grupos de links (linhas que são só um link) viram cartões na Wiki a partir de quantos itens?
 # Para manter uma nota como lista simples, use  cartoes: false  no frontmatter.
 CARTOES_MINIMO = 3
 CARTOES_RESUMO = 150   # tamanho máximo do resumo puxado da nota de destino
+
+# Segredos: palavras que marcam um trecho entre parênteses como não revelado.
+MARCA_SEGREDO = r"n[ãa]o\s+revelad[oa]s?|ainda\s+n[ãa]o\s+contad[oa]s?"   # compilado mais abaixo
 
 # Infobox: o callout  > [!infobox] Título  vira uma caixa de resumo lateral, como nas wikis.
 # Notas com infobox ganham no fim uma caixa de navegação com as notas vizinhas da mesma pasta.
@@ -184,6 +199,125 @@ def falso(v):
     return str(v).strip().strip("'\"").lower() in {"false", "nao", "não", "no", "0"}
 
 
+MARCA_SEGREDO = re.compile(MARCA_SEGREDO, re.I)
+
+
+def verdadeiro(v):
+    return str(v).strip().strip("'\"").lower() in {"true", "sim", "yes", "1"}
+
+
+# ------------------------------ segredos ------------------------------
+
+def _itens_topo(valor):
+    """Divide 'a (x; y); b' em ['a (x; y)', ' b']: só nos ';' fora de parênteses/colchetes."""
+    itens, nivel, atual = [], 0, ""
+    for ch in valor:
+        if ch in "([":
+            nivel += 1
+        elif ch in ")]" and nivel:
+            nivel -= 1
+        if ch == ";" and nivel == 0:
+            itens.append(atual); atual = ""
+        else:
+            atual += ch
+    itens.append(atual)
+    return itens
+
+
+def _parenteses_secretos(t):
+    """Apaga ' (… não revelado …)' de uma linha, com o espaço antes."""
+    saida, i = "", 0
+    while i < len(t):
+        if t[i] == "(":
+            nivel, j = 0, i
+            while j < len(t):
+                nivel += t[j] == "("
+                nivel -= t[j] == ")"
+                if nivel == 0:
+                    break
+                j += 1
+            if j < len(t) and MARCA_SEGREDO.search(t[i:j + 1]):
+                saida = saida.rstrip(" \t")
+                i = j + 1
+                continue
+        saida += t[i]; i += 1
+    return saida
+
+
+def remover_segredos(corpo, aponta_segredo):
+    """Tira do texto de uma nota tudo o que é segredo (ver o topo do arquivo).
+    aponta_segredo(texto) -> True se o texto tem link para uma nota secreta."""
+    linhas, saida, i = corpo.split("\n"), [], 0
+    while i < len(linhas):
+        ln = linhas[i]
+        # seção marcada:  ## Título #segredo
+        h = re.match(r"^(#{1,6})\s+(.*)$", ln)
+        if h and re.search(r"(^|\s)#segredo\b", h.group(2)):
+            nivel = len(h.group(1)); i += 1
+            while i < len(linhas):
+                h2 = re.match(r"^(#{1,6})\s", linhas[i])
+                if h2 and len(h2.group(1)) <= nivel:
+                    break
+                i += 1
+            continue
+        # callout  > [!segredo]  (inteiro, inclusive o que vier aninhado)
+        c = re.match(r"^((?:>\s?)*)>\s*\[!segredo\]", ln, flags=re.I)
+        if c:
+            prof = ln[:c.end()].count(">")
+            i += 1
+            while i < len(linhas) and linhas[i].lstrip().startswith(">") and \
+                    len(re.match(r"^[>\s]*", linhas[i]).group(0).replace(" ", "")) >= prof:
+                i += 1
+            continue
+        # campo  - **Campo:** a; b; c   (também dentro de callouts)
+        m = re.match(r"^(?P<pre>(?:>\s?)*\s*(?:[-*+]\s+)?\*\*[^*]+?:?\*\*:?[ \t]*)(?P<v>.*)$", ln)
+        if m and (MARCA_SEGREDO.search(m.group("v")) or aponta_segredo(m.group("v"))):
+            itens = [x for x in _itens_topo(m.group("v"))
+                     if not MARCA_SEGREDO.search(x) and not aponta_segredo(x)]
+            valor = ";".join(itens).strip()
+            saida.append(m.group("pre") + (valor if valor else "-"))
+            i += 1
+            continue
+        # linha que é só um link (lista, índice) para nota secreta
+        if aponta_segredo(ln) and re.fullmatch(r"\s*(?:>\s*)*(?:[-*+]\s+|\d+[.)]\s+)?\S{0,3}\s*!?\[\[[^\]]+\]\][^\w\[]{0,3}\s*", ln):
+            i += 1
+            continue
+        if "(" in ln:
+            ln = _parenteses_secretos(ln)
+        saida.append(ln)
+        i += 1
+    return "\n".join(saida)
+
+
+def termos_secretos(notas):
+    """Nomes que não podem aparecer no site: nome das notas secretas, aliases e segredo-termos."""
+    termos = set()
+    for n in notas:
+        if n.segredo:
+            termos.add(n.nome)
+            for campo in ("aliases", "segredo-termos"):
+                for t in re.split(r"[,\[\]]|\s-\s", " " + n.meta.get(campo, "")):
+                    t = t.strip().strip("'\"").strip()
+                    if t:
+                        termos.add(t)
+    return sorted(termos)
+
+
+def vazamentos(termos, textos):
+    """textos: {nome: conteúdo}. Devolve [(nome, linha, termo, trecho)]. Maiúsculas contam
+    (o nome próprio é segredo; a mesma palavra em minúsculas, como adjetivo, não)."""
+    achados = []
+    for termo in termos:
+        rx = re.compile(r"(?<![\wÀ-ÿ])" + re.escape(termo) + r"(?![\wÀ-ÿ])")
+        for nome, texto in textos.items():
+            for k, linha in enumerate(texto.split("\n"), 1):
+                mm = rx.search(linha)
+                if mm:
+                    a = max(0, mm.start() - 60)
+                    achados.append((nome, k, termo, linha[a:mm.end() + 60].strip()))
+    return achados
+
+
 # ------------------------------ o vault ------------------------------
 
 class Nota:
@@ -204,6 +338,9 @@ class Nota:
             and not falso(self.meta.get("publicar", "true"))
             and (PUBLICAR_VAZIAS or self.corpo.strip())
         )
+        self.segredo = verdadeiro(self.meta.get("segredo", "false"))
+        if self.segredo:
+            self.publicar = False
         pasta = partes[-2] if len(partes) > 1 else ""
         tags = self.meta.get("tags", "")
         self.nota_de_pasta = self.nome == pasta or "MOC" in tags
@@ -424,8 +561,18 @@ class Publicador:
             saida.append("")
         return "\n".join(saida)
 
+    def aponta_segredo(self, nota, texto):
+        for m in re.finditer(r"!?\[\[([^\]|#]*)[^\]]*\]\]|\[[^\]]*\]\(<?([^)>\s#]+)", texto):
+            alvo = (m.group(1) or m.group(2) or "").rstrip("\\")
+            if alvo and not posixpath.splitext(alvo)[1].lower() in EXT_IMAGEM:
+                d = self.v.achar_nota(alvo, nota)
+                if d is not None and d.segredo:
+                    return True
+        return False
+
     def converter(self, nota):
         corpo = nota.corpo.replace("\r\n", "\n")
+        corpo = remover_segredos(corpo, lambda t: self.aponta_segredo(nota, t))
         # 1) Zoottelkeeper: some; se a nota for só o índice, vira lista numerada
         zk = re.search(r"%% Zoottelkeeper: Beginning.*?%%\n(.*?)%% Zoottelkeeper: End[^\n]*%%\n?", corpo, flags=re.S)
         if zk:
@@ -1134,7 +1281,27 @@ def main():
     for secao_vault, secao_docs in SECOES.items():
         blocos[secao_vault] = pub.yaml_menu([{secao_vault: pub.menu(secao_vault)}], 2)
 
-    ocultas = [n.rel for n in v.notas.values() if not n.publicar and n.secao in SECOES]
+    ocultas = [n.rel for n in v.notas.values() if not n.publicar and not n.segredo and n.secao in SECOES]
+    secretas = [n for n in v.notas.values() if n.segredo]
+
+    # trava contra vazamento: o nome de uma nota secreta não pode sair em lugar nenhum
+    termos = termos_secretos(v.notas.values())
+    if termos:
+        textos = {f"docs/{k}": t for k, t in convertidas.items()}
+        textos["mkdocs.yml (menu)"] = "\n".join("\n".join(b) for b in blocos.values())
+        pasta_ger = os.path.join(docs, "assets", "geradores")
+        for r, _, fs in os.walk(pasta_ger):
+            for f in fs:
+                if f.endswith((".js", ".json", ".md", ".html", ".txt")):
+                    c = os.path.join(r, f)
+                    textos[os.path.relpath(c, a.wiki).replace(os.sep, "/")] = open(c, encoding="utf-8", errors="replace").read()
+        achados = vazamentos(termos, textos)
+        if achados:
+            print("\nPUBLICAÇÃO CANCELADA: segredo à mostra. Nada foi gravado.\n"
+                  "Marque estes trechos no vault (## Título #segredo, > [!segredo], ou reescreva):\n")
+            for nome, k, termo, trecho in achados:
+                print(f"  {nome}:{k}  [{termo}]  …{trecho}…")
+            sys.exit(2)
 
     if not a.simular:
         for pasta in list(SECOES.values()) + [PASTA_IMAGENS]:
@@ -1154,6 +1321,7 @@ def main():
     rel = [f"# Relatório de publicação\n",
            f"- Notas publicadas: **{len(publicadas)}**",
            f"- Notas ocultas: **{len(ocultas)}**",
+           f"- Notas secretas (nomes não listados): **{len(secretas)}**",
            f"- Imagens copiadas: **{len(pub.imagens)}**",
            f"- Notas com avisos: **{len(pub.avisos)}**\n"]
     if v.colisoes:
@@ -1187,6 +1355,23 @@ def main():
 
     if a.build and not a.simular:
         r = subprocess.run([sys.executable, "-m", "mkdocs", "build", "--strict"], cwd=a.wiki)
+        if r.returncode == 0 and termos:
+            # confere o site pronto também (índice de busca, sitemap, páginas)
+            site = os.path.join(a.wiki, "site")
+            textos = {}
+            for raiz, ds, fs in os.walk(site):
+                ds[:] = [d for d in ds if d != ".git"]
+                for f in fs:
+                    if f.endswith((".html", ".json", ".xml", ".js", ".txt", ".md")):
+                        c = os.path.join(raiz, f)
+                        textos[os.path.relpath(c, a.wiki).replace(os.sep, "/")] = open(c, encoding="utf-8", errors="replace").read()
+            achados = vazamentos(termos, textos)
+            if achados:
+                print("\nATENÇÃO: segredo encontrado no site gerado. NÃO publique o site.\n")
+                for nome, k, termo, trecho in achados[:50]:
+                    print(f"  {nome}:{k}  [{termo}]  …{trecho[:160]}…")
+                sys.exit(3)
+            print("Site conferido: nenhum segredo encontrado.")
         sys.exit(r.returncode)
 
 

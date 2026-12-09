@@ -1,0 +1,104 @@
+# Ximena
+
+## Informações Gerais 
+
+### Características Físicas
+
+- **Altura:**  
+	
+- **Biotipo:**  
+	
+- **Cor dos Olhos:**  
+	
+- **Cor do Cabelo:**  
+	
+- **Raça:**  
+	
+- **Características Marcantes:**  
+    [Descrição breve e visual, incluindo vestimentas típicas e traços distintivos.]
+
+---
+
+### Características Mentais
+
+- **Arquétipos:**  [Funções, papéis ou conceitos que definem o personagem — ex: Guerreiro Caído, Visionário, Solitário.]  
+- **Personalidade:**  [Tipo ou resumo (ex: “Diplomata (ENFP)”).]  
+- **Mentalidade:**  
+    [Como pensa, reage e age diante de desafios.]  
+- **Defeitos:**  
+    [Falhas emocionais, vícios comportamentais ou tendências autodestrutivas.]  
+- **Objetivos:**  
+    [Motivações conscientes.]  
+- **Nuances (tons de cinza):**  
+    [Contradições, dilemas morais, ambiguidades psicológicas.]  
+- **Marcas Registradas:**  
+    [Padrões de comportamento, gestos ou ações que se repetem.]  
+- **Manias & Hábitos:**  
+    - [Hábito 1]  
+    - [Hábito 2]  
+    - [Etc.]
+
+---
+
+### Informação Adicional
+
+- **Ocupação:**  
+- **Classe Social:**  
+- **Classe:**  
+- **Lugar de Origem:**  
+- **Roupa Padrão:**  
+    [Como o personagem costuma se vestir, ou seus disfarces mais comuns.]
+
+---
+
+## Biografia
+
+### Origem
+[Contexto de nascimento, infância e juventude. Inclua causas de traumas, valores e eventos formativos.]
+
+### Principais Eventos
+- [Evento 1]  
+- [Evento 2]  
+- [Evento 3]  
+*(Liste marcos significativos da vida do personagem, em ordem cronológica.)*
+
+### Status Atual
+[Situação presente, planos imediatos, conflitos em andamento.]
+
+### Relações
+- **Pessoa/Organização:** [Nome]  
+	**Relação:** [Tipo de vínculo — ex: aliado, rival, mestre]  
+	**Descrição:** [Resumo narrativo da relação, evolução e importância emocional.]
+- **Pessoa/Organização:** [Nome]  
+	**Relação:** [Tipo de vínculo — ex: aliado, rival, mestre]  
+	**Descrição:** [Resumo narrativo da relação, evolução e importância emocional.]
+- **Pessoa/Organização:** [Nome]  
+	**Relação:** [Tipo de vínculo — ex: aliado, rival, mestre]  
+	**Descrição:** [Resumo narrativo da relação, evolução e importância emocional.]
+
+*(Repita o formato acima para cada relação relevante.)*
+
+### Evolução
+[Como o personagem muda ao longo da história; arcos de aprendizado, quedas e redenções.]
+
+---
+
+## Curiosidades
+
+- **Fato 1:**  
+	
+- **Fato 2:**  
+	
+- **Fato 3:**  
+	
+
+---
+
+## Frases
+
+> "[Frases memoráveis ditas por ou sobre o personagem]"
+
+---
+## Galeria
+
+[IMAGENS AQUI]

@@ -1,0 +1,3 @@
+# Redenção Elerin
+
+A [Magistrada](../panteao/magistrada.md) apareceu em sonho para uma jovem [Oni](../../ancestralidades/oni.md) azul e lhe deu a missão de trazer de volta o equilíbrio a criação. Esse é o início da história daquela que assumiu o nome de Redenção, uma clériga membro d'Os Nove, assim como [Archibald](archibald-meia-orelha-verdi.md). Redenção também ascendeu ao posto de Guardiã, como uma graça da Magistrada, vivendo em Celestia junto com seu esposo, Dario Elerin, outro dos heróis d'Os Nove e um dos três Generais das Milícias Angelicais. Redenção ainda está muito dedicada em recuperar o frágil equilíbrio entre os planos.

@@ -1,0 +1,19 @@
+---
+title: "Entidades Mortas ou Perdidas"
+---
+
+<p class="ms-trilha"><a href="../../../biblioteca/">Biblioteca</a> <span aria-hidden="true">›</span> <a href="../../divindades-e-entidades/">Divindades e Entidades</a></p>
+
+<div class="ms-rosto ms-vol--divindades-e-entidades mi-icone--divindades-e-entidades" markdown>
+
+# Entidades Mortas ou Perdidas
+
+<p class="ms-contagem"><span><b>9</b> páginas</span><label class="ms-filtro"><span class="mi-icone mi-icone--busca" aria-hidden="true"></span><input type="search" placeholder="Filtrar esta seção…" aria-label="Filtrar esta seção"></label></p>
+
+</div>
+
+<div class="myra-sala myra-sala--grade">
+<div class="ms-cards"><a class="ms-card" href="../ad/" data-nome="ad"><span class="ms-selo">A</span><span class="ms-card__texto"><span class="ms-card__nome">Ad</span></span></a><a class="ms-card" href="../gandarella/" data-nome="gandarella"><span class="ms-selo">G</span><span class="ms-card__texto"><span class="ms-card__nome">Gandarella</span><span class="ms-card__resumo">Gandarella, o Sábio, foi o 13º Guardião do Zodíaco. Teve seu poder roubado e usado no ataque que abriu o Rasgo entre Celestia e o plano material…</span></span></a><a class="ms-card" href="../graciosa/" data-nome="graciosa"><span class="ms-selo">G</span><span class="ms-card__texto"><span class="ms-card__nome">Graciosa</span><span class="ms-card__resumo">A Graciosa foi a primeira esposa do Augusto e mãe da Superiora. Temendo a profecia de que seu primogênito tomaria seu lugar, o Augusto a matou com…</span></span></a><a class="ms-card" href="../o-augusto/" data-nome="o augusto"><span class="ms-selo">O</span><span class="ms-card__texto"><span class="ms-card__nome">O Augusto</span><span class="ms-card__resumo">O Augusto foi o antigo líder do Panteão e senhor de Celestia. Para encerrar a guerra entre os Titãs Primordiais, como desejava a Ordem, ele matou o…</span></span></a><a class="ms-card" href="../o-primeiro-coletor/" data-nome="o primeiro coletor"><span class="ms-selo">O</span><span class="ms-card__texto"><span class="ms-card__nome">O Primeiro Coletor</span><span class="ms-card__resumo">O Primeiro Coletor foi o antigo Arconte da Morte e mestre da Coletora, que herdou seu posto. Seu destino é incerto: dizem que desapareceu, ou que…</span></span></a><a class="ms-card" href="../o-primeiro-menestrel/" data-nome="o primeiro menestrel"><span class="ms-selo">O</span><span class="ms-card__texto"><span class="ms-card__nome">O Primeiro Menestrel</span><span class="ms-card__resumo">O Primeiro Menestrel foi o antigo Arconte das Histórias. Abençoou e guiou Bartô, um semideus banido, pelo plano material em sua jornada de redenção…</span></span></a><a class="ms-card" href="../oceano/" data-nome="o primeiro navegante"><span class="ms-selo">O</span><span class="ms-card__texto"><span class="ms-card__nome">O Primeiro Navegante</span><span class="ms-card__resumo">O Primeiro Navegante, também chamado de Oceano, foi o antigo Arconte do Mar. Durante o reinado do Augusto, foi um dos Arcontes que cometeram abusos…</span></span></a><a class="ms-card" href="../o-segundo-marechal/" data-nome="o segundo marechal"><span class="ms-selo">O</span><span class="ms-card__texto"><span class="ms-card__nome">O Segundo Marechal</span><span class="ms-card__resumo">O Segundo Marechal foi o Arconte da Estratégia, que herdou o posto de Marechal quando a Superiora assumiu a liderança do Panteão. Hoje está morto, e…</span></span></a><a class="ms-card" href="../valente/" data-nome="valente"><span class="ms-selo">V</span><span class="ms-card__texto"><span class="ms-card__nome">Valente</span><span class="ms-card__resumo">O Valente foi o Arconte da Bravura, filho do Augusto com a Zelosa e irmão da Superiora. Quando um Rasgo se abriu entre Celestia e o plano material, o…</span></span></a></div>
+<p class="ms-nada" hidden>Nada encontrado com esse nome.</p>
+</div>
+
