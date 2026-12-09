@@ -13,14 +13,13 @@ import {
   GANCHOS,
   ITENS_DE_AVENTURA,
   LOCAIS,
-  NOTAVEIS,
   OBJETOS,
   PATAMARES,
   PROPRIEDADES,
   RECOMPENSAS
 } from '../dados/aventuras.js';
 import { ESTRUTURAS } from '../dados/enredos.js';
-import { WEAPON_CATEGORIES } from '../dados/equipamentos.js';
+import { sortearBase, sortearNotavel } from '../itens/gerador.js';
 import { random as defaultRandom } from '../nucleo/aleatorio.js';
 
 export const RANDOM = 'random';
@@ -57,33 +56,16 @@ const porNome = (lista, nome) => lista.find((x) => x.nome === nome);
 
 // Arma ou armadura notável, com a sugestão de patamar da nota Armas e Armaduras Notáveis:
 // Iniciante: Feitura ou Propriedade; Veterano: as duas; Campeão: + 1 Encanto; Lenda: + 2 Encantos.
+// Peça notável: a base vem da Tabela Geral de Armas ou de Armaduras (metade cada), e o
+// que a torna notável segue a sugestão de patamar (veja itens/gerador.js).
 export function armaNotavel(patamar, random = defaultRandom) {
-  let tipo;
-  let base;
-  if (random.chance(0.5)) {
-    tipo = 'arma';
-    base = random.pick(WEAPON_CATEGORIES.armas);
-  } else {
-    const d6 = random.int(1, 6);
-    tipo = d6 === 5 ? 'escudo' : 'armadura';
-    base = ['Armadura leve', 'Armadura leve', 'Armadura pesada', 'Armadura pesada', 'Escudo', 'Elmo, manoplas ou outra peça'][d6 - 1];
-  }
-  const nivel = Math.max(0, PATAMARES.indexOf(patamar));
-  const querFeitura = nivel > 0 || random.chance(0.5);
-  const querPropriedade = nivel > 0 || !querFeitura;
-  const encantos = nivel >= 3 ? 2 : nivel === 2 ? 1 : 0;
-
-  const detalhes = [];
-  if (querFeitura) {
-    const feitura = random.pick(tipo === 'arma' ? NOTAVEIS.feituraArma : NOTAVEIS.feituraArmadura);
-    detalhes.push({ rotulo: 'Feitura', ...feitura });
-    if (/material raro/i.test(feitura.nome)) detalhes.push({ rotulo: 'Material', ...random.pick(NOTAVEIS.material) });
-  }
-  const tabelaEncanto = tipo === 'arma' ? NOTAVEIS.encantoArma : tipo === 'escudo' ? NOTAVEIS.encantoEscudo : NOTAVEIS.encantoArmadura;
-  for (const encanto of random.sample(tabelaEncanto, encantos)) detalhes.push({ rotulo: 'Encanto', ...encanto });
-  if (querPropriedade) detalhes.push({ rotulo: 'Propriedade', ...random.pick(PROPRIEDADES) });
-
-  return { base, detalhes, wiki: 'biblioteca/tabelas/itens/armas-e-armaduras-notaveis.md' };
+  const base = sortearBase({ tipo: 'qualquer' }, random);
+  return {
+    base: base.nome,
+    origem: base.tabela,
+    detalhes: sortearNotavel(base.categoria, PATAMARES.includes(patamar) ? patamar : PATAMARES[0], random),
+    wiki: 'biblioteca/tabelas/itens/armas-e-armaduras-notaveis.md'
+  };
 }
 
 // Quinquilharia: 1d2 para o objeto (Bugigangas ou Itens de Aventura) e 1d100 para a propriedade.

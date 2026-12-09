@@ -380,12 +380,27 @@ nav:
               - Goblinoides: biblioteca/tabelas/ancestralidades/goblinoides.md
               - Híbridos: biblioteca/tabelas/ancestralidades/hibridos.md
               - Tabela Geral de Ancestralidades: biblioteca/tabelas/ancestralidades/tabela-geral-de-ancestralidades.md
+          - Armaduras:
+              - Introdução: biblioteca/tabelas/armaduras/armaduras.md
+              - Armaduras Leves: biblioteca/tabelas/armaduras/armaduras-leves.md
+              - Armaduras Pesadas: biblioteca/tabelas/armaduras/armaduras-pesadas.md
+              - Escudos: biblioteca/tabelas/armaduras/escudos.md
+              - Peças de Armadura: biblioteca/tabelas/armaduras/pecas-de-armadura.md
+              - Tabela Geral de Armaduras: biblioteca/tabelas/armaduras/tabela-geral-de-armaduras.md
           - Armas:
               - Introdução: biblioteca/tabelas/armas/armas.md
               - Armas à Distância: biblioteca/tabelas/armas/armas-a-distancia.md
+              - Armas Corpo a Corpo: biblioteca/tabelas/armas/armas-corpo-a-corpo.md
               - Armas de Fogo: biblioteca/tabelas/armas/armas-de-fogo.md
+              - Armas de Haste: biblioteca/tabelas/armas/armas-de-haste.md
+              - Armas de Longo Alcance: biblioteca/tabelas/armas/armas-de-longo-alcance.md
+              - Armas de Monge: biblioteca/tabelas/armas/armas-de-monge.md
               - Armas Exóticas: biblioteca/tabelas/armas/armas-exoticas.md
               - Armas Leves: biblioteca/tabelas/armas/armas-leves.md
+              - Armas Pesadas: biblioteca/tabelas/armas/armas-pesadas.md
+              - Bestas: biblioteca/tabelas/armas/bestas.md
+              - Lâminas: biblioteca/tabelas/armas/laminas.md
+              - Pistolas: biblioteca/tabelas/armas/pistolas.md
               - Tabela Geral de Armas: biblioteca/tabelas/armas/tabela-geral-de-armas.md
           - Aventuras:
               - Introdução: biblioteca/tabelas/aventuras/aventuras.md
@@ -484,6 +499,8 @@ nav:
       - Gerador de Monstros: generator/gerador-de-monstros.md
       - Gerador de Aventuras: generator/gerador-de-aventuras.md
       - Gerador de NPCs: generator/gerador-de-npcs.md
+      - Gerador de Armas e Armaduras: generator/gerador-de-armas-e-armaduras.md
+      - Gerador de Quinquilharias: generator/gerador-de-quinquilharias.md
 
   # >>> publicar.py: Literatura
   - Literatura:

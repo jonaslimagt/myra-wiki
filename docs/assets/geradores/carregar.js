@@ -7,7 +7,9 @@
     'equipment-generator': 'equipamentos/interface.js',
     'monster-generator': 'monstros/interface.js',
     'adventure-generator': 'aventuras/interface.js',
-    'npc-generator': 'npcs/interface.js'
+    'npc-generator': 'npcs/interface.js',
+    'gear-generator': 'itens/armas.js',
+    'trinket-generator': 'itens/quinquilharias.js'
   };
   var base = document.currentScript.src;
 

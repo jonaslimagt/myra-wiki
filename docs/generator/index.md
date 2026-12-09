@@ -61,6 +61,26 @@ Bem-vindo à seção de geradores da wiki de Myra! Aqui você encontrará ferram
 <a class="mg-botao" href="gerador-de-npcs/">Abrir o gerador ›</a>
 </div>
 </article>
+<article class="mg-cartao">
+<div class="mg-cartao__aba"><span class="mg-cartao__n">6</span><span class="mi-icone mi-icone--armas" aria-hidden="true"></span></div>
+<div class="mg-cartao__corpo">
+<h2 id="gerador-de-armas-e-armaduras">Gerador de Armas e Armaduras</h2>
+<p>Sorteie uma arma, armadura, escudo ou elmo, comum ou notável, com a feitura, o encanto e a história que a tornam única.</p>
+<p class="mg-rotulo">O que ele sorteia</p>
+<div class="mg-chips"><span>Arma por grupo</span><span>Armadura, escudo ou peça</span><span>Feitura e material</span><span>Encantos</span><span>Propriedade</span></div>
+<a class="mg-botao" href="gerador-de-armas-e-armaduras/">Abrir o gerador ›</a>
+</div>
+</article>
+<article class="mg-cartao">
+<div class="mg-cartao__aba"><span class="mg-cartao__n">7</span><span class="mi-icone mi-icone--quinquilharias" aria-hidden="true"></span></div>
+<div class="mg-cartao__corpo">
+<h2 id="gerador-de-quinquilharias">Gerador de Quinquilharias</h2>
+<p>Encha os bolsos de um NPC ou o fundo de um baú com objetos sem valor aparente, cada um com um capricho, uma memória ou um defeito curioso.</p>
+<p class="mg-rotulo">O que ele sorteia</p>
+<div class="mg-chips"><span>Bugiganga ou item de aventura</span><span>Propriedade</span></div>
+<a class="mg-botao" href="gerador-de-quinquilharias/">Abrir o gerador ›</a>
+</div>
+</article>
 </div>
 <h2 class="mg-secao" id="como-funciona">Como funciona</h2>
 <div class="mg-passos">

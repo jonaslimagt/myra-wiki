@@ -729,6 +729,8 @@
 .mi-icone--npc        { --mi-svg: url("icones/npc.svg"); }
 .mi-icone--monstros   { --mi-svg: url("icones/gi/monstros.svg"); }
 .mi-icone--aventuras  { --mi-svg: url("icones/gi/aventuras.svg"); }
+.mi-icone--armas      { --mi-svg: url("icones/gi/espadas.svg"); }
+.mi-icone--quinquilharias { --mi-svg: url("icones/gi/brilho.svg"); }
 
 /* ---------- Abertura (livro aberto) ---------- */
 .md-typeset .mi-abertura {

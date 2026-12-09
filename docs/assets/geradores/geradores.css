@@ -2991,3 +2991,32 @@ button * {
 .md-typeset .myra-mesa .npc-dica { color: var(--md-default-fg-color--light); font-size: .64rem; }
 .md-typeset .myra-mesa .npc-controls .control-group h3 { margin-top: 0; }
 .md-typeset .myra-mesa .npc-controls .control-row + .control-row { margin-top: .35rem; }
+
+/* ---------- Geradores de Armas e Armaduras e de Quinquilharias ---------- */
+.md-typeset .myra-mesa .itens-controls .control-group h3 { margin-top: 0; }
+.md-typeset .myra-mesa .itens-controls .control-row + .control-row { margin-top: .35rem; }
+.md-typeset .myra-mesa ol.itens-lista { display: grid; gap: .1rem; margin: .2rem 0 0; padding: 0; list-style: none; }
+.md-typeset .myra-mesa ol.itens-lista li.itens-peca {
+  display: flex; gap: .5rem; align-items: flex-start; margin: 0; padding: .45rem 0; border-bottom: 1px dotted var(--mesa-linha);
+}
+.md-typeset .myra-mesa ol.itens-lista li.itens-peca:last-child { border-bottom: 0; }
+.md-typeset .myra-mesa ol.itens-lista li.itens-peca::before { content: none; }
+.md-typeset .myra-mesa .itens-peca .attribute-lock-btn { flex: none; width: 1.5rem; height: 1.5rem; font-size: .65rem; }
+.md-typeset .myra-mesa .itens-peca__corpo { flex: 1; min-width: 0; }
+.md-typeset .myra-mesa .itens-peca__cabeca { display: flex; flex-wrap: wrap; gap: .1rem .5rem; align-items: baseline; }
+.md-typeset .myra-mesa .itens-peca__nome { font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-size: 1.05rem; line-height: 1.25; }
+.md-typeset .myra-mesa .itens-peca__nome::first-letter { text-transform: uppercase; }
+.md-typeset .myra-mesa .itens-peca__nome a { color: inherit; text-decoration: none; border-bottom: 2px dotted var(--mesa-laranja); }
+.md-typeset .myra-mesa .itens-peca__tipo { margin-left: auto; color: var(--md-default-fg-color--light); font-size: .56rem; }
+.md-typeset .myra-mesa .itens-peca__tipo a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.md-typeset .myra-mesa .itens-peca__resumo {
+  margin: .15rem 0 0; color: var(--md-default-fg-color--light); font-family: "IBM Plex Serif", serif; font-style: italic; font-size: .66rem; line-height: 1.45;
+}
+.md-typeset .myra-mesa ul.itens-detalhes { margin: .3rem 0 0; padding: 0; list-style: none; }
+.md-typeset .myra-mesa ul.itens-detalhes li { margin: 0; padding: .18rem 0; font-size: .68rem; line-height: 1.4; }
+.md-typeset .myra-mesa ul.itens-detalhes li::before { content: none; }
+.md-typeset .myra-mesa .itens-detalhe__rotulo {
+  margin-right: .25rem; color: var(--md-default-fg-color--light); font-size: .56rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+}
+.md-typeset .myra-mesa .itens-detalhe__rotulo a { color: inherit; text-decoration: none; border-bottom: 1px dotted currentColor; }
+.md-typeset .myra-mesa .itens-revisar { color: var(--mesa-laranja); font-weight: 700; }

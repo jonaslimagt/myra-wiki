@@ -14,11 +14,18 @@ export function joinList(items) {
 const FEMININE_WORDS = ['foice', 'rede', 'corrente', 'chave', 'lente'];
 const MASCULINE_WORDS = ['mapa', 'dia', 'sistema', 'diadema', 'emblema', 'diapasão'];
 
+// Nomes cujo gênero não sai da regra abaixo (seguem as tabelas de Armas do vault).
+const ARTICLE_EXCEPTIONS = {
+  'kopesh': 'uma', 'katar': 'uma', 'montante': 'uma', 'neko-te': 'uma', 'shuriken': 'uma',
+  'wakizashi': 'uma', 'lança-chamas': 'um'
+};
+
 // Põe "um" ou "uma" antes do nome de um item, se ele ainda não tiver artigo.
 export function withArticle(item) {
   if (!item) return '';
   const lower = item.toLowerCase();
   if (/^(uma?|o|a) /.test(lower) || lower.startsWith('componentes')) return item;
+  if (ARTICLE_EXCEPTIONS[lower]) return `${ARTICLE_EXCEPTIONS[lower]} ${item}`;
 
   const first = lower.split(/[\s-]/)[0];
   const feminine =

@@ -91,7 +91,8 @@ export const WEAPON_CATEGORIES = {
     'Mosquete', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor', 'Traque'
   ],
   pistolas: ['Garrucha', 'Pistola', 'Pistola-Punhal', 'Pistola-Tambor'],
-  escudos: ['Broquel', 'Escudo de Couro', 'Escudo Leve', 'Escudo Pesado', 'Escudo Torre', 'Escudo Prancha'],
+  // Mesma lista da tabela Escudos (Biblioteca/Tabelas/Armaduras).
+  escudos: ['Broquel', 'Escudo de Couro', 'Escudo Leve', 'Escudo Pesado', 'Escudo Prancha', 'Escudo Torre'],
   magiaequip: [
     'Amuleto', 'Cajado Mágico', 'Componentes Mágicos', 'Cristal', 'Grimório', 'Orbe',
     'Pingente Mágico', 'Relicário', 'Tomo', 'Totem', 'Varinha Mágica'
