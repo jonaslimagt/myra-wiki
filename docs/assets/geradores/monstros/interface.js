@@ -1,6 +1,7 @@
 // Tela do Gerador de Monstros. As regras ficam em monstros/gerador.js.
 
 import { PATAMARES, WIKI } from '../dados/monstros.js';
+import { ico } from '../nucleo/icones.js';
 import { createHistory, createStore } from '../nucleo/armazenamento.js';
 import { copyText, toast } from '../nucleo/avisos.js';
 import { MENU_EXPORTAR, cliqueExportar } from '../nucleo/exportar.js';
@@ -34,7 +35,7 @@ function layoutHTML() {
   return `
     <div class="generator-layout">
     <div class="action-buttons mesa-gerar">
-      <button type="button" class="btn btn-primary" data-action="generate">🎲 Gerar Monstro</button>
+      <button type="button" class="btn btn-primary" data-action="generate">${ico('dado')} Gerar Monstro</button>
       <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
         <span class="icon">▼</span><span class="text">Mostrar opções</span>
       </button>
@@ -42,7 +43,7 @@ function layoutHTML() {
     <div class="generator-controls">
       <div class="controls-grid monster-controls">
         <div class="control-group">
-          <h3>🐾 Características</h3>
+          <h3>${ico('pata')} Características</h3>
           <div class="control-row">
             <select id="monster-count" class="form-select">
               ${option(COUNT_TABLE, '2 a 4 (como na tabela)')}
@@ -53,17 +54,17 @@ function layoutHTML() {
           <span class="attribute-helper-text">Clique no cadeado de uma característica no resultado para mantê-la ao gerar de novo.</span>
         </div>
         <div class="control-group">
-          <h3>⭐ Patamar</h3>
+          <h3>${ico('estrela')} Patamar</h3>
           <div class="control-row">
             <select id="monster-patamar" class="form-select">
-              ${option('random', '🎲 Aleatório')}
+              ${option('random', 'Aleatório')}
               ${PATAMARES.map((p) => option(p, p)).join('')}
             </select>
           </div>
           <span class="attribute-helper-text">Escolhe os exemplos de Ameaças e de Locais que aparecem no resultado.</span>
         </div>
         <div class="control-group">
-          <h3>⚙️ Opções</h3>
+          <h3>${ico('engrenagem')} Opções</h3>
           ${checkbox('monster-avoid', 'Evitar contradições (dois tamanhos, duas cores, cego e aguçado...)')}
           ${checkbox('monster-habitat', 'Sortear onde vive e o covil')}
           ${checkbox('monster-match', 'Combinar o local com as características')}
@@ -73,7 +74,7 @@ function layoutHTML() {
       </div>
     </div>
     <div class="action-buttons mesa-guardar">
-      <button type="button" class="btn btn-secondary" data-action="save">💾 Salvar</button>
+      <button type="button" class="btn btn-secondary" data-action="save">${ico('salvar')} Salvar</button>
     </div>
     <div class="output-content" data-role="output">
       <p class="placeholder">Clique em "Gerar Monstro" para começar!</p>
@@ -81,8 +82,8 @@ function layoutHTML() {
     </div>
     <div class="generator-history">
       <div class="history-header">
-        <h3>📜 Histórico</h3>
-        <button type="button" class="btn btn-danger equip-clear-btn" data-action="clear">🗑️ Limpar</button>
+        <h3>${ico('pergaminho')} Histórico</h3>
+        <button type="button" class="btn btn-danger equip-clear-btn" data-action="clear">${ico('lixeira')} Limpar</button>
       </div>
       <div class="history-list" data-role="history"></div>
     </div>`;
@@ -92,7 +93,7 @@ function traitItem(trait, locked) {
   return `
     <li class="monster-trait">
       <button type="button" class="attribute-lock-btn${locked ? ' locked' : ''}" data-action="lock" data-trait="${e(trait.name)}"
-        aria-pressed="${locked}" title="${locked ? 'Destravar' : 'Travar'}">${locked ? '🔒' : '🔓'}</button>
+        aria-pressed="${locked}" title="${locked ? 'Destravar' : 'Travar'}">${locked ? ico('cadeado') : ico('cadeado-aberto')}</button>
       <span class="monster-trait__nome">${link(WIKI.feras, trait.name)}</span>
       <span class="monster-trait__grupo" title="1d2: ${trait.d2}, 1d100: ${trait.d100}">${e(trait.group)} · ${trait.d2}/${trait.d100}</span>
     </li>`;
@@ -109,20 +110,20 @@ function resultHTML(monster, locked) {
   const right = [
     weak &&
       field(
-        '🎯 Ponto fraco',
+        `${ico('alvo')} Ponto fraco`,
         weak.kind === 'material'
           ? `<strong>${e(weak.name)}</strong> <span class="monster-dica">(por ser ${e(weak.source.toLowerCase())})</span>: ${e(weak.text)}`
           : `<strong>${e(weak.name)}</strong> <span class="monster-dica">(instinto, 1d20: ${weak.roll})</span>: ${e(weak.text)}`
       ),
     habitat &&
       field(
-        '🗺️ Onde vive',
+        `${ico('mapa')} Onde vive`,
         `<strong>${link(`${WIKI.locais}#${habitat.anchor}`, habitat.name)}</strong>: ${e(habitat.example)}`
       ),
     lair &&
-      field('🕳️ Covil', `<strong>${link(WIKI.covil, lair.name)}</strong> (1d10: ${lair.roll}): ${e(lair.text)}`),
+      field(`${ico('caverna')} Covil`, `<strong>${link(WIKI.covil, lair.name)}</strong> (1d10: ${lair.roll}): ${e(lair.text)}`),
     field(
-      `💡 Inspiração: ${e(monster.patamar)}`,
+      `${ico('ideia')} Inspiração: ${e(monster.patamar)}`,
       `${e(monster.threatExamples)}. <span class="monster-dica">Veja ${link(WIKI.ameacas, 'Feras & Bestas Mágicas')}.</span>`
     )
   ]
@@ -136,19 +137,19 @@ function resultHTML(monster, locked) {
         <span class="character-class">${link(WIKI.ameacas, 'Feras & Bestas Mágicas')} • ${e(monster.patamar)}</span>
       </div>
       <div class="character-description">
-        <strong>📝 Descrição</strong>
+        <strong>${ico('pena')} Descrição</strong>
         <blockquote class="description-text"><p>${e(monster.description)}</p></blockquote>
       </div>
       <div class="character-card-body two-column-layout">
         <div class="column"><div class="column-content">
-          ${field(`🐾 Características (${monster.traits.length})`, `<ul class="monster-traits">${monster.traits.map((t) => traitItem(t, locked.has(t.name))).join('')}</ul>`)}
+          ${field(`${ico('pata')} Características (${monster.traits.length})`, `<ul class="monster-traits">${monster.traits.map((t) => traitItem(t, locked.has(t.name))).join('')}</ul>`)}
         </div></div>
         <div class="column"><div class="column-content">${right}</div></div>
       </div>
       <div class="character-card-footer">
         <div class="character-actions">
           <div class="character-buttons">
-            <button type="button" class="btn btn-small" data-action="copy">📋 Copiar Descrição</button>${MENU_EXPORTAR}
+            <button type="button" class="btn btn-small" data-action="copy">${ico('copiar')} Copiar Descrição</button>${MENU_EXPORTAR}
           </div>
           <small class="character-id">ID: ${e(monster.id)}</small>
         </div>

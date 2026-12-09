@@ -94,6 +94,23 @@ FRONTMATTER_REMOVER = {"cssclasses", "cssclass", "banner", "banner_icon", "alias
 
 # Grupos de links (linhas que são só um link) viram cartões na Wiki a partir de quantos itens?
 # Para manter uma nota como lista simples, use  cartoes: false  no frontmatter.
+# Emojis do vault que viram ícones na Wiki (docs/assets/icones/gi, game-icons.net, CC BY 3.0).
+# No Obsidian o emoji continua; na Wiki entra o ícone desenhado, na cor do texto.
+# Cartões de nota (ex.: arquétipos) usam primeiro o ícone com o nome da nota em gi/arquetipos.
+EMOJI_ICONES = {
+    "🎲": "dado", "📜": "pergaminho", "✨": "brilho", "💾": "salvar", "🗑": "lixeira", "⚠": "aviso",
+    "🤫": "segredo", "🍺": "caneca", "🏆": "trofeu", "🎯": "alvo", "🪝": "gancho", "📈": "arco",
+    "📋": "copiar", "🎭": "mascaras", "⚔": "espadas", "🗺": "mapa", "📦": "caixa", "⚡": "raio",
+    "🔒": "cadeado", "🔓": "cadeado-aberto", "🧬": "dna", "🙏": "oracao", "📝": "pena", "✒": "pena",
+    "🗡": "espada", "🎒": "mochila", "💰": "moedas", "🪙": "moedas", "📤": "exportar", "📄": "pagina",
+    "🖼": "imagem", "⚙": "engrenagem", "🐾": "pata", "⭐": "estrela", "🌟": "estrela", "🏅": "medalha",
+    "🎖": "medalha", "🕳": "caverna", "💡": "ideia", "🏘": "vila", "🛠": "ferramentas", "👤": "pessoa",
+    "⏳": "ampulheta", "⌛": "ampulheta", "🏠": "casa", "🏷": "etiqueta", "🛡": "escudo", "🗣": "conversa",
+    "📅": "calendario", "🗓": "calendario", "🧭": "bussola",
+}
+ICONES_GI = "assets/icones/gi"   # relativo a docs/
+ICONES_NOTAS = set()             # slugs com ícone próprio em gi/arquetipos (preenchido em main)
+
 CARTOES_MINIMO = 3
 CARTOES_RESUMO = 150   # tamanho máximo do resumo puxado da nota de destino
 
@@ -990,6 +1007,9 @@ def _cartao(md, v, convertidas, grade):
     if img:
         dir_pag = md[:-3] if not md.endswith("index.md") else posixpath.dirname(md)
         selo = f'<span class="ms-selo ms-selo--imagem"><img src="{posixpath.relpath(img, dir_pag)}" alt="" loading="lazy"></span>'
+    elif _icone_da_nota(v["alvo"]) or _icone_do_emoji(v["ico"]):
+        ico = _icone_da_nota(v["alvo"]) or _icone_do_emoji(v["ico"])
+        selo = f'<span class="ms-selo ms-selo--ico"><span class="myra-ico myra-ico--{ico}"></span></span>'
     elif v["ico"]:
         selo = f'<span class="ms-selo ms-selo--emoji">{v["ico"]}</span>'
     else:
@@ -1253,6 +1273,45 @@ def aplicar_estante(convertidas):
     return convertidas
 
 
+# ------------------------------ ícones ------------------------------
+
+EMOJI_RE = re.compile("(" + "|".join(sorted(map(re.escape, EMOJI_ICONES), key=len, reverse=True)) + ")\ufe0f?")
+
+
+def _icone_da_nota(md):
+    s = posixpath.splitext(posixpath.basename(md or ""))[0]
+    return f"a-{s}" if s in ICONES_NOTAS else ""
+
+
+def _icone_do_emoji(ico):
+    m = EMOJI_RE.fullmatch((ico or "").strip().replace("\u200d", ""))
+    return EMOJI_ICONES[m.group(1)] if m else ""
+
+
+def _span_icone(m):
+    return f'<span class="myra-ico myra-ico--{EMOJI_ICONES[m.group(1)]}" aria-hidden="true"></span>'
+
+
+def aplicar_icones(convertidas):
+    """Última passada: emojis conhecidos viram ícones (fora de blocos de código e de atributos HTML)."""
+    resultado = {}
+    for md, texto in convertidas.items():
+        linhas, cerca = texto.split("\n"), False
+        fim_fm = linhas.index("---", 1) if linhas and linhas[0] == "---" and "---" in linhas[1:] else -1
+        for i, l in enumerate(linhas):
+            if i <= fim_fm:
+                continue   # frontmatter (título, descrição) fica como está
+            if l.lstrip().startswith("```"):
+                cerca = not cerca
+            if cerca or not EMOJI_RE.search(l):
+                continue
+            # só no texto: separa as tags HTML e o código inline e troca o resto
+            partes = re.split(r"(<[^>]*>|`[^`]*`)", l)
+            linhas[i] = "".join(p if k % 2 else EMOJI_RE.sub(_span_icone, p) for k, p in enumerate(partes))
+        resultado[md] = "\n".join(linhas)
+    return resultado
+
+
 def main():
     ap = argparse.ArgumentParser(description="Publica o vault de Myra na Wiki.")
     ap.add_argument("--vault", default=VAULT)
@@ -1267,6 +1326,9 @@ def main():
     docs = os.path.join(a.wiki, "docs")
     if not os.path.isdir(a.vault):
         sys.exit(f"Vault não encontrado: {a.vault}")
+    pasta_ico = os.path.join(docs, *ICONES_GI.split("/"), "arquetipos")
+    if os.path.isdir(pasta_ico):
+        ICONES_NOTAS.update(f[:-4] for f in os.listdir(pasta_ico) if f.endswith(".svg"))
     v = Vault(a.vault)
     pub = Publicador(v, docs)
     publicadas = sorted((n for n in v.notas.values() if n.publicar), key=lambda n: n.rel)
@@ -1276,6 +1338,7 @@ def main():
     convertidas = aplicar_salas(publicadas, convertidas)
     convertidas = aplicar_estante(convertidas)
     convertidas = aplicar_titulos(publicadas, convertidas)
+    convertidas = aplicar_icones(convertidas)
 
     blocos = {}
     for secao_vault, secao_docs in SECOES.items():

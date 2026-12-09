@@ -1,6 +1,7 @@
 // Tela do Gerador de NPCs. As regras ficam em npcs/gerador.js.
 
 import { CLASSES } from '../dados/classes.js';
+import { ico } from '../nucleo/icones.js';
 import { AGES, DETAIL_WIKI, FAMILY } from '../dados/caracteristicas.js';
 import { SPECIES } from '../dados/especies.js';
 import { DEFAULT_LEVEL, LEVELS } from '../dados/npcs.js';
@@ -52,7 +53,7 @@ function layoutHTML() {
   return `
     <div class="generator-layout">
     <div class="action-buttons mesa-gerar">
-      <button type="button" class="btn btn-primary" data-action="generate">🎲 Gerar NPC</button>
+      <button type="button" class="btn btn-primary" data-action="generate">${ico('dado')} Gerar NPC</button>
       <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
         <span class="icon">▼</span><span class="text">Mostrar opções</span>
       </button>
@@ -60,29 +61,29 @@ function layoutHTML() {
     <div class="generator-controls">
       <div class="controls-grid npc-controls">
         <div class="control-group">
-          <h3>🏘️ Local</h3>
+          <h3>${ico('vila')} Local</h3>
           ${select('npc-level', LEVELS.map((l) => option(l.id, l.name)).join(''))}
           <span class="attribute-helper-text" data-role="level-phrase"></span>
           ${checkbox('npc-naval', 'Profissões navais (cidade com mar ou rio)')}
         </div>
         <div class="control-group">
-          <h3>🛠️ Profissão</h3>
-          ${select('npc-branch', option(RANDOM, '🎲 Ramo aleatório') + BRANCHES.map((b) => option(b.id, b.name)).join(''))}
-          ${select('npc-family', option(RANDOM, '🎲 Família aleatória') + FAMILY.map((f) => option(f.name, `Família ${f.name.toLowerCase()}`)).join(''))}
+          <h3>${ico('ferramentas')} Profissão</h3>
+          ${select('npc-branch', option(RANDOM, 'Ramo aleatório') + BRANCHES.map((b) => option(b.id, b.name)).join(''))}
+          ${select('npc-family', option(RANDOM, 'Família aleatória') + FAMILY.map((f) => option(f.name, `Família ${f.name.toLowerCase()}`)).join(''))}
           <span class="attribute-helper-text">Com a família escolhida, o ramo sai da tabela Classe Social e Profissão.</span>
         </div>
         <div class="control-group">
-          <h3>👤 Personagem</h3>
-          ${select('npc-age', option(RANDOM, '🎲 Idade aleatória') + AGES.map((a) => option(a.name, shortAge(a.name))).join(''))}
-          ${select('npc-species', option(RANDOM, '🎲 Espécie pela tabela') + species.map((s) => option(s.id, s.name)).join(''))}
-          ${select('npc-tier', option(RANDOM, '🎲 Patamar aleatório') + option(COMMON_ONLY, 'Só gente comum') + NPC_TIERS.slice(1).map((t) => option(t.name, t.name)).join(''))}
+          <h3>${ico('pessoa')} Personagem</h3>
+          ${select('npc-age', option(RANDOM, 'Idade aleatória') + AGES.map((a) => option(a.name, shortAge(a.name))).join(''))}
+          ${select('npc-species', option(RANDOM, 'Espécie pela tabela') + species.map((s) => option(s.id, s.name)).join(''))}
+          ${select('npc-tier', option(RANDOM, 'Patamar aleatório') + option(COMMON_ONLY, 'Só gente comum') + NPC_TIERS.slice(1).map((t) => option(t.name, t.name)).join(''))}
           <span class="attribute-helper-text">Quem passa de Comum ganha uma classe de aventureiro. Quanto mais alto, mais raro.</span>
         </div>
         <div class="control-group">
-          <h3>📜 Detalhes</h3>
+          <h3>${ico('pergaminho')} Detalhes</h3>
           ${select('npc-details', DETAIL_LABELS.map(([v, l]) => option(v, l)).join(''))}
-          ${select('npc-rumors', option(RANDOM, '🎲 Boatos: nenhum a três') + option('0', 'Nenhum boato') + [1, 2, 3].map((n) => option(n, n === 1 ? '1 boato' : `${n} boatos`)).join(''))}
-          ${select('npc-organization', option(RANDOM, '🎲 Organização pela profissão') + option(NONE, 'Sem organização') + ORGANIZATIONS.map((o) => option(o.id, o.name)).join(''))}
+          ${select('npc-rumors', option(RANDOM, 'Boatos: nenhum a três') + option('0', 'Nenhum boato') + [1, 2, 3].map((n) => option(n, n === 1 ? '1 boato' : `${n} boatos`)).join(''))}
+          ${select('npc-organization', option(RANDOM, 'Organização pela profissão') + option(NONE, 'Sem organização') + ORGANIZATIONS.map((o) => option(o.id, o.name)).join(''))}
           <span class="attribute-helper-text">Mercadores tendem à Guilda do Caixeiro Viajante, mensageiros à Ordem Postal, cavaleiros e magos à Ordem de Athar...</span>
           ${checkbox('npc-career', 'Sortear o tempo de ofício')}
           ${checkbox('npc-personality', 'Sortear personalidade e descritores')}
@@ -90,7 +91,7 @@ function layoutHTML() {
       </div>
     </div>
     <div class="action-buttons mesa-guardar">
-      <button type="button" class="btn btn-secondary" data-action="save">💾 Salvar</button>
+      <button type="button" class="btn btn-secondary" data-action="save">${ico('salvar')} Salvar</button>
     </div>
     <div class="output-content" data-role="output">
       <p class="placeholder">Clique em "Gerar NPC" para começar!</p>
@@ -98,8 +99,8 @@ function layoutHTML() {
     </div>
     <div class="generator-history">
       <div class="history-header">
-        <h3>📜 Histórico</h3>
-        <button type="button" class="btn btn-danger equip-clear-btn" data-action="clear">🗑️ Limpar</button>
+        <h3>${ico('pergaminho')} Histórico</h3>
+        <button type="button" class="btn btn-danger equip-clear-btn" data-action="clear">${ico('lixeira')} Limpar</button>
       </div>
       <div class="history-list" data-role="history"></div>
     </div>`;
@@ -115,20 +116,20 @@ function resultHTML(npc) {
   const classData = npc.class && CLASSES[npc.class.id];
   const left = [
     field(
-      '🛠️ Profissão',
+      `${ico('ferramentas')} Profissão`,
       `<strong>${e(npc.profession.name)}</strong>: ${e(npc.profession.phrase)}. ${hint(`Ramo ${link(npc.branch.wiki, npc.branch.name)}`)}` +
         (npc.profession.changedFrom ? `<br>${hint(`Saiu ${e(npc.profession.changedFrom)}, que não combina com a idade.`)}` : '')
     ),
     npc.career &&
       field(
-        '⏳ Tempo de ofício',
+        `${ico('ampulheta')} Tempo de ofício`,
         `<strong>${link(PROFESSION_WIKI.tempo, npc.career.name)}</strong> ${hint(`(${e(npc.career.dice)}: ${npc.career.roll})`)}` +
           (npc.previous
             ? `: antes, era <strong>${e(npc.previous.name.toLowerCase())}</strong> (${e(npc.previous.phrase.toLowerCase())}).`
             : `: ${e(npc.career.phrase)}.`)
       ),
     field(
-      '⭐ Patamar',
+      `${ico('estrela')} Patamar`,
       npc.class
         ? `<strong>${link(PROFESSION_WIKI.patamar, npc.tier)}</strong>: ${link(classData?.wiki, `${npc.class.name} ${npc.class.archetype}`)}` +
             (npc.class.matched ? '' : ` ${hint('(classe sorteada)')}`)
@@ -136,16 +137,16 @@ function resultHTML(npc) {
     )
   ];
   const right = [
-    field('🧬 Espécie', link(npc.species.wiki, `${npc.species.name}${npc.species.subtype ? ` ${npc.species.subtype}` : ''}`)),
-    field('🎂 Idade', link(DETAIL_WIKI.idade, npc.age)),
-    field('🏠 Família', `${link(PROFESSION_WIKI.classe, npc.family)} ${hint(`(local ${e(level.name.toLowerCase())})`)}`),
+    field(`${ico('dna')} Espécie`, link(npc.species.wiki, `${npc.species.name}${npc.species.subtype ? ` ${npc.species.subtype}` : ''}`)),
+    field(`${ico('ampulheta')} Idade`, link(DETAIL_WIKI.idade, npc.age)),
+    field(`${ico('casa')} Família`, `${link(PROFESSION_WIKI.classe, npc.family)} ${hint(`(local ${e(level.name.toLowerCase())})`)}`),
     npc.personality &&
-      field('🎭 Personalidade', `<strong>${link(DETAIL_WIKI.personalidade, npc.personality.name)}</strong>: ${e(npc.personality.phrase)}`),
-    npc.descriptors?.length && field('🏷️ Descritores', link(DETAIL_WIKI.descritores, npc.descriptors.join(', '))),
+      field(`${ico('mascaras')} Personalidade`, `<strong>${link(DETAIL_WIKI.personalidade, npc.personality.name)}</strong>: ${e(npc.personality.phrase)}`),
+    npc.descriptors?.length && field(`${ico('etiqueta')} Descritores`, link(DETAIL_WIKI.descritores, npc.descriptors.join(', '))),
     npc.organization &&
-      field('🛡️ Organização', `${e(npc.organization.label.replace(npc.organization.name, ''))}${link(npc.organization.wiki, npc.organization.name)}` +
+      field(`${ico('escudo')} Organização`, `${e(npc.organization.label.replace(npc.organization.name, ''))}${link(npc.organization.wiki, npc.organization.name)}` +
         (npc.organization.affinity ? '' : ` ${hint('(sem ligação com o ofício)')}`)),
-    npc.devotion && field('🙏 Devoção', link(npc.devotion.wiki, npc.devotion.name))
+    npc.devotion && field(`${ico('oracao')} Devoção`, link(npc.devotion.wiki, npc.devotion.name))
   ];
   const col = (items) => items.filter(Boolean).join('');
 
@@ -156,7 +157,7 @@ function resultHTML(npc) {
         <span class="character-class">${link(npc.branch.wiki, npc.branch.name)} • ${e(npc.tier)}</span>
       </div>
       <div class="character-description">
-        <strong>📝 Descrição</strong>
+        <strong>${ico('pena')} Descrição</strong>
         <blockquote class="description-text"><p>${e(npc.description)}</p></blockquote>
       </div>
       <div class="character-card-body two-column-layout">
@@ -168,8 +169,8 @@ function resultHTML(npc) {
       <div class="character-card-footer">
         <div class="character-actions">
           <div class="character-buttons">
-            <button type="button" class="btn btn-small" data-action="copy">📋 Copiar Descrição</button>
-            <button type="button" class="btn btn-small" data-action="reroll-rumors" title="Rola só os boatos de novo">🗣️ Novos boatos</button>${MENU_EXPORTAR}
+            <button type="button" class="btn btn-small" data-action="copy">${ico('copiar')} Copiar Descrição</button>
+            <button type="button" class="btn btn-small" data-action="reroll-rumors" title="Rola só os boatos de novo">${ico('conversa')} Novos boatos</button>${MENU_EXPORTAR}
           </div>
           <small class="character-id">ID: ${e(npc.id)}</small>
         </div>
@@ -181,7 +182,7 @@ function rumorsHTML(rumors) {
   if (!rumors?.length) return '';
   return `
       <div class="character-details npc-boatos">
-        <strong class="details-title">🗣️ ${link(RUMORS_WIKI, rumors.length === 1 ? 'Um boato que ele sabe' : `${rumors.length} boatos que ele sabe`)}</strong>
+        <strong class="details-title">${ico('conversa')} ${link(RUMORS_WIKI, rumors.length === 1 ? 'Um boato que ele sabe' : `${rumors.length} boatos que ele sabe`)}</strong>
         <ul class="details-list">${rumors
           .map((r) => `<li>${e(r.text)} <em class="detail-note">(1d6: ${r.truthRoll}, ${e(r.truth.toLowerCase())})</em></li>`)
           .join('')}</ul>
@@ -207,7 +208,7 @@ function detailsHTML(details) {
   const half = Math.ceil(fields.length / 2);
   return `
       <div class="character-details">
-        <strong class="details-title">📜 Detalhes do NPC</strong>
+        <strong class="details-title">${ico('pergaminho')} Detalhes do NPC</strong>
         <div class="character-card-body two-column-layout details-body">
           <div class="column"><div class="column-content">${fields.slice(0, half).join('')}</div></div>
           <div class="column"><div class="column-content">${fields.slice(half).join('')}</div></div>

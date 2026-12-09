@@ -2,6 +2,7 @@
 // As regras de sorteio ficam em aventureiros/gerador.js.
 
 import { CLASSES } from '../dados/classes.js';
+import { ico } from '../nucleo/icones.js';
 import { SPECIES } from '../dados/especies.js';
 import {
   ARCONTES,
@@ -68,10 +69,10 @@ const originOptions = (useOrganizations) =>
 const checkbox = (id, label) =>
   `<label class="attribute-helper-text generator-option"><input type="checkbox" id="${id}"> ${label}</label>`;
 
-const randomOption = '<option value="random">🎲 Aleatório</option>';
+const randomOption = '<option value="random">Aleatório</option>';
 const option = (value, label) => `<option value="${e(value)}">${e(label)}</option>`;
 const lockButton = (field, extraClass = 'lock-btn') =>
-  `<button type="button" class="${extraClass}" data-field="${field}" title="Travar/destravar">🔓</button>`;
+  `<button type="button" class="${extraClass}" data-field="${field}" title="Travar/destravar">${ico('cadeado-aberto')}</button>`;
 const link = (path, label) => {
   const url = wikiUrl(path);
   return url ? `<a href="${url}">${e(label)}</a>` : e(label);
@@ -87,7 +88,7 @@ function controlsHTML() {
   const attributes = Object.entries(ATTRIBUTES).map(([key, a]) => option(key, a.abbrev)).join('');
   return `
     <div class="control-group race-group">
-      <h3>🧬 Espécie</h3>
+      <h3>${ico('dna')} Espécie</h3>
       <div class="control-row">
         <select id="race-select" class="form-select">${randomOption}${Object.values(SPECIES)
           .map((s) => option(s.id, s.name))
@@ -115,7 +116,7 @@ function controlsHTML() {
     </div>
 
     <div class="control-group class-group">
-      <h3>⚔️ Classe</h3>
+      <h3>${ico('espadas')} Classe</h3>
       <div class="control-row">
         <select id="class-select" class="form-select">${randomOption}${Object.values(CLASSES)
           .map((c) => option(c.id, c.name))
@@ -132,7 +133,7 @@ function controlsHTML() {
     </div>
 
     <div class="control-group origin-group">
-      <h3>🎭 Origem</h3>
+      <h3>${ico('mascaras')} Origem</h3>
       <div class="control-row">
         <select id="origin-select" class="form-select">${randomOption}${originOptions(true)}</select>
         ${lockButton('origin')}
@@ -154,7 +155,7 @@ function controlsHTML() {
     </div>
 
     <div class="control-group attribute-group">
-      <h3>🎯 Foco em Atributo(s)</h3>
+      <h3>${ico('alvo')} Foco em Atributo(s)</h3>
       <div class="dual-attribute-selector">
         <div class="attribute-row">
           <div class="attribute-field">
@@ -177,7 +178,7 @@ function controlsHTML() {
     </div>
 
     <div class="control-group devotion-group">
-      <h3>🙏 Devoção</h3>
+      <h3>${ico('oracao')} Devoção</h3>
       <div class="control-row">
         <select id="devotion-select" class="form-select">${randomOption}</select>
         ${lockButton('devotion')}
@@ -186,7 +187,7 @@ function controlsHTML() {
     </div>
 
     <div class="control-group complication-group">
-      <h3>⚠️ Complicação</h3>
+      <h3>${ico('aviso')} Complicação</h3>
       <div class="control-row">
         <select id="complication-select" class="form-select">${randomOption}${COMPLICATIONS.map((c) => option(c, capitalize(c))).join('')}</select>
         ${lockButton('complication')}
@@ -194,7 +195,7 @@ function controlsHTML() {
     </div>
 
     <div class="control-group details-group">
-      <h3>📜 Detalhes do Aventureiro</h3>
+      <h3>${ico('pergaminho')} Detalhes do Aventureiro</h3>
       <select id="details-mode" class="form-select">${DETAIL_MODES.map((m) => option(m.id, m.label)).join('')}</select>
       <span class="attribute-helper-text">Rola nas ${link('biblioteca/tabelas/caracteristicas/caracteristicas.md', 'tabelas de Características')}. Os detalhes só dão cor: nunca repetem a complicação, a origem ou a devoção.</span>
     </div>`;
@@ -204,7 +205,7 @@ function layoutHTML() {
   return `
     <div class="generator-layout">
       <div class="action-buttons mesa-gerar">
-        <button type="button" class="btn btn-primary generate-btn" data-action="generate">✨ Gerar Personagem</button>
+        <button type="button" class="btn btn-primary generate-btn" data-action="generate">${ico('brilho')} Gerar Personagem</button>
         <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
           <span class="icon">▼</span><span class="text">Mostrar opções</span>
         </button>
@@ -213,15 +214,15 @@ function layoutHTML() {
         <div class="controls-grid generator-bundle-controls">${controlsHTML()}</div>
       </div>
       <div class="action-buttons mesa-guardar">
-        <button type="button" class="btn btn-secondary save-btn" data-action="save">💾 Salvar</button>
-        <button type="button" class="btn btn-danger clear-btn" data-action="clear">🗑️ Limpar Tudo</button>
+        <button type="button" class="btn btn-secondary save-btn" data-action="save">${ico('salvar')} Salvar</button>
+        <button type="button" class="btn btn-danger clear-btn" data-action="clear">${ico('lixeira')} Limpar Tudo</button>
       </div>
       <div class="output-content" data-role="output">
         <p class="placeholder">Clique em "Gerar Personagem" para começar!</p>
       </div>
     </div>
     <div class="myra-generator-history">
-      <h2>📜 Histórico de Personagens</h2>
+      <h2>${ico('pergaminho')} Histórico de Personagens</h2>
       <div class="history-list" data-role="history"></div>
     </div>`;
 }
@@ -242,7 +243,7 @@ function traitsField(traits) {
   const items = traits.map((t) =>
     t.name ? `<li><strong>${e(t.name)}:</strong> ${e(t.value)}</li>` : `<li>${e(t.value)}</li>`
   );
-  return field('✨ Características Adicionais', `<ul class="traits-list" style="margin: 0.2em 0 0; padding-left: 1.1em;">${items.join('')}</ul>`);
+  return field(`${ico('brilho')} Características Adicionais`, `<ul class="traits-list" style="margin: 0.2em 0 0; padding-left: 1.1em;">${items.join('')}</ul>`);
 }
 
 // Detalhes do Aventureiro: cada campo leva à tabela de Características de onde saiu.
@@ -265,7 +266,7 @@ function detailsHTML(details) {
   const half = Math.ceil(fields.length / 2);
   return `
       <div class="character-details">
-        <strong class="details-title">📜 Detalhes do Aventureiro</strong>
+        <strong class="details-title">${ico('pergaminho')} Detalhes do Aventureiro</strong>
         <div class="character-card-body two-column-layout details-body">
           <div class="column left-column"><div class="column-content">${fields.slice(0, half).join('')}</div></div>
           <div class="column right-column"><div class="column-content">${fields.slice(half).join('')}</div></div>
@@ -300,30 +301,30 @@ function cardHTML(character) {
         <span class="character-class">${link(classData?.wiki, character.class.name)}${character.class.archetype ? ` • ${link(archetypeWiki(classData, character.class.archetype), character.class.archetype)}` : ''}</span>
       </div>
       <div class="character-description">
-        <strong>📝 Descrição Completa</strong>
+        <strong>${ico('pena')} Descrição Completa</strong>
         <blockquote class="description-text"><p>${e(character.description)}</p></blockquote>
       </div>
       <div class="character-card-body two-column-layout">
         <div class="column left-column"><div class="column-content">
-          ${field('🎭 Origem', origin)}
-          ${field('🎯 Foco em Atributo(s)', e(focusAbbrev(character.focus)))}
-          ${field('🙏 Devoção', devotion)}
-          ${field('⚠️ Complicação', e(character.complication))}
+          ${field(`${ico('mascaras')} Origem`, origin)}
+          ${field(`${ico('alvo')} Foco em Atributo(s)`, e(focusAbbrev(character.focus)))}
+          ${field(`${ico('oracao')} Devoção`, devotion)}
+          ${field(`${ico('aviso')} Complicação`, e(character.complication))}
           ${traitsField(character.traits)}
         </div></div>
         <div class="column right-column"><div class="column-content">
-          ${listField('⚔️ Equipamento', equipment, 'Nenhum', 'equipment-list')}
-          ${listField('🎒 Inventário', inventory?.items ?? [], 'Vazio', 'inventory-list', inventory?.container ? `<div><strong>Recipiente:</strong> ${e(inventory.container)}</div>` : '')}
+          ${listField(`${ico('espadas')} Equipamento`, equipment, 'Nenhum', 'equipment-list')}
+          ${listField(`${ico('mochila')} Inventário`, inventory?.items ?? [], 'Vazio', 'inventory-list', inventory?.container ? `<div><strong>Recipiente:</strong> ${e(inventory.container)}</div>` : '')}
           ${
             money
               ? `<div class="character-field money-section adventurer-money">
-                  <span class="field-label">💰 Dinheiro</span>
+                  <span class="field-label">${ico('moedas')} Dinheiro</span>
                   <div class="field-value money-breakdown">
                     <div><strong>${e(money.formatted)}</strong></div>
                     <div>Total em prata: ${money.totalFlorins.toFixed(1)} Florins</div>
                   </div>
                 </div>`
-              : field('💰 Dinheiro', 'Nenhum')
+              : field(`${ico('moedas')} Dinheiro`, 'Nenhum')
           }
         </div></div>
       </div>
@@ -331,14 +332,14 @@ function cardHTML(character) {
       <div class="character-card-footer">
         <div class="character-actions">
           <div class="character-buttons">
-            <button type="button" class="btn btn-small" data-action="copy">📋 Copiar Descrição</button>
-            <button type="button" class="btn btn-small" data-action="reroll-details" title="Rola só os detalhes de novo, sem mudar o resto">🎲 Novos detalhes</button>
+            <button type="button" class="btn btn-small" data-action="copy">${ico('copiar')} Copiar Descrição</button>
+            <button type="button" class="btn btn-small" data-action="reroll-details" title="Rola só os detalhes de novo, sem mudar o resto">${ico('dado')} Novos detalhes</button>
             <div class="export-menu">
-              <button type="button" class="btn btn-small" data-action="export-menu">📤 Exportar</button>
+              <button type="button" class="btn btn-small" data-action="export-menu">${ico('exportar')} Exportar</button>
               <div class="export-dropdown" hidden>
-                <button type="button" data-export="pdf">📄 PDF</button>
-                <button type="button" data-export="png">🖼️ Imagem</button>
-                <button type="button" data-export="json">🧬 JSON</button>
+                <button type="button" data-export="pdf">${ico('pagina')} PDF</button>
+                <button type="button" data-export="png">${ico('imagem')} Imagem</button>
+                <button type="button" data-export="json">${ico('dados-json')} JSON</button>
               </div>
             </div>
           </div>
@@ -494,7 +495,7 @@ export function mount(root) {
       el.disabled = locked;
       el.classList.toggle('locked', locked);
       const button = root.querySelector(`[data-field="${name}"]`);
-      button.textContent = locked ? '🔒' : '🔓';
+      button.innerHTML = locked ? ico('cadeado') : ico('cadeado-aberto');
       button.classList.toggle('locked', locked);
     }
   }

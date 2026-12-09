@@ -1612,3 +1612,17 @@
 .md-typeset .mesa-atalhos { margin: .8rem 0 0 !important; color: var(--md-default-fg-color--light); font-size: .66rem; }
 .md-typeset .mesa-atalhos kbd { font-size: .62rem; }
 .md-typeset .mesa-ajuda h2.mg-secao { margin-top: 2rem; }
+
+/* Myra: ícones no lugar dos emojis (game-icons.net; classes em assets/icones/gi/icones.css) */
+.md-typeset .ms-selo--ico {
+  background: var(--mi-papel2);
+  border: 2px solid var(--md-accent-fg-color);
+  color: #4051b5;
+}
+[data-md-color-scheme="slate"] .md-typeset .ms-selo--ico { color: #8bb9dd; }
+.md-typeset .ms-selo--ico .myra-ico { width: 62%; height: 62%; vertical-align: 0; }
+.md-typeset .ms-card--destaque .ms-selo--ico { color: #1f1a17; }
+.md-typeset h1 .myra-ico, .md-typeset h2 .myra-ico, .md-typeset h3 .myra-ico { color: var(--md-accent-fg-color); }
+.md-typeset .myra-icone .myra-ico { width: 1.1em; height: 1.1em; }
+/* geradores: SVG embutido */
+.myra-generator svg.myra-ico, .myra-mesa svg.myra-ico { vertical-align: -.2em; flex: none; }

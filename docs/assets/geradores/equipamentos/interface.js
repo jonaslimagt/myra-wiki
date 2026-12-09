@@ -1,6 +1,7 @@
 // Tela do Gerador de Equipamentos. As regras ficam em equipamentos/gerador.js.
 
 import { CLASSES } from '../dados/classes.js';
+import { ico } from '../nucleo/icones.js';
 import { createHistory } from '../nucleo/armazenamento.js';
 import { copyText, toast } from '../nucleo/avisos.js';
 import { bindShortcuts } from '../nucleo/teclado.js';
@@ -18,7 +19,7 @@ function layoutHTML() {
   return `
     <div class="generator-layout">
     <div class="action-buttons mesa-gerar">
-      <button type="button" class="btn btn-primary" data-action="generate">🎲 Gerar</button>
+      <button type="button" class="btn btn-primary" data-action="generate">${ico('dado')} Gerar</button>
       <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
           <span class="icon">▼</span><span class="text">Mostrar opções</span>
         </button>
@@ -32,8 +33,8 @@ function layoutHTML() {
                 <label for="class-select" class="select-label">Classe:</label>
                 <div class="control-row">
                   <select id="class-select" class="form-select">
-                    ${option('random', '🎲 Classe Aleatória')}
-                    ${option(INVENTORY_ONLY, '🎒 Apenas Inventário')}
+                    ${option('random', 'Classe Aleatória')}
+                    ${option(INVENTORY_ONLY, 'Apenas Inventário')}
                     ${Object.values(CLASSES).map((c) => option(c.id, c.name)).join('')}
                   </select>
                 </div>
@@ -50,7 +51,7 @@ function layoutHTML() {
           </div>
         </div>
         <div class="control-group">
-          <h3>⚙️ Exibição</h3>
+          <h3>${ico('engrenagem')} Exibição</h3>
           <div class="control-row">
             <label class="checkbox-label"><input type="checkbox" id="show-details" checked> Mostrar detalhes completos</label>
           </div>
@@ -58,7 +59,7 @@ function layoutHTML() {
       </div>
     </div>
     <div class="action-buttons mesa-guardar">
-      <button type="button" class="btn btn-secondary" data-action="save">💾 Salvar</button>
+      <button type="button" class="btn btn-secondary" data-action="save">${ico('salvar')} Salvar</button>
     </div>
     <div class="output-content" data-role="output">
       <p class="placeholder">Clique em "Gerar" para começar!</p>
@@ -66,8 +67,8 @@ function layoutHTML() {
     </div>
     <div class="generator-history">
       <div class="history-header">
-        <h3>📜 Histórico</h3>
-        <button type="button" class="btn btn-danger equip-clear-btn" data-action="clear">🗑️ Limpar</button>
+        <h3>${ico('pergaminho')} Histórico</h3>
+        <button type="button" class="btn btn-danger equip-clear-btn" data-action="clear">${ico('lixeira')} Limpar</button>
       </div>
       <div class="history-list" data-role="history"></div>
     </div>`;
@@ -82,7 +83,7 @@ function resultHTML(result, showDetails) {
       ${
         items.length
           ? `<div class="column"><div class="column-content">
-              <span class="field-label">⚔️ Equipamento</span>
+              <span class="field-label">${ico('espadas')} Equipamento</span>
               <div class="field-value">
                 <ul class="equipment-item">${items.map((i) => `<li>${e(i)}</li>`).join('')}</ul>
                 <div class="type-tag">Tipo: ${e(equipment.type)}</div>
@@ -91,7 +92,7 @@ function resultHTML(result, showDetails) {
           : ''
       }
       <div class="column ${items.length ? '' : 'full-width'}"><div class="column-content">
-        <span class="field-label">🎒 Inventário</span>
+        <span class="field-label">${ico('mochila')} Inventário</span>
         <div class="field-value">
           <div><strong>Recipiente:</strong> ${e(inventory.container)}</div>
           <div><strong>Itens (${inventory.items.length}):</strong></div>
@@ -100,7 +101,7 @@ function resultHTML(result, showDetails) {
       </div></div>
     </div>
     <div class="character-field money-section equip-money">
-      <span class="field-label">💰 Dinheiro</span>
+      <span class="field-label">${ico('moedas')} Dinheiro</span>
       <div class="field-value money-breakdown">
         <div><strong>${e(inventory.money.formatted)}</strong></div>
         <div>Total em prata: ${inventory.money.totalFlorins.toFixed(1)} Florins</div>
@@ -115,7 +116,7 @@ function resultHTML(result, showDetails) {
       </div>
       <div class="character-card-body">
         <div class="character-field">
-          <span class="field-label">📝 Descrição Completa</span>
+          <span class="field-label">${ico('pena')} Descrição Completa</span>
           <div class="field-value unified-description">${e(result.description)}</div>
         </div>
         ${showDetails ? details : ''}
@@ -123,7 +124,7 @@ function resultHTML(result, showDetails) {
       <div class="character-card-footer">
         <div class="character-actions">
           <small>Gerado em ${new Date().toLocaleTimeString('pt-BR')}</small>
-          <div><button type="button" class="btn btn-small" data-action="copy">📋 Copiar</button></div>
+          <div><button type="button" class="btn btn-small" data-action="copy">${ico('copiar')} Copiar</button></div>
         </div>
       </div>
     </div>`;
@@ -162,7 +163,7 @@ export function mount(root) {
   function refreshArchetypes() {
     const classData = CLASSES[classSelect.value];
     archetypeSelect.innerHTML =
-      option('random', '🎲 Aleatório') +
+      option('random', 'Aleatório') +
       option('none', 'Sem arquétipo específico') +
       (classData?.archetypes ?? []).map((a) => option(a.name, a.name)).join('');
     archetypeSelect.disabled = !classData;

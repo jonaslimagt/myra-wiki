@@ -1,6 +1,7 @@
 // Exportar a ficha do personagem: PDF (pela janela de impressão), imagem PNG e JSON.
 
 import { toast } from './avisos.js';
+import { ico, icoUrl } from './icones.js';
 import { escapeHtml } from './texto.js';
 
 const FONTE = (arquivo) => new URL(`../../fonts/${arquivo}`, import.meta.url).href;
@@ -105,8 +106,13 @@ export function exportPDF(character, element, opcoes = {}) {
         .field-value ul { list-style: none; margin: 4px 0 0; padding: 0; }
         .field-value li { display: flex; gap: 8px; padding: 4px 0; border-bottom: 1px dotted #dcd3c2; font-size: 10.5pt; }
         .field-value li:last-child { border-bottom: 0; }
-        .equipment-list li::before { content: "🗡️"; font-size: 9pt; }
-        .inventory-list li::before { content: "📦"; font-size: 9pt; }
+        .equipment-list li::before, .inventory-list li::before {
+          content: ""; flex: none; width: 10pt; height: 10pt; margin-top: 2pt; background: #303f9f;
+          -webkit-mask: var(--ico) center / contain no-repeat; mask: var(--ico) center / contain no-repeat;
+        }
+        .equipment-list li::before { --ico: ${icoUrl('espada')}; }
+        .inventory-list li::before { --ico: ${icoUrl('saco')}; }
+        svg.myra-ico { vertical-align: -.2em; }
         .money-breakdown strong { font-family: "Ventura Pulp DM", "DM Serif Display", serif; font-weight: 400; font-size: 14pt; color: #b8860b; }
         .money-breakdown div + div { color: #6b6259; font-size: 9pt; }
         .character-card-footer { display: none; }
@@ -255,14 +261,14 @@ export function exportCharacter(type, character, element, opcoes) {
   if (type === 'json') exportJSON(character);
 }
 
-// Botão "📤 Exportar" (PDF, imagem e JSON), o mesmo da ficha de aventureiro.
+// Botão "Exportar" (PDF, imagem e JSON), o mesmo da ficha de aventureiro.
 export const MENU_EXPORTAR = `
             <div class="export-menu">
-              <button type="button" class="btn btn-small" data-action="export-menu">📤 Exportar</button>
+              <button type="button" class="btn btn-small" data-action="export-menu">${ico('exportar')} Exportar</button>
               <div class="export-dropdown" hidden>
-                <button type="button" data-export="pdf">📄 PDF</button>
-                <button type="button" data-export="png">🖼️ Imagem</button>
-                <button type="button" data-export="json">🧬 JSON</button>
+                <button type="button" data-export="pdf">${ico('pagina')} PDF</button>
+                <button type="button" data-export="png">${ico('imagem')} Imagem</button>
+                <button type="button" data-export="json">${ico('dados-json')} JSON</button>
               </div>
             </div>`;
 

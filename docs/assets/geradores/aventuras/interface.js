@@ -2,6 +2,7 @@
 // As regras do sorteio ficam em aventuras/gerador.js.
 
 import { ENREDOS, PATAMARES } from '../dados/aventuras.js';
+import { ico } from '../nucleo/icones.js';
 import { createHistory, createStore } from '../nucleo/armazenamento.js';
 import { copyText, toast } from '../nucleo/avisos.js';
 import { MENU_EXPORTAR, cliqueExportar } from '../nucleo/exportar.js';
@@ -22,7 +23,7 @@ import {
 const settings = createStore('myraAdventureGenerator', { enredo: RANDOM, patamar: RANDOM, opcoes: OPCOES_PADRAO });
 const history = createHistory('myraAdventureHistory');
 
-const ICONES = { elenco: '🎭', ameacas: '⚔️', locais: '🗺️', objetos: '📦', eventos: '⚡' };
+const ICONES = { elenco: 'mascaras', ameacas: 'espadas', locais: 'mapa', objetos: 'caixa', eventos: 'raio' };
 const OPCOES = [
   ['tracos', 'Traços dos locais (Uma camada a mais)'],
   ['detalhes', 'O que cada objeto é (armas notáveis, quinquilharias…)'],
@@ -64,13 +65,13 @@ const comLinks = (texto, links = []) =>
   links.reduce((html, l) => html.replace(e(l.texto), link(l.wiki, l.texto)), e(texto));
 const minuscula = (t) => (t ? t.charAt(0).toLowerCase() + t.slice(1) : '');
 const reroll = (parte, titulo) =>
-  `<button type="button" class="aventura-rolar" data-reroll="${parte}" title="${e(titulo)}" aria-label="${e(titulo)}">🎲</button>`;
+  `<button type="button" class="aventura-rolar" data-reroll="${parte}" title="${e(titulo)}" aria-label="${e(titulo)}">${ico('dado')}</button>`;
 
 function layoutHTML() {
   return `
     <div class="generator-layout">
       <div class="action-buttons mesa-gerar">
-        <button type="button" class="btn btn-primary" data-action="generate">🎲 Gerar Aventura</button>
+        <button type="button" class="btn btn-primary" data-action="generate">${ico('dado')} Gerar Aventura</button>
         <button type="button" class="toggle-controls-btn" data-action="toggle-controls">
           <span class="icon">▼</span><span class="text">Mostrar opções</span>
         </button>
@@ -78,27 +79,27 @@ function layoutHTML() {
       <div class="generator-controls">
         <div class="controls-grid">
           <div class="control-group">
-            <h3>📜 Enredo</h3>
+            <h3>${ico('pergaminho')} Enredo</h3>
             <div class="control-row">
               <select id="enredo-select" class="form-select">
-                ${option(RANDOM, '🎲 Enredo Aleatório')}
+                ${option(RANDOM, 'Enredo Aleatório')}
                 ${ENREDOS.map((en) => option(en.n, `${en.n}. ${en.nome}`)).join('')}
               </select>
             </div>
             <span class="attribute-helper-text" data-role="enredo-ajuda"></span>
           </div>
           <div class="control-group">
-            <h3>🏅 Patamar</h3>
+            <h3>${ico('medalha')} Patamar</h3>
             <div class="control-row">
               <select id="patamar-select" class="form-select">
-                ${option(RANDOM, '🎲 Patamar Aleatório')}
+                ${option(RANDOM, 'Patamar Aleatório')}
                 ${PATAMARES.map((p) => option(p, p)).join('')}
               </select>
             </div>
             <span class="attribute-helper-text">Escolhe os exemplos de cada peça e a força das armas notáveis.</span>
           </div>
           <div class="control-group">
-            <h3>✨ Camadas extras</h3>
+            <h3>${ico('brilho')} Camadas extras</h3>
             ${OPCOES.map(([id, label]) => `
             <div class="control-row">
               <label class="checkbox-label"><input type="checkbox" data-opcao="${id}"> ${e(label)}</label>
@@ -107,15 +108,15 @@ function layoutHTML() {
         </div>
       </div>
       <div class="action-buttons mesa-guardar">
-        <button type="button" class="btn btn-secondary" data-action="save">💾 Salvar</button>
-        <button type="button" class="btn btn-danger" data-action="clear">🗑️ Limpar</button>
+        <button type="button" class="btn btn-secondary" data-action="save">${ico('salvar')} Salvar</button>
+        <button type="button" class="btn btn-danger" data-action="clear">${ico('lixeira')} Limpar</button>
       </div>
       <div class="output-content" data-role="output">
         <p class="placeholder">Clique em "Gerar Aventura" para começar!</p>
       </div>
     </div>
     <div class="myra-generator-history">
-      <h2>📜 Histórico de Aventuras</h2>
+      <h2>${ico('pergaminho')} Histórico de Aventuras</h2>
       <div class="history-list" data-role="history"></div>
     </div>`;
 }
@@ -155,8 +156,8 @@ function pecaHTML(p, i) {
     itens.push(detalhesHTML(p.item.detalhes));
   }
   if (p.faccao) itens.push(faccaoHTML(p.faccao));
-  if (p.aviso) itens.push(`<li class="aventura-aviso">⚠️ ${e(p.aviso)}</li>`);
-  if (p.segredo) itens.push('<li class="aventura-aviso">🤫 Não revele ao grupo.</li>');
+  if (p.aviso) itens.push(`<li class="aventura-aviso">${ico('aviso')} ${e(p.aviso)}</li>`);
+  if (p.segredo) itens.push(`<li class="aventura-aviso">${ico('segredo')} Não revele ao grupo.</li>`);
 
   return `
     <article class="aventura-peca aventura-peca--${p.tabela}">
@@ -164,7 +165,7 @@ function pecaHTML(p, i) {
         <span class="aventura-peca__papel">${e(rotuloPeca(p))}${p.subpapel ? `<small>${e(p.subpapel)}</small>` : ''}</span>
         ${reroll(i, 'Rolar só esta peça de novo')}
       </header>
-      <p class="aventura-peca__nome"><span aria-hidden="true">${ICONES[p.tabela]}</span> ${nome}${lado}
+      <p class="aventura-peca__nome">${ico(ICONES[p.tabela])} ${nome}${lado}
         <small>${link(p.tabelaWiki, p.tabelaNome)}</small></p>
       ${exemplos ? `<p class="aventura-peca__exemplo">${e(exemplos)}</p>` : ''}
       ${itens.join('') ? `<ul class="aventura-detalhes">${itens.join('')}</ul>` : ''}
@@ -177,12 +178,12 @@ const arcoHTML = (arco) => e(arco).replace(/\b(Investigar|Desafio|Clímax)\b/g, 
 function cardHTML(a) {
   const extras = [];
   if (a.boato) {
-    extras.push(field(`🍺 ${link(a.boato.wiki, 'Boato')}`, `<p class="aventura-boato">“${e(a.boato.texto)}”</p>`, reroll('boato', 'Outro boato')));
+    extras.push(field(`${ico('caneca')} ${link(a.boato.wiki, 'Boato')}`, `<p class="aventura-boato">“${e(a.boato.texto)}”</p>`, reroll('boato', 'Outro boato')));
   }
   if (a.recompensa) {
     const r = a.recompensa;
     extras.push(field(
-      `🏆 ${link(r.wiki, 'Recompensa')}`,
+      `${ico('trofeu')} ${link(r.wiki, 'Recompensa')}`,
       `<strong>${e(r.recompensa.nome)}</strong>: ${e(minuscula(r.recompensa.resumo))}.<br><span class="aventura-junto">Vem junto: <strong>${e(r.junto.nome)}</strong>, ${e(minuscula(r.junto.resumo))}.</span>`,
       reroll('recompensa', 'Outra recompensa')
     ));
@@ -199,12 +200,12 @@ function cardHTML(a) {
       </div>
       <div class="character-card-body two-column-layout">
         <div class="column"><div class="column-content">
-          ${field('🎯 Objetivo', e(a.enredo.objetivo.charAt(0).toUpperCase() + a.enredo.objetivo.slice(1)))}
-          ${field(`🪝 ${link(a.gancho.wiki, 'Gancho')}`, `<strong>${e(a.gancho.nome)}</strong>: ${e(minuscula(a.gancho.resumo))}.`, reroll('gancho', 'Outro gancho'))}
-          ${field('📈 Arco', arcoHTML(a.enredo.arco))}
+          ${field(`${ico('alvo')} Objetivo`, e(a.enredo.objetivo.charAt(0).toUpperCase() + a.enredo.objetivo.slice(1)))}
+          ${field(`${ico('gancho')} ${link(a.gancho.wiki, 'Gancho')}`, `<strong>${e(a.gancho.nome)}</strong>: ${e(minuscula(a.gancho.resumo))}.`, reroll('gancho', 'Outro gancho'))}
+          ${field(`${ico('arco')} Arco`, arcoHTML(a.enredo.arco))}
         </div></div>
         <div class="column"><div class="column-content">
-          ${extras.join('') || field('✨ Extras', 'Ligue o boato e a recompensa nas opções.')}
+          ${extras.join('') || field(`${ico('brilho')} Extras`, 'Ligue o boato e a recompensa nas opções.')}
         </div></div>
       </div>
       <div class="aventura-pecas">
@@ -214,7 +215,7 @@ function cardHTML(a) {
       <div class="character-card-footer">
         <div class="character-actions">
           <div class="character-buttons">
-            <button type="button" class="btn btn-small" data-action="copy">📋 Copiar em Markdown</button>
+            <button type="button" class="btn btn-small" data-action="copy">${ico('copiar')} Copiar em Markdown</button>
             ${MENU_EXPORTAR}
           </div>
           <small class="character-id">ID: ${e(a.id)}</small>
