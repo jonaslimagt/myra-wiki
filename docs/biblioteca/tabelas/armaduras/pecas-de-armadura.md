@@ -5,14 +5,14 @@ Role 1d20 para sortear uma peça avulsa de armadura: um elmo, uma proteção par
 | 1d20 | Peça |
 | :--: | :--- |
 | 1 | **Antebraçais:** placas que protegem os antebraços |
-| 2 | **Bacinete:** elmo arredondado, com ou sem viseira |
+| 2 | **Botas:** botas de couro grosso, reforçadas com placas na ponta e no cano |
 | 3 | **Braçais:** placas que protegem a parte de cima dos braços |
 | 4 | **Camal:** capuz de malha que cobre a cabeça e o pescoço |
 | 5 | **Chapéu de Ferro:** elmo de aba larga, como um chapéu de metal |
-| 6 | **Cotoveleiras:** placas em forma de concha que protegem os cotovelos |
-| 7 | **Elmo de Barril:** elmo fechado e reto, com frestas para os olhos |
-| 8 | **Elmo Fechado:** cobre a cabeça toda, com uma viseira que se ergue |
-| 9 | **Escarcela:** faixas de placas que pendem da cintura e protegem o quadril |
+| 6 | **Cinturão:** cinto largo de couro com fivela de metal, que segura armas e placas |
+| 7 | **Cotoveleiras:** placas em forma de concha que protegem os cotovelos |
+| 8 | **Elmo de Barril:** elmo fechado e reto, com frestas para os olhos |
+| 9 | **Elmo Fechado:** cobre a cabeça toda, com uma viseira que se ergue |
 | 10 | **Escarpes:** sapatos de placas articuladas |
 | 11 | **Esporas:** pontas de metal presas aos calcanhares, para guiar a montaria |
 | 12 | **Gorjal:** placa que protege o pescoço |
