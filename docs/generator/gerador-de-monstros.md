@@ -5,7 +5,7 @@ hide:
 ---
 
 <p class="ms-trilha"><a href="../">Geradores</a></p>
-<div class="ms-rosto ms-vol--geradores mi-icone--tabelas">
+<div class="ms-rosto ms-vol--geradores mi-icone--monstros">
 <h1>Gerador de Monstros</h1>
 <p>Dê um rosto a uma fera: junte de duas a quatro características da tabela <a href="../../biblioteca/tabelas/aventuras/feras-e-monstros/">Feras e Monstros</a>, veja onde ela vive, como está o seu covil e qual é o seu ponto fraco. É um ponto de partida para as <a href="../../biblioteca/tabelas/aventuras/ameacas/#feras-bestas-magicas">Feras &amp; Bestas Mágicas</a>, não uma ficha pronta.</p>
 <p class="ms-ficha"><span><b>Sorteia</b> características</span><span>onde vive</span><span>covil</span><span>ponto fraco</span><span>inspiração por patamar</span></p>

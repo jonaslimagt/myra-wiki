@@ -88,7 +88,7 @@ function controlsHTML() {
   const attributes = Object.entries(ATTRIBUTES).map(([key, a]) => option(key, a.abbrev)).join('');
   return `
     <div class="control-group race-group">
-      <h3>${ico('dna')} Espécie</h3>
+      <h3>${ico('especie')} Espécie</h3>
       <div class="control-row">
         <select id="race-select" class="form-select">${randomOption}${Object.values(SPECIES)
           .map((s) => option(s.id, s.name))

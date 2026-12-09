@@ -129,7 +129,7 @@ function resultHTML(npc) {
             : `: ${e(npc.career.phrase)}.`)
       ),
     field(
-      `${ico('estrela')} Patamar`,
+      `${ico('patamar')} Patamar`,
       npc.class
         ? `<strong>${link(PROFESSION_WIKI.patamar, npc.tier)}</strong>: ${link(classData?.wiki, `${npc.class.name} ${npc.class.archetype}`)}` +
             (npc.class.matched ? '' : ` ${hint('(classe sorteada)')}`)
@@ -137,14 +137,14 @@ function resultHTML(npc) {
     )
   ];
   const right = [
-    field(`${ico('dna')} Espécie`, link(npc.species.wiki, `${npc.species.name}${npc.species.subtype ? ` ${npc.species.subtype}` : ''}`)),
+    field(`${ico('especie')} Espécie`, link(npc.species.wiki, `${npc.species.name}${npc.species.subtype ? ` ${npc.species.subtype}` : ''}`)),
     field(`${ico('ampulheta')} Idade`, link(DETAIL_WIKI.idade, npc.age)),
     field(`${ico('casa')} Família`, `${link(PROFESSION_WIKI.classe, npc.family)} ${hint(`(local ${e(level.name.toLowerCase())})`)}`),
     npc.personality &&
       field(`${ico('mascaras')} Personalidade`, `<strong>${link(DETAIL_WIKI.personalidade, npc.personality.name)}</strong>: ${e(npc.personality.phrase)}`),
     npc.descriptors?.length && field(`${ico('etiqueta')} Descritores`, link(DETAIL_WIKI.descritores, npc.descriptors.join(', '))),
     npc.organization &&
-      field(`${ico('escudo')} Organização`, `${e(npc.organization.label.replace(npc.organization.name, ''))}${link(npc.organization.wiki, npc.organization.name)}` +
+      field(`${ico('organizacao')} Organização`, `${e(npc.organization.label.replace(npc.organization.name, ''))}${link(npc.organization.wiki, npc.organization.name)}` +
         (npc.organization.affinity ? '' : ` ${hint('(sem ligação com o ofício)')}`)),
     npc.devotion && field(`${ico('oracao')} Devoção`, link(npc.devotion.wiki, npc.devotion.name))
   ];

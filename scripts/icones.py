@@ -13,12 +13,12 @@ ARQ = {
  # interface dos geradores
  "dado":"perspective-dice-six-faces-random","pergaminho":"scroll-unfurled","brilho":"sparkles",
  "salvar":"save","lixeira":"trash-can","aviso":"hazard-sign","segredo":"silenced","caneca":"beer-stein",
- "trofeu":"trophy","alvo":"archery-target","gancho":"hook","arco":"progression","copiar":"files",
+ "trofeu":"trophy","alvo":"archery-target","gancho":"hook","arco":"stairs-goal","copiar":"files",
  "mascaras":"drama-masks","espadas":"crossed-swords","mapa":"treasure-map","caixa":"wooden-crate","saco":"swap-bag",
  "raio":"lightning-trio","cadeado":"padlock","cadeado-aberto":"padlock-open","dna":"dna1",
  "oracao":"prayer","pena":"quill-ink","espada":"broadsword","mochila":"backpack","moedas":"two-coins",
  "exportar":"share","pagina":"folded-paper","imagem":"mona-lisa","dados-json":"papers","engrenagem":"cog",
- "pata":"paw-print","estrela":"star-formation","medalha":"rank-3","caverna":"cave-entrance","ideia":"light-bulb",
+ "pata":"paw-print","estrela":"star-formation","medalha":"rank-3","patamar":"rank-3","especie":"elf-ear","organizacao":"vertical-banner","monstros":"spiked-dragon-head","aventuras":"treasure-map","caverna":"cave-entrance","ideia":"light-bulb",
  "vila":"village","ferramentas":"hammer-nails","pessoa":"person","ampulheta":"hourglass","casa":"house",
  "etiqueta":"price-tag","escudo":"shield","conversa":"conversation","calendario":"calendar","bussola":"compass",
  # arquétipos

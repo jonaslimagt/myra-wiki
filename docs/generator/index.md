@@ -32,7 +32,7 @@ Bem-vindo à seção de geradores da wiki de Myra! Aqui você encontrará ferram
 </div>
 </article>
 <article class="mg-cartao">
-<div class="mg-cartao__aba"><span class="mg-cartao__n">3</span><span class="mi-icone mi-icone--tabelas" aria-hidden="true"></span></div>
+<div class="mg-cartao__aba"><span class="mg-cartao__n">3</span><span class="mi-icone mi-icone--monstros" aria-hidden="true"></span></div>
 <div class="mg-cartao__corpo">
 <h2 id="gerador-de-monstros">Gerador de Monstros</h2>
 <p>Dê forma a uma fera ou besta mágica juntando características da tabela Feras e Monstros, com o lugar onde ela vive e o seu covil.</p>
@@ -42,7 +42,7 @@ Bem-vindo à seção de geradores da wiki de Myra! Aqui você encontrará ferram
 </div>
 </article>
 <article class="mg-cartao">
-<div class="mg-cartao__aba"><span class="mg-cartao__n">4</span><span class="mi-icone mi-icone--historia" aria-hidden="true"></span></div>
+<div class="mg-cartao__aba"><span class="mg-cartao__n">4</span><span class="mi-icone mi-icone--aventuras" aria-hidden="true"></span></div>
 <div class="mg-cartao__corpo">
 <h2 id="gerador-de-aventuras">Gerador de Aventuras</h2>
 <p>Monte o esqueleto de uma aventura a partir de um enredo, com gancho, ameaça, elenco, locais e objetos, mais facções, boatos e recompensas se quiser.</p>

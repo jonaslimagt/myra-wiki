@@ -90,6 +90,7 @@
 .myra-ico--alvo { --ico: url("alvo.svg"); }
 .myra-ico--ampulheta { --ico: url("ampulheta.svg"); }
 .myra-ico--arco { --ico: url("arco.svg"); }
+.myra-ico--aventuras { --ico: url("aventuras.svg"); }
 .myra-ico--aviso { --ico: url("aviso.svg"); }
 .myra-ico--brilho { --ico: url("brilho.svg"); }
 .myra-ico--bussola { --ico: url("bussola.svg"); }
@@ -109,6 +110,7 @@
 .myra-ico--escudo { --ico: url("escudo.svg"); }
 .myra-ico--espada { --ico: url("espada.svg"); }
 .myra-ico--espadas { --ico: url("espadas.svg"); }
+.myra-ico--especie { --ico: url("especie.svg"); }
 .myra-ico--estrela { --ico: url("estrela.svg"); }
 .myra-ico--etiqueta { --ico: url("etiqueta.svg"); }
 .myra-ico--exportar { --ico: url("exportar.svg"); }
@@ -122,9 +124,12 @@
 .myra-ico--medalha { --ico: url("medalha.svg"); }
 .myra-ico--mochila { --ico: url("mochila.svg"); }
 .myra-ico--moedas { --ico: url("moedas.svg"); }
+.myra-ico--monstros { --ico: url("monstros.svg"); }
 .myra-ico--oracao { --ico: url("oracao.svg"); }
+.myra-ico--organizacao { --ico: url("organizacao.svg"); }
 .myra-ico--pagina { --ico: url("pagina.svg"); }
 .myra-ico--pata { --ico: url("pata.svg"); }
+.myra-ico--patamar { --ico: url("patamar.svg"); }
 .myra-ico--pena { --ico: url("pena.svg"); }
 .myra-ico--pergaminho { --ico: url("pergaminho.svg"); }
 .myra-ico--pessoa { --ico: url("pessoa.svg"); }

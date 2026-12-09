@@ -89,7 +89,7 @@ function layoutHTML() {
             <span class="attribute-helper-text" data-role="enredo-ajuda"></span>
           </div>
           <div class="control-group">
-            <h3>${ico('medalha')} Patamar</h3>
+            <h3>${ico('patamar')} Patamar</h3>
             <div class="control-row">
               <select id="patamar-select" class="form-select">
                 ${option(RANDOM, 'Patamar Aleatório')}

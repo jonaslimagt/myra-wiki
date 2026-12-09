@@ -5,7 +5,7 @@ hide:
 ---
 
 <p class="ms-trilha"><a href="../">Geradores</a></p>
-<div class="ms-rosto ms-vol--geradores mi-icone--historia">
+<div class="ms-rosto ms-vol--geradores mi-icone--aventuras">
 <h1>Gerador de Aventuras</h1>
 <p>Monte uma aventura em segundos com as tabelas de <a href="../../biblioteca/tabelas/aventuras/aventuras/">Aventuras</a>: o enredo dá a estrutura e o objetivo, o gancho puxa o grupo para a história e cada peça sai da sua tabela, no papel que o enredo pede.</p>
 <p class="ms-ficha"><span><b>Sorteia</b> enredo</span><span>gancho</span><span>elenco</span><span>ameaças</span><span>locais</span><span>objetos</span><span>eventos</span><span>boato</span><span>recompensa</span></p>

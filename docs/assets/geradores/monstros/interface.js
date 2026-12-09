@@ -54,7 +54,7 @@ function layoutHTML() {
           <span class="attribute-helper-text">Clique no cadeado de uma característica no resultado para mantê-la ao gerar de novo.</span>
         </div>
         <div class="control-group">
-          <h3>${ico('estrela')} Patamar</h3>
+          <h3>${ico('patamar')} Patamar</h3>
           <div class="control-row">
             <select id="monster-patamar" class="form-select">
               ${option('random', 'Aleatório')}
