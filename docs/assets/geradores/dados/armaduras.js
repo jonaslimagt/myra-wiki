@@ -202,17 +202,16 @@ export const PROTECOES = [
   ] },
   { key: 'peca', nome: 'Peça de armadura', dado: [6, 6], encanto: 'armadura', wiki: 'biblioteca/tabelas/armaduras/pecas-de-armadura.md', lados: 20, itens: [
     {"nome":"Antebraçais","resumo":"placas que protegem os antebraços"},
-    {"nome":"Babeira","resumo":"placa que protege o queixo e a boca, presa ao elmo ou ao peito","artigo":"uma"},
     {"nome":"Bacinete","resumo":"elmo arredondado, com ou sem viseira","artigo":"um"},
     {"nome":"Braçais","resumo":"placas que protegem a parte de cima dos braços"},
     {"nome":"Camal","resumo":"capuz de malha que cobre a cabeça e o pescoço","artigo":"um"},
     {"nome":"Chapéu de Ferro","resumo":"elmo de aba larga, como um chapéu de metal","artigo":"um"},
     {"nome":"Cotoveleiras","resumo":"placas em forma de concha que protegem os cotovelos"},
-    {"nome":"Coxotes","resumo":"placas que protegem as coxas"},
     {"nome":"Elmo de Barril","resumo":"elmo fechado e reto, com frestas para os olhos","artigo":"um"},
     {"nome":"Elmo Fechado","resumo":"cobre a cabeça toda, com uma viseira que se ergue","artigo":"um"},
     {"nome":"Escarcela","resumo":"faixas de placas que pendem da cintura e protegem o quadril","artigo":"uma"},
     {"nome":"Escarpes","resumo":"sapatos de placas articuladas"},
+    {"nome":"Esporas","resumo":"pontas de metal presas aos calcanhares, para guiar a montaria"},
     {"nome":"Gorjal","resumo":"placa que protege o pescoço","artigo":"um"},
     {"nome":"Grevas","resumo":"proteções para as canelas"},
     {"nome":"Joelheiras","resumo":"placas que protegem os joelhos"},
@@ -220,7 +219,8 @@ export const PROTECOES = [
     {"nome":"Máscara de Guerra","resumo":"máscara de metal que esconde o rosto e assusta o inimigo","artigo":"uma"},
     {"nome":"Morrião","resumo":"elmo de aba curva e crista alta, dos piqueiros e mosqueteiros","artigo":"um"},
     {"nome":"Ombreiras","resumo":"placas que protegem os ombros"},
-    {"nome":"Peitoral","resumo":"placa de metal que protege o peito","artigo":"um"}
+    {"nome":"Peitoral","resumo":"placa de metal que protege o peito","artigo":"um"},
+    {"nome":"Viseira","resumo":"placa com frestas que se baixa sobre o rosto e se ergue para respirar","artigo":"uma"}
   ] }
 ];
 

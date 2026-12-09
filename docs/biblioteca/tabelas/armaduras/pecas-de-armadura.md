@@ -5,22 +5,22 @@ Role 1d20 para sortear uma peça avulsa de armadura: um elmo, uma proteção par
 | 1d20 | Peça |
 | :--: | :--- |
 | 1 | **Antebraçais:** placas que protegem os antebraços |
-| 2 | **Babeira:** placa que protege o queixo e a boca, presa ao elmo ou ao peito |
-| 3 | **Bacinete:** elmo arredondado, com ou sem viseira |
-| 4 | **Braçais:** placas que protegem a parte de cima dos braços |
-| 5 | **Camal:** capuz de malha que cobre a cabeça e o pescoço |
-| 6 | **Chapéu de Ferro:** elmo de aba larga, como um chapéu de metal |
-| 7 | **Cotoveleiras:** placas em forma de concha que protegem os cotovelos |
-| 8 | **Coxotes:** placas que protegem as coxas |
-| 9 | **Elmo de Barril:** elmo fechado e reto, com frestas para os olhos |
-| 10 | **Elmo Fechado:** cobre a cabeça toda, com uma viseira que se ergue |
-| 11 | **Escarcela:** faixas de placas que pendem da cintura e protegem o quadril |
-| 12 | **Escarpes:** sapatos de placas articuladas |
-| 13 | **Gorjal:** placa que protege o pescoço |
-| 14 | **Grevas:** proteções para as canelas |
-| 15 | **Joelheiras:** placas que protegem os joelhos |
-| 16 | **Manoplas:** luvas de couro com placas articuladas |
-| 17 | **Máscara de Guerra:** máscara de metal que esconde o rosto e assusta o inimigo |
-| 18 | **Morrião:** elmo de aba curva e crista alta, dos piqueiros e mosqueteiros |
-| 19 | **Ombreiras:** placas que protegem os ombros |
-| 20 | **Peitoral:** placa de metal que protege o peito |
+| 2 | **Bacinete:** elmo arredondado, com ou sem viseira |
+| 3 | **Braçais:** placas que protegem a parte de cima dos braços |
+| 4 | **Camal:** capuz de malha que cobre a cabeça e o pescoço |
+| 5 | **Chapéu de Ferro:** elmo de aba larga, como um chapéu de metal |
+| 6 | **Cotoveleiras:** placas em forma de concha que protegem os cotovelos |
+| 7 | **Elmo de Barril:** elmo fechado e reto, com frestas para os olhos |
+| 8 | **Elmo Fechado:** cobre a cabeça toda, com uma viseira que se ergue |
+| 9 | **Escarcela:** faixas de placas que pendem da cintura e protegem o quadril |
+| 10 | **Escarpes:** sapatos de placas articuladas |
+| 11 | **Esporas:** pontas de metal presas aos calcanhares, para guiar a montaria |
+| 12 | **Gorjal:** placa que protege o pescoço |
+| 13 | **Grevas:** proteções para as canelas |
+| 14 | **Joelheiras:** placas que protegem os joelhos |
+| 15 | **Manoplas:** luvas de couro com placas articuladas |
+| 16 | **Máscara de Guerra:** máscara de metal que esconde o rosto e assusta o inimigo |
+| 17 | **Morrião:** elmo de aba curva e crista alta, dos piqueiros e mosqueteiros |
+| 18 | **Ombreiras:** placas que protegem os ombros |
+| 19 | **Peitoral:** placa de metal que protege o peito |
+| 20 | **Viseira:** placa com frestas que se baixa sobre o rosto e se ergue para respirar |
