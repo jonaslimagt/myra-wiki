@@ -80,7 +80,7 @@ Valiosas, mas difíceis de vender: só valem o preço integral com o comprador c
 | 1d20 | O que é                                |
 | ---- | -------------------------------------- |
 | 1    | Grãos                                  |
-| 2    | [Bebiba](../itens/bebidas-comuns.md)             |
+| 2    | [Bebida](../itens/bebidas-comuns.md)             |
 | 3    | Alvenaria                              |
 | 4    | Especiarias                            |
 | 5    | Sal                                    |

@@ -103,7 +103,7 @@ export const WEAPON_CATEGORIES = {
     'Diapasão', 'Escaleta', 'Flauta', 'Gaita', 'Gaita de Fole', 'Gizos', 'Harpa',
     'Harpa de Boca', 'Hurdy Gurdy', 'Kazoo', 'Lira', 'Maracas', 'Matraca', 'Oboé', 'Pandeiro',
     'Sanfona', 'Tambor', 'Tamborim', 'Triângulo', 'Trombeta', 'Trompa', 'Trompete', 'Viola',
-    'Violino', 'Violoncelo', 'Washboard', 'Xilófone', 'Zabumba'
+    'Violino', 'Violoncelo', 'Washboard', 'Xilofone', 'Zabumba'
   ],
   oficios: [
     'Kit de Artesão', 'Kit de Alquimia', 'Kit de Alvenaria', 'Kit de Alfaiate',
@@ -148,7 +148,7 @@ export const INVENTORY_GROUPS = [
     'um frasco de azeite', 'bacon', 'biscoito velho', 'biscoitos', 'bolinhos', 'carne seca',
     'castanhas', 'chips de batata', 'chips de cenoura', 'um pote de farinha', 'frutas secas',
     'geleia', 'legumes em conserva', 'pão', 'pão duro', 'peixe enlatado', 'presunto', 'queijo',
-    'tempeiros', 'um frasco de vinagre'
+    'temperos', 'um frasco de vinagre'
   ] },
   { name: 'games', weight: 1, items: [
     'um conjunto de peças de dominó', 'um baralho de cartas comum',
@@ -192,7 +192,7 @@ export const INVENTORY_GROUPS = [
 
 export const PLACEHOLDERS = {
   metal: [
-    'aço', 'adamante', 'bronze', 'cobre', 'estanho', 'ferro', 'latão', 'mithril', 'oricalco',
+    'aço', 'adamante', 'bronze', 'cobre', 'estanho', 'ferro', 'latão', 'mitral', 'oricalco',
     'ouro', 'platina', 'prata'
   ],
   elementos: ['fogo', 'água', 'terra', 'ar', 'luz', 'trevas'],

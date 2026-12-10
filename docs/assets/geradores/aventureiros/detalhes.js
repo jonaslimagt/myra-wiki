@@ -40,6 +40,7 @@ import {
   TATTOOS,
   VISIBLE_COMPLICATIONS
 } from '../dados/caracteristicas.js';
+import { fillPlaceholders } from '../equipamentos/gerador.js';
 import { random as defaultRandom } from '../nucleo/aleatorio.js';
 
 export const DETAIL_MODES = [
@@ -57,6 +58,8 @@ const roll = (table, random, complication) =>
     table.filter((entry) => !hasAny(complication, entry.complications)),
     weightOf
   );
+// Frases com [metal] ganham o metal sorteado.
+const rolledEntry = (e, random) => entry(e.phrase ? { ...e, phrase: fillPlaceholders(e.phrase, random) } : e);
 const entry = (e) => ({ value: e.name, ...(e.phrase && { phrase: e.phrase }) });
 
 // ---------------------------------------------------------------- tabelas com regra
@@ -174,8 +177,8 @@ export function generateDetails(character = {}, mode = null, random = defaultRan
       item('rosto', 'Rosto', {
         list: [
           { label: 'Olhar', ...entry(random.pick(GAZES)) },
-          { label: 'Cabelo', ...entry(random.pick(HAIR)) },
-          { label: 'Detalhe', ...entry(random.pick(FACE_DETAILS)) }
+          { label: 'Cabelo', ...rolledEntry(random.pick(HAIR), random) },
+          { label: 'Detalhe', ...rolledEntry(random.pick(FACE_DETAILS), random) }
         ]
       }),
       item('marca', 'Marca Distintiva', { list: rollMarks(complication, random) }),

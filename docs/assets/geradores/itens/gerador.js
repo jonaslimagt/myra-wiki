@@ -10,7 +10,9 @@ import {
   BUGIGANGAS,
   COMPONENTES,
   CULINARIOS,
+  ELEMENTOS,
   ITENS_DE_AVENTURA,
+  METAIS,
   NOTAVEIS,
   PATAMARES,
   PROPRIEDADES,
@@ -33,6 +35,37 @@ export const TIPOS = [
 
 const capitalizar = (texto) => texto.charAt(0).toUpperCase() + texto.slice(1);
 const comArtigo = (item) => (item.artigo ? `${item.artigo} ${item.nome}` : item.nome);
+
+// ---------------------------------------------------------------- metal, bebida e elemento
+
+const TABELAS_DE_LINK = {
+  'biblioteca/tabelas/metais-aleatorios.md': METAIS,
+  'biblioteca/tabelas/elementos.md': ELEMENTOS,
+  [WIKI.bebidas]: BEBIDAS.map((b) => b.nome)
+};
+
+// Se o item aponta para Metais Aleatórios, Bebidas Comuns ou Elementos, rola o resultado:
+// "um anel de metal" -> "um anel de cobre". O link continua, agora no resultado.
+// Um "um" antes some: "protege de um elemento" -> "protege de fogo".
+export function resolverLinks(item, random = defaultRandom) {
+  let { nome, resumo } = item;
+  let mudou = false;
+  const links = (item.links || []).map((l) => {
+    let lista = TABELAS_DE_LINK[l.wiki];
+    if (!lista) return l;
+    // "um metal comum" não pode ser um dos materiais raros (adamante, mitral...).
+    if (/metal comum/.test(nome)) lista = lista.filter((m) => !NOTAVEIS.material.some((x) => x.nome === m));
+    const sorteado = random.pick(lista);
+    const texto = /^\p{Lu}/u.test(l.texto) ? capitalizar(sorteado) : sorteado;
+    const trecho = new RegExp(`(?<![\\p{L}])(?:um )?${l.texto}(?![\\p{L}])`, 'u');
+    mudou = true;
+    if (trecho.test(nome)) nome = nome.replace(trecho, texto);
+    else if (resumo) resumo = resumo.replace(trecho, texto);
+    return { ...l, texto };
+  });
+  if (!mudou) return item;
+  return { ...item, nome, ...(resumo ? { resumo } : {}), links };
+}
 
 // ---------------------------------------------------------------- base da peça
 
@@ -97,12 +130,14 @@ export function sortearNotavel(categoria, nivel, random = defaultRandom, { revis
   const detalhes = [];
   if (querFeitura) {
     const feitura = random.pick(categoria === 'arma' ? NOTAVEIS.feituraArma : NOTAVEIS.feituraArmadura);
-    detalhes.push({ rotulo: 'Feitura', ...feitura });
-    if (/material raro/i.test(feitura.nome)) detalhes.push({ rotulo: 'Material', ...random.pick(NOTAVEIS.material) });
+    detalhes.push({ rotulo: 'Feitura', ...resolverLinks(feitura, random) });
+    if (/material raro/i.test(feitura.nome)) {
+      detalhes.push({ rotulo: 'Material', ...resolverLinks(random.pick(NOTAVEIS.material), random) });
+    }
   }
   const tabela =
     categoria === 'arma' ? NOTAVEIS.encantoArma : categoria === 'escudo' ? NOTAVEIS.encantoEscudo : NOTAVEIS.encantoArmadura;
-  for (const encanto of random.sample(tabela, encantos)) detalhes.push({ rotulo: 'Encanto', ...encanto });
+  for (const encanto of random.sample(tabela, encantos)) detalhes.push({ rotulo: 'Encanto', ...resolverLinks(encanto, random) });
   if (querPropriedade) detalhes.push({ rotulo: 'Propriedade', ...sortearPropriedade(random, revisar) });
   return detalhes;
 }
@@ -147,7 +182,8 @@ export const arsenalEmTexto = (arsenal) => arsenal.itens.map(pecaEmTexto).join('
 // Um item de uma lista do vault, já com a tabela de onde veio.
 const daLista = (lista, nome, wiki, ingerivel = () => false) => (random) => {
   const item = random.pick(lista);
-  return { nome: item.nome, links: item.links, origem: { nome, wiki }, ingerivel: ingerivel(item.nome) };
+  const { nome: resolvido, links } = resolverLinks(item, random);
+  return { nome: resolvido, links, origem: { nome, wiki }, ingerivel: ingerivel(item.nome) };
 };
 
 // Os nomes de equipamentos.js vêm sem artigo e com maiúscula: "Cajado Mágico" -> "um cajado mágico".
@@ -226,12 +262,11 @@ export function gerarQuinquilharia({ origem = 'todas' } = {}, random = defaultRa
   return {
     ...item,
     consumivel,
-    ...(ehBebida(item.nome) ? { bebida: random.pick(BEBIDAS).nome } : {}),
     ...rolarPropriedade(tabela, random)
   };
 }
 
-// O que aparece embaixo do nome: a bebida, se houver, e as propriedades.
+// O que aparece embaixo do nome. (q.bebida só existe no histórico salvo na v0.11.5.)
 export const detalhesDaQuinquilharia = (q) => [
   ...(q.bebida ? [{ rotulo: 'Bebida', nome: q.bebida }] : []),
   ...[q.propriedade, ...(q.duas || [])].map((p) => ({ rotulo: 'Propriedade', ...p }))

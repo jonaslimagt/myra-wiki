@@ -2612,10 +2612,10 @@ export const OBJETOS = [
     "nome": "Grãos"
    },
    {
-    "nome": "Bebiba",
+    "nome": "Bebida",
     "links": [
      {
-      "texto": "Bebiba",
+      "texto": "Bebida",
       "wiki": "biblioteca/tabelas/itens/bebidas-comuns.md"
      }
     ]
@@ -5262,6 +5262,30 @@ export const BEBIDAS = [
  {
   "nome": "vinho"
  }
+];
+
+export const METAIS = [
+ "aço",
+ "adamante",
+ "bronze",
+ "cobre",
+ "estanho",
+ "ferro",
+ "latão",
+ "mitral",
+ "oricalco",
+ "ouro",
+ "platina",
+ "prata"
+];
+
+export const ELEMENTOS = [
+ "água",
+ "fogo",
+ "terra",
+ "ar",
+ "luz",
+ "trevas"
 ];
 
 export const PROPRIEDADES_CONSUMIVEIS = [

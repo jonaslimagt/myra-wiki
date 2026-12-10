@@ -69,7 +69,7 @@ export function generateEquipment(classId, archetypeName = null, random = defaul
   };
 }
 
-function fillPlaceholders(item, random) {
+export function fillPlaceholders(item, random) {
   return item.replace(/\[(\w+)\]/g, (match, name) => (PLACEHOLDERS[name] ? random.pick(PLACEHOLDERS[name]) : match));
 }
 

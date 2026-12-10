@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
 import { PROTECOES, WEAPON_GROUPS } from '../docs/assets/geradores/dados/armaduras.js';
-import { WEAPON_CATEGORIES } from '../docs/assets/geradores/dados/equipamentos.js';
+import { PLACEHOLDERS, WEAPON_CATEGORIES } from '../docs/assets/geradores/dados/equipamentos.js';
 import * as DADOS from '../docs/assets/geradores/dados/aventuras.js';
 import { quinquilharia } from '../docs/assets/geradores/aventuras/gerador.js';
 import {
@@ -18,6 +18,7 @@ import {
   gerarQuinquilharias,
   origemValida,
   quinquilhariaEmTexto,
+  resolverLinks,
   sortearBase
 } from '../docs/assets/geradores/itens/gerador.js';
 import { createRandom } from '../docs/assets/geradores/nucleo/aleatorio.js';
@@ -120,7 +121,7 @@ test('quinquilharias: cada item usa a propriedade certa', () => {
   const objeto = new Set(DADOS.PROPRIEDADES.map((p) => p.resumo));
   const ingerivel = new Set(DADOS.PROPRIEDADES_CONSUMIVEIS.map((p) => p.ingerivel));
   const naoIngerivel = new Set(DADOS.PROPRIEDADES_CONSUMIVEIS.map((p) => p.naoIngerivel));
-  const come = /antídoto|elixir|poção|frasco de veneno$|álcool puro|de bebida$/;
+  const come = /antídoto|elixir|poção|frasco de veneno$|álcool puro|^um pequeno barril de|^uma garrafa de/;
   for (let i = 0; i < 8000; i++) {
     const q = gerarQuinquilharia({ origem: 'consumivel' }, random);
     let esperado = naoIngerivel;
@@ -128,9 +129,38 @@ test('quinquilharias: cada item usa a propriedade certa', () => {
     else if (/Culinários|Bebidas/.test(q.origem.nome)) esperado = ingerivel;
     else if (come.test(q.nome)) esperado = ingerivel;
     for (const p of [q.propriedade, ...(q.duas || [])]) assert.ok(esperado.has(p.resumo), `${q.nome}: ${p.nome}`);
-    assert.equal(Boolean(q.bebida), /de bebida$/.test(q.nome));
-    if (q.bebida) assert.ok(quinquilhariaEmTexto(q).includes(`(${q.bebida})`));
   }
+});
+
+test('metal, bebida e elemento saem rolados', async () => {
+  const vistos = { metal: new Set(), bebida: new Set(), elemento: new Set() };
+  for (let i = 0; i < 20000; i++) {
+    const q = gerarQuinquilharia({}, random);
+    const texto = quinquilhariaEmTexto(q);
+    assert.doesNotMatch(q.nome, /de bebida$|algum elemento/, q.nome);
+    if (!/lima|esferas/.test(q.nome)) assert.doesNotMatch(q.nome, /de metal$/, q.nome);
+    for (const l of q.links || []) assert.ok(q.nome.includes(l.texto), texto);
+    const m = /^um anel de (.+)$/.exec(q.nome);
+    if (m) vistos.metal.add(m[1]);
+    const b = /^uma garrafa de (.+)$/.exec(q.nome);
+    if (b) vistos.bebida.add(b[1]);
+    const el = /^uma gema elemental de (.+)$/.exec(q.nome);
+    if (el) vistos.elemento.add(el[1]);
+  }
+  for (const m of vistos.metal) assert.ok(DADOS.METAIS.includes(m), m);
+  for (const b of vistos.bebida) assert.ok(DADOS.BEBIDAS.some((x) => x.nome === b), b);
+  for (const x of vistos.elemento) assert.ok(DADOS.ELEMENTOS.includes(x), x);
+  assert.ok(vistos.metal.size > 3 && vistos.bebida.size > 3 && vistos.elemento.size > 2);
+
+  for (const c of DADOS.OBJETOS) for (const item of c.itens || []) {
+    const r = resolverLinks(item, random);
+    assert.doesNotMatch(r.nome, /de Metal$|^Bebi[bd]a$/);
+  }
+  assert.deepEqual([...PLACEHOLDERS.metal].sort(), [...DADOS.METAIS].sort());
+  const comum = DADOS.NOTAVEIS.material.find((x) => /metal comum/.test(x.nome));
+  for (let i = 0; i < 100; i++) assert.match(resolverLinks(comum, random).nome, /^(?!um |adamante|mitral|oricalco)\S+ comum, trabalhado/);
+  const elemental = DADOS.NOTAVEIS.encantoEscudo.find((x) => x.nome === 'Elemental');
+  assert.match(resolverLinks(elemental, random).resumo, /^protege de (água|fogo|terra|ar|luz|trevas)$/);
 });
 
 test('quinquilharias: Indecisa e Dupla rolam mais duas, sem repetir', () => {

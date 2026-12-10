@@ -16,7 +16,7 @@ import {
   RECOMPENSAS
 } from '../dados/aventuras.js';
 import { ESTRUTURAS } from '../dados/enredos.js';
-import { detalhesDaQuinquilharia, gerarQuinquilharia, sortearBase, sortearNotavel } from '../itens/gerador.js';
+import { detalhesDaQuinquilharia, gerarQuinquilharia, resolverLinks, sortearBase, sortearNotavel } from '../itens/gerador.js';
 import { random as defaultRandom } from '../nucleo/aleatorio.js';
 
 export const RANDOM = 'random';
@@ -149,13 +149,13 @@ function sortearDaTabela(spec, contexto, random) {
     }
     if (opcoes.tracos && categoria.tracos?.length) {
       const traco = random.pick(categoria.tracos);
-      peca.detalhes.push({ rotulo: 'Traço', ...traco });
+      peca.detalhes.push({ rotulo: 'Traço', ...resolverLinks(traco, random) });
     }
   }
 
   if (spec.tabela === 'objetos' && opcoes.detalhes) {
     if (categoria.itens?.length) {
-      peca.detalhes.push({ rotulo: categoria.colunaTraco ?? 'O que é', ...random.pick(categoria.itens) });
+      peca.detalhes.push({ rotulo: categoria.colunaTraco ?? 'O que é', ...resolverLinks(random.pick(categoria.itens), random) });
     } else if (/^Armas/.test(categoria.nome)) {
       peca.item = armaNotavel(patamar, random);
     } else if (/^Quinquilharias/.test(categoria.nome)) {
