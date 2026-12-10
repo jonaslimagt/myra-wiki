@@ -5,12 +5,19 @@ import { test } from 'node:test';
 
 import { PROTECOES, WEAPON_GROUPS } from '../docs/assets/geradores/dados/armaduras.js';
 import { WEAPON_CATEGORIES } from '../docs/assets/geradores/dados/equipamentos.js';
+import * as DADOS from '../docs/assets/geradores/dados/aventuras.js';
+import { quinquilharia } from '../docs/assets/geradores/aventuras/gerador.js';
 import {
   COMUM,
+  FONTES,
+  ORIGENS,
   arsenalEmTexto,
   gerarArsenal,
   gerarPeca,
+  gerarQuinquilharia,
   gerarQuinquilharias,
+  origemValida,
+  quinquilhariaEmTexto,
   sortearBase
 } from '../docs/assets/geradores/itens/gerador.js';
 import { createRandom } from '../docs/assets/geradores/nucleo/aleatorio.js';
@@ -79,14 +86,75 @@ test('peças travadas ficam no arsenal', () => {
   assert.ok(arsenalEmTexto(b).length > 10);
 });
 
-test('quinquilharias: origem e propriedades em revisão', () => {
-  for (let i = 0; i < 200; i++) {
-    const r = gerarQuinquilharias({ quantidade: 3, origem: 'bugigangas', revisar: false }, random);
-    for (const q of r.itens) {
-      assert.equal(q.origem.nome, 'Bugigangas');
-      assert.ok(!q.propriedade.revisar);
+test('quinquilharias: o 1d12 soma 12 casas e respeita os pesos', () => {
+  assert.equal(FONTES.reduce((n, f) => n + f.casas, 0), 12);
+  const vezes = {};
+  const n = 12000;
+  for (let i = 0; i < n; i++) {
+    const { origem } = gerarQuinquilharia({}, random);
+    vezes[origem.nome] = (vezes[origem.nome] || 0) + 1;
+  }
+  const perto = (nome, casas) => assert.ok(Math.abs(vezes[nome] / n - casas / 12) < 0.02, `${nome}: ${vezes[nome]}`);
+  perto('Bugigangas', 3);
+  perto('Itens de Aventura', 2);
+  for (const nome of ['Vestuário', 'Bolsas e afins', 'Componentes Mágicos', 'Suprimentos', 'Itens Alquímicos']) perto(nome, 1);
+  perto('Itens Culinários', 0.5);
+  perto('Bebidas Comuns', 0.5);
+  for (const nome of ['Focos Arcanos', 'Instrumentos Musicais', 'Kit de Jogos']) perto(nome, 1 / 3);
+});
+
+test('quinquilharias: a origem escolhida é respeitada e valor antigo vale Todas', () => {
+  for (const f of FONTES) {
+    for (let i = 0; i < 50; i++) {
+      const q = gerarQuinquilharia({ origem: f.key }, random);
+      assert.ok(q.nome && q.propriedade.nome && q.propriedade.resumo, f.key);
+      if (f.tipo === 'objeto') assert.equal(q.consumivel, false);
     }
   }
+  for (const antigo of ['ambas', 'bugigangas', 'itens', undefined]) assert.equal(origemValida(antigo), 'todas');
+  for (const o of ORIGENS) assert.equal(origemValida(o.key), o.key);
+  assert.equal(gerarQuinquilharias({ quantidade: 3 }, random).itens.length, 3);
+});
+
+test('quinquilharias: cada item usa a propriedade certa', () => {
+  const objeto = new Set(DADOS.PROPRIEDADES.map((p) => p.resumo));
+  const ingerivel = new Set(DADOS.PROPRIEDADES_CONSUMIVEIS.map((p) => p.ingerivel));
+  const naoIngerivel = new Set(DADOS.PROPRIEDADES_CONSUMIVEIS.map((p) => p.naoIngerivel));
+  const come = /antídoto|elixir|poção|frasco de veneno$|álcool puro|de bebida$/;
+  for (let i = 0; i < 8000; i++) {
+    const q = gerarQuinquilharia({ origem: 'consumivel' }, random);
+    let esperado = naoIngerivel;
+    if (/esferas de metal/.test(q.nome)) esperado = objeto;
+    else if (/Culinários|Bebidas/.test(q.origem.nome)) esperado = ingerivel;
+    else if (come.test(q.nome)) esperado = ingerivel;
+    for (const p of [q.propriedade, ...(q.duas || [])]) assert.ok(esperado.has(p.resumo), `${q.nome}: ${p.nome}`);
+    assert.equal(Boolean(q.bebida), /de bebida$/.test(q.nome));
+    if (q.bebida) assert.ok(quinquilhariaEmTexto(q).includes(`(${q.bebida})`));
+  }
+});
+
+test('quinquilharias: Indecisa e Dupla rolam mais duas, sem repetir', () => {
+  const vistas = new Set();
+  for (let i = 0; i < 8000; i++) {
+    const q = gerarQuinquilharia({}, random);
+    const rolaDuas = /^(Indecisa|Dupla)$/.test(q.propriedade.nome);
+    assert.equal(Boolean(q.duas), rolaDuas);
+    if (!rolaDuas) continue;
+    vistas.add(q.propriedade.nome);
+    assert.equal(new Set(q.duas.map((p) => p.nome)).size, 2);
+    for (const p of q.duas) assert.ok(!/^(Indecisa|Dupla)$/.test(p.nome));
+  }
+  assert.deepEqual([...vistas].sort(), ['Dupla', 'Indecisa']);
+});
+
+test('quinquilharia das Aventuras usa a mesma regra', () => {
+  const origens = new Set();
+  for (let i = 0; i < 2000; i++) {
+    const q = quinquilharia(random);
+    assert.ok(q.base && q.origem.wiki && q.detalhes.some((d) => d.rotulo === 'Propriedade'));
+    origens.add(q.origem.nome);
+  }
+  assert.equal(origens.size, 12);
 });
 
 test('armadura pesada: o 10 (escolha ou rerrole) rola de novo', () => {

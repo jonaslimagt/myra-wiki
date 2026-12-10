@@ -77,7 +77,7 @@ Bem-vindo à seção de geradores da wiki de Myra! Aqui você encontrará ferram
 <h2 id="gerador-de-quinquilharias">Gerador de Quinquilharias</h2>
 <p>Encha os bolsos de um NPC ou o fundo de um baú com objetos sem valor aparente, cada um com um capricho, uma memória ou um defeito curioso.</p>
 <p class="mg-rotulo">O que ele sorteia</p>
-<div class="mg-chips"><span>Bugiganga ou item de aventura</span><span>Propriedade</span></div>
+<div class="mg-chips"><span>Objeto ou consumível</span><span>Propriedade</span></div>
 <a class="mg-botao" href="gerador-de-quinquilharias/">Abrir o gerador ›</a>
 </div>
 </article>

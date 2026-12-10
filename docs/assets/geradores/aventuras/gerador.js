@@ -5,21 +5,18 @@
 import {
   AMEACAS,
   BOATOS,
-  BUGIGANGAS,
   ELENCO,
   ENREDOS,
   EVENTOS,
   FACCOES,
   GANCHOS,
-  ITENS_DE_AVENTURA,
   LOCAIS,
   OBJETOS,
   PATAMARES,
-  PROPRIEDADES,
   RECOMPENSAS
 } from '../dados/aventuras.js';
 import { ESTRUTURAS } from '../dados/enredos.js';
-import { sortearBase, sortearNotavel } from '../itens/gerador.js';
+import { detalhesDaQuinquilharia, gerarQuinquilharia, sortearBase, sortearNotavel } from '../itens/gerador.js';
 import { random as defaultRandom } from '../nucleo/aleatorio.js';
 
 export const RANDOM = 'random';
@@ -68,17 +65,14 @@ export function armaNotavel(patamar, random = defaultRandom) {
   };
 }
 
-// Quinquilharia: 1d2 para o objeto (Bugigangas ou Itens de Aventura) e 1d100 para a propriedade.
+// Quinquilharia: a mesma regra do Gerador de Quinquilharias (veja itens/gerador.js).
 export function quinquilharia(random = defaultRandom) {
-  const deBugigangas = random.chance(0.5);
-  const objeto = random.pick(deBugigangas ? BUGIGANGAS : ITENS_DE_AVENTURA);
+  const q = gerarQuinquilharia({}, random);
   return {
-    base: objeto.nome,
-    links: objeto.links,
-    origem: deBugigangas
-      ? { nome: 'Bugigangas', wiki: 'biblioteca/tabelas/itens/bugigangas.md' }
-      : { nome: 'Itens de Aventura', wiki: 'biblioteca/tabelas/itens/itens-de-aventura.md' },
-    detalhes: [{ rotulo: 'Propriedade', ...random.pick(PROPRIEDADES) }],
+    base: q.nome,
+    links: q.links,
+    origem: q.origem,
+    detalhes: detalhesDaQuinquilharia(q),
     wiki: 'biblioteca/tabelas/itens/quinquilharias.md'
   };
 }

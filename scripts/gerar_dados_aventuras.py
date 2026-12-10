@@ -263,11 +263,13 @@ def converter_recompensas(nota, limpar):
 
 
 def lista_simples(nota, limpar, coluna):
-    """Tabelas 1d3 + 1d20 (Bugigangas, Itens de Aventura) ou 1d100 (propriedades)."""
+    """Tabelas de itens (Bugigangas, Suprimentos...). Pula as casas de "Escolha ou rerrole"."""
     saida = []
     for cab, rows in tabelas(nota.secoes[0][2]):
         for r in rows:
             nome, rev, links = limpar(r[coluna], com_links=True)
+            if nome.lower().startswith("escolha"):
+                continue
             saida.append(item(nome, None, rev, links))
     return saida
 
@@ -275,6 +277,8 @@ def lista_simples(nota, limpar, coluna):
 def converter_propriedades(nota, limpar):
     saida = []
     for cab, rows in tabelas(nota.secoes[0][2]):
+        if cab[0] != "1d100":  # a tabela de 1d12 diz de onde vem o objeto
+            continue
         for r in rows:
             bruto = r[1]
             m = re.match(r"\*\*(.+?):\*\*(\\\*|\\)?\s*(.*)$", bruto)
@@ -282,6 +286,12 @@ def converter_propriedades(nota, limpar):
                 raise ValueError(f"Propriedade fora do formato: {bruto}")
             saida.append(item(m.group(1).strip(), m.group(3).strip(), m.group(2) == "\\*"))
     return saida
+
+
+def converter_consumiveis(nota, limpar):
+    """Propriedades de Consumíveis: 1d3 | 1d10 | Propriedade | Ingerível | Não ingerível."""
+    cab, rows = tabelas(nota.secoes[0][2])[0]
+    return [{"nome": limpar(r[2])[0], "ingerivel": limpar(r[3])[0], "naoIngerivel": limpar(r[4])[0]} for r in rows]
 
 
 def converter_notaveis(nota, limpar):
@@ -348,13 +358,23 @@ def main():
         "RECOMPENSAS": converter_recompensas(abrir("Aventuras", "Recompensas.md"), limpar),
         "BUGIGANGAS": lista_simples(abrir("Itens", "Bugigangas.md"), limpar, 2),
         "ITENS_DE_AVENTURA": lista_simples(abrir("Itens", "Itens de Aventura.md"), limpar, 2),
+        "VESTUARIO": lista_simples(abrir("Itens", "Vestuário.md"), limpar, 2),
+        "BOLSAS": lista_simples(abrir("Itens", "Bolsas e afins.md"), limpar, 2),
+        "COMPONENTES": lista_simples(abrir("Itens", "Componentes Mágicos.md"), limpar, 2),
+        "SUPRIMENTOS": lista_simples(abrir("Itens", "Suprimentos.md"), limpar, 2),
+        "ALQUIMICOS": lista_simples(abrir("Itens", "Itens Alquímicos.md"), limpar, 1),
+        "CULINARIOS": lista_simples(abrir("Itens", "Itens Culinários.md"), limpar, 2),
+        "BEBIDAS": lista_simples(abrir("Itens", "Bebidas Comuns.md"), limpar, 1),
+        "PROPRIEDADES_CONSUMIVEIS": converter_consumiveis(abrir("Itens", "Propriedades de Consumíveis.md"), limpar),
         "PROPRIEDADES": converter_propriedades(abrir("Itens", "Quinquilharias.md"), limpar),
         "NOTAVEIS": converter_notaveis(abrir("Itens", "Armas e Armaduras Notáveis.md"), limpar),
     }
 
     # conferências: o tamanho de cada tabela tem que bater com o dado
     esperado = {"ENREDOS": 16, "ELENCO": 12, "AMEACAS": 16, "EVENTOS": 12, "LOCAIS": 20, "OBJETOS": 12,
-                "BUGIGANGAS": 60, "ITENS_DE_AVENTURA": 60, "PROPRIEDADES": 100}
+                "BUGIGANGAS": 80, "ITENS_DE_AVENTURA": 80, "VESTUARIO": 60, "BOLSAS": 21, "COMPONENTES": 40,
+                "SUPRIMENTOS": 30, "ALQUIMICOS": 20, "CULINARIOS": 24, "BEBIDAS": 8,
+                "PROPRIEDADES_CONSUMIVEIS": 30, "PROPRIEDADES": 100}
     erros = [f"{k}: {len(dados[k])} linhas, esperado {n}" for k, n in esperado.items() if len(dados[k]) != n]
     erros += [f"GANCHOS {k}: {len(v)}" for k, v in dados["GANCHOS"].items() if len(v) != 8]
     erros += [f"LOCAIS {l['nome']}: {len(l.get('tracos', []))} traços" for l in dados["LOCAIS"] if len(l.get("tracos", [])) != 10]

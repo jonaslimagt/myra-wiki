@@ -3,10 +3,10 @@
 import { WIKI } from '../dados/armaduras.js';
 import { ico } from '../nucleo/icones.js';
 import { escapeHtml as e } from '../nucleo/texto.js';
-import { ORIGENS, gerarQuinquilharias, quinquilhariasEmTexto } from './gerador.js';
-import { checkbox, comLinks, link, minuscula, montar, option } from './comum.js';
+import { ORIGENS, detalhesDaQuinquilharia, gerarQuinquilharias, origemValida, quinquilhariasEmTexto } from './gerador.js';
+import { comLinks, link, minuscula, montar, option } from './comum.js';
 
-const DEFAULTS = { origem: 'ambas', quantidade: 3, revisar: true };
+const DEFAULTS = { origem: 'todas', quantidade: 3 };
 
 function controlesHTML() {
   return `
@@ -15,7 +15,7 @@ function controlesHTML() {
       <div class="control-row">
         <select id="trinket-origem" class="form-select">${ORIGENS.map((o) => option(o.key, o.nome)).join('')}</select>
       </div>
-      <span class="attribute-helper-text">De onde vem o objeto: uma bugiganga sem valor ou um item de aventura comum.</span>
+      <span class="attribute-helper-text">De onde vem o item. Objetos rolam uma propriedade em 1d100; consumíveis, em Propriedades de Consumíveis.</span>
     </div>
     <div class="control-group">
       <h3>${ico('engrenagem')} Opções</h3>
@@ -24,21 +24,25 @@ function controlesHTML() {
           ${[1, 2, 3, 4, 5, 6, 8, 10].map((n) => option(n, n === 1 ? '1 quinquilharia' : `${n} quinquilharias`)).join('')}
         </select>
       </div>
-      ${checkbox('trinket-revisar', 'Incluir propriedades ainda em revisão (*)')}
       <span class="attribute-helper-text">Trave com o cadeado as que gostou e gere de novo: só as outras mudam.</span>
     </div>`;
 }
 
 function pecaHTML(q) {
-  const p = q.propriedade;
+  const tabela = q.consumivel ? WIKI.propriedadesConsumiveis : WIKI.quinquilharias;
   return `
     <div class="itens-peca__cabeca">
       <span class="itens-peca__nome">${comLinks(q.nome, q.links)}</span>
       <span class="itens-peca__tipo">${link(q.origem.wiki, q.origem.nome)}</span>
     </div>
-    <ul class="itens-detalhes"><li><span class="itens-detalhe__rotulo">${link(WIKI.quinquilharias, 'Propriedade')}</span> <strong>${e(p.nome)}</strong>: ${e(minuscula(p.resumo))}${
-      p.revisar ? ' <span class="itens-revisar" title="Ainda será revisada">*</span>' : ''
-    }</li></ul>`;
+    <ul class="itens-detalhes">${detalhesDaQuinquilharia(q)
+      .map(
+        (d) =>
+          `<li><span class="itens-detalhe__rotulo">${link(d.rotulo === 'Bebida' ? WIKI.bebidas : tabela, d.rotulo)}</span> <strong>${e(d.nome)}</strong>${
+            d.resumo ? `: ${e(minuscula(d.resumo))}` : ''
+          }</li>`
+      )
+      .join('')}</ul>`;
 }
 
 export function mount(root) {
@@ -55,13 +59,11 @@ export function mount(root) {
     pecaHTML,
     lerOpcoes: ($) => ({
       origem: $('#trinket-origem').value,
-      quantidade: Number($('#trinket-quantidade').value),
-      revisar: $('#trinket-revisar').checked
+      quantidade: Number($('#trinket-quantidade').value)
     }),
     aplicarOpcoes: ($, s) => {
-      $('#trinket-origem').value = s.origem;
+      $('#trinket-origem').value = origemValida(s.origem);
       $('#trinket-quantidade').value = String(s.quantidade);
-      $('#trinket-revisar').checked = s.revisar;
     },
     gerar: (opcoes, travadas) => gerarQuinquilharias({ ...opcoes, travadas }),
     cabecalho: (r) => ({
@@ -69,6 +71,6 @@ export function mount(root) {
       subtitulo: link(WIKI.quinquilharias, 'Quinquilharias')
     }),
     texto: quinquilhariasEmTexto,
-    resumoHistorico: (r) => r.itens.map((q) => q.propriedade.nome).join(', ')
+    resumoHistorico: (r) => r.itens.map((q) => `${q.nome} (${q.propriedade.nome})`).join(', ')
   });
 }

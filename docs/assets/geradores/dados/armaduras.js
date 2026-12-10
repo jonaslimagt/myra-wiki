@@ -229,5 +229,16 @@ export const WIKI = {
   notaveis: 'biblioteca/tabelas/itens/armas-e-armaduras-notaveis.md',
   quinquilharias: 'biblioteca/tabelas/itens/quinquilharias.md',
   bugigangas: 'biblioteca/tabelas/itens/bugigangas.md',
-  itensDeAventura: 'biblioteca/tabelas/itens/itens-de-aventura.md'
+  itensDeAventura: 'biblioteca/tabelas/itens/itens-de-aventura.md',
+  vestuario: 'biblioteca/tabelas/itens/vestuario.md',
+  bolsas: 'biblioteca/tabelas/itens/bolsas-e-afins.md',
+  focos: 'biblioteca/tabelas/itens/focos-arcanos.md',
+  instrumentos: 'biblioteca/tabelas/itens/instrumentos-musicais-aleatorios.md',
+  jogos: 'biblioteca/tabelas/itens/kit-de-jogos.md',
+  componentes: 'biblioteca/tabelas/itens/componentes-magicos.md',
+  suprimentos: 'biblioteca/tabelas/itens/suprimentos.md',
+  alquimicos: 'biblioteca/tabelas/itens/itens-alquimicos.md',
+  culinarios: 'biblioteca/tabelas/itens/itens-culinarios.md',
+  bebidas: 'biblioteca/tabelas/itens/bebidas-comuns.md',
+  propriedadesConsumiveis: 'biblioteca/tabelas/itens/propriedades-de-consumiveis.md'
 };

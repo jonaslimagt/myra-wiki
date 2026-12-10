@@ -4093,13 +4093,7 @@ export const BUGIGANGAS = [
   "nome": "uma agulha"
  },
  {
-  "nome": "um anel de metal",
-  "links": [
-   {
-    "texto": "metal",
-    "wiki": "biblioteca/tabelas/metais-aleatorios.md"
-   }
-  ]
+  "nome": "um apanhador de sonhos"
  },
  {
   "nome": "um apito"
@@ -4108,16 +4102,31 @@ export const BUGIGANGAS = [
   "nome": "um pequeno autômato quebrado"
  },
  {
-  "nome": "um par de brincos"
+  "nome": "um bilhete de rifa"
+ },
+ {
+  "nome": "um frasco de bolhinhas de sabão"
+ },
+ {
+  "nome": "um saquinho de bolinhas de gude"
+ },
+ {
+  "nome": "uma boneca de pano"
+ },
+ {
+  "nome": "um botão"
  },
  {
   "nome": "um brinquedo velho"
  },
  {
-  "nome": "um broche"
+  "nome": "um cachimbo"
  },
  {
-  "nome": "um caleidoscópio"
+  "nome": "uma caixa de rapé"
+ },
+ {
+  "nome": "uma caixa-quebra-cabeça"
  },
  {
   "nome": "uma caixinha de madeira"
@@ -4126,7 +4135,7 @@ export const BUGIGANGAS = [
   "nome": "uma caixinha de música"
  },
  {
-  "nome": "um camafeu"
+  "nome": "um caleidoscópio"
  },
  {
   "nome": "uma carta antiga"
@@ -4138,13 +4147,10 @@ export const BUGIGANGAS = [
   "nome": "uma chave"
  },
  {
-  "nome": "um chapéu"
- },
- {
-  "nome": "um colar de joias"
- },
- {
   "nome": "uma comenda"
+ },
+ {
+  "nome": "uma concha marinha"
  },
  {
   "nome": "um convite"
@@ -4162,10 +4168,22 @@ export const BUGIGANGAS = [
   "nome": "um cristal"
  },
  {
+  "nome": "um dedal"
+ },
+ {
+  "nome": "um dente de ouro"
+ },
+ {
   "nome": "um dente de uma fera desconhecida"
  },
  {
+  "nome": "um dente falso"
+ },
+ {
   "nome": "um desenho velho"
+ },
+ {
+  "nome": "um diapasão"
  },
  {
   "nome": "um diário"
@@ -4181,9 +4199,6 @@ export const BUGIGANGAS = [
  },
  {
   "nome": "um distintivo"
- },
- {
-  "nome": "um documento velho"
  },
  {
   "nome": "uma empunhadura de espada quebrada"
@@ -4213,28 +4228,25 @@ export const BUGIGANGAS = [
   ]
  },
  {
-  "nome": "uma espada quebrada"
- },
- {
   "nome": "um velho estandarte"
  },
  {
   "nome": "uma estatueta"
  },
  {
+  "nome": "uma fita de cetim"
+ },
+ {
   "nome": "uma flecha"
+ },
+ {
+  "nome": "uma flor prensada"
  },
  {
   "nome": "um fragmento de pedra"
  },
  {
-  "nome": "um frasco de bolhinhas de sabão"
- },
- {
-  "nome": "um frasco com um estranho pó colorido"
- },
- {
-  "nome": "um frasco de perfume"
+  "nome": "uma garrafa com uma mensagem"
  },
  {
   "nome": "uma gema brilhante"
@@ -4249,22 +4261,22 @@ export const BUGIGANGAS = [
   ]
  },
  {
-  "nome": "um lenço"
+  "nome": "um ingresso amassado"
  },
  {
-  "nome": "um leque"
- },
- {
-  "nome": "um par de luvas"
+  "nome": "uma lista de compras"
  },
  {
   "nome": "uma maçaneta quebrada"
  },
  {
-  "nome": "uma máscara"
+  "nome": "um mapa"
  },
  {
-  "nome": "um mapa"
+  "nome": "um mapa estelar"
+ },
+ {
+  "nome": "uma mecha de cabelo"
  },
  {
   "nome": "uma medalha de metal",
@@ -4276,19 +4288,31 @@ export const BUGIGANGAS = [
   ]
  },
  {
+  "nome": "uma moeda furada"
+ },
+ {
   "nome": "moedas antigas"
  },
  {
   "nome": "uma mola"
  },
  {
-  "nome": "um monóculo"
- },
- {
-  "nome": "um par de óculos com lentes coloridas"
- },
- {
   "nome": "um olho de vidro"
+ },
+ {
+  "nome": "um osso de dedo"
+ },
+ {
+  "nome": "um ovo pintado"
+ },
+ {
+  "nome": "uma página arrancada de um livro"
+ },
+ {
+  "nome": "um panfleto"
+ },
+ {
+  "nome": "uma partitura"
  },
  {
   "nome": "um pé de coelho"
@@ -4297,13 +4321,40 @@ export const BUGIGANGAS = [
   "nome": "uma peça de arquixadrez"
  },
  {
+  "nome": "uma pedra-ímã"
+ },
+ {
   "nome": "uma pena de uma fera desconhecida"
+ },
+ {
+  "nome": "um pente"
+ },
+ {
+  "nome": "um frasco de perfume"
+ },
+ {
+  "nome": "um pião"
  },
  {
   "nome": "uma pistola quebrada"
  },
  {
+  "nome": "um frasco com um estranho pó colorido"
+ },
+ {
   "nome": "um poema manuscrito"
+ },
+ {
+  "nome": "uma receita de família"
+ },
+ {
+  "nome": "um relógio de bolso"
+ },
+ {
+  "nome": "um retrato em miniatura"
+ },
+ {
+  "nome": "um sinete"
  },
  {
   "nome": "um talher de metal",
@@ -4315,6 +4366,9 @@ export const BUGIGANGAS = [
   ]
  },
  {
+  "nome": "uma tampa de garrafa"
+ },
+ {
   "nome": "um trevo de quatro folhas"
  }
 ];
@@ -4324,34 +4378,52 @@ export const ITENS_DE_AVENTURA = [
   "nome": "um ábaco"
  },
  {
-  "nome": "um frasco de água benta"
+  "nome": "algemas"
  },
  {
-  "nome": "algemas"
+  "nome": "um alicate"
+ },
+ {
+  "nome": "um almofariz e pilão"
  },
  {
   "nome": "uma ampulheta"
  },
  {
-  "nome": "ataduras"
+  "nome": "um anzol"
+ },
+ {
+  "nome": "um aparelho de chá"
+ },
+ {
+  "nome": "um apito de caça"
+ },
+ {
+  "nome": "uma armadilha de caça"
+ },
+ {
+  "nome": "um arpéu"
+ },
+ {
+  "nome": "um aspersório"
+ },
+ {
+  "nome": "um astrolábio"
  },
  {
   "nome": "uma balaclava"
  },
  {
+  "nome": "uma balança de mercador"
+ },
+ {
+  "nome": "um balde"
+ },
+ {
   "nome": "uma barraca"
  },
  {
-  "nome": "um pequeno barril de bebida",
-  "links": [
-   {
-    "texto": "bebida",
-    "wiki": "biblioteca/tabelas/itens/bebidas-comuns.md"
-   }
-  ]
- },
- {
-  "nome": "um bloco de notas"
+  "nome": "uma broca manual"
  },
  {
   "nome": "uma bússola"
@@ -4363,7 +4435,10 @@ export const ITENS_DE_AVENTURA = [
   "nome": "um caderno de anotações"
  },
  {
-  "nome": "um cantil"
+  "nome": "um cajado de pastor"
+ },
+ {
+  "nome": "um cálice"
  },
  {
   "nome": "uma caneca"
@@ -4375,16 +4450,22 @@ export const ITENS_DE_AVENTURA = [
   "nome": "um canivete"
  },
  {
-  "nome": "cera de lacre"
+  "nome": "um cantil"
+ },
+ {
+  "nome": "um cinzel"
  },
  {
   "nome": "um cobertor"
  },
  {
-  "nome": "corda"
+  "nome": "uma corneta acústica"
  },
  {
   "nome": "uma corrente"
+ },
+ {
+  "nome": "um diagrama anatômico"
  },
  {
   "nome": "uma escada de corda"
@@ -4393,10 +4474,565 @@ export const ITENS_DE_AVENTURA = [
   "nome": "uma escada retrátil"
  },
  {
-  "nome": "um saco com esferas de metal"
+  "nome": "uma escova de aço"
  },
  {
   "nome": "um espelho"
+ },
+ {
+  "nome": "um estandarte"
+ },
+ {
+  "nome": "um estetoscópio"
+ },
+ {
+  "nome": "um fole"
+ },
+ {
+  "nome": "um forcado"
+ },
+ {
+  "nome": "um funil"
+ },
+ {
+  "nome": "garfo, faca e colher"
+ },
+ {
+  "nome": "uma gazua"
+ },
+ {
+  "nome": "grilhões"
+ },
+ {
+  "nome": "um incensário"
+ },
+ {
+  "nome": "um kit de costura"
+ },
+ {
+  "nome": "um lampião"
+ },
+ {
+  "nome": "uma lanterna coberta"
+ },
+ {
+  "nome": "uma lanterna de papel"
+ },
+ {
+  "nome": "uma lanterna furta-fogo"
+ },
+ {
+  "nome": "uma lima de metal"
+ },
+ {
+  "nome": "livros"
+ },
+ {
+  "nome": "uma lousa portátil"
+ },
+ {
+  "nome": "uma luneta"
+ },
+ {
+  "nome": "uma lupa"
+ },
+ {
+  "nome": "uma marreta"
+ },
+ {
+  "nome": "um martelo"
+ },
+ {
+  "nome": "um mecanismo de mola"
+ },
+ {
+  "nome": "um odre"
+ },
+ {
+  "nome": "uma pá"
+ },
+ {
+  "nome": "uma panela de ferro"
+ },
+ {
+  "nome": "um pé de cabra"
+ },
+ {
+  "nome": "uma pederneira"
+ },
+ {
+  "nome": "uma pedra de amolar"
+ },
+ {
+  "nome": "uma pena"
+ },
+ {
+  "nome": "uma picareta"
+ },
+ {
+  "nome": "um par de pinças"
+ },
+ {
+  "nome": "um pote"
+ },
+ {
+  "nome": "uma prancheta"
+ },
+ {
+  "nome": "uma rede"
+ },
+ {
+  "nome": "um relógio de sol"
+ },
+ {
+  "nome": "uma roldana"
+ },
+ {
+  "nome": "um saco de dormir"
+ },
+ {
+  "nome": "uma sela"
+ },
+ {
+  "nome": "um serrote"
+ },
+ {
+  "nome": "um sextante"
+ },
+ {
+  "nome": "um sino"
+ },
+ {
+  "nome": "uma tenaz"
+ },
+ {
+  "nome": "uma tesoura"
+ },
+ {
+  "nome": "uma vara de madeira"
+ },
+ {
+  "nome": "uma vara de pescar"
+ }
+];
+
+export const VESTUARIO = [
+ {
+  "nome": "um anel de metal",
+  "links": [
+   {
+    "texto": "metal",
+    "wiki": "biblioteca/tabelas/metais-aleatorios.md"
+   }
+  ]
+ },
+ {
+  "nome": "um avental de couro"
+ },
+ {
+  "nome": "uma bandana"
+ },
+ {
+  "nome": "uma bengala"
+ },
+ {
+  "nome": "um bicórnio"
+ },
+ {
+  "nome": "uma boina"
+ },
+ {
+  "nome": "um par de botas"
+ },
+ {
+  "nome": "um bracelete"
+ },
+ {
+  "nome": "um par de brincos"
+ },
+ {
+  "nome": "um broche"
+ },
+ {
+  "nome": "um cachecol"
+ },
+ {
+  "nome": "um camafeu"
+ },
+ {
+  "nome": "uma camisa bufante"
+ },
+ {
+  "nome": "uma capa"
+ },
+ {
+  "nome": "uma capa de caça"
+ },
+ {
+  "nome": "um capuz"
+ },
+ {
+  "nome": "uma cartola"
+ },
+ {
+  "nome": "um casaco longo"
+ },
+ {
+  "nome": "um chapéu"
+ },
+ {
+  "nome": "um chapéu de feltro"
+ },
+ {
+  "nome": "um chapéu de palha"
+ },
+ {
+  "nome": "um chapéu de três pontas"
+ },
+ {
+  "nome": "um chapéu emplumado"
+ },
+ {
+  "nome": "um cinto"
+ },
+ {
+  "nome": "um colar de joias"
+ },
+ {
+  "nome": "um colete"
+ },
+ {
+  "nome": "um diadema"
+ },
+ {
+  "nome": "um par de dragonas"
+ },
+ {
+  "nome": "uma faixa de cintura"
+ },
+ {
+  "nome": "uma faixa na testa"
+ },
+ {
+  "nome": "uma gola de rufo"
+ },
+ {
+  "nome": "um gorro"
+ },
+ {
+  "nome": "um gorro com guizos"
+ },
+ {
+  "nome": "uma jaqueta de couro"
+ },
+ {
+  "nome": "um lenço"
+ },
+ {
+  "nome": "um leque"
+ },
+ {
+  "nome": "uma luva de falcoaria"
+ },
+ {
+  "nome": "um par de luvas"
+ },
+ {
+  "nome": "um manto"
+ },
+ {
+  "nome": "uma máscara"
+ },
+ {
+  "nome": "uma máscara de baile"
+ },
+ {
+  "nome": "um par de meias"
+ },
+ {
+  "nome": "um monóculo"
+ },
+ {
+  "nome": "um par de óculos com lentes coloridas"
+ },
+ {
+  "nome": "um par de óculos de aeronauta"
+ },
+ {
+  "nome": "uma peruca"
+ },
+ {
+  "nome": "um piercing"
+ },
+ {
+  "nome": "uma pluma de elmo"
+ },
+ {
+  "nome": "uma pulseira"
+ },
+ {
+  "nome": "um quepe"
+ },
+ {
+  "nome": "um par de sandálias"
+ },
+ {
+  "nome": "um par de sapatos de camurça"
+ },
+ {
+  "nome": "um par de sapatos de salto alto"
+ },
+ {
+  "nome": "um par de suspensórios"
+ },
+ {
+  "nome": "um tabardo"
+ },
+ {
+  "nome": "um tapa-olho"
+ },
+ {
+  "nome": "uma tiara"
+ },
+ {
+  "nome": "uma touca"
+ },
+ {
+  "nome": "um turbante"
+ },
+ {
+  "nome": "um véu"
+ }
+];
+
+export const BOLSAS = [
+ {
+  "nome": "um alforje"
+ },
+ {
+  "nome": "uma algibeira"
+ },
+ {
+  "nome": "uma aljava"
+ },
+ {
+  "nome": "uma bainha"
+ },
+ {
+  "nome": "uma bandoleira"
+ },
+ {
+  "nome": "um baú"
+ },
+ {
+  "nome": "uma bolsa"
+ },
+ {
+  "nome": "uma bolsa de lona"
+ },
+ {
+  "nome": "uma bolsa de moedas"
+ },
+ {
+  "nome": "um bornal"
+ },
+ {
+  "nome": "uma cesta"
+ },
+ {
+  "nome": "um cinto de utilidades"
+ },
+ {
+  "nome": "um cofre pequeno"
+ },
+ {
+  "nome": "um estojo de frascos"
+ },
+ {
+  "nome": "um estojo de pergaminhos"
+ },
+ {
+  "nome": "uma gaiola de pássaro"
+ },
+ {
+  "nome": "uma maleta"
+ },
+ {
+  "nome": "uma mochila"
+ },
+ {
+  "nome": "um porta-joias"
+ },
+ {
+  "nome": "um saco"
+ },
+ {
+  "nome": "uma trouxa de pano"
+ }
+];
+
+export const COMPONENTES = [
+ {
+  "nome": "uma asa de morcego seca"
+ },
+ {
+  "nome": "um bastão de giz ritual"
+ },
+ {
+  "nome": "uma bolsa de pó de osso"
+ },
+ {
+  "nome": "uma bolsa de pó de prata"
+ },
+ {
+  "nome": "um cone de incenso de mirra"
+ },
+ {
+  "nome": "uma costela de lich"
+ },
+ {
+  "nome": "um dedo de ente"
+ },
+ {
+  "nome": "um dente de lobo"
+ },
+ {
+  "nome": "uma escama de serpente"
+ },
+ {
+  "nome": "um fio de teia de aranha"
+ },
+ {
+  "nome": "um frasco de lágrimas"
+ },
+ {
+  "nome": "um frasco de mercúrio"
+ },
+ {
+  "nome": "um frasco de óleo consagrado"
+ },
+ {
+  "nome": "um frasco de orvalho colhido na lua cheia"
+ },
+ {
+  "nome": "um frasco de pólen feérico"
+ },
+ {
+  "nome": "um frasco de sangue de dragão"
+ },
+ {
+  "nome": "um frasco de veneno de aranha"
+ },
+ {
+  "nome": "uma lasca de cristal de mana"
+ },
+ {
+  "nome": "um maço de ervas secas"
+ },
+ {
+  "nome": "uma mecha de cabelo de alguém"
+ },
+ {
+  "nome": "uma mecha de crina de unicórnio"
+ },
+ {
+  "nome": "um olho de vidro"
+ },
+ {
+  "nome": "um ovo de galinha preta"
+ },
+ {
+  "nome": "um pedaço de âmbar"
+ },
+ {
+  "nome": "uma pedra vulcânica"
+ },
+ {
+  "nome": "uma pedra-ímã"
+ },
+ {
+  "nome": "uma pele de cobra trocada"
+ },
+ {
+  "nome": "uma pena de corvo"
+ },
+ {
+  "nome": "uma pérola rachada"
+ },
+ {
+  "nome": "um pote de tinta de lula"
+ },
+ {
+  "nome": "um punhado de musgo de túmulo"
+ },
+ {
+  "nome": "um punhado de sal grosso"
+ },
+ {
+  "nome": "uma raiz de mandrágora"
+ },
+ {
+  "nome": "um ramo de visco"
+ },
+ {
+  "nome": "um saquinho de enxofre"
+ },
+ {
+  "nome": "uma semente que nunca brotou"
+ },
+ {
+  "nome": "um toco de carvão de cemitério"
+ },
+ {
+  "nome": "uma unha de troll"
+ },
+ {
+  "nome": "uma vela de cera negra"
+ },
+ {
+  "nome": "um vidro de areia de ampulheta"
+ }
+];
+
+export const SUPRIMENTOS = [
+ {
+  "nome": "ataduras"
+ },
+ {
+  "nome": "um rolo de barbante"
+ },
+ {
+  "nome": "um pequeno barril de bebida",
+  "links": [
+   {
+    "texto": "bebida",
+    "wiki": "biblioteca/tabelas/itens/bebidas-comuns.md"
+   }
+  ]
+ },
+ {
+  "nome": "um bloco de cera de abelha"
+ },
+ {
+  "nome": "um saco de cal"
+ },
+ {
+  "nome": "um punhado de calços de porta"
+ },
+ {
+  "nome": "cera de lacre"
+ },
+ {
+  "nome": "um pote de cola"
+ },
+ {
+  "nome": "corda"
+ },
+ {
+  "nome": "um rolo de corda de seda"
+ },
+ {
+  "nome": "um saco com esferas de metal"
  },
  {
   "nome": "estacas de ferro"
@@ -4405,10 +5041,10 @@ export const ITENS_DE_AVENTURA = [
   "nome": "estrepes"
  },
  {
-  "nome": "frascos de vidro vazios"
+  "nome": "um rolo de fio de cobre"
  },
  {
-  "nome": "garfo, faca e colher"
+  "nome": "frascos de vidro vazios"
  },
  {
   "nome": "uma garrafa de bebida",
@@ -4423,52 +5059,19 @@ export const ITENS_DE_AVENTURA = [
   "nome": "giz"
  },
  {
-  "nome": "grilhões"
+  "nome": "um pote de graxa"
  },
  {
   "nome": "incenso"
  },
  {
-  "nome": "um lampião"
- },
- {
-  "nome": "uma lanterna coberta"
+  "nome": "um saco de iscas"
  },
  {
   "nome": "lápis e borracha"
  },
  {
-  "nome": "livros"
- },
- {
-  "nome": "uma luneta"
- },
- {
-  "nome": "uma lupa"
- },
- {
-  "nome": "um martelo"
- },
- {
-  "nome": "uma marreta"
- },
- {
-  "nome": "um odre"
- },
- {
   "nome": "um frasco de óleo"
- },
- {
-  "nome": "uma pá"
- },
- {
-  "nome": "um pé de cabra"
- },
- {
-  "nome": "uma pederneira"
- },
- {
-  "nome": "uma pena"
  },
  {
   "nome": "folhas de pergaminho"
@@ -4477,28 +5080,13 @@ export const ITENS_DE_AVENTURA = [
   "nome": "pitóns de escalada"
  },
  {
-  "nome": "uma poção de cura"
- },
- {
-  "nome": "uma poção de mana"
- },
- {
-  "nome": "pólvora"
- },
- {
-  "nome": "um pote"
+  "nome": "um ramo de acônito"
  },
  {
   "nome": "uma barra de sabão"
  },
  {
-  "nome": "um saco de dormir"
- },
- {
   "nome": "sacos de lona"
- },
- {
-  "nome": "sino"
  },
  {
   "nome": "tinta"
@@ -4507,18 +5095,332 @@ export const ITENS_DE_AVENTURA = [
   "nome": "tochas"
  },
  {
-  "nome": "uma vara de madeira"
+  "nome": "velas"
+ }
+];
+
+export const ALQUIMICOS = [
+ {
+  "nome": "um frasco de ácido"
  },
  {
-  "nome": "velas"
+  "nome": "um frasco de água benta"
+ },
+ {
+  "nome": "um frasco de álcool puro"
+ },
+ {
+  "nome": "um antídoto"
+ },
+ {
+  "nome": "um bálsamo restaurador"
+ },
+ {
+  "nome": "uma bomba de fumaça"
+ },
+ {
+  "nome": "um frasco de cola alquímica"
+ },
+ {
+  "nome": "um elixir de vigor"
+ },
+ {
+  "nome": "um frasco de éter"
+ },
+ {
+  "nome": "um frasco de fogo alquímico"
+ },
+ {
+  "nome": "um frasco de luz líquida"
+ },
+ {
+  "nome": "um saquinho de pó de clarão"
+ },
+ {
+  "nome": "um saquinho de pólvora"
+ },
+ {
+  "nome": "uma poção de cura"
+ },
+ {
+  "nome": "uma poção de mana"
+ },
+ {
+  "nome": "uma poção do sono"
+ },
+ {
+  "nome": "um vidro de sais de cheiro"
+ },
+ {
+  "nome": "um frasco de tinta invisível"
+ },
+ {
+  "nome": "um pote de unguento"
+ },
+ {
+  "nome": "um frasco de veneno"
+ }
+];
+
+export const CULINARIOS = [
+ {
+  "nome": "um frasco de azeite"
+ },
+ {
+  "nome": "bacon"
+ },
+ {
+  "nome": "biscoito velho"
+ },
+ {
+  "nome": "biscoitos"
+ },
+ {
+  "nome": "bolinhos"
+ },
+ {
+  "nome": "carne seca"
+ },
+ {
+  "nome": "castanhas"
+ },
+ {
+  "nome": "chips de batata"
+ },
+ {
+  "nome": "chips de cenoura"
+ },
+ {
+  "nome": "um pote de farinha"
+ },
+ {
+  "nome": "frutas secas"
+ },
+ {
+  "nome": "geleia"
+ },
+ {
+  "nome": "legumes em conserva"
+ },
+ {
+  "nome": "um pote de mel"
+ },
+ {
+  "nome": "pão"
+ },
+ {
+  "nome": "pão duro"
+ },
+ {
+  "nome": "peixe enlatado"
+ },
+ {
+  "nome": "presunto"
+ },
+ {
+  "nome": "queijo"
+ },
+ {
+  "nome": "uma ração de viagem"
+ },
+ {
+  "nome": "uma réstia de alho"
+ },
+ {
+  "nome": "um saco de sal"
+ },
+ {
+  "nome": "temperos"
+ },
+ {
+  "nome": "um frasco de vinagre"
+ }
+];
+
+export const BEBIDAS = [
+ {
+  "nome": "aguardente"
+ },
+ {
+  "nome": "cerveja"
+ },
+ {
+  "nome": "cerveja preta"
+ },
+ {
+  "nome": "conhaque"
+ },
+ {
+  "nome": "hidromel"
+ },
+ {
+  "nome": "licor de frutas"
+ },
+ {
+  "nome": "rum"
+ },
+ {
+  "nome": "vinho"
+ }
+];
+
+export const PROPRIEDADES_CONSUMIVEIS = [
+ {
+  "nome": "Vigorosa",
+  "ingerivel": "melhora a Constituição de quem a consome, por um tempo",
+  "naoIngerivel": "melhora a Constituição de quem a usa, enquanto ela durar"
+ },
+ {
+  "nome": "Luminosa",
+  "ingerivel": "brilha no escuro, como um vaga-lume",
+  "naoIngerivel": "brilha no escuro, como um vaga-lume"
+ },
+ {
+  "nome": "Amarga",
+  "ingerivel": "o gosto é terrível",
+  "naoIngerivel": "o cheiro é terrível"
+ },
+ {
+  "nome": "Açucarada",
+  "ingerivel": "atrai insetos, animais e crianças",
+  "naoIngerivel": "tem cheiro doce e atrai insetos, animais e crianças"
+ },
+ {
+  "nome": "Duradoura",
+  "ingerivel": "rende o dobro do normal",
+  "naoIngerivel": "rende o dobro do normal"
+ },
+ {
+  "nome": "Minguada",
+  "ingerivel": "acaba na metade do tempo",
+  "naoIngerivel": "acaba na metade do tempo"
+ },
+ {
+  "nome": "Efervescente",
+  "ingerivel": "borbulha, chia e espirra ao ser aberta",
+  "naoIngerivel": "borbulha, chia e espirra ao ser aberta"
+ },
+ {
+  "nome": "Tingidora",
+  "ingerivel": "deixa a língua, a pele ou o cabelo de outra cor por um dia",
+  "naoIngerivel": "mancha de outra cor, por um dia, a pele de quem a usa"
+ },
+ {
+  "nome": "Letárgica",
+  "ingerivel": "deixa quem a consome mais lento",
+  "naoIngerivel": "o cheiro ou a fumaça deixa quem está perto mais lento"
+ },
+ {
+  "nome": "Calmante",
+  "ingerivel": "acalma os nervos e espanta o medo por um tempo",
+  "naoIngerivel": "o cheiro ou a luz acalma quem está perto"
+ },
+ {
+  "nome": "Ardente",
+  "ingerivel": "esquenta o corpo e protege do frio por algumas horas",
+  "naoIngerivel": "aquece quem a usa ou está perto e protege do frio"
+ },
+ {
+  "nome": "Gélida",
+  "ingerivel": "sempre fria ao toque; refresca no calor",
+  "naoIngerivel": "sempre fria ao toque; refresca no calor"
+ },
+ {
+  "nome": "Perfumada",
+  "ingerivel": "deixa um cheiro forte que denuncia quem a usou",
+  "naoIngerivel": "deixa um cheiro forte que denuncia quem a usou"
+ },
+ {
+  "nome": "Ativa",
+  "ingerivel": "vai até o portador, que pode consumi-la sem precisar pegá-la",
+  "naoIngerivel": "funciona sozinha, sem precisar ser manuseada"
+ },
+ {
+  "nome": "Viciante",
+  "ingerivel": "quem prova quer mais",
+  "naoIngerivel": "quem usa não quer saber de outra"
+ },
+ {
+  "nome": "Traiçoeira",
+  "ingerivel": "parece perfeita, mas tem um efeito colateral imprevisível",
+  "naoIngerivel": "parece perfeita, mas falha ou dá errado na hora errada"
+ },
+ {
+  "nome": "Fumacenta",
+  "ingerivel": "solta uma fumaça colorida ao ser aberta ou usada",
+  "naoIngerivel": "solta uma fumaça colorida ao ser aberta ou usada"
+ },
+ {
+  "nome": "Barulhenta",
+  "ingerivel": "dá soluço ou arroto alto a quem consome",
+  "naoIngerivel": "estala, chia ou assobia quando é usada"
+ },
+ {
+  "nome": "Abençoada",
+  "ingerivel": "feita com uma prece; afasta um pouco as trevas",
+  "naoIngerivel": "feita com uma prece; afasta um pouco as trevas"
+ },
+ {
+  "nome": "Potente",
+  "ingerivel": "o efeito é dobrado, mas só desta vez",
+  "naoIngerivel": "faz o dobro do que deveria fazer: a corda aguenta o dobro do peso, a vela ilumina o dobro da área"
+ },
+ {
+  "nome": "Poderosa",
+  "ingerivel": "melhora a Força de quem a consome, por um tempo",
+  "naoIngerivel": "melhora a Força de quem a usa, enquanto ela durar"
+ },
+ {
+  "nome": "Ágil",
+  "ingerivel": "melhora a Destreza de quem a consome, por um tempo",
+  "naoIngerivel": "melhora a Destreza de quem a usa, enquanto ela durar"
+ },
+ {
+  "nome": "Engenhosa",
+  "ingerivel": "melhora a Inteligência de quem a consome, por um tempo",
+  "naoIngerivel": "melhora a Inteligência de quem a usa, enquanto ela durar"
+ },
+ {
+  "nome": "Sapiente",
+  "ingerivel": "melhora a Sabedoria de quem a consome, por um tempo",
+  "naoIngerivel": "melhora a Sabedoria de quem a usa, enquanto ela durar"
+ },
+ {
+  "nome": "Charmosa",
+  "ingerivel": "melhora o Carisma de quem a consome, por um tempo",
+  "naoIngerivel": "melhora o Carisma de quem a usa, enquanto ela durar"
+ },
+ {
+  "nome": "Falante",
+  "ingerivel": "solta a língua; é difícil guardar segredos depois",
+  "naoIngerivel": "quem a usa fala sem parar enquanto ela dura"
+ },
+ {
+  "nome": "Sonhadora",
+  "ingerivel": "traz sonhos vívidos na noite seguinte",
+  "naoIngerivel": "quem a usa antes de dormir tem sonhos vívidos"
+ },
+ {
+  "nome": "Picante",
+  "ingerivel": "queima a boca e faz chorar",
+  "naoIngerivel": "arde nos olhos e no nariz de quem está perto"
+ },
+ {
+  "nome": "Infinita",
+  "ingerivel": "nunca acaba",
+  "naoIngerivel": "nunca acaba"
+ },
+ {
+  "nome": "Dupla",
+  "ingerivel": "role mais duas propriedades",
+  "naoIngerivel": "role mais duas propriedades"
  }
 ];
 
 export const PROPRIEDADES = [
  {
-  "nome": "Refletora",
-  "resumo": "devolve a luz forte em quem a lança contra o portador",
-  "revisar": true
+  "nome": "Espelhada",
+  "resumo": "polida como espelho; ofusca quem a encara contra a luz"
  },
  {
   "nome": "Brumosa",
@@ -4526,18 +5428,15 @@ export const PROPRIEDADES = [
  },
  {
   "nome": "Sonora",
-  "resumo": "soa como um sino quando algo dá muito certo",
-  "revisar": true
+  "resumo": "soa como um sino quando algo dá muito certo"
  },
  {
   "nome": "Temporal",
-  "resumo": "nova ao amanhecer, gasta e velha ao anoitecer",
-  "revisar": true
+  "resumo": "nova ao amanhecer, gasta e velha ao anoitecer"
  },
  {
   "nome": "Gulosa",
-  "resumo": "o portador não precisa comer, mas sente fome o tempo todo",
-  "revisar": true
+  "resumo": "o portador não precisa comer, mas sente fome o tempo todo"
  },
  {
   "nome": "Mecânica",
@@ -4553,8 +5452,7 @@ export const PROPRIEDADES = [
  },
  {
   "nome": "Clarividente",
-  "resumo": "às vezes mostra, por um instante, o que vai acontecer",
-  "revisar": true
+  "resumo": "às vezes mostra um vislumbre do futuro, sem dizer quando"
  },
  {
   "nome": "Fênix",
@@ -4577,89 +5475,72 @@ export const PROPRIEDADES = [
   "resumo": "o portador ganha pelos, presas ou orelhas pontudas enquanto a carrega"
  },
  {
-  "nome": "Pena",
-  "resumo": "quedas machucam menos quem a carrega",
-  "revisar": true
+  "nome": "Suave",
+  "resumo": "quedas machucam menos quem a carrega"
  },
  {
   "nome": "Guia",
-  "resumo": "o portador não se perde com facilidade",
-  "revisar": true
+  "resumo": "o portador não se perde com facilidade"
  },
  {
   "nome": "Devoradora de luz",
-  "resumo": "negra como breu; pode apagar a luz ao redor por um instante",
-  "revisar": true
+  "resumo": "negra como breu; pode apagar a luz ao redor por um instante"
  },
  {
   "nome": "Nostálgica",
-  "resumo": "o portador sempre sabe a distância até onde ela foi achada",
-  "revisar": true
+  "resumo": "o portador sempre sabe a distância até onde ela foi achada"
  },
  {
   "nome": "Florescente",
-  "resumo": "faz as flores se abrirem ao toque",
-  "revisar": true
+  "resumo": "faz as flores se abrirem ao toque"
  },
  {
-  "nome": "Colorida",
-  "resumo": "deixa o portador ver cores no escuro",
-  "revisar": true
+  "nome": "Noturna",
+  "resumo": "o portador enxerga no escuro, mas tudo em tons de uma cor só"
  },
  {
   "nome": "Ameaçadora",
-  "resumo": "engrossa a voz do portador e acende os seus olhos em vermelho",
-  "revisar": true
+  "resumo": "engrossa a voz do portador e acende os seus olhos em vermelho"
  },
  {
   "nome": "Agourenta",
-  "resumo": "sussurra mensagens que ninguém consegue decifrar",
-  "revisar": true
+  "resumo": "sussurra mensagens que ninguém consegue decifrar"
  },
  {
   "nome": "Encorajadora",
-  "resumo": "sussurra palavras de ânimo nos momentos de medo",
-  "revisar": true
+  "resumo": "sussurra palavras de ânimo nos momentos de medo"
  },
  {
   "nome": "Repelente",
-  "resumo": "ofende os sentidos de criaturas de outros planos",
-  "revisar": true
+  "resumo": "criaturas de outros planos evitam chegar perto do portador"
  },
  {
   "nome": "Ínfera",
-  "resumo": "o portador entende a língua de Averno, e é confundido com um ínfero",
-  "revisar": true
+  "resumo": "o portador entende a língua de Averno, e é confundido com um ínfero"
  },
  {
   "nome": "Celestial",
-  "resumo": "o portador entende a língua dos céus, e é confundido com um celestial",
-  "revisar": true
+  "resumo": "o portador entende a língua dos céus, e é confundido com um celestial"
  },
  {
   "nome": "Feérica",
-  "resumo": "o portador entende a língua da Feéria, e é confundido com uma fada",
-  "revisar": true
+  "resumo": "o portador entende a língua da Feéria, e é confundido com uma fada"
  },
  {
-  "nome": "Imaginária",
-  "resumo": "invisível para todos, menos para o portador e para olhos muito atentos",
-  "revisar": true
+  "nome": "Condensada",
+  "resumo": "é feita de um construto de energia condensada"
  },
  {
-  "nome": "Partidora de corações",
-  "resumo": "quem se apaixona pelo portador sofre de verdade",
-  "revisar": true
+  "nome": "Charmosa",
+  "resumo": "melhora o Carisma de quem a carrega"
  },
  {
   "nome": "Longeva",
-  "resumo": "às vezes, ao amanhecer, o portador ganha um dia a mais de vida",
-  "revisar": true
+  "resumo": "o portador envelhece mais devagar enquanto a carrega"
  },
  {
-  "nome": "Destino ligado",
-  "resumo": "se desfaz quando o portador morre",
-  "revisar": true
+  "nome": "Destinada",
+  "resumo": "se desfaz quando o portador morre"
  },
  {
   "nome": "Disfarçada",
@@ -4667,42 +5548,35 @@ export const PROPRIEDADES = [
  },
  {
   "nome": "Companheira",
-  "resumo": "um animalzinho ilusório segue o portador",
-  "revisar": true
+  "resumo": "um animalzinho ilusório segue o portador"
  },
  {
   "nome": "Incendiária",
-  "resumo": "acende o que for inflamável ao toque",
-  "revisar": true
+  "resumo": "acende o que for inflamável ao toque"
  },
  {
-  "nome": "Repousante",
-  "resumo": "depois de dormir, o portador acorda mais disposto que o normal",
-  "revisar": true
+  "nome": "Revigorante",
+  "resumo": "depois de dormir, o portador acorda mais disposto que o normal"
  },
  {
   "nome": "Empática",
-  "resumo": "o portador sente uma dor inofensiva sempre que fere alguém",
-  "revisar": true
+  "resumo": "o portador sente uma dor inofensiva sempre que fere alguém"
  },
  {
   "nome": "Limpa",
-  "resumo": "funciona como uma barra de sabão que nunca acaba",
-  "revisar": true
+  "resumo": "nunca se suja e deixa limpo o que esfrega"
  },
  {
   "nome": "Armada",
-  "resumo": "pode virar uma adaga quando o portador precisa",
-  "revisar": true
+  "resumo": "pode virar uma adaga quando o portador precisa; se já for uma arma, vira outra arma à escolha do portador"
  },
  {
   "nome": "Infame",
   "resumo": "todos a reconhecem, e lembram o que ela fez"
  },
  {
-  "nome": "Solene",
-  "resumo": "escurece e toca sinos quando alguém morre por perto",
-  "revisar": true
+  "nome": "Sapiente",
+  "resumo": "melhora a Sabedoria de quem a carrega"
  },
  {
   "nome": "Inteligente",
@@ -4718,108 +5592,87 @@ export const PROPRIEDADES = [
  },
  {
   "nome": "Meditativa",
-  "resumo": "o portador flutua um palmo acima do chão quando dorme ou medita",
-  "revisar": true
+  "resumo": "o portador flutua um palmo acima do chão quando dorme ou medita"
  },
  {
   "nome": "Desafiadora",
-  "resumo": "quando o portador escapa da morte, quem está perto ganha coragem",
-  "revisar": true
+  "resumo": "quando o portador escapa da morte, quem está perto ganha coragem"
  },
  {
   "nome": "Sangrenta",
-  "resumo": "quem o portador fere sangra muito mais do que devia, sem mais dano",
-  "revisar": true
+  "resumo": "os ferimentos que o portador causa sangram de forma escandalosa, mas sem dano adicional"
  },
  {
-  "nome": "Temperada",
-  "resumo": "solta flocos que adoçam, salgam ou apimentam qualquer coisa",
-  "revisar": true
+  "nome": "Cupido",
+  "resumo": "se solteiro, o portador se apaixona por alguém. Se apaixonado ou em relacionamento, se declara"
  },
  {
   "nome": "Rangente",
-  "resumo": "chia quando é apertada ou bate em algo",
-  "revisar": true
+  "resumo": "range alto quando é apertada ou bate em algo; é difícil usá-la em silêncio"
  },
  {
   "nome": "Sombra",
-  "resumo": "quem olha nela vê o próprio reflexo com a expressão oposta",
-  "revisar": true
+  "resumo": "a sombra do objeto tem vontade própria"
  },
  {
   "nome": "Dobrável",
-  "resumo": "pode ser dobrada até um quarto do tamanho",
-  "revisar": true
+  "resumo": "pode ser dobrada até um quarto do tamanho"
  },
  {
   "nome": "Prática",
-  "resumo": "tem um compartimento com uma corda, uma vara e uma moeda, e nada mais cabe nele",
-  "revisar": true
+  "resumo": "tem um compartimento escondido, pequeno demais para quase tudo"
  },
  {
-  "nome": "Aura forte",
-  "resumo": "todo conjurador poderoso por perto sabe que ela está ali",
-  "revisar": true
+  "nome": "Engenhosa",
+  "resumo": "melhora a Inteligência de quem a carrega"
  },
  {
   "nome": "Brisa",
-  "resumo": "solta uma brisa leve e constante",
-  "revisar": true
+  "resumo": "solta uma brisa leve e constante"
  },
  {
   "nome": "Estrelada",
-  "resumo": "coberta pelas estrelas do céu de onde ela está",
-  "revisar": true
+  "resumo": "coberta pelas estrelas do céu de onde ela está"
  },
  {
-  "nome": "Nublada",
-  "resumo": "a sua superfície mostra o céu de onde ela está, com nuvens passando",
-  "revisar": true
+  "nome": "Chuvosa",
+  "resumo": "uma garoa fina cai sobre ela quando o portador está triste"
  },
  {
   "nome": "Líquida",
-  "resumo": "parece feita quase toda de água, e some quando mergulhada",
-  "revisar": true
+  "resumo": "parece feita quase toda de água, e some quando mergulhada"
  },
  {
   "nome": "Absorvente",
-  "resumo": "bebe um líquido e o devolve quando o portador quiser",
-  "revisar": true
+  "resumo": "bebe um líquido e o devolve quando o portador quiser"
  },
  {
   "nome": "Adesiva",
-  "resumo": "gruda as coisas em que é pressionada",
-  "revisar": true
+  "resumo": "gruda as coisas em que é pressionada"
  },
  {
   "nome": "Gravitacional",
-  "resumo": "puxa os objetos soltos ao redor",
-  "revisar": true
+  "resumo": "puxa os objetos soltos ao redor"
  },
  {
   "nome": "Peluda",
-  "resumo": "faz crescer uma barba cheia em quem a usa, de qualquer espécie",
-  "revisar": true
+  "resumo": "faz crescer uma barba cheia em quem a usa, de qualquer espécie"
  },
  {
   "nome": "Dobra-espaço",
-  "resumo": "o portador age, por um instante, como se estivesse a um passo dali",
-  "revisar": true
+  "resumo": "por um instante, o portador surge um passo adiante de onde estava"
  },
  {
   "nome": "Sazonal",
-  "resumo": "muda com as estações: aquece no verão, empalidece no inverno",
-  "revisar": true
+  "resumo": "muda com as estações: aquece no verão, empalidece no inverno"
  },
  {
   "nome": "Restauradora",
-  "resumo": "se for destruída, volta a se formar horas depois",
-  "revisar": true
+  "resumo": "se for destruída, volta a se formar horas depois"
  },
  {
   "nome": "Longínqua",
-  "resumo": "deixa o portador enxergar muito longe por um instante",
-  "revisar": true
+  "resumo": "deixa o portador enxergar muito longe por um instante"
  },
  {
   "nome": "Vigilante",
@@ -4827,177 +5680,143 @@ export const PROPRIEDADES = [
  },
  {
   "nome": "Mordedor",
-  "resumo": "os animais adoram roê-la",
-  "revisar": true
+  "resumo": "os animais adoram roê-la"
  },
  {
   "nome": "Abissal",
-  "resumo": "coberta de pequenos tentáculos, murmura frases de um Rasgo",
-  "revisar": true
+  "resumo": "coberta de pequenos tentáculos, murmura frases de um Rasgo"
  },
  {
-  "nome": "Humor",
-  "resumo": "muda de cor com o humor do portador",
-  "revisar": true
+  "nome": "Sensível",
+  "resumo": "muda de cor com o humor do portador"
  },
  {
-  "nome": "Coração",
-  "resumo": "pulsa como um coração, mais rápido quando o portador se emociona",
-  "revisar": true
+  "nome": "Pulsante",
+  "resumo": "pulsa como um coração, mais rápido quando o portador se emociona"
  },
  {
   "nome": "Heroica",
-  "resumo": "enche o portador de pensamentos de glória e proteção aos inocentes",
-  "revisar": true
+  "resumo": "enche o portador de pensamentos de glória e proteção aos inocentes"
  },
  {
   "nome": "Oficial",
-  "resumo": "produz um papel que declara o portador seu dono legítimo",
-  "revisar": true
+  "resumo": "produz um papel que declara o portador seu dono legítimo"
  },
  {
   "nome": "Polida",
-  "resumo": "os palavrões do portador saem como música suave",
-  "revisar": true
+  "resumo": "os palavrões do portador saem como música suave"
  },
  {
-  "nome": "Panaceia",
-  "resumo": "cura uma ferida, uma doença ou um veneno, uma vez só",
-  "revisar": true
+  "nome": "Vigorosa",
+  "resumo": "melhora a Constituição de quem a carrega"
  },
  {
-  "nome": "Densa",
-  "resumo": "pesa o dobro, e faz o chão tremer quando cai",
-  "revisar": true
+  "nome": "Pesada",
+  "resumo": "pesa o dobro, e faz o chão tremer quando cai"
  },
  {
   "nome": "Fotossintética",
-  "resumo": "o portador se alimenta de sol em vez de comida",
-  "revisar": true
+  "resumo": "o portador se alimenta de sol em vez de comida"
  },
  {
   "nome": "Calculadora",
-  "resumo": "faz contas sozinha, com números que aparecem no ar",
-  "revisar": true
+  "resumo": "faz contas sozinha, com números que aparecem no ar"
  },
  {
   "nome": "Juramentada",
-  "resumo": "tem um juramento gravado, e aquece quando o portador o cumpre",
-  "revisar": true
+  "resumo": "tem um juramento gravado, e aquece quando o portador o cumpre"
  },
  {
   "nome": "Orbital",
-  "resumo": "gira ao redor do portador, e é difícil tirá-la dali",
-  "revisar": true
+  "resumo": "gira ao redor do portador, e é difícil tirá-la dali"
  },
  {
-  "nome": "Real",
-  "resumo": "traz o brasão da família nobre mais próxima",
-  "revisar": true
+  "nome": "Poderosa",
+  "resumo": "melhora a Força de quem a carrega"
  },
  {
-  "nome": "Instável",
-  "resumo": "muda de forma e tamanho por alguns segundos quando é atingida",
-  "revisar": true
+  "nome": "Deslocada",
+  "resumo": "muda de forma e tamanho por alguns segundos quando é atingida"
  },
  {
   "nome": "Planar",
-  "resumo": "brilha perto de Rasgos, portais e coisas de outros planos",
-  "revisar": true
+  "resumo": "brilha perto de Rasgos, portais e coisas de outros planos"
  },
  {
   "nome": "Onírica",
-  "resumo": "aparece nos sonhos e visões do portador",
-  "revisar": true
+  "resumo": "aparece nos sonhos e visões do portador"
  },
  {
   "nome": "Mentirosa",
-  "resumo": "a cada amanhecer, uma frase falsa aparece escrita nela",
-  "revisar": true
+  "resumo": "a cada amanhecer, uma frase falsa aparece escrita nela"
  },
  {
-  "nome": "Palavra de poder",
-  "resumo": "tem uma palavra gravada que, dita em voz alta, revela o portador a todas as criaturas de outros planos por perto",
-  "revisar": true
+  "nome": "Ágil",
+  "resumo": "melhora a Destreza de quem a carrega"
  },
  {
   "nome": "Codificada",
   "resumo": "tem uma mensagem escondida que só alguém sabe ler"
  },
  {
-  "nome": "Eloquente",
-  "resumo": "serve de pena, e escreve com letra perfeita",
-  "revisar": true
+  "nome": "Caligráfica",
+  "resumo": "serve de pena, e escreve com letra perfeita"
  },
  {
   "nome": "Desbotada",
-  "resumo": "o portador vê o mundo em cores mais pálidas",
-  "revisar": true
+  "resumo": "o portador vê o mundo em cores mais pálidas"
  },
  {
   "nome": "Flutuante",
-  "resumo": "flutua um palmo acima do chão quando ninguém a segura",
-  "revisar": true
+  "resumo": "flutua um palmo acima do chão quando ninguém a segura"
  },
  {
   "nome": "Magistral",
-  "resumo": "parece impossível de tão bem-feita, e todos acreditam no seu valor",
-  "revisar": true
+  "resumo": "parece impossível de tão bem-feita, e todos acreditam no seu valor"
  },
  {
-  "nome": "Esquecida",
-  "resumo": "quando ninguém olha, sempre aparece a alguns passos de onde foi deixada",
-  "revisar": true
+  "nome": "Fiel",
+  "resumo": "sempre volta para o dono quando perdida"
  },
  {
-  "nome": "Canto de pássaro",
-  "resumo": "o portador consegue se comunicar com pássaros",
-  "revisar": true
+  "nome": "Canora",
+  "resumo": "o portador consegue se comunicar com pássaros"
  },
  {
-  "nome": "Segura",
-  "resumo": "protege o portador de um golpe mágico uma vez, e perde esse dom",
-  "revisar": true
+  "nome": "Protetora",
+  "resumo": "melhora a Defesa de quem a carrega"
  },
  {
   "nome": "Seca",
-  "resumo": "nem ela nem o portador se molham na chuva",
-  "revisar": true
+  "resumo": "nem ela nem o portador se molham na chuva"
  },
  {
   "nome": "Ancorada",
-  "resumo": "o portador é difícil de derrubar ou empurrar",
-  "revisar": true
+  "resumo": "o portador é difícil de derrubar ou empurrar"
  },
  {
   "nome": "Maldita",
-  "resumo": "qualquer magia que a examina a vê como algo terrível",
-  "revisar": true
+  "resumo": "qualquer magia que a examina a vê como algo terrível"
  },
  {
   "nome": "Bendita",
-  "resumo": "qualquer magia que a examina a vê como algo sagrado",
-  "revisar": true
+  "resumo": "qualquer magia que a examina a vê como algo sagrado"
  },
  {
   "nome": "Druídica",
-  "resumo": "feita de madeira e cipós, ensina a língua dos druidas",
-  "revisar": true
+  "resumo": "feita de madeira e cipós, ensina a língua dos druidas"
  },
  {
-  "nome": "Vazia",
-  "resumo": "parece feita de energia roxa e desfaz aos poucos o que toca",
-  "revisar": true
+  "nome": "Dimensional",
+  "resumo": "tem um bolsão dimensional embutido que guarda dez vezes o seu tamanho"
  },
  {
   "nome": "Ocular",
-  "resumo": "coberta de olhos que piscam, deixa o portador mais atento",
-  "revisar": true
+  "resumo": "coberta de olhos que piscam, deixa o portador mais atento"
  },
  {
   "nome": "Indecisa",
-  "resumo": "role mais duas propriedades: ela troca entre as duas a cada dia",
-  "revisar": true
+  "resumo": "role mais duas propriedades: ela troca entre as duas a cada dia"
  }
 ];
 

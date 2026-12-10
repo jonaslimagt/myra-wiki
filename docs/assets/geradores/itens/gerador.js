@@ -1,11 +1,26 @@
 // Regras dos Geradores de Quinquilharias e de Armas e Armaduras.
 // As tabelas vêm de dados/armaduras.js, dados/equipamentos.js e dados/aventuras.js
-// (Bugigangas, Itens de Aventura, Quinquilharias e Armas e Armaduras Notáveis).
+// (as tabelas de Itens do vault).
 
 import { ARMAS_FEMININAS, PROTECOES, WEAPON_GROUPS, WIKI } from '../dados/armaduras.js';
-import { BUGIGANGAS, ITENS_DE_AVENTURA, NOTAVEIS, PATAMARES, PROPRIEDADES } from '../dados/aventuras.js';
-import { WEAPON_CATEGORIES } from '../dados/equipamentos.js';
+import {
+  ALQUIMICOS,
+  BEBIDAS,
+  BOLSAS,
+  BUGIGANGAS,
+  COMPONENTES,
+  CULINARIOS,
+  ITENS_DE_AVENTURA,
+  NOTAVEIS,
+  PATAMARES,
+  PROPRIEDADES,
+  PROPRIEDADES_CONSUMIVEIS,
+  SUPRIMENTOS,
+  VESTUARIO
+} from '../dados/aventuras.js';
+import { INVENTORY_GROUPS, WEAPON_CATEGORIES } from '../dados/equipamentos.js';
 import { random as defaultRandom } from '../nucleo/aleatorio.js';
+import { withArticle } from '../nucleo/texto.js';
 
 export const COMUM = 'Comum';
 export const NIVEIS = [COMUM, ...PATAMARES];
@@ -129,25 +144,98 @@ export const arsenalEmTexto = (arsenal) => arsenal.itens.map(pecaEmTexto).join('
 
 // ---------------------------------------------------------------- quinquilharias
 
-export const ORIGENS = [
-  { key: 'ambas', nome: 'Bugigangas ou Itens de Aventura (1d2)' },
-  { key: 'bugigangas', nome: 'Só Bugigangas' },
-  { key: 'itens', nome: 'Só Itens de Aventura' }
+// Um item de uma lista do vault, já com a tabela de onde veio.
+const daLista = (lista, nome, wiki, ingerivel = () => false) => (random) => {
+  const item = random.pick(lista);
+  return { nome: item.nome, links: item.links, origem: { nome, wiki }, ingerivel: ingerivel(item.nome) };
+};
+
+// Os nomes de equipamentos.js vêm sem artigo e com maiúscula: "Cajado Mágico" -> "um cajado mágico".
+const comoItem = (nome) => ({
+  nome: nome === 'Componentes Mágicos' ? 'uma bolsa de componentes mágicos' : withArticle(nome).toLowerCase()
+});
+
+const FOCOS = WEAPON_CATEGORIES.magiaequip.map(comoItem);
+const INSTRUMENTOS = WEAPON_CATEGORIES.instrumentos.map(comoItem);
+const JOGOS = INVENTORY_GROUPS.find((g) => g.name === 'games').items.map((nome) => ({ nome }));
+
+const umDe = (...sorteios) => (random) => random.pick(sorteios)(random);
+const ehBebida = (nome) => /\bde bebida$/.test(nome);
+
+// O 1d12 da nota Quinquilharias: quantas casas cada tabela ocupa e que tipo de item ela dá.
+export const FONTES = [
+  { key: 'bugiganga', nome: 'Bugigangas', casas: 3, tipo: 'objeto', sortear: daLista(BUGIGANGAS, 'Bugigangas', WIKI.bugigangas) },
+  { key: 'aventura', nome: 'Itens de Aventura', casas: 2, tipo: 'objeto', sortear: daLista(ITENS_DE_AVENTURA, 'Itens de Aventura', WIKI.itensDeAventura) },
+  { key: 'vestuario', nome: 'Vestuário', casas: 1, tipo: 'objeto', sortear: daLista(VESTUARIO, 'Vestuário', WIKI.vestuario) },
+  { key: 'bolsa', nome: 'Bolsas e afins', casas: 1, tipo: 'objeto', sortear: daLista(BOLSAS, 'Bolsas e afins', WIKI.bolsas) },
+  {
+    key: 'foco', nome: 'Focos, instrumentos e jogos', casas: 1, tipo: 'objeto',
+    sortear: umDe(
+      daLista(FOCOS, 'Focos Arcanos', WIKI.focos),
+      daLista(INSTRUMENTOS, 'Instrumentos Musicais', WIKI.instrumentos),
+      daLista(JOGOS, 'Kit de Jogos', WIKI.jogos)
+    )
+  },
+  { key: 'componente', nome: 'Componentes Mágicos', casas: 1, tipo: 'consumivel', sortear: daLista(COMPONENTES, 'Componentes Mágicos', WIKI.componentes) },
+  { key: 'suprimento', nome: 'Suprimentos', casas: 1, tipo: 'consumivel', sortear: daLista(SUPRIMENTOS, 'Suprimentos', WIKI.suprimentos, ehBebida) },
+  {
+    key: 'alquimico', nome: 'Itens Alquímicos', casas: 1, tipo: 'consumivel',
+    sortear: daLista(ALQUIMICOS, 'Itens Alquímicos', WIKI.alquimicos, (nome) => /antídoto|elixir|poção|veneno|álcool/.test(nome))
+  },
+  {
+    key: 'culinario', nome: 'Comidas e bebidas', casas: 1, tipo: 'consumivel',
+    sortear: umDe(
+      daLista(CULINARIOS, 'Itens Culinários', WIKI.culinarios, () => true),
+      daLista(BEBIDAS, 'Bebidas Comuns', WIKI.bebidas, () => true)
+    )
+  }
 ];
 
-// Nota Quinquilharias: 1d2 para o objeto (1 Bugigangas, 2 Itens de Aventura) e 1d100 para a propriedade.
-export function gerarQuinquilharia({ origem = 'ambas', revisar = true } = {}, random = defaultRandom) {
-  const deBugigangas = origem === 'bugigangas' || (origem !== 'itens' && random.chance(0.5));
-  const objeto = random.pick(deBugigangas ? BUGIGANGAS : ITENS_DE_AVENTURA);
+export const ORIGENS = [
+  { key: 'todas', nome: 'Todas (1d12)' },
+  { key: 'objeto', nome: 'Só objetos' },
+  { key: 'consumivel', nome: 'Só consumíveis' },
+  ...FONTES.map(({ key, nome }) => ({ key, nome }))
+];
+
+// Valor desconhecido (como os salvos por versões antigas) vale "Todas".
+export const origemValida = (key) => (ORIGENS.some((o) => o.key === key) ? key : 'todas');
+
+// Indecisa (objeto) e Dupla (consumível) rolam mais duas propriedades da mesma tabela.
+const ROLA_DUAS = /^(Indecisa|Dupla)$/;
+
+function rolarPropriedade(tabela, random) {
+  const propriedade = random.pick(tabela);
+  if (!ROLA_DUAS.test(propriedade.nome)) return { propriedade };
+  return { propriedade, duas: random.sample(tabela.filter((p) => !ROLA_DUAS.test(p.nome)), 2) };
+}
+
+// Nota Quinquilharias: 1d12 para o item; 1d100 para a propriedade de um objeto ou
+// 1d3 + 1d10 (Propriedades de Consumíveis) para a de um consumível.
+export function gerarQuinquilharia({ origem = 'todas' } = {}, random = defaultRandom) {
+  const chave = origemValida(origem);
+  const fontes = FONTES.filter((f) => chave === 'todas' || f.tipo === chave || f.key === chave);
+  const fonte = random.weighted(fontes, (f) => f.casas);
+  const { ingerivel, ...item } = fonte.sortear(random);
+  // O saco com esferas de metal é um suprimento durável: usa propriedade de objeto.
+  const consumivel = fonte.tipo === 'consumivel' && !/esferas de metal/.test(item.nome);
+  const tabela = consumivel
+    ? PROPRIEDADES_CONSUMIVEIS.map((p) => ({ nome: p.nome, resumo: ingerivel ? p.ingerivel : p.naoIngerivel }))
+    : PROPRIEDADES;
+
   return {
-    nome: objeto.nome,
-    links: objeto.links,
-    origem: deBugigangas
-      ? { nome: 'Bugigangas', wiki: WIKI.bugigangas }
-      : { nome: 'Itens de Aventura', wiki: WIKI.itensDeAventura },
-    propriedade: sortearPropriedade(random, revisar)
+    ...item,
+    consumivel,
+    ...(ehBebida(item.nome) ? { bebida: random.pick(BEBIDAS).nome } : {}),
+    ...rolarPropriedade(tabela, random)
   };
 }
+
+// O que aparece embaixo do nome: a bebida, se houver, e as propriedades.
+export const detalhesDaQuinquilharia = (q) => [
+  ...(q.bebida ? [{ rotulo: 'Bebida', nome: q.bebida }] : []),
+  ...[q.propriedade, ...(q.duas || [])].map((p) => ({ rotulo: 'Propriedade', ...p }))
+];
 
 export function gerarQuinquilharias(opcoes = {}, random = defaultRandom) {
   const quantidade = Math.max(1, Number(opcoes.quantidade) || 1);
@@ -156,5 +244,7 @@ export function gerarQuinquilharias(opcoes = {}, random = defaultRandom) {
   return { id: random.id(), itens };
 }
 
-export const quinquilhariaEmTexto = (q) => `${capitalizar(q.nome)}. ${q.propriedade.nome}: ${q.propriedade.resumo}.`;
+export const quinquilhariaEmTexto = (q) =>
+  `${capitalizar(q.nome)}${q.bebida ? ` (${q.bebida})` : ''}. ` +
+  [q.propriedade, ...(q.duas || [])].map((p) => `${p.nome}: ${p.resumo}.`).join(' ');
 export const quinquilhariasEmTexto = (lista) => lista.itens.map(quinquilhariaEmTexto).join('\n');
