@@ -494,6 +494,7 @@ nav:
               - Profissões do Submundo: biblioteca/tabelas/profissoes/profissoes-do-submundo.md
               - Tabela Geral de Profissões: biblioteca/tabelas/profissoes/tabela-geral-de-profissoes.md
               - Tempo de Ofício: biblioteca/tabelas/profissoes/tempo-de-oficio.md
+          - Tipos de Dano: biblioteca/tabelas/tipos-de-dano.md
   # <<< publicar.py: Biblioteca
 
   - Geradores: 

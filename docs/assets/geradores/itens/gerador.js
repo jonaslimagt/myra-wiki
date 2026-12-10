@@ -18,6 +18,7 @@ import {
   PROPRIEDADES,
   PROPRIEDADES_CONSUMIVEIS,
   SUPRIMENTOS,
+  TIPOS_DE_DANO,
   VESTUARIO
 } from '../dados/aventuras.js';
 import { INVENTORY_GROUPS, WEAPON_CATEGORIES } from '../dados/equipamentos.js';
@@ -41,10 +42,11 @@ const comArtigo = (item) => (item.artigo ? `${item.artigo} ${item.nome}` : item.
 const TABELAS_DE_LINK = {
   'biblioteca/tabelas/metais-aleatorios.md': METAIS,
   'biblioteca/tabelas/elementos.md': ELEMENTOS,
+  'biblioteca/tabelas/tipos-de-dano.md': TIPOS_DE_DANO,
   [WIKI.bebidas]: BEBIDAS.map((b) => b.nome)
 };
 
-// Se o item aponta para Metais Aleatórios, Bebidas Comuns ou Elementos, rola o resultado:
+// Se o item aponta para Metais Aleatórios, Bebidas Comuns, Elementos ou Tipos de Dano, rola o resultado:
 // "um anel de metal" -> "um anel de cobre". O link continua, agora no resultado.
 // Um "um" antes some: "protege de um elemento" -> "protege de fogo".
 export function resolverLinks(item, random = defaultRandom) {
@@ -158,7 +160,22 @@ export function sortearBase({ tipo = 'qualquer', grupo = 'armas' } = {}, random 
 
 // Sugestão da nota Armas e Armaduras Notáveis: Iniciante tem Feitura ou Propriedade;
 // Veterano, as duas; Campeão, também um Encanto; Lenda, dois Encantos.
-export function sortearNotavel(categoria, nivel, random = defaultRandom, { revisar = true } = {}) {
+// Feituras que só saem em certas peças; nas outras, rola de novo.
+const DE_DISTANCIA = /^(Arma de fogo|Arma à distância|Besta)/;
+const SO_EM = { Telescópica: DE_DISTANCIA, Delicada: /^Armadura pesada/, Selada: /^Armadura pesada/ };
+// Materiais que só saem em armas, ou só em armaduras e escudos.
+const MATERIAL_DE_ARMA = { 'osso de dragão': true, 'chifre de monstro': true, 'escamas de dragão': false };
+// "(só em armas à distância...)" é instrução de rolagem: não vai para a peça.
+const semInstrucao = ({ resumo, ...item }) => ({ ...item, ...(resumo && { resumo: resumo.replace(/ \(só em .+\)$/, '') }) });
+// Feituras que valem por duas rolagens: a peça leva também a outra.
+const INCLUI = { Atroz: 'Cruel', 'Sob medida': 'Ajustad[ao]' };
+// Encantos que valem por dois: a peça leva também o outro.
+const ENCANTO_INCLUI = { Lancinante: 'Dilacerante', Magnífica: 'Formidável', Energética: 'Formidável', Guardiã: 'Defensora', Guardião: 'Defensor' };
+// A Vorpal só sai em armas de corte de lâmina longa: espadas, foices, machados...
+const LAMINA_LONGA = /^(Alabarda|Cimitarra|Espada|Foice|Gadanho|Gládio|Katana|Kopesh|Machado|Montante|Sabre|Wakizashi)\b/;
+
+// `tipo` é a etiqueta da peça ("Armadura pesada", "Arma de fogo leve"...) e `nome`, o nome dela.
+export function sortearNotavel(categoria, nivel, random = defaultRandom, tipo = '', nome = '') {
   const n = PATAMARES.indexOf(nivel);
   if (n < 0) return [];
   const querFeitura = n > 0 || random.chance(0.5);
@@ -167,22 +184,34 @@ export function sortearNotavel(categoria, nivel, random = defaultRandom, { revis
 
   const detalhes = [];
   if (querFeitura) {
-    const feitura = random.pick(categoria === 'arma' ? NOTAVEIS.feituraArma : NOTAVEIS.feituraArmadura);
-    detalhes.push({ rotulo: 'Feitura', ...resolverLinks(feitura, random) });
+    const feituras =
+      categoria === 'arma' ? NOTAVEIS.feituraArma : categoria === 'escudo' ? NOTAVEIS.feituraEscudo : NOTAVEIS.feituraArmadura;
+    const feitura = random.pick(feituras.filter((f) => !SO_EM[f.nome] || SO_EM[f.nome].test(tipo)));
+    const incluida = feituras.find((f) => new RegExp(`^${INCLUI[feitura.nome]}$`).test(f.nome));
+    if (incluida) detalhes.push({ rotulo: 'Feitura', ...incluida });
+    detalhes.push({ rotulo: 'Feitura', ...resolverLinks(semInstrucao(feitura), random) });
     if (/material raro/i.test(feitura.nome)) {
-      detalhes.push({ rotulo: 'Material', ...resolverLinks(random.pick(NOTAVEIS.material), random) });
+      const materiais = NOTAVEIS.material.filter((m) => (MATERIAL_DE_ARMA[m.nome] ?? categoria === 'arma') === (categoria === 'arma'));
+      detalhes.push({ rotulo: 'Material', ...resolverLinks(semInstrucao(random.pick(materiais)), random) });
     }
   }
   const tabela =
     categoria === 'arma' ? NOTAVEIS.encantoArma : categoria === 'escudo' ? NOTAVEIS.encantoEscudo : NOTAVEIS.encantoArmadura;
-  for (const encanto of random.sample(tabela, encantos)) detalhes.push({ rotulo: 'Encanto', ...resolverLinks(encanto, random) });
-  if (querPropriedade) detalhes.push({ rotulo: 'Propriedade', ...sortearPropriedade(random, revisar) });
+  // Os que valem por dois só saem se ainda couberem dois.
+  const sorteados = [];
+  while (sorteados.length < encantos) {
+    const cabem = encantos - sorteados.length;
+    const encanto = random.pick(tabela.filter((e) => !sorteados.includes(e) && (cabem > 1 || !ENCANTO_INCLUI[e.nome]) && (e.nome !== 'Vorpal' || LAMINA_LONGA.test(nome))));
+    const incluido = tabela.find((e) => e.nome === ENCANTO_INCLUI[encanto.nome]);
+    sorteados.push(...(incluido ? [incluido, encanto] : [encanto]));
+  }
+  for (const encanto of sorteados) detalhes.push({ rotulo: 'Encanto', ...resolverLinks(semInstrucao(encanto), random) });
+  // As propriedades são as mesmas das Quinquilharias; a Indecisa já vem com as suas duas.
+  if (querPropriedade) {
+    const { propriedade, duas = [] } = rolarPropriedade(PROPRIEDADES, random);
+    for (const p of [propriedade, ...duas]) detalhes.push({ rotulo: 'Propriedade', ...p });
+  }
   return detalhes;
-}
-
-function sortearPropriedade(random, revisar = true) {
-  const lista = revisar ? PROPRIEDADES : PROPRIEDADES.filter((p) => !p.revisar);
-  return random.pick(lista.length ? lista : PROPRIEDADES);
 }
 
 const nivelDe = (nivel, random) => (nivel === 'random' ? random.pick(PATAMARES) : nivel);
@@ -193,7 +222,7 @@ export function gerarPeca(opcoes = {}, random = defaultRandom) {
   return {
     ...base,
     nivel,
-    detalhes: sortearNotavel(base.categoria, nivel, random, opcoes),
+    detalhes: sortearNotavel(base.categoria, nivel, random, base.tipo, base.nome),
     wiki: WIKI.notaveis
   };
 }

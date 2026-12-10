@@ -4,9 +4,9 @@ import { WEAPON_GROUPS } from '../dados/armaduras.js';
 import { ico } from '../nucleo/icones.js';
 import { escapeHtml as e } from '../nucleo/texto.js';
 import { COMUM, NIVEIS, TIPOS, arsenalEmTexto, gerarArsenal } from './gerador.js';
-import { checkbox, detalhesHTML, link, montar, option } from './comum.js';
+import { detalhesHTML, link, montar, option } from './comum.js';
 
-const DEFAULTS = { tipo: 'qualquer', grupo: 'armas', nivel: 'random', quantidade: 1, revisar: true };
+const DEFAULTS = { tipo: 'qualquer', grupo: 'armas', nivel: 'random', quantidade: 1 };
 
 function controlesHTML() {
   return `
@@ -37,7 +37,6 @@ function controlesHTML() {
           ${[1, 2, 3, 4, 5, 6].map((n) => option(n, n === 1 ? '1 peça' : `${n} peças`)).join('')}
         </select>
       </div>
-      ${checkbox('gear-revisar', 'Incluir propriedades ainda em revisão (*)')}
       <span class="attribute-helper-text">Trave com o cadeado as peças que gostou e gere de novo: só as outras mudam.</span>
     </div>`;
 }
@@ -80,15 +79,13 @@ export function mount(root) {
       tipo: $('#gear-tipo').value,
       grupo: $('#gear-grupo').value,
       nivel: $('#gear-nivel').value,
-      quantidade: Number($('#gear-quantidade').value),
-      revisar: $('#gear-revisar').checked
+      quantidade: Number($('#gear-quantidade').value)
     }),
     aplicarOpcoes: ($, s) => {
       $('#gear-tipo').value = s.tipo;
       $('#gear-grupo').value = s.grupo;
       $('#gear-nivel').value = s.nivel;
       $('#gear-quantidade').value = String(s.quantidade);
-      $('#gear-revisar').checked = s.revisar;
     },
     aoMudar: ($) => {
       const tipo = $('#gear-tipo').value;

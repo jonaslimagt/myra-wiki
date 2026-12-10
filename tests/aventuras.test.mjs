@@ -134,7 +134,8 @@ test('armas notáveis seguem a sugestão de patamar', () => {
     const campeao = armaNotavel('Campeão', random);
     assert.equal(campeao.detalhes.filter((d) => d.rotulo === 'Encanto').length, 1);
     const iniciante = armaNotavel('Iniciante', random);
-    const n = iniciante.detalhes.filter((d) => ['Feitura', 'Propriedade'].includes(d.rotulo)).length;
+    // A Atroz e a Indecisa rendem mais de uma linha do mesmo tipo.
+    const n = new Set(iniciante.detalhes.map((d) => d.rotulo).filter((r) => ['Feitura', 'Propriedade'].includes(r))).size;
     assert.equal(n, 1);
   }
 });

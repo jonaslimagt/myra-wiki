@@ -42,14 +42,14 @@ As propriedades também servem para outros itens, como armas, armaduras e itens 
 | 18    | **Nostálgica:** o portador sempre sabe a distância até onde ela foi achada                                            |
 | 19    | **Florescente:** faz as flores se abrirem ao toque                                                                    |
 | 20    | **Noturna:** o portador enxerga no escuro, mas tudo em tons de uma cor só                                             |
-| 21    | **Ameaçadora:** engrossa a voz do portador e acende os seus olhos em vermelho                                         |
+| 21    | **Intimidativa:** engrossa a voz do portador e acende os seus olhos em vermelho                                         |
 | 22    | **Agourenta:** sussurra mensagens que ninguém consegue decifrar                                                       |
 | 23    | **Encorajadora:** sussurra palavras de ânimo nos momentos de medo                                                     |
 | 24    | **Repelente:** criaturas de outros planos evitam chegar perto do portador                                             |
 | 25    | **Ínfera:** o portador entende a língua de Averno, e é confundido com um ínfero                                       |
 | 26    | **Celestial:** o portador entende a língua dos céus, e é confundido com um celestial                                  |
 | 27    | **Feérica:** o portador entende a língua da Feéria, e é confundido com uma fada                                       |
-| 28    | **Condensada:** é feita de um construto de energia condensada                                                         |
+| 28    | **Invocada:** ocupa um espaço extradimensional e surge à mão sempre que o portador quiser |
 | 29    | **Charmosa:** melhora o Carisma de quem a carrega                                                                     |
 | 30    | **Longeva:** o portador envelhece mais devagar enquanto a carrega                                                     |
 | 31    | **Destinada:** se desfaz quando o portador morre                                                                      |
@@ -98,7 +98,7 @@ As propriedades também servem para outros itens, como armas, armaduras e itens 
 | 74    | **Pesada:** pesa o dobro, e faz o chão tremer quando cai                                                              |
 | 75    | **Fotossintética:** o portador se alimenta de sol em vez de comida                                                    |
 | 76    | **Calculadora:** faz contas sozinha, com números que aparecem no ar                                                   |
-| 77    | **Juramentada:** tem um juramento gravado, e aquece quando o portador o cumpre                                        |
+| 77    | **Iniciada:** tem um juramento gravado, e aquece quando o portador o cumpre                                        |
 | 78    | **Orbital:** gira ao redor do portador, e é difícil tirá-la dali                                                      |
 | 79    | **Poderosa:** melhora a Força de quem a carrega                                                                       |
 | 80    | **Deslocada:** muda de forma e tamanho por alguns segundos quando é atingida                                          |
@@ -110,12 +110,12 @@ As propriedades também servem para outros itens, como armas, armaduras e itens 
 | 86    | **Caligráfica:** serve de pena, e escreve com letra perfeita                                                          |
 | 87    | **Desbotada:** o portador vê o mundo em cores mais pálidas                                                            |
 | 88    | **Flutuante:** flutua um palmo acima do chão quando ninguém a segura                                                  |
-| 89    | **Magistral:** parece impossível de tão bem-feita, e todos acreditam no seu valor                                     |
+| 89    | **Magna:** parece impossível de tão bem-feita, e todos acreditam no seu valor                                     |
 | 90    | **Fiel:** sempre volta para o dono quando perdida                                                                     |
 | 91    | **Canora:** o portador consegue se comunicar com pássaros                                                             |
 | 92    | **Protetora:** melhora a Defesa de quem a carrega                                                                     |
 | 93    | **Seca:** nem ela nem o portador se molham na chuva                                                                   |
-| 94    | **Ancorada:** o portador é difícil de derrubar ou empurrar                                                            |
+| 94    | **Ébria:** não consegue se manter no lugar, mas nunca tomba sem ser empurrada                                                            |
 | 95    | **Maldita:** qualquer magia que a examina a vê como algo terrível                                                     |
 | 96    | **Bendita:** qualquer magia que a examina a vê como algo sagrado                                                      |
 | 97    | **Druídica:** feita de madeira e cipós, ensina a língua dos druidas                                                   |

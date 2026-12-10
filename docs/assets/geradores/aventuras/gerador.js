@@ -60,7 +60,7 @@ export function armaNotavel(patamar, random = defaultRandom) {
   return {
     base: base.nome,
     origem: base.tabela,
-    detalhes: sortearNotavel(base.categoria, PATAMARES.includes(patamar) ? patamar : PATAMARES[0], random),
+    detalhes: sortearNotavel(base.categoria, PATAMARES.includes(patamar) ? patamar : PATAMARES[0], random, base.tipo, base.nome),
     wiki: 'biblioteca/tabelas/itens/armas-e-armaduras-notaveis.md'
   };
 }

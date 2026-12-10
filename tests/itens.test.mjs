@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { PROTECOES, WEAPON_GROUPS } from '../docs/assets/geradores/dados/armaduras.js';
 import { PLACEHOLDERS, WEAPON_CATEGORIES } from '../docs/assets/geradores/dados/equipamentos.js';
 import * as DADOS from '../docs/assets/geradores/dados/aventuras.js';
-import { quinquilharia } from '../docs/assets/geradores/aventuras/gerador.js';
+import { armaNotavel, quinquilharia } from '../docs/assets/geradores/aventuras/gerador.js';
 import {
   COMUM,
   FONTES,
@@ -65,10 +65,16 @@ test('patamar define o que a peça notável tem', () => {
     const conta = (p, r) => p.detalhes.filter((d) => d.rotulo === r).length;
     const lenda = gerarPeca({ nivel: 'Lenda' }, random);
     assert.equal(conta(lenda, 'Encanto'), 2);
+    const indecisa = (p) => (p.detalhes.some((d) => d.nome === 'Indecisa') ? 2 : 0);
+    const atroz = (p) => {
+      const tem = p.detalhes.some((d) => ['Atroz', 'Sob medida'].includes(d.nome));
+      if (tem) assert.ok(p.detalhes.some((d) => ['Cruel', 'Ajustada', 'Ajustado'].includes(d.nome)));
+      return tem ? 1 : 0;
+    };
     const vet = gerarPeca({ nivel: 'Veterano' }, random);
-    assert.equal(conta(vet, 'Feitura') + conta(vet, 'Propriedade'), 2);
+    assert.equal(conta(vet, 'Feitura') + conta(vet, 'Propriedade'), 2 + indecisa(vet) + atroz(vet));
     const ini = gerarPeca({ nivel: 'Iniciante' }, random);
-    assert.equal(conta(ini, 'Feitura') + conta(ini, 'Propriedade'), 1);
+    assert.equal(conta(ini, 'Feitura') + conta(ini, 'Propriedade'), 1 + indecisa(ini) + atroz(ini));
   }
 });
 
@@ -93,6 +99,121 @@ test('etiquetas das armas são curtas e seguem as tabelas', () => {
     assert.ok(tag.length <= 30 && wiki, `${nome}: ${tag}`);
     assert.doesNotMatch(tag, /longo alcance/i);
   }
+});
+
+test('armas e armaduras usam as propriedades das Quinquilharias, e a Indecisa rola as duas', () => {
+  const tabela = new Map(DADOS.PROPRIEDADES.map((p) => [p.nome, p.resumo]));
+  let indecisas = 0;
+  for (let i = 0; i < 6000; i++) {
+    const peca = i % 2 ? gerarPeca({ nivel: 'Veterano' }, random) : armaNotavel('Veterano', random);
+    const props = peca.detalhes.filter((d) => d.rotulo === 'Propriedade');
+    for (const p of props) assert.equal(tabela.get(p.nome), p.resumo);
+    const indecisa = props[0].nome === 'Indecisa';
+    assert.equal(props.length, indecisa ? 3 : 1);
+    if (!indecisa) continue;
+    indecisas++;
+    assert.equal(new Set(props.map((p) => p.nome)).size, 3);
+  }
+  assert.ok(indecisas > 10);
+});
+
+test('a feitura Telescópica só sai em armas à distância', () => {
+  let vistas = 0;
+  for (let i = 0; i < 12000; i++) {
+    const p = i % 2 ? gerarPeca({ tipo: 'arma', nivel: 'Veterano' }, random) : armaNotavel('Veterano', random);
+    if (!p.detalhes.some((d) => d.nome === 'Telescópica')) continue;
+    vistas++;
+    assert.match(etiquetaDaArma(p.nome || p.base).nome, /^(Arma de fogo|Arma à distância|Besta)/);
+  }
+  assert.ok(vistas > 5);
+});
+
+test('Delicada e Selada só saem em armaduras pesadas', () => {
+  const vistas = new Set();
+  for (let i = 0; i < 8000; i++) {
+    const p = gerarPeca({ tipo: 'protecao', nivel: 'Veterano' }, random);
+    const d = p.detalhes.find((x) => ['Delicada', 'Selada'].includes(x.nome));
+    if (!d) continue;
+    vistas.add(d.nome);
+    assert.equal(p.tipo, 'Armadura pesada');
+    assert.doesNotMatch(d.resumo, /role de novo/);
+  }
+  assert.equal(vistas.size, 2);
+});
+
+test('osso de dragão e chifre de monstro só em armas; escamas de dragão, só em proteções', () => {
+  const vistos = new Set();
+  for (let i = 0; i < 30000; i++) {
+    const p = gerarPeca({ nivel: 'Veterano' }, random);
+    const m = p.detalhes.find((d) => d.rotulo === 'Material');
+    if (!m || !['osso de dragão', 'chifre de monstro', 'escamas de dragão'].includes(m.nome)) continue;
+    vistos.add(m.nome);
+    assert.equal(p.categoria === 'arma', m.nome !== 'escamas de dragão');
+    assert.doesNotMatch(m.resumo, /role de novo/);
+  }
+  assert.equal(vistos.size, 3);
+});
+
+test('a Vorpal só sai em armas de corte de lâmina longa; a Guardiã inclui a Defensora', () => {
+  const vorpais = new Set();
+  let guardias = 0;
+  for (let i = 0; i < 60000; i++) {
+    const p = gerarPeca({ nivel: 'Lenda' }, random);
+    const encantos = p.detalhes.filter((d) => d.rotulo === 'Encanto');
+    const vorpal = encantos.find((d) => d.nome === 'Vorpal');
+    if (vorpal) {
+      vorpais.add(p.nome);
+      assert.doesNotMatch(vorpal.resumo, /role de novo/);
+    }
+    if (encantos.some((d) => d.nome === 'Guardiã')) {
+      guardias++;
+      assert.ok(encantos.some((d) => d.nome === 'Defensora'));
+    }
+    if (encantos.some((d) => d.nome === 'Guardião')) assert.ok(encantos.some((d) => d.nome === 'Defensor'));
+  }
+  assert.ok(guardias > 0 && vorpais.has('Espada Longa') && vorpais.has('Foice') && vorpais.has('Machado de Guerra'));
+  for (const n of ['Adaga', 'Punhal', 'Florete', 'Maça', 'Lança', 'Arco Longo', 'Pistola']) assert.ok(!vorpais.has(n), n);
+});
+
+test('a Elemental sai com o elemento já rolado, nos dois geradores', () => {
+  const vistos = new Set();
+  for (let i = 0; i < 40000; i++) {
+    const p = i % 2 ? gerarPeca({ tipo: 'protecao', nivel: 'Lenda' }, random) : armaNotavel('Lenda', random);
+    const d = p.detalhes.find((x) => x.nome === 'Elemental');
+    if (!d) continue;
+    vistos.add(d.resumo);
+    assert.ok(DADOS.TIPOS_DE_DANO.some((e) => d.resumo === `protege de ${e}`), d.resumo);
+  }
+  assert.equal(vistos.size, DADOS.TIPOS_DE_DANO.length);
+});
+
+test('escudos usam a própria coluna da Feitura', () => {
+  const nomes = new Set(DADOS.NOTAVEIS.feituraEscudo.map((f) => f.nome));
+  for (const x of ['Balístico', 'Espinhoso']) assert.ok(nomes.has(x));
+  for (let i = 0; i < 4000; i++) {
+    const p = gerarPeca({ tipo: i % 2 ? 'escudo' : 'protecao', nivel: 'Veterano' }, random);
+    for (const d of p.detalhes.filter((x) => x.rotulo === 'Feitura')) {
+      if (p.categoria === 'escudo') assert.ok(nomes.has(d.nome), d.nome);
+      else assert.ok(DADOS.NOTAVEIS.feituraArmadura.some((f) => f.nome === d.nome), d.nome);
+    }
+  }
+});
+
+test('Lancinante, Magnífica e Energética valem por dois encantos', () => {
+  const par = { Lancinante: 'Dilacerante', Magnífica: 'Formidável', Energética: 'Formidável' };
+  const vistos = new Set();
+  for (let i = 0; i < 8000; i++) {
+    const nivel = i % 2 ? 'Lenda' : 'Campeão';
+    const nomes = gerarPeca({ tipo: 'arma', nivel }, random).detalhes.filter((d) => d.rotulo === 'Encanto').map((d) => d.nome);
+    assert.equal(nomes.length, nivel === 'Lenda' ? 2 : 1);
+    assert.equal(new Set(nomes).size, nomes.length);
+    for (const n of nomes.filter((x) => par[x])) {
+      vistos.add(n);
+      assert.equal(nivel, 'Lenda');
+      assert.ok(nomes.includes(par[n]));
+    }
+  }
+  assert.equal(vistos.size, 3);
 });
 
 test('peças travadas ficam no arsenal', () => {
@@ -177,7 +298,7 @@ test('metal, bebida e elemento saem rolados', async () => {
   const comum = DADOS.NOTAVEIS.material.find((x) => /metal comum/.test(x.nome));
   for (let i = 0; i < 100; i++) assert.match(resolverLinks(comum, random).nome, /^(?!um |adamante|mitral|oricalco)\S+ comum, trabalhado/);
   const elemental = DADOS.NOTAVEIS.encantoEscudo.find((x) => x.nome === 'Elemental');
-  assert.match(resolverLinks(elemental, random).resumo, /^protege de (água|fogo|terra|ar|luz|trevas)$/);
+  assert.match(resolverLinks(elemental, random).resumo, /^protege de (fogo|gelo|ácido|eletricidade|luz|trevas|essência|dano psíquico|dano trovejante)$/);
 });
 
 test('quinquilharias: Indecisa e Dupla rolam mais duas, sem repetir', () => {

@@ -307,7 +307,8 @@ def converter_notaveis(nota, limpar):
     return {
         "feituraArma": coluna("Feitura", 1),
         "feituraArmadura": coluna("Feitura", 2),
-        "material": coluna("Material", 1),
+        "feituraEscudo": coluna("Feitura", 3),
+        "material": coluna("Material", 2),
         "encantoArma": coluna("Encanto de arma", 2),
         "encantoArmadura": coluna("Encanto de armadura", 2),
         "encantoEscudo": coluna("Encanto de escudo", 1),
@@ -367,6 +368,7 @@ def main():
         "BEBIDAS": lista_simples(abrir("Itens", "Bebidas Comuns.md"), limpar, 1),
         "METAIS": [m["nome"] for m in lista_simples(abrir("Metais Aleatórios.md"), limpar, 1)],
         "ELEMENTOS": [x["nome"] for x in lista_simples(abrir("Elementos.md"), limpar, 1)],
+        "TIPOS_DE_DANO": [x["nome"] for x in lista_simples(abrir("Tipos de Dano.md"), limpar, 1)],
         "PROPRIEDADES_CONSUMIVEIS": converter_consumiveis(abrir("Itens", "Propriedades de Consumíveis.md"), limpar),
         "PROPRIEDADES": converter_propriedades(abrir("Itens", "Quinquilharias.md"), limpar),
         "NOTAVEIS": converter_notaveis(abrir("Itens", "Armas e Armaduras Notáveis.md"), limpar),
@@ -375,7 +377,7 @@ def main():
     # conferências: o tamanho de cada tabela tem que bater com o dado
     esperado = {"ENREDOS": 16, "ELENCO": 12, "AMEACAS": 16, "EVENTOS": 12, "LOCAIS": 20, "OBJETOS": 12,
                 "BUGIGANGAS": 80, "ITENS_DE_AVENTURA": 80, "VESTUARIO": 60, "BOLSAS": 21, "COMPONENTES": 40,
-                "SUPRIMENTOS": 30, "ALQUIMICOS": 20, "CULINARIOS": 24, "BEBIDAS": 8, "METAIS": 12, "ELEMENTOS": 6,
+                "SUPRIMENTOS": 30, "ALQUIMICOS": 20, "CULINARIOS": 24, "BEBIDAS": 8, "METAIS": 12, "ELEMENTOS": 6, "TIPOS_DE_DANO": 9,
                 "PROPRIEDADES_CONSUMIVEIS": 30, "PROPRIEDADES": 100}
     erros = [f"{k}: {len(dados[k])} linhas, esperado {n}" for k, n in esperado.items() if len(dados[k]) != n]
     erros += [f"GANCHOS {k}: {len(v)}" for k, v in dados["GANCHOS"].items() if len(v) != 8]

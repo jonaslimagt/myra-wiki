@@ -5288,6 +5288,18 @@ export const ELEMENTOS = [
  "trevas"
 ];
 
+export const TIPOS_DE_DANO = [
+ "fogo",
+ "gelo",
+ "ácido",
+ "eletricidade",
+ "luz",
+ "trevas",
+ "dano psíquico",
+ "essência",
+ "dano trovejante"
+];
+
 export const PROPRIEDADES_CONSUMIVEIS = [
  {
   "nome": "Vigorosa",
@@ -5523,7 +5535,7 @@ export const PROPRIEDADES = [
   "resumo": "o portador enxerga no escuro, mas tudo em tons de uma cor só"
  },
  {
-  "nome": "Ameaçadora",
+  "nome": "Intimidativa",
   "resumo": "engrossa a voz do portador e acende os seus olhos em vermelho"
  },
  {
@@ -5551,8 +5563,8 @@ export const PROPRIEDADES = [
   "resumo": "o portador entende a língua da Feéria, e é confundido com uma fada"
  },
  {
-  "nome": "Condensada",
-  "resumo": "é feita de um construto de energia condensada"
+  "nome": "Invocada",
+  "resumo": "ocupa um espaço extradimensional e surge à mão sempre que o portador quiser"
  },
  {
   "nome": "Charmosa",
@@ -5747,7 +5759,7 @@ export const PROPRIEDADES = [
   "resumo": "faz contas sozinha, com números que aparecem no ar"
  },
  {
-  "nome": "Juramentada",
+  "nome": "Iniciada",
   "resumo": "tem um juramento gravado, e aquece quando o portador o cumpre"
  },
  {
@@ -5795,7 +5807,7 @@ export const PROPRIEDADES = [
   "resumo": "flutua um palmo acima do chão quando ninguém a segura"
  },
  {
-  "nome": "Magistral",
+  "nome": "Magna",
   "resumo": "parece impossível de tão bem-feita, e todos acreditam no seu valor"
  },
  {
@@ -5815,8 +5827,8 @@ export const PROPRIEDADES = [
   "resumo": "nem ela nem o portador se molham na chuva"
  },
  {
-  "nome": "Ancorada",
-  "resumo": "o portador é difícil de derrubar ou empurrar"
+  "nome": "Ébria",
+  "resumo": "não consegue se manter no lugar, mas nunca tomba sem ser empurrada"
  },
  {
   "nome": "Maldita",
@@ -5848,7 +5860,7 @@ export const NOTAVEIS = {
  "feituraArma": [
   {
    "nome": "Precisa",
-   "resumo": "acerta onde se mira"
+   "resumo": "encontra os pontos vitais com mais facilidade"
   },
   {
    "nome": "Cruel",
@@ -5856,7 +5868,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Atroz",
-   "resumo": "fere muito mais fundo"
+   "resumo": "fere muito mais fundo; já inclui a Cruel e vale por duas rolagens"
   },
   {
    "nome": "Equilibrada",
@@ -5864,7 +5876,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Maciça",
-   "resumo": "golpes que derrubam"
+   "resumo": "os golpes certeiros são devastadores"
   },
   {
    "nome": "Penetrante",
@@ -5879,24 +5891,24 @@ export const NOTAVEIS = {
    "resumo": "raramente erra"
   },
   {
-   "nome": "De longo alcance",
-   "resumo": "chega mais longe"
+   "nome": "Telescópica",
+   "resumo": "tem uma mira que aumenta o alcance (só em armas à distância; nas outras, role de novo)"
   },
   {
    "nome": "Injetora",
    "resumo": "aplica um preparado alquímico ao ferir"
   },
   {
-   "nome": "Engenhosa",
-   "resumo": "tem um mecanismo escondido"
+   "nome": "Pressurizada",
+   "resumo": "possui um mecanismo pressurizado"
   },
   {
    "nome": "Luminosa",
-   "resumo": "brilha e ofusca"
+   "resumo": "brilha como uma tocha"
   },
   {
    "nome": "Harmonizada",
-   "resumo": "facilita as técnicas de quem a empunha"
+   "resumo": "facilita a canalização de mana de quem a empunha"
   },
   {
    "nome": "Discreta",
@@ -5923,14 +5935,14 @@ export const NOTAVEIS = {
    "resumo": "role em Material"
   },
   {
-   "nome": "Obra-prima",
-   "resumo": "a melhor que o grupo já viu"
+   "nome": "Guarnecida",
+   "resumo": "a guarda protege a mão e apara golpes"
   }
  ],
  "feituraArmadura": [
   {
    "nome": "Sob medida",
-   "resumo": "feita para um corpo só"
+   "resumo": "feita para um corpo só; já inclui a Ajustada e vale por duas rolagens"
   },
   {
    "nome": "Reforçada",
@@ -5942,10 +5954,10 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Delicada",
-   "resumo": "leve, e não atrapalha a agilidade"
+   "resumo": "leve, e não atrapalha a agilidade (só em armaduras pesadas; nas outras, role de novo)"
   },
   {
-   "nome": "Polida",
+   "nome": "Lustrosa",
    "resumo": "ofusca no primeiro instante da luta"
   },
   {
@@ -5954,7 +5966,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Selada",
-   "resumo": "protege do que não é aço"
+   "resumo": "protege do que não é aço (só em armaduras pesadas; nas outras, role de novo)"
   },
   {
    "nome": "Rúnica",
@@ -5969,8 +5981,8 @@ export const NOTAVEIS = {
    "resumo": "aplica uma poção em quem a veste"
   },
   {
-   "nome": "Engenhosa",
-   "resumo": "tem mecanismos e engrenagens"
+   "nome": "Ardilosa",
+   "resumo": "tem mecanismos escondidos"
   },
   {
    "nome": "Prudente",
@@ -5982,7 +5994,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Discreta",
-   "resumo": "passa por roupa comum"
+   "resumo": "pode ser usada sob a roupa sem ser notada"
   },
   {
    "nome": "Cerimonial",
@@ -6005,67 +6017,128 @@ export const NOTAVEIS = {
    "resumo": "role em Material"
   },
   {
-   "nome": "Obra-prima",
-   "resumo": "a melhor que o grupo já viu"
+   "nome": "Abafada",
+   "resumo": "não range nem tilinta"
+  }
+ ],
+ "feituraEscudo": [
+  {
+   "nome": "Sob medida",
+   "resumo": "feito para um braço só; já inclui o Ajustado e vale por duas rolagens"
+  },
+  {
+   "nome": "Reforçado",
+   "resumo": "pesado, e quase impenetrável"
+  },
+  {
+   "nome": "Ajustado",
+   "resumo": "incomoda menos que o normal"
+  },
+  {
+   "nome": "Balístico",
+   "resumo": "dispara uma carga de munição"
+  },
+  {
+   "nome": "Lustroso",
+   "resumo": "ofusca no primeiro instante da luta"
+  },
+  {
+   "nome": "Espinhoso",
+   "resumo": "o golpe com ele fere mais fundo"
+  },
+  {
+   "nome": "Estampado",
+   "resumo": "o desenho engana os olhos e ajuda a fintar"
+  },
+  {
+   "nome": "Rúnico",
+   "resumo": "resiste à magia"
+  },
+  {
+   "nome": "Retrátil",
+   "resumo": "abre e fecha num instante"
+  },
+  {
+   "nome": "Injetor",
+   "resumo": "aplica um preparado alquímico em quem golpeia"
+  },
+  {
+   "nome": "Ardiloso",
+   "resumo": "tem mecanismos escondidos"
+  },
+  {
+   "nome": "Prudente",
+   "resumo": "salva quem o empunha dos piores erros"
+  },
+  {
+   "nome": "Inscrito",
+   "resumo": "serve de símbolo sagrado"
+  },
+  {
+   "nome": "Discreto",
+   "resumo": "passa por outro objeto"
+  },
+  {
+   "nome": "Cerimonial",
+   "resumo": "ouro e gemas, feito para desfiles e rituais, não para a guerra"
+  },
+  {
+   "nome": "Amaldiçoado",
+   "resumo": "cobra um preço de quem o empunha"
+  },
+  {
+   "nome": "Macabro",
+   "resumo": "assusta quem o vê"
+  },
+  {
+   "nome": "Quebrado",
+   "resumo": "rachado, mas ainda guarda o que era; consertá-lo é outra aventura"
+  },
+  {
+   "nome": "De material raro",
+   "resumo": "role em Material"
+  },
+  {
+   "nome": "Abafado",
+   "resumo": "não faz barulho quando leva um golpe"
   }
  ],
  "material": [
   {
-   "nome": "aço-rubi"
+   "nome": "ferro frio",
+   "resumo": "forjado sem fogo; queima fadas e quebra encantos"
   },
   {
-   "nome": "adamante"
+   "nome": "adamante",
+   "resumo": "escuro e denso; a arma bate mais forte, a armadura absorve golpes"
   },
   {
-   "nome": "mitral"
+   "nome": "mitral",
+   "resumo": "prateado e leve; a arma acha os pontos vitais, a armadura quase não pesa"
   },
   {
-   "nome": "gelo eterno"
+   "nome": "aço damasco",
+   "resumo": "receita secreta dos gnomos; a arma nunca perde o fio, a armadura nunca se parte"
   },
   {
-   "nome": "prata"
+   "nome": "prata",
+   "resumo": "repele espíritos e mortos-vivos"
   },
   {
-   "nome": "oricalco"
+   "nome": "azougue",
+   "resumo": "metal líquido e vivo; muda de forma a pedido do dono"
   },
   {
-   "nome": "ferro estelar"
+   "nome": "obsidiana",
+   "resumo": "negra e afiada como navalha, mas lasca fácil"
   },
   {
-   "nome": "osso de dragão"
+   "nome": "vidro alquímico",
+   "resumo": "vidro forjado, cristalino mas duro quanto o aço"
   },
   {
-   "nome": "escamas de dragão"
-  },
-  {
-   "nome": "chifre de monstro"
-  },
-  {
-   "nome": "casco de monstro"
-  },
-  {
-   "nome": "obsidiana"
-  },
-  {
-   "nome": "ébano"
-  },
-  {
-   "nome": "madeira de ferro"
-  },
-  {
-   "nome": "coral de fogo"
-  },
-  {
-   "nome": "chifre de unicórnio"
-  },
-  {
-   "nome": "âmbar"
-  },
-  {
-   "nome": "vidro encantado"
-  },
-  {
-   "nome": "cristal de mana"
+   "nome": "cavorita",
+   "resumo": "mineral vindo do Éter Cósmico, capaz de dobrar a gravidade; a arma esmaga, a armadura flutua"
   },
   {
    "nome": "um metal comum, trabalhado como nunca se viu",
@@ -6075,6 +6148,86 @@ export const NOTAVEIS = {
      "wiki": "biblioteca/tabelas/metais-aleatorios.md"
     }
    ]
+  },
+  {
+   "nome": "magmarita",
+   "resumo": "lava que endureceu sem apagar; a arma queima, a armadura protege do frio"
+  },
+  {
+   "nome": "gelo eterno",
+   "resumo": "nunca derrete; a arma gela, a armadura protege do fogo"
+  },
+  {
+   "nome": "vitríolo",
+   "resumo": "cristal verde dos alquimistas; a arma corrói como ácido, a armadura resiste a ele"
+  },
+  {
+   "nome": "oricalco",
+   "resumo": "rosa-dourado, conduz e guarda a eletricidade; a arma dá choques, a armadura protege dos raios"
+  },
+  {
+   "nome": "fulgurito",
+   "resumo": "nascido de raios poderosos, guarda a força dos impactos; a arma a solta num estrondo, a armadura a engole"
+  },
+  {
+   "nome": "ferro estelar",
+   "resumo": "guarda o brilho das estrelas; a arma fere com luz, a armadura brilha no escuro"
+  },
+  {
+   "nome": "prata negra",
+   "resumo": "prata manchada de sangue antigo; a arma fere com trevas, a armadura some na escuridão"
+  },
+  {
+   "nome": "almagema",
+   "resumo": "fragmentos de alma vindos do Além cristalizados; a arma fere a mente, a armadura protege os pensamentos"
+  },
+  {
+   "nome": "aetério",
+   "resumo": "mana sólida; a arma fere com pura essência, a armadura resiste a ela"
+  },
+  {
+   "nome": "flogisto",
+   "resumo": "um construto de pura energia condensada; não tem peso e atravessa metal"
+  },
+  {
+   "nome": "osso de dragão",
+   "resumo": "fere com o elemento do dragão (só em armas; nas outras peças, role de novo)"
+  },
+  {
+   "nome": "escamas de dragão",
+   "resumo": "protegem do elemento do dragão (só em armaduras e escudos; em armas, role de novo)"
+  },
+  {
+   "nome": "chifre de monstro",
+   "resumo": "fura o que nenhuma lâmina fura (só em armas; nas outras peças, role de novo)"
+  },
+  {
+   "nome": "marfim monstruoso",
+   "resumo": "presas de uma fera, entalhadas com as suas caçadas; assusta os animais"
+  },
+  {
+   "nome": "chifre de unicórnio",
+   "resumo": "purifica venenos e maldições"
+  },
+  {
+   "nome": "couraça de bulette",
+   "resumo": "cava a terra como se fosse areia, e o ácido não a corrói"
+  },
+  {
+   "nome": "couraça de kaiju",
+   "resumo": "a arma vence qualquer resistência, a armadura aguenta o que derrubaria uma torre"
+  },
+  {
+   "nome": "âmbar feérico",
+   "resumo": "seiva cristalizada de árvores mágicas, como Yarandah, a Árvore Mãe; a arma não mata, adormece; a armadura cura aos poucos quem a veste"
+  },
+  {
+   "nome": "madrepérola",
+   "resumo": "move-se debaixo d'água como se fosse no ar"
+  },
+  {
+   "nome": "pau-ferro",
+   "resumo": "leve como madeira, duro como aço"
   }
  ],
  "encantoArma": [
@@ -6094,7 +6247,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Arremessável",
-   "resumo": "pode ser lançada, mesmo que não tenha sido feita para isso"
+   "resumo": "pode ser lançada, mesmo que não tenha sido feita para isso, e volta para a mão do dono"
   },
   {
    "nome": "Assassina",
@@ -6106,7 +6259,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Congelante",
-   "resumo": "cobre de gelo o que corta"
+   "resumo": "cobre de gelo o que atinge"
   },
   {
    "nome": "Conjuradora",
@@ -6130,7 +6283,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Dilacerante",
-   "resumo": "os seus golpes certeiros são terríveis"
+   "resumo": "os golpes certeiros rasgam até o osso"
   },
   {
    "nome": "Drenante",
@@ -6154,11 +6307,11 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Lancinante",
-   "resumo": "um golpe certeiro dela pode acabar com uma luta"
+   "resumo": "um golpe certeiro dela pode acabar com uma luta; já inclui a Dilacerante e vale por dois encantos"
   },
   {
    "nome": "Magnífica",
-   "resumo": "uma das melhores armas do mundo"
+   "resumo": "uma das melhores armas do mundo; já inclui a Formidável e vale por dois encantos"
   },
   {
    "nome": "Piedosa",
@@ -6177,7 +6330,7 @@ export const NOTAVEIS = {
    "resumo": "as feridas que abre não param de sangrar"
   },
   {
-   "nome": "Trovejante",
+   "nome": "Rompante",
    "resumo": "atordoa com um estrondo"
   },
   {
@@ -6193,24 +6346,24 @@ export const NOTAVEIS = {
    "resumo": "envenena quem fere"
   },
   {
-   "nome": "Lâmina-bruxa",
+   "nome": "Condutora",
    "resumo": "conduz a magia de quem a empunha"
   },
   {
-   "nome": "Vela",
-   "resumo": "brilha como uma tocha"
+   "nome": "Energética",
+   "resumo": "a parte que fere é pura energia, e atravessa quase tudo; já inclui a Formidável e vale por dois encantos"
   },
   {
    "nome": "Alvorada",
    "resumo": "arde com a luz do amanhecer"
   },
   {
-   "nome": "Anátema",
+   "nome": "Magicida",
    "resumo": "enfraquece a magia de quem fere"
   },
   {
-   "nome": "Brumosa",
-   "resumo": "envolve o alvo em névoa"
+   "nome": "Nebulosa",
+   "resumo": "envolve o dono em névoa a cada golpe certeiro"
   },
   {
    "nome": "Cantante",
@@ -6242,7 +6395,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Frenética",
-   "resumo": "fica mais forte a cada golpe seguido"
+   "resumo": "fica mais forte a cada golpe certo"
   },
   {
    "nome": "Gárgula",
@@ -6250,7 +6403,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Horrenda",
-   "resumo": "apavora quem a vê"
+   "resumo": "exala uma aura de medo"
   },
   {
    "nome": "Infestada",
@@ -6266,7 +6419,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Rebote",
-   "resumo": "acumula força e a solta de uma vez"
+   "resumo": "cada erro acumula força, e o acerto a solta de uma vez"
   },
   {
    "nome": "Reflexiva",
@@ -6289,7 +6442,7 @@ export const NOTAVEIS = {
    "resumo": "bebe a vida de quem fere e a dá ao dono"
   },
   {
-   "nome": "Engenhosa",
+   "nome": "Polivalente",
    "resumo": "tem um mecanismo que muda a sua forma: uma lâmina que vira lança, um bastão que dispara"
   },
   {
@@ -6297,12 +6450,12 @@ export const NOTAVEIS = {
    "resumo": "respira, cresce e se cura sozinha, como um ser vivo"
   },
   {
-   "nome": "Fiel",
-   "resumo": "volta para a mão de quem a lançou"
+   "nome": "Vingadora",
+   "resumo": "fere com mais força quem feriu os aliados do dono"
   },
   {
-   "nome": "Planar",
-   "resumo": "fere criaturas de outros planos como se fossem de carne"
+   "nome": "Banidora",
+   "resumo": "fere criaturas de outros planos e pode mandá-las de volta"
   },
   {
    "nome": "Silenciosa",
@@ -6313,16 +6466,16 @@ export const NOTAVEIS = {
    "resumo": "quem é ferido por ela sonha com ela por muitas noites"
   },
   {
-   "nome": "Justa",
-   "resumo": "recusa-se a ferir inocentes"
+   "nome": "Juramentada",
+   "resumo": "mais certeira para quem segue um código de conduta, mais pesada para quem não segue"
   },
   {
-   "nome": "Domadora",
-   "resumo": "acalma as feras que toca"
+   "nome": "Totêmica",
+   "resumo": "invoca um aliado animal poderoso"
   },
   {
-   "nome": "Partidora",
-   "resumo": "quebra as armas e escudos que encontra"
+   "nome": "Vorpal",
+   "resumo": "pode atravessar qualquer oponente em apenas um corte (só em armas de corte de lâmina longa; nas outras, role de novo)"
   }
  ],
  "encantoArmadura": [
@@ -6336,7 +6489,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Acrobática",
-   "resumo": "deixa quem a veste mais ágil"
+   "resumo": "quem a veste salta e rola como um acrobata"
   },
   {
    "nome": "Alada",
@@ -6364,7 +6517,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Guardiã",
-   "resumo": "protege como poucas no mundo"
+   "resumo": "protege como poucas no mundo; já inclui a Defensora e vale por dois encantos"
   },
   {
    "nome": "Hipnótica",
@@ -6372,14 +6525,14 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Ilusória",
-   "resumo": "parece roupa comum"
+   "resumo": "muda de aparência quando o dono quer"
   },
   {
    "nome": "Invulnerável",
    "resumo": "ignora golpes que deveriam ferir"
   },
   {
-   "nome": "Protetora",
+   "nome": "Inabalável",
    "resumo": "protege o corpo e a mente"
   },
   {
@@ -6392,18 +6545,18 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Sombria",
-   "resumo": "esconde quem a veste"
+   "resumo": "quem a veste se move sem ser notado"
   },
   {
    "nome": "Zelosa",
    "resumo": "atrai os golpes destinados aos aliados"
   },
   {
-   "nome": "Abissal",
+   "nome": "Sulfúrica",
    "resumo": "protege do fogo e do ácido, e fere quem a toca"
   },
   {
-   "nome": "Ancorada",
+   "nome": "Aracnídea",
    "resumo": "deixa quem a veste escalar qualquer parede"
   },
   {
@@ -6428,7 +6581,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Enraizada",
-   "resumo": "quem a veste não é derrubado nem empurrado"
+   "resumo": "cria raízes no chão, e nada a arranca dali"
   },
   {
    "nome": "Estígia",
@@ -6443,8 +6596,8 @@ export const NOTAVEIS = {
    "resumo": "tem a firmeza da pedra e comanda a terra"
   },
   {
-   "nome": "Ligeira",
-   "resumo": "veste e despe num instante"
+   "nome": "Opaca",
+   "resumo": "sem cor nem brilho; abranda o fogo, o frio, o ácido e os raios"
   },
   {
    "nome": "Luminescente",
@@ -6476,17 +6629,17 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Elemental",
-   "resumo": "protege de um elemento",
+   "resumo": "protege de um tipo de dano",
    "links": [
     {
-     "texto": "elemento",
-     "wiki": "biblioteca/tabelas/elementos.md"
+     "texto": "tipo de dano",
+     "wiki": "biblioteca/tabelas/tipos-de-dano.md"
     }
    ]
   },
   {
-   "nome": "Rúnica",
-   "resumo": "coberta de runas que resistem à magia"
+   "nome": "Esmérica",
+   "resumo": "verde e cravejada de esmeraldas; protege de venenos quem a veste e os aliados por perto"
   },
   {
    "nome": "Viva",
@@ -6503,12 +6656,12 @@ export const NOTAVEIS = {
    "resumo": "golpeia com a força de uma maça"
   },
   {
-   "nome": "Balístico",
-   "resumo": "dispara um projétil escondido"
+   "nome": "Peçonhento",
+   "resumo": "envenena quem acerta"
   },
   {
-   "nome": "Espinhoso",
-   "resumo": "fere quem bate nele"
+   "nome": "Sentinela",
+   "resumo": "cria um espírito guardião que protege o portador"
   },
   {
    "nome": "Refletor",
@@ -6528,7 +6681,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Guardião",
-   "resumo": "protege como poucos no mundo"
+   "resumo": "protege como poucos no mundo; já inclui o Defensor e vale por dois encantos"
   },
   {
    "nome": "Defensor",
@@ -6548,7 +6701,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Enraizado",
-   "resumo": "quem o empunha não é derrubado nem empurrado"
+   "resumo": "cria raízes no chão, e nada o arranca dali"
   },
   {
    "nome": "Anulador",
@@ -6556,17 +6709,17 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Elemental",
-   "resumo": "protege de um elemento",
+   "resumo": "protege de um tipo de dano",
    "links": [
     {
-     "texto": "elemento",
-     "wiki": "biblioteca/tabelas/elementos.md"
+     "texto": "tipo de dano",
+     "wiki": "biblioteca/tabelas/tipos-de-dano.md"
     }
    ]
   },
   {
    "nome": "Abençoado",
-   "resumo": "protege das trevas, ou da luz"
+   "resumo": "protege das trevas"
   },
   {
    "nome": "Gárgula",
@@ -6574,7 +6727,7 @@ export const NOTAVEIS = {
   },
   {
    "nome": "Muralha",
-   "resumo": "cresce até virar uma parede"
+   "resumo": "ergue um enorme muro de energia que dá cobertura aos aliados"
   },
   {
    "nome": "Espelho",
