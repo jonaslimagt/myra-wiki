@@ -12,6 +12,7 @@ import {
   FONTES,
   ORIGENS,
   arsenalEmTexto,
+  etiquetaDaArma,
   gerarArsenal,
   gerarPeca,
   gerarQuinquilharia,
@@ -75,6 +76,22 @@ test('escudo usa a tabela de encanto de escudo', () => {
   for (let i = 0; i < 100; i++) {
     const p = gerarPeca({ tipo: 'escudo', nivel: 'Campeão' }, random);
     assert.equal(p.categoria, 'escudo');
+  }
+});
+
+test('etiquetas das armas são curtas e seguem as tabelas', () => {
+  const esperado = {
+    Pistola: 'Arma de fogo leve', Mosquete: 'Arma de fogo', Baioneta: 'Arma de fogo pesada',
+    'Besta Pesada': 'Besta', Katana: 'Lâmina leve exótica', Montante: 'Lâmina pesada', Pique: 'Arma de haste pesada',
+    'Arco Longo': 'Arma à distância', Chakram: 'Arma à distância leve exótica', Malho: 'Arma pesada',
+    Chicote: 'Arma leve exótica', Tacape: 'Arma corpo a corpo', Rede: 'Arma exótica', Broquel: 'Escudo leve',
+    'Escudo Pesado': 'Escudo', Funda: 'Arma leve'
+  };
+  for (const [nome, tag] of Object.entries(esperado)) assert.equal(etiquetaDaArma(nome).nome, tag, nome);
+  for (const g of WEAPON_GROUPS) for (const nome of WEAPON_CATEGORIES[g.key]) {
+    const { nome: tag, wiki } = etiquetaDaArma(nome);
+    assert.ok(tag.length <= 30 && wiki, `${nome}: ${tag}`);
+    assert.doesNotMatch(tag, /longo alcance/i);
   }
 });
 

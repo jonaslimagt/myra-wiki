@@ -69,14 +69,51 @@ export function resolverLinks(item, random = defaultRandom) {
 
 // ---------------------------------------------------------------- base da peça
 
+// Etiqueta curta de uma arma, tirada das tabelas em que ela aparece: "Lâmina leve exótica".
+// Para não alongar, ficam de fora: longo alcance (vale "à distância"), pistola (vale "de fogo"),
+// monge, "à distância" nas lâminas e armas de arremesso e o "corpo a corpo" que já tem adjetivo.
+const ESPECIES = [
+  ['armas_fogo', 'Arma de fogo'],
+  ['bestas', 'Besta'],
+  ['armas_haste', 'Arma de haste'],
+  ['escudos', 'Escudo'],
+  ['laminas', 'Lâmina'],
+  ['armas_melee', 'Arma corpo a corpo'],
+  ['armas_distancia', 'Arma à distância'],
+  ['armas_long_range', 'Arma à distância']
+];
+
+export function etiquetaDaArma(nome) {
+  const em = (key) => WEAPON_CATEGORIES[key].includes(nome);
+  const [especieKey, especie] = ESPECIES.find(([key]) => em(key)) || ['armas', 'Arma'];
+  const adjetivos = [];
+  // Quem está nas duas tabelas (Lança, Clava) ou já diz o peso no nome (Besta Pesada) fica sem peso.
+  const temPeso = em('armas_leve') !== em('armas_pesadas') && !/\b(Leve|Pesad[ao])\b/.test(nome);
+  if (temPeso) adjetivos.push(['armas_leve', 'leve'], ['armas_pesadas', 'pesada']);
+  adjetivos.push(['armas_exoticas', 'exótica']);
+  const ditos = adjetivos
+    .filter(([key]) => em(key))
+    .map(([key, texto]) => ({ key, texto: especieKey === 'escudos' ? texto.replace(/a$/, 'o') : texto }));
+
+  const simples = especieKey === 'armas_melee' && ditos.length > 0;
+  const key = (simples || especieKey === 'armas') && ditos.length ? ditos[0].key : especieKey;
+  const grupo = WEAPON_GROUPS.find((g) => g.key === key);
+  return {
+    nome: [simples ? 'Arma' : especie, ...ditos.map((d) => d.texto)].join(' '),
+    wiki: grupo ? grupo.wiki : PROTECOES.find((p) => p.key === 'escudo').wiki
+  };
+}
+
 function sortearArma(grupoKey, random) {
   const grupo = WEAPON_GROUPS.find((g) => g.key === grupoKey) || WEAPON_GROUPS[0];
   const lista = WEAPON_CATEGORIES[grupo.key];
   const indice = random.int(0, lista.length - 1);
   const nome = lista[indice];
+  const etiqueta = etiquetaDaArma(nome);
   return {
     categoria: 'arma',
-    tipo: 'Arma',
+    tipo: etiqueta.nome,
+    etiqueta,
     nome,
     artigo: ARMAS_FEMININAS.has(nome) ? 'uma' : 'um',
     tabela: { nome: grupo.nome, wiki: grupo.wiki }
@@ -97,6 +134,7 @@ function sortearProtecao(key, random) {
   return {
     categoria: protecao.encanto,
     tipo: protecao.nome,
+    etiqueta: { nome: protecao.nome, wiki: protecao.wiki },
     nome: item.nome,
     artigo: item.artigo || '',
     resumo: item.resumo,

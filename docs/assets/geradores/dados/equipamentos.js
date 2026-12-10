@@ -3,7 +3,7 @@
 // Categorias de armas e objetos usadas nos padrões de equipamento.
 export const WEAPON_CATEGORIES = {
   armas_leve: [
-    'Açoite', 'Adaga', 'Adaga de Soco', 'Adaga Oposta', 'Azagaia', 'Besta Leve', 'Besta Pesada',
+    'Açoite', 'Adaga', 'Adaga de Soco', 'Adaga Oposta', 'Azagaia', 'Besta Leve',
     'Boleadeira', 'Bordão', 'Broquel', 'Bumerangue', 'Cassetete', 'Chakram', 'Chicote',
     'Cimitarra', 'Cinquedea', 'Clava', 'Escudo Leve', 'Espada Canora', 'Espada Curta',
     'Espada Longa', 'Florete', 'Foice', 'Funda', 'Gancho', 'Garrucha', 'Gládio', 'Katana',

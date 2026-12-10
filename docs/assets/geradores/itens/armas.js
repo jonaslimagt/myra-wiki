@@ -1,6 +1,6 @@
 // Tela do Gerador de Armas e Armaduras. As regras ficam em itens/gerador.js.
 
-import { WEAPON_GROUPS, WIKI } from '../dados/armaduras.js';
+import { WEAPON_GROUPS } from '../dados/armaduras.js';
 import { ico } from '../nucleo/icones.js';
 import { escapeHtml as e } from '../nucleo/texto.js';
 import { COMUM, NIVEIS, TIPOS, arsenalEmTexto, gerarArsenal } from './gerador.js';
@@ -40,6 +40,17 @@ function controlesHTML() {
       ${checkbox('gear-revisar', 'Incluir propriedades ainda em revisão (*)')}
       <span class="attribute-helper-text">Trave com o cadeado as peças que gostou e gere de novo: só as outras mudam.</span>
     </div>`;
+}
+
+// A etiqueta do cartão: a da peça, se for uma só (ou todas iguais); senão, quantas há de cada.
+const etiquetaDe = (p) => p.etiqueta || { nome: p.tipo, wiki: p.tabela.wiki };
+
+function etiquetaHTML(itens) {
+  const primeira = etiquetaDe(itens[0]);
+  if (itens.every((p) => etiquetaDe(p).nome === primeira.nome)) return link(primeira.wiki, primeira.nome);
+  const armas = itens.filter((p) => p.categoria === 'arma').length;
+  const conta = (n, um, varios) => (n ? [`${n} ${n === 1 ? um : varios}`] : []);
+  return e([...conta(armas, 'arma', 'armas'), ...conta(itens.length - armas, 'proteção', 'proteções')].join(' e '));
 }
 
 function pecaHTML(p) {
@@ -86,7 +97,7 @@ export function mount(root) {
     gerar: (opcoes, travadas) => gerarArsenal({ ...opcoes, travadas }),
     cabecalho: (r) => ({
       titulo: r.itens.length === 1 ? r.itens[0].nome : `Arsenal com ${r.itens.length} peças`,
-      subtitulo: link(WIKI.notaveis, 'Armas e Armaduras Notáveis')
+      subtitulo: etiquetaHTML(r.itens)
     }),
     texto: arsenalEmTexto,
     resumoHistorico: (r) => r.itens.map((p) => p.nome).join(', ')
