@@ -187,6 +187,27 @@ test('a Elemental sai com o elemento já rolado, nos dois geradores', () => {
   assert.equal(vistos.size, DADOS.TIPOS_DE_DANO.length);
 });
 
+test('a feitura Guarnecida só sai em armas corpo a corpo', () => {
+  let vistas = 0;
+  for (let i = 0; i < 12000; i++) {
+    const p = i % 2 ? gerarPeca({ tipo: 'arma', nivel: 'Veterano' }, random) : armaNotavel('Veterano', random);
+    const d = p.detalhes.find((x) => x.nome === 'Guarnecida');
+    if (!d) continue;
+    vistas++;
+    const nome = p.nome || p.base;
+    assert.ok(WEAPON_CATEGORIES.armas_melee.includes(nome) && nome !== 'Baioneta', nome);
+    assert.doesNotMatch(d.resumo, /role de novo/);
+  }
+  assert.ok(vistas > 5);
+});
+
+test('toda arma sorteada tem descrição', () => {
+  for (const g of WEAPON_GROUPS) for (const nome of WEAPON_CATEGORIES[g.key]) {
+    assert.ok(DADOS.ARMAS_DESCRICAO[nome], nome);
+  }
+  for (let i = 0; i < 500; i++) assert.ok(gerarPeca({ tipo: 'arma', grupo: 'laminas' }, random).resumo);
+});
+
 test('escudos usam a própria coluna da Feitura', () => {
   const nomes = new Set(DADOS.NOTAVEIS.feituraEscudo.map((f) => f.nome));
   for (const x of ['Balístico', 'Espinhoso']) assert.ok(nomes.has(x));
@@ -332,7 +353,7 @@ test('armadura pesada: o 10 (escolha ou rerrole) rola de novo', () => {
 test('artigos das armas seguem as tabelas', async () => {
   const { withArticle } = await import('../docs/assets/geradores/nucleo/texto.js');
   const { ARMAS_FEMININAS } = await import('../docs/assets/geradores/dados/armaduras.js');
-  for (const nome of [...WEAPON_CATEGORIES.armas, 'Katar']) {
+  for (const nome of WEAPON_CATEGORIES.armas) {
     assert.equal(withArticle(nome), `${ARMAS_FEMININAS.has(nome) ? 'uma' : 'um'} ${nome}`);
   }
 });

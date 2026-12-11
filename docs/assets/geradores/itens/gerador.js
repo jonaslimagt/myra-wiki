@@ -5,6 +5,7 @@
 import { ARMAS_FEMININAS, PROTECOES, WEAPON_GROUPS, WIKI } from '../dados/armaduras.js';
 import {
   ALQUIMICOS,
+  ARMAS_DESCRICAO,
   BEBIDAS,
   BOLSAS,
   BUGIGANGAS,
@@ -118,6 +119,7 @@ function sortearArma(grupoKey, random) {
     etiqueta,
     nome,
     artigo: ARMAS_FEMININAS.has(nome) ? 'uma' : 'um',
+    resumo: ARMAS_DESCRICAO[nome],
     tabela: { nome: grupo.nome, wiki: grupo.wiki }
   };
 }
@@ -163,6 +165,8 @@ export function sortearBase({ tipo = 'qualquer', grupo = 'armas' } = {}, random 
 // Feituras que só saem em certas peças; nas outras, rola de novo.
 const DE_DISTANCIA = /^(Arma de fogo|Arma à distância|Besta)/;
 const SO_EM = { Telescópica: DE_DISTANCIA, Delicada: /^Armadura pesada/, Selada: /^Armadura pesada/ };
+// A Guarnecida só sai em armas corpo a corpo; a Baioneta está nas duas tabelas, mas é de fogo.
+const corpoACorpo = (tipo, nome) => WEAPON_CATEGORIES.armas_melee.includes(nome) && !DE_DISTANCIA.test(tipo);
 // Materiais que só saem em armas, ou só em armaduras e escudos.
 const MATERIAL_DE_ARMA = { 'osso de dragão': true, 'chifre de monstro': true, 'escamas de dragão': false };
 // "(só em armas à distância...)" é instrução de rolagem: não vai para a peça.
@@ -186,7 +190,7 @@ export function sortearNotavel(categoria, nivel, random = defaultRandom, tipo = 
   if (querFeitura) {
     const feituras =
       categoria === 'arma' ? NOTAVEIS.feituraArma : categoria === 'escudo' ? NOTAVEIS.feituraEscudo : NOTAVEIS.feituraArmadura;
-    const feitura = random.pick(feituras.filter((f) => !SO_EM[f.nome] || SO_EM[f.nome].test(tipo)));
+    const feitura = random.pick(feituras.filter((f) => !SO_EM[f.nome] || SO_EM[f.nome].test(tipo)).filter((f) => f.nome !== 'Guarnecida' || corpoACorpo(tipo, nome)));
     const incluida = feituras.find((f) => new RegExp(`^${INCLUI[feitura.nome]}$`).test(f.nome));
     if (incluida) detalhes.push({ rotulo: 'Feitura', ...incluida });
     detalhes.push({ rotulo: 'Feitura', ...resolverLinks(semInstrucao(feitura), random) });

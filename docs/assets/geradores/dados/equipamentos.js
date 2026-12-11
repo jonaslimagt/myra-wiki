@@ -21,7 +21,7 @@ export const WEAPON_CATEGORIES = {
     'Clava Cravejada', 'Corrente de Espinhos', 'Dardo e Corda', 'Escudo Leve', 'Escudo Pesado',
     'Espada Bastarda', 'Espada Canora', 'Espada Curta', 'Espada de Execução', 'Espada Longa',
     'Estilingue', 'Florete', 'Foice', 'Funda', 'Gadanho', 'Gancho', 'Garrucha', 'Gládio', 'Kanabo',
-    'Katana', 'Khanjar', 'Kopesh', 'Lança', 'Lança de Falange', 'Lança Montada', 'Lança-Chamas',
+    'Katana', 'Katar', 'Khanjar', 'Kopesh', 'Lança', 'Lança de Falange', 'Lança Montada', 'Lança-Chamas',
     'Maça', 'Maça de Guerra', 'Maça-Estrela', 'Machadinha', 'Machado Anão', 'Machado de Batalha',
     'Machado de Guerra', 'Machado de Haste', 'Machado de Lenha', 'Machado Táurico', 'Malho',
     'Mangual', 'Manopla', 'Marrão', 'Marreta', 'Martelo de Guerra', 'Martelo Longo',

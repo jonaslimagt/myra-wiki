@@ -315,6 +315,18 @@ def converter_notaveis(nota, limpar):
     }
 
 
+def converter_armas(nota, limpar):
+    """Descrições da Tabela Geral de Armas: {"Açoite": "chicote curto..."}."""
+    saida = {}
+    for cab, rows in tabelas(nota.secoes[0][2]):
+        for r in rows:
+            nome = limpar(r[1], com_links=True)[0]
+            # Uma linha pode valer por duas armas: "uma Adaga de Soco ou uma Katar".
+            for arma in re.split(r" ou (?=uma? )", nome):
+                saida[re.sub(r"^uma? ", "", arma)] = limpar(r[2], com_links=True)[0]
+    return saida
+
+
 # ---------------------------------------------------------------- páginas da Wiki
 
 def paginas_da_wiki(mkdocs):
@@ -371,13 +383,14 @@ def main():
         "TIPOS_DE_DANO": [x["nome"] for x in lista_simples(abrir("Tipos de Dano.md"), limpar, 1)],
         "PROPRIEDADES_CONSUMIVEIS": converter_consumiveis(abrir("Itens", "Propriedades de Consumíveis.md"), limpar),
         "PROPRIEDADES": converter_propriedades(abrir("Itens", "Quinquilharias.md"), limpar),
+        "ARMAS_DESCRICAO": converter_armas(abrir("Armas", "Tabela Geral de Armas.md"), limpar),
         "NOTAVEIS": converter_notaveis(abrir("Itens", "Armas e Armaduras Notáveis.md"), limpar),
     }
 
     # conferências: o tamanho de cada tabela tem que bater com o dado
     esperado = {"ENREDOS": 16, "ELENCO": 12, "AMEACAS": 16, "EVENTOS": 12, "LOCAIS": 20, "OBJETOS": 12,
                 "BUGIGANGAS": 80, "ITENS_DE_AVENTURA": 80, "VESTUARIO": 60, "BOLSAS": 21, "COMPONENTES": 40,
-                "SUPRIMENTOS": 30, "ALQUIMICOS": 20, "CULINARIOS": 24, "BEBIDAS": 8, "METAIS": 12, "ELEMENTOS": 6, "TIPOS_DE_DANO": 9,
+                "SUPRIMENTOS": 30, "ALQUIMICOS": 20, "CULINARIOS": 24, "BEBIDAS": 8, "METAIS": 12, "ELEMENTOS": 6, "TIPOS_DE_DANO": 9, "ARMAS_DESCRICAO": 101,
                 "PROPRIEDADES_CONSUMIVEIS": 30, "PROPRIEDADES": 100}
     erros = [f"{k}: {len(dados[k])} linhas, esperado {n}" for k, n in esperado.items() if len(dados[k]) != n]
     erros += [f"GANCHOS {k}: {len(v)}" for k, v in dados["GANCHOS"].items() if len(v) != 8]

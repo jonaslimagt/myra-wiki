@@ -78,7 +78,7 @@ As propriedades também servem para outros itens, como armas, armaduras e itens 
 | 54    | **Estrelada:** coberta pelas estrelas do céu de onde ela está                                                         |
 | 55    | **Chuvosa:** uma garoa fina cai sobre ela quando o portador está triste                                               |
 | 56    | **Líquida:** parece feita quase toda de água, e some quando mergulhada                                                |
-| 57    | **Absorvente:** bebe um líquido e o devolve quando o portador quiser                                                  |
+| 57    | **Recipiente:** pode armazenar um líquido e liberá-lo quando o portador quiser                                                  |
 | 58    | **Adesiva:** gruda as coisas em que é pressionada                                                                     |
 | 59    | **Gravitacional:** puxa os objetos soltos ao redor                                                                    |
 | 60    | **Peluda:** faz crescer uma barba cheia em quem a usa, de qualquer espécie                                            |

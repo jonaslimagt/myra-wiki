@@ -33,7 +33,7 @@ Como sugestão, uma peça de patamar Iniciante tem uma Feitura ou uma Propriedad
 | 17 | **Macabra:** assusta quem a vê | **Macabra:** assusta quem a vê | **Macabro:** assusta quem o vê |
 | 18 | **Quebrada:** partida, mas ainda guarda o que era; consertá-la é outra aventura | **Quebrada:** rachada, mas ainda guarda o que era; consertá-la é outra aventura | **Quebrado:** rachado, mas ainda guarda o que era; consertá-lo é outra aventura |
 | 19 | **De material raro:** role em Material | **De material raro:** role em Material | **De material raro:** role em Material |
-| 20 | **Guarnecida:** a guarda protege a mão e apara golpes | **Abafada:** não range nem tilinta | **Abafado:** não faz barulho quando leva um golpe |
+| 20 | **Guarnecida:** a guarda protege a mão e apara golpes (só em armas corpo a corpo; nas outras, role de novo) | **Abafada:** não range nem tilinta | **Abafado:** não faz barulho quando leva um golpe |
 
 ### Material
 
