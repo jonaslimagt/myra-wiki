@@ -51,10 +51,8 @@ const porNome = (lista, nome) => lista.find((x) => x.nome === nome);
 
 // ---------------------------------------------------------------- detalhes de cada tabela
 
-// Arma ou armadura notável, com a sugestão de patamar da nota Armas e Armaduras Notáveis:
-// Iniciante: Feitura ou Propriedade; Veterano: as duas; Campeão: + 1 Encanto; Lenda: + 2 Encantos.
 // Peça notável: a base vem da Tabela Geral de Armas ou de Armaduras (metade cada), e o
-// que a torna notável segue a sugestão de patamar (veja itens/gerador.js).
+// que a torna notável segue o patamar (veja itens/gerador.js).
 export function armaNotavel(patamar, random = defaultRandom) {
   const base = sortearBase({ tipo: 'qualquer' }, random);
   return {

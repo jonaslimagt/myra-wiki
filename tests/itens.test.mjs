@@ -60,21 +60,47 @@ test('proteção pela Tabela Geral cobre os quatro tipos', () => {
 });
 
 test('patamar define o que a peça notável tem', () => {
-  for (let i = 0; i < 200; i++) {
-    assert.equal(gerarPeca({ nivel: COMUM }, random).detalhes.length, 0);
-    const conta = (p, r) => p.detalhes.filter((d) => d.rotulo === r).length;
-    const lenda = gerarPeca({ nivel: 'Lenda' }, random);
-    assert.equal(conta(lenda, 'Encanto'), 2);
-    const indecisa = (p) => (p.detalhes.some((d) => d.nome === 'Indecisa') ? 2 : 0);
-    const atroz = (p) => {
-      const tem = p.detalhes.some((d) => ['Atroz', 'Sob medida'].includes(d.nome));
-      if (tem) assert.ok(p.detalhes.some((d) => ['Cruel', 'Ajustada', 'Ajustado'].includes(d.nome)));
-      return tem ? 1 : 0;
-    };
-    const vet = gerarPeca({ nivel: 'Veterano' }, random);
-    assert.equal(conta(vet, 'Feitura') + conta(vet, 'Propriedade'), 2 + indecisa(vet) + atroz(vet));
-    const ini = gerarPeca({ nivel: 'Iniciante' }, random);
-    assert.equal(conta(ini, 'Feitura') + conta(ini, 'Propriedade'), 1 + indecisa(ini) + atroz(ini));
+  const regra = { Comum: [0, 0, 0, 0], Iniciante: [1, 2, 0, 0], Veterano: [3, 4, 0, 0], Campeão: [3, 4, 1, 2], Lenda: [3, 4, 2, 3] };
+  for (const [nivel, [fMin, fMax, eMin, eMax]] of Object.entries(regra)) {
+    const vistos = { f: new Set(), e: new Set() };
+    for (let i = 0; i < 1500; i++) {
+      const p = i % 2 || nivel === COMUM ? gerarPeca({ nivel }, random) : armaNotavel(nivel, random);
+      const nomes = (...r) => p.detalhes.filter((d) => r.includes(d.rotulo)).map((d) => d.nome);
+      const f = nomes('Feitura', 'Material');
+      const e = nomes('Encanto');
+      const pr = nomes('Propriedade');
+      vistos.f.add(f.length);
+      vistos.e.add(e.length);
+      assert.ok(nomes('Material').length <= 1 && !f.some((x) => /material raro/i.test(x)));
+      for (const lista of [f, e, pr]) assert.equal(new Set(lista).size, lista.length, lista.join());
+      assert.equal(pr.length, pr[0] === 'Indecisa' ? 3 : 1);
+      if (f.some((x) => ['Atroz', 'Sob medida'].includes(x))) assert.ok(f.some((x) => /^(Cruel|Ajustad[ao])$/.test(x)));
+    }
+    assert.deepEqual([...vistos.f].sort(), [...new Set([fMin, fMax])], nivel);
+    assert.deepEqual([...vistos.e].sort(), [...new Set([eMin, eMax])], nivel);
+  }
+});
+
+test('resultados que não combinam não saem juntos', () => {
+  const N = DADOS.NOTAVEIS;
+  const tabelas = { arma: [N.feituraArma, N.encantoArma], armadura: [N.feituraArmadura, N.encantoArmadura], escudo: [N.feituraEscudo, N.encantoEscudo] };
+  assert.ok(N.naoCombina.length > 40);
+  for (const [peca, a, b] of N.naoCombina) {
+    const nomes = [...tabelas[peca], N.material].flat().map((x) => x.nome);
+    assert.ok(nomes.includes(a) && nomes.includes(b) && a !== b, `${peca}: ${a}, ${b}`);
+  }
+  for (let i = 0; i < 20000; i++) {
+    const p = i % 2 ? gerarPeca({ nivel: 'Lenda' }, random) : gerarPeca({ tipo: 'protecao', nivel: 'Campeão' }, random);
+    const nomes = p.detalhes.filter((d) => d.rotulo !== 'Propriedade').map((d) => d.nome.replace(/^de /, ''));
+    for (const [peca, a, b] of N.naoCombina) if (peca === p.categoria) assert.ok(!(nomes.includes(a) && nomes.includes(b)), `${a}, ${b}`);
+  }
+});
+
+test('materiais têm maiúscula, e a preposição, minúscula', () => {
+  for (const x of DADOS.NOTAVEIS.material) assert.match(x.nome, /^\p{Lu}[^ ]*( de)?( \p{Lu}[^ ]*)?$/u);
+  for (let i = 0; i < 3000; i++) {
+    const m = gerarPeca({ nivel: 'Veterano' }, random).detalhes.find((d) => d.rotulo === 'Material');
+    if (m) assert.match(m.nome, /^de \p{Lu}/u);
   }
 });
 
@@ -146,9 +172,9 @@ test('osso de dragão e chifre de monstro só em armas; escamas de dragão, só 
   for (let i = 0; i < 30000; i++) {
     const p = gerarPeca({ nivel: 'Veterano' }, random);
     const m = p.detalhes.find((d) => d.rotulo === 'Material');
-    if (!m || !['osso de dragão', 'chifre de monstro', 'escamas de dragão'].includes(m.nome)) continue;
+    if (!m || !['de Osso de Dragão', 'de Chifre de Monstro', 'de Escamas de Dragão'].includes(m.nome)) continue;
     vistos.add(m.nome);
-    assert.equal(p.categoria === 'arma', m.nome !== 'escamas de dragão');
+    assert.equal(p.categoria === 'arma', m.nome !== 'de Escamas de Dragão');
     assert.doesNotMatch(m.resumo, /role de novo/);
   }
   assert.equal(vistos.size, 3);
@@ -226,11 +252,10 @@ test('Lancinante, Magnífica e Energética valem por dois encantos', () => {
   for (let i = 0; i < 8000; i++) {
     const nivel = i % 2 ? 'Lenda' : 'Campeão';
     const nomes = gerarPeca({ tipo: 'arma', nivel }, random).detalhes.filter((d) => d.rotulo === 'Encanto').map((d) => d.nome);
-    assert.equal(nomes.length, nivel === 'Lenda' ? 2 : 1);
+    assert.ok(nomes.length <= (nivel === 'Lenda' ? 3 : 2));
     assert.equal(new Set(nomes).size, nomes.length);
     for (const n of nomes.filter((x) => par[x])) {
       vistos.add(n);
-      assert.equal(nivel, 'Lenda');
       assert.ok(nomes.includes(par[n]));
     }
   }
@@ -316,8 +341,8 @@ test('metal, bebida e elemento saem rolados', async () => {
     assert.doesNotMatch(r.nome, /de Metal$|^Bebi[bd]a$/);
   }
   assert.deepEqual([...PLACEHOLDERS.metal].sort(), [...DADOS.METAIS].sort());
-  const comum = DADOS.NOTAVEIS.material.find((x) => /metal comum/.test(x.nome));
-  for (let i = 0; i < 100; i++) assert.match(resolverLinks(comum, random).nome, /^(?!um |adamante|mitral|oricalco)\S+ comum, trabalhado/);
+  const comum = DADOS.NOTAVEIS.material.find((x) => x.nome === 'Metal Comum');
+  for (let i = 0; i < 100; i++) assert.match(resolverLinks(comum, random).nome, /^(?!Adamante|Mitral|Oricalco|Prata)\p{Lu}\S+ Comum$/u);
   const elemental = DADOS.NOTAVEIS.encantoEscudo.find((x) => x.nome === 'Elemental');
   assert.match(resolverLinks(elemental, random).resumo, /^protege de (fogo|gelo|ácido|eletricidade|luz|trevas|essência|dano psíquico|dano trovejante)$/);
 });

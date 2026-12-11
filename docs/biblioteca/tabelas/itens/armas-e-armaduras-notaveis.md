@@ -8,7 +8,17 @@ Para criar uma peça notável, escolha ou sorteie a base: uma arma na [Tabela Ge
 - **Encanto:** o poder que ela carrega, na tabela do tipo de peça: arma, armadura ou escudo. Elmos e outras peças usam a de armadura.
 - **Propriedade:** a história, o capricho ou a memória que a torna única. Role nas propriedades de [Quinquilharias](quinquilharias.md).
 
-Como sugestão, uma peça de patamar Iniciante tem uma Feitura ou uma Propriedade; de Veterano, as duas; de Campeão, também um Encanto; de Lenda, dois Encantos. Os encantos não têm números: cada sistema traduz como quiser.
+O patamar diz o que a peça tem, e cada um inclui o que veio antes:
+
+| Patamar | Propriedade | Feitura | Encanto |
+|---------|:-----------:|:-------:|:-------:|
+| Comum | 1 | – | – |
+| Iniciante | 1 | 1 ou 2 | – |
+| Veterano | 1 | 3 ou 4 | – |
+| Campeão | 1 | 3 ou 4 | 1 ou 2 |
+| Lenda | 1 | 3 ou 4 | 2 ou 3 |
+
+Não repita resultados na mesma peça: se sair um que ela já tem, ou que [não combina](#o-que-nao-combina) com ela, role de novo. O material raro conta como uma Feitura. Os encantos não têm números: cada sistema traduz como quiser.
 
 ### Feitura
 
@@ -41,36 +51,36 @@ Role 1d3 para o tema (1: metais e minerais; 2: elementos e energias; 3: criatura
 
 | 1d3 | 1d10 | Material |
 |:---:|:----:|----------|
-| 1 | 1 | ferro frio: forjado sem fogo; queima fadas e quebra encantos |
-| 1 | 2 | adamante: escuro e denso; a arma bate mais forte, a armadura absorve golpes |
-| 1 | 3 | mitral: prateado e leve; a arma acha os pontos vitais, a armadura quase não pesa |
-| 1 | 4 | aço damasco: receita secreta dos gnomos; a arma nunca perde o fio, a armadura nunca se parte |
-| 1 | 5 | prata: repele espíritos e mortos-vivos |
-| 1 | 6 | azougue: metal líquido e vivo; muda de forma a pedido do dono |
-| 1 | 7 | obsidiana: negra e afiada como navalha, mas lasca fácil |
-| 1 | 8 | vidro alquímico: vidro forjado, cristalino mas duro quanto o aço |
-| 1 | 9 | cavorita: mineral vindo do Éter Cósmico, capaz de dobrar a gravidade; a arma esmaga, a armadura flutua |
-| 1 | 10 | um [metal](../metais-aleatorios.md) comum, trabalhado como nunca se viu |
-| 2 | 1 | magmarita: lava que endureceu sem apagar; a arma queima, a armadura protege do frio |
-| 2 | 2 | gelo eterno: nunca derrete; a arma gela, a armadura protege do fogo |
-| 2 | 3 | vitríolo: cristal verde dos alquimistas; a arma corrói como ácido, a armadura resiste a ele |
-| 2 | 4 | oricalco: rosa-dourado, conduz e guarda a eletricidade; a arma dá choques, a armadura protege dos raios |
-| 2 | 5 | fulgurito: nascido de raios poderosos, guarda a força dos impactos; a arma a solta num estrondo, a armadura a engole |
-| 2 | 6 | ferro estelar: guarda o brilho das estrelas; a arma fere com luz, a armadura brilha no escuro |
-| 2 | 7 | prata negra: prata manchada de sangue antigo; a arma fere com trevas, a armadura some na escuridão |
-| 2 | 8 | almagema: fragmentos de alma vindos do Além cristalizados; a arma fere a mente, a armadura protege os pensamentos |
-| 2 | 9 | aetério: mana sólida; a arma fere com pura essência, a armadura resiste a ela |
-| 2 | 10 | flogisto: um construto de pura energia condensada; não tem peso e atravessa metal |
-| 3 | 1 | osso de dragão: fere com o elemento do dragão (só em armas; nas outras peças, role de novo) |
-| 3 | 2 | escamas de dragão: protegem do elemento do dragão (só em armaduras e escudos; em armas, role de novo) |
-| 3 | 3 | chifre de monstro: fura o que nenhuma lâmina fura (só em armas; nas outras peças, role de novo) |
-| 3 | 4 | marfim monstruoso: presas de uma fera, entalhadas com as suas caçadas; assusta os animais |
-| 3 | 5 | chifre de unicórnio: purifica venenos e maldições |
-| 3 | 6 | couraça de bulette: cava a terra como se fosse areia, e o ácido não a corrói |
-| 3 | 7 | couraça de kaiju: a arma vence qualquer resistência, a armadura aguenta o que derrubaria uma torre |
-| 3 | 8 | âmbar feérico: seiva cristalizada de árvores mágicas, como Yarandah, a Árvore Mãe; a arma não mata, adormece; a armadura cura aos poucos quem a veste |
-| 3 | 9 | madrepérola: move-se debaixo d'água como se fosse no ar |
-| 3 | 10 | pau-ferro: leve como madeira, duro como aço |
+| 1 | 1 | Ferro Frio: forjado sem fogo; queima fadas e quebra encantos |
+| 1 | 2 | Adamante: escuro e denso; a arma bate mais forte, a armadura absorve golpes |
+| 1 | 3 | Mitral: prateado e leve; a arma acha os pontos vitais, a armadura quase não pesa |
+| 1 | 4 | Aço Damasco: receita secreta dos gnomos; a arma nunca perde o fio, a armadura nunca se parte |
+| 1 | 5 | Prata: repele espíritos e mortos-vivos |
+| 1 | 6 | Azougue: metal líquido e vivo; muda de forma a pedido do dono |
+| 1 | 7 | Obsidiana: negra e afiada como navalha, mas lasca fácil |
+| 1 | 8 | Vidro Alquímico: vidro forjado, cristalino mas duro quanto o aço |
+| 1 | 9 | Cavorita: mineral vindo do Éter Cósmico, capaz de dobrar a gravidade; a arma esmaga, a armadura flutua |
+| 1 | 10 | [Metal](../metais-aleatorios.md) Comum: trabalhado como nunca se viu |
+| 2 | 1 | Magmarita: lava que endureceu sem apagar; a arma queima, a armadura protege do frio |
+| 2 | 2 | Gelo Eterno: nunca derrete; a arma gela, a armadura protege do fogo |
+| 2 | 3 | Vitríolo: cristal verde dos alquimistas; a arma corrói como ácido, a armadura resiste a ele |
+| 2 | 4 | Oricalco: rosa-dourado, conduz e guarda a eletricidade; a arma dá choques, a armadura protege dos raios |
+| 2 | 5 | Fulgurito: nascido de raios poderosos, guarda a força dos impactos; a arma a solta num estrondo, a armadura a engole |
+| 2 | 6 | Ferro Estelar: guarda o brilho das estrelas; a arma fere com luz, a armadura brilha no escuro |
+| 2 | 7 | Prata Negra: prata manchada de sangue antigo; a arma fere com trevas, a armadura some na escuridão |
+| 2 | 8 | Almagema: fragmentos de alma vindos do Além cristalizados; a arma fere a mente, a armadura protege os pensamentos |
+| 2 | 9 | Aetério: mana sólida; a arma fere com pura essência, a armadura resiste a ela |
+| 2 | 10 | Flogisto: um construto de pura energia condensada; não tem peso e atravessa metal |
+| 3 | 1 | Osso de Dragão: fere com o elemento do dragão (só em armas; nas outras peças, role de novo) |
+| 3 | 2 | Escamas de Dragão: protegem do elemento do dragão (só em armaduras e escudos; em armas, role de novo) |
+| 3 | 3 | Chifre de Monstro: fura o que nenhuma lâmina fura (só em armas; nas outras peças, role de novo) |
+| 3 | 4 | Marfim Monstruoso: presas de uma fera, entalhadas com as suas caçadas; assusta os animais |
+| 3 | 5 | Chifre de Unicórnio: purifica venenos e maldições |
+| 3 | 6 | Couraça de Bulette: cava a terra como se fosse areia, e o ácido não a corrói |
+| 3 | 7 | Couraça de Kaiju: a arma vence qualquer resistência, a armadura aguenta o que derrubaria uma torre |
+| 3 | 8 | Âmbar Feérico: seiva cristalizada de árvores mágicas, como Yarandah, a Árvore Mãe; a arma não mata, adormece; a armadura cura aos poucos quem a veste |
+| 3 | 9 | Madrepérola: move-se debaixo d'água como se fosse no ar |
+| 3 | 10 | Pau-Ferro: leve como madeira, duro como aço |
 
 ### Encanto de arma
 
@@ -210,3 +220,33 @@ Role 1d2 e 1d20.
 | 18 | **Gárgula:** o rosto gravado nele ganha vida e morde |
 | 19 | **Muralha:** ergue um enorme muro de energia que dá cobertura aos aliados |
 | 20 | **Espelho:** mostra o que está atrás de quem o empunha |
+
+### O que não combina
+
+Alguns resultados se contradizem. Se sair um que não combina com o que a peça já tem, role de novo.
+
+| Peça | Resultado | Não sai com |
+|------|-----------|-------------|
+| Arma | Discreta | Cerimonial, Luminosa, Macabra, Alvorada, Cantante, Cristalina, Horrenda |
+| Arma | Amaldiçoada | Sagrada, Chifre de Unicórnio |
+| Arma | Sagrada | Profana, Tumular, Prata Negra |
+| Arma | Alvorada | Profana, Sombria, Tumular, Prata Negra |
+| Arma | Sombria | Luminosa, Cristalina, Ferro Estelar |
+| Arma | Flamejante | Congelante, Gelo Eterno |
+| Arma | Congelante | Magmarita |
+| Arma | Silenciosa | Cantante, Rompante |
+| Arma | Piedosa | Assassina, Lancinante, Sanguinária, Sepulcral, Vorpal |
+| Arma | Âmbar Feérico | Assassina, Lancinante, Sanguinária, Vorpal |
+| Arma | Maciça | Flogisto |
+| Armadura | Discreta | Cerimonial, Espinhosa, Lustrosa, Macabra, Reforçada, Assustadora, Hipnótica, Reluzente, Sulfúrica |
+| Armadura | Reforçada | Delicada |
+| Armadura | Amaldiçoada | Abençoada, Chifre de Unicórnio |
+| Armadura | Abençoada | Fantasmagórica, Prata Negra |
+| Armadura | Opaca | Cerimonial, Lustrosa, Esmérica, Luminescente, Reluzente |
+| Armadura | Sombria | Lustrosa, Reluzente, Zelosa, Ferro Estelar |
+| Armadura | Fantasmagórica | Lustrosa, Reluzente, Ferro Estelar |
+| Armadura | Enraizada | Acrobática, Alada |
+| Escudo | Discreto | Cerimonial, Espinhoso, Lustroso, Macabro, Reforçado, Assustador, Reluzente |
+| Escudo | Amaldiçoado | Abençoado, Chifre de Unicórnio |
+| Escudo | Abençoado | Prata Negra |
+| Escudo | Enraizado | Animado |

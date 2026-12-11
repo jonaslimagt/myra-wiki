@@ -127,16 +127,14 @@ test('rolar de novo: só a parte pedida muda', () => {
   assert.equal(c.gancho.nome, a.gancho.nome);
 });
 
-test('armas notáveis seguem a sugestão de patamar', () => {
+test('armas notáveis seguem o patamar', () => {
+  const conta = (p, ...r) => p.detalhes.filter((d) => r.includes(d.rotulo)).length;
   for (let i = 0; i < 200; i++) {
-    const lenda = armaNotavel('Lenda', random);
-    assert.equal(lenda.detalhes.filter((d) => d.rotulo === 'Encanto').length, 2);
-    const campeao = armaNotavel('Campeão', random);
-    assert.equal(campeao.detalhes.filter((d) => d.rotulo === 'Encanto').length, 1);
+    assert.ok([2, 3].includes(conta(armaNotavel('Lenda', random), 'Encanto')));
+    assert.ok([1, 2].includes(conta(armaNotavel('Campeão', random), 'Encanto')));
     const iniciante = armaNotavel('Iniciante', random);
-    // A Atroz e a Indecisa rendem mais de uma linha do mesmo tipo.
-    const n = new Set(iniciante.detalhes.map((d) => d.rotulo).filter((r) => ['Feitura', 'Propriedade'].includes(r))).size;
-    assert.equal(n, 1);
+    assert.ok([1, 2].includes(conta(iniciante, 'Feitura', 'Material')));
+    assert.ok(conta(iniciante, 'Propriedade') > 0);
   }
 });
 

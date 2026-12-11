@@ -312,6 +312,12 @@ def converter_notaveis(nota, limpar):
         "encantoArma": coluna("Encanto de arma", 2),
         "encantoArmadura": coluna("Encanto de armadura", 2),
         "encantoEscudo": coluna("Encanto de escudo", 1),
+        # Pares que não saem na mesma peça: [tipo de peça, resultado, resultado].
+        "naoCombina": [
+            [limpar(r[0], com_links=True)[0].lower(), limpar(r[1], com_links=True)[0], outro.strip()]
+            for r in tabelas(nota.secao("O que não combina"))[0][1]
+            for outro in limpar(r[2], com_links=True)[0].split(",")
+        ],
     }
 
 

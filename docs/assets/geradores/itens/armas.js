@@ -25,10 +25,10 @@ function controlesHTML() {
       <div class="control-row">
         <select id="gear-nivel" class="form-select">
           ${option('random', 'Aleatório (Iniciante a Lenda)')}
-          ${NIVEIS.map((n) => option(n, n === COMUM ? 'Comum (só a peça)' : n)).join('')}
+          ${NIVEIS.map((n) => option(n, n)).join('')}
         </select>
       </div>
-      <span class="attribute-helper-text">Iniciante: Feitura ou Propriedade. Veterano: as duas. Campeão: mais um Encanto. Lenda: dois Encantos.</span>
+      <span class="attribute-helper-text">Toda peça tem uma Propriedade. Iniciante: mais 1 ou 2 Feituras. Veterano: 3 ou 4. Campeão: mais 1 ou 2 Encantos. Lenda: 2 ou 3.</span>
     </div>
     <div class="control-group">
       <h3>${ico('engrenagem')} Opções</h3>

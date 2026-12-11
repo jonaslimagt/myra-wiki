@@ -56,8 +56,8 @@ export function resolverLinks(item, random = defaultRandom) {
   const links = (item.links || []).map((l) => {
     let lista = TABELAS_DE_LINK[l.wiki];
     if (!lista) return l;
-    // "um metal comum" não pode ser um dos materiais raros (adamante, mitral...).
-    if (/metal comum/.test(nome)) lista = lista.filter((m) => !NOTAVEIS.material.some((x) => x.nome === m));
+    // O "Metal Comum" não pode ser um dos materiais raros (adamante, mitral...).
+    if (/^metal comum$/i.test(nome)) lista = lista.filter((m) => !NOTAVEIS.material.some((x) => x.nome.toLowerCase() === m));
     const sorteado = random.pick(lista);
     const texto = /^\p{Lu}/u.test(l.texto) ? capitalizar(sorteado) : sorteado;
     const trecho = new RegExp(`(?<![\\p{L}])(?:um )?${l.texto}(?![\\p{L}])`, 'u');
@@ -160,15 +160,22 @@ export function sortearBase({ tipo = 'qualquer', grupo = 'armas' } = {}, random 
 
 // ---------------------------------------------------------------- o que a torna notável
 
-// Sugestão da nota Armas e Armaduras Notáveis: Iniciante tem Feitura ou Propriedade;
-// Veterano, as duas; Campeão, também um Encanto; Lenda, dois Encantos.
+// O que cada patamar dá, como na nota Armas e Armaduras Notáveis: toda peça tem uma Propriedade;
+// aqui, quantas Feituras (melhorias) e quantos Encantos, de [mínimo, máximo].
+const POR_PATAMAR = {
+  [COMUM]: { feituras: [0, 0], encantos: [0, 0] },
+  Iniciante: { feituras: [1, 2], encantos: [0, 0] },
+  Veterano: { feituras: [3, 4], encantos: [0, 0] },
+  'Campeão': { feituras: [3, 4], encantos: [1, 2] },
+  Lenda: { feituras: [3, 4], encantos: [2, 3] }
+};
 // Feituras que só saem em certas peças; nas outras, rola de novo.
 const DE_DISTANCIA = /^(Arma de fogo|Arma à distância|Besta)/;
 const SO_EM = { Telescópica: DE_DISTANCIA, Delicada: /^Armadura pesada/, Selada: /^Armadura pesada/ };
 // A Guarnecida só sai em armas corpo a corpo; a Baioneta está nas duas tabelas, mas é de fogo.
 const corpoACorpo = (tipo, nome) => WEAPON_CATEGORIES.armas_melee.includes(nome) && !DE_DISTANCIA.test(tipo);
 // Materiais que só saem em armas, ou só em armaduras e escudos.
-const MATERIAL_DE_ARMA = { 'osso de dragão': true, 'chifre de monstro': true, 'escamas de dragão': false };
+const MATERIAL_DE_ARMA = { 'Osso de Dragão': true, 'Chifre de Monstro': true, 'Escamas de Dragão': false };
 // "(só em armas à distância...)" é instrução de rolagem: não vai para a peça.
 const semInstrucao = ({ resumo, ...item }) => ({ ...item, ...(resumo && { resumo: resumo.replace(/ \(só em .+\)$/, '') }) });
 // Feituras que valem por duas rolagens: a peça leva também a outra.
@@ -178,43 +185,56 @@ const ENCANTO_INCLUI = { Lancinante: 'Dilacerante', Magnífica: 'Formidável', E
 // A Vorpal só sai em armas de corte de lâmina longa: espadas, foices, machados...
 const LAMINA_LONGA = /^(Alabarda|Cimitarra|Espada|Foice|Gadanho|Gládio|Katana|Kopesh|Machado|Montante|Sabre|Wakizashi)\b/;
 
+// Pares que se contradizem ("O que não combina", na nota): não saem na mesma peça.
+function combinam(categoria, a, b) {
+  return !NOTAVEIS.naoCombina.some(([peca, x, y]) => peca === categoria && ((x === a && y === b) || (x === b && y === a)));
+}
+
+// Sorteia `total` itens diferentes da tabela, que combinem entre si e com os `antes` (nomes). Os que valem por dois trazem o incluído junto, e só
+// saem se os dois couberem e o incluído ainda não tiver saído.
+function sortearSemRepetir(tabela, total, inclui, categoria, antes, random) {
+  const sorteados = [];
+  const par = (item) => inclui[item.nome] && tabela.find((x) => new RegExp(`^${inclui[item.nome]}$`).test(x.nome));
+  const cabe = (x) => [...antes, ...sorteados.map((s) => s.nome)].every((n) => combinam(categoria, n, x.nome));
+  while (sorteados.length < total) {
+    const item = random.pick(
+      tabela.filter((x) => !sorteados.includes(x) && cabe(x) && (!par(x) || cabe(par(x))) && (!par(x) || (total - sorteados.length > 1 && !sorteados.includes(par(x)))))
+    );
+    sorteados.push(...(par(item) ? [par(item), item] : [item]));
+  }
+  return sorteados;
+}
+
 // `tipo` é a etiqueta da peça ("Armadura pesada", "Arma de fogo leve"...) e `nome`, o nome dela.
 export function sortearNotavel(categoria, nivel, random = defaultRandom, tipo = '', nome = '') {
-  const n = PATAMARES.indexOf(nivel);
-  if (n < 0) return [];
-  const querFeitura = n > 0 || random.chance(0.5);
-  const querPropriedade = n > 0 || !querFeitura;
-  const encantos = n >= 3 ? 2 : n === 2 ? 1 : 0;
-
+  const patamar = POR_PATAMAR[nivel];
+  if (!patamar) return [];
   const detalhes = [];
-  if (querFeitura) {
-    const feituras =
-      categoria === 'arma' ? NOTAVEIS.feituraArma : categoria === 'escudo' ? NOTAVEIS.feituraEscudo : NOTAVEIS.feituraArmadura;
-    const feitura = random.pick(feituras.filter((f) => !SO_EM[f.nome] || SO_EM[f.nome].test(tipo)).filter((f) => f.nome !== 'Guarnecida' || corpoACorpo(tipo, nome)));
-    const incluida = feituras.find((f) => new RegExp(`^${INCLUI[feitura.nome]}$`).test(f.nome));
-    if (incluida) detalhes.push({ rotulo: 'Feitura', ...incluida });
-    detalhes.push({ rotulo: 'Feitura', ...resolverLinks(semInstrucao(feitura), random) });
+
+  const feituras = { arma: NOTAVEIS.feituraArma, escudo: NOTAVEIS.feituraEscudo }[categoria] || NOTAVEIS.feituraArmadura;
+  const servem = feituras.filter((f) => (!SO_EM[f.nome] || SO_EM[f.nome].test(tipo)) && (f.nome !== 'Guarnecida' || corpoACorpo(tipo, nome)));
+  const sorteadas = sortearSemRepetir(servem, random.int(...patamar.feituras), INCLUI, categoria, [], random);
+  const nomes = sorteadas.map((f) => f.nome);
+  for (const feitura of sorteadas) {
     if (/material raro/i.test(feitura.nome)) {
-      const materiais = NOTAVEIS.material.filter((m) => (MATERIAL_DE_ARMA[m.nome] ?? categoria === 'arma') === (categoria === 'arma'));
-      detalhes.push({ rotulo: 'Material', ...resolverLinks(semInstrucao(random.pick(materiais)), random) });
-    }
+      // "De material raro" dá lugar ao material sorteado: "de Oricalco".
+      const materiais = NOTAVEIS.material.filter((m) => (MATERIAL_DE_ARMA[m.nome] ?? categoria === 'arma') === (categoria === 'arma') && nomes.every((n) => combinam(categoria, n, m.nome)));
+      const sorteado = random.pick(materiais);
+      nomes.push(sorteado.nome);
+      const material = resolverLinks(semInstrucao(sorteado), random);
+      detalhes.push({ rotulo: 'Material', ...material, nome: `de ${material.nome}` });
+    } else detalhes.push({ rotulo: 'Feitura', ...resolverLinks(semInstrucao(feitura), random) });
   }
-  const tabela =
-    categoria === 'arma' ? NOTAVEIS.encantoArma : categoria === 'escudo' ? NOTAVEIS.encantoEscudo : NOTAVEIS.encantoArmadura;
-  // Os que valem por dois só saem se ainda couberem dois.
-  const sorteados = [];
-  while (sorteados.length < encantos) {
-    const cabem = encantos - sorteados.length;
-    const encanto = random.pick(tabela.filter((e) => !sorteados.includes(e) && (cabem > 1 || !ENCANTO_INCLUI[e.nome]) && (e.nome !== 'Vorpal' || LAMINA_LONGA.test(nome))));
-    const incluido = tabela.find((e) => e.nome === ENCANTO_INCLUI[encanto.nome]);
-    sorteados.push(...(incluido ? [incluido, encanto] : [encanto]));
+
+  const encantos = { arma: NOTAVEIS.encantoArma, escudo: NOTAVEIS.encantoEscudo }[categoria] || NOTAVEIS.encantoArmadura;
+  const cabem = encantos.filter((e) => e.nome !== 'Vorpal' || LAMINA_LONGA.test(nome));
+  for (const encanto of sortearSemRepetir(cabem, random.int(...patamar.encantos), ENCANTO_INCLUI, categoria, nomes, random)) {
+    detalhes.push({ rotulo: 'Encanto', ...resolverLinks(semInstrucao(encanto), random) });
   }
-  for (const encanto of sorteados) detalhes.push({ rotulo: 'Encanto', ...resolverLinks(semInstrucao(encanto), random) });
+
   // As propriedades são as mesmas das Quinquilharias; a Indecisa já vem com as suas duas.
-  if (querPropriedade) {
-    const { propriedade, duas = [] } = rolarPropriedade(PROPRIEDADES, random);
-    for (const p of [propriedade, ...duas]) detalhes.push({ rotulo: 'Propriedade', ...p });
-  }
+  const { propriedade, duas = [] } = rolarPropriedade(PROPRIEDADES, random);
+  for (const p of [propriedade, ...duas]) detalhes.push({ rotulo: 'Propriedade', ...p });
   return detalhes;
 }
 

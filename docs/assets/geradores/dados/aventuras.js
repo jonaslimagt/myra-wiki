@@ -6209,128 +6209,129 @@ export const NOTAVEIS = {
  ],
  "material": [
   {
-   "nome": "ferro frio",
+   "nome": "Ferro Frio",
    "resumo": "forjado sem fogo; queima fadas e quebra encantos"
   },
   {
-   "nome": "adamante",
+   "nome": "Adamante",
    "resumo": "escuro e denso; a arma bate mais forte, a armadura absorve golpes"
   },
   {
-   "nome": "mitral",
+   "nome": "Mitral",
    "resumo": "prateado e leve; a arma acha os pontos vitais, a armadura quase não pesa"
   },
   {
-   "nome": "aço damasco",
+   "nome": "Aço Damasco",
    "resumo": "receita secreta dos gnomos; a arma nunca perde o fio, a armadura nunca se parte"
   },
   {
-   "nome": "prata",
+   "nome": "Prata",
    "resumo": "repele espíritos e mortos-vivos"
   },
   {
-   "nome": "azougue",
+   "nome": "Azougue",
    "resumo": "metal líquido e vivo; muda de forma a pedido do dono"
   },
   {
-   "nome": "obsidiana",
+   "nome": "Obsidiana",
    "resumo": "negra e afiada como navalha, mas lasca fácil"
   },
   {
-   "nome": "vidro alquímico",
+   "nome": "Vidro Alquímico",
    "resumo": "vidro forjado, cristalino mas duro quanto o aço"
   },
   {
-   "nome": "cavorita",
+   "nome": "Cavorita",
    "resumo": "mineral vindo do Éter Cósmico, capaz de dobrar a gravidade; a arma esmaga, a armadura flutua"
   },
   {
-   "nome": "um metal comum, trabalhado como nunca se viu",
+   "nome": "Metal Comum",
+   "resumo": "trabalhado como nunca se viu",
    "links": [
     {
-     "texto": "metal",
+     "texto": "Metal",
      "wiki": "biblioteca/tabelas/metais-aleatorios.md"
     }
    ]
   },
   {
-   "nome": "magmarita",
+   "nome": "Magmarita",
    "resumo": "lava que endureceu sem apagar; a arma queima, a armadura protege do frio"
   },
   {
-   "nome": "gelo eterno",
+   "nome": "Gelo Eterno",
    "resumo": "nunca derrete; a arma gela, a armadura protege do fogo"
   },
   {
-   "nome": "vitríolo",
+   "nome": "Vitríolo",
    "resumo": "cristal verde dos alquimistas; a arma corrói como ácido, a armadura resiste a ele"
   },
   {
-   "nome": "oricalco",
+   "nome": "Oricalco",
    "resumo": "rosa-dourado, conduz e guarda a eletricidade; a arma dá choques, a armadura protege dos raios"
   },
   {
-   "nome": "fulgurito",
+   "nome": "Fulgurito",
    "resumo": "nascido de raios poderosos, guarda a força dos impactos; a arma a solta num estrondo, a armadura a engole"
   },
   {
-   "nome": "ferro estelar",
+   "nome": "Ferro Estelar",
    "resumo": "guarda o brilho das estrelas; a arma fere com luz, a armadura brilha no escuro"
   },
   {
-   "nome": "prata negra",
+   "nome": "Prata Negra",
    "resumo": "prata manchada de sangue antigo; a arma fere com trevas, a armadura some na escuridão"
   },
   {
-   "nome": "almagema",
+   "nome": "Almagema",
    "resumo": "fragmentos de alma vindos do Além cristalizados; a arma fere a mente, a armadura protege os pensamentos"
   },
   {
-   "nome": "aetério",
+   "nome": "Aetério",
    "resumo": "mana sólida; a arma fere com pura essência, a armadura resiste a ela"
   },
   {
-   "nome": "flogisto",
+   "nome": "Flogisto",
    "resumo": "um construto de pura energia condensada; não tem peso e atravessa metal"
   },
   {
-   "nome": "osso de dragão",
+   "nome": "Osso de Dragão",
    "resumo": "fere com o elemento do dragão (só em armas; nas outras peças, role de novo)"
   },
   {
-   "nome": "escamas de dragão",
+   "nome": "Escamas de Dragão",
    "resumo": "protegem do elemento do dragão (só em armaduras e escudos; em armas, role de novo)"
   },
   {
-   "nome": "chifre de monstro",
+   "nome": "Chifre de Monstro",
    "resumo": "fura o que nenhuma lâmina fura (só em armas; nas outras peças, role de novo)"
   },
   {
-   "nome": "marfim monstruoso",
+   "nome": "Marfim Monstruoso",
    "resumo": "presas de uma fera, entalhadas com as suas caçadas; assusta os animais"
   },
   {
-   "nome": "chifre de unicórnio",
+   "nome": "Chifre de Unicórnio",
    "resumo": "purifica venenos e maldições"
   },
   {
-   "nome": "couraça de bulette",
+   "nome": "Couraça de Bulette",
    "resumo": "cava a terra como se fosse areia, e o ácido não a corrói"
   },
   {
-   "nome": "couraça de kaiju",
+   "nome": "Couraça de Kaiju",
    "resumo": "a arma vence qualquer resistência, a armadura aguenta o que derrubaria uma torre"
   },
   {
-   "nome": "âmbar feérico",
+   "nome": "Âmbar Feérico",
    "resumo": "seiva cristalizada de árvores mágicas, como Yarandah, a Árvore Mãe; a arma não mata, adormece; a armadura cura aos poucos quem a veste"
   },
   {
-   "nome": "madrepérola",
+   "nome": "Madrepérola",
    "resumo": "move-se debaixo d'água como se fosse no ar"
   },
   {
-   "nome": "pau-ferro",
+   "nome": "Pau-Ferro",
    "resumo": "leve como madeira, duro como aço"
   }
  ],
@@ -6837,6 +6838,373 @@ export const NOTAVEIS = {
    "nome": "Espelho",
    "resumo": "mostra o que está atrás de quem o empunha"
   }
+ ],
+ "naoCombina": [
+  [
+   "arma",
+   "Discreta",
+   "Cerimonial"
+  ],
+  [
+   "arma",
+   "Discreta",
+   "Luminosa"
+  ],
+  [
+   "arma",
+   "Discreta",
+   "Macabra"
+  ],
+  [
+   "arma",
+   "Discreta",
+   "Alvorada"
+  ],
+  [
+   "arma",
+   "Discreta",
+   "Cantante"
+  ],
+  [
+   "arma",
+   "Discreta",
+   "Cristalina"
+  ],
+  [
+   "arma",
+   "Discreta",
+   "Horrenda"
+  ],
+  [
+   "arma",
+   "Amaldiçoada",
+   "Sagrada"
+  ],
+  [
+   "arma",
+   "Amaldiçoada",
+   "Chifre de Unicórnio"
+  ],
+  [
+   "arma",
+   "Sagrada",
+   "Profana"
+  ],
+  [
+   "arma",
+   "Sagrada",
+   "Tumular"
+  ],
+  [
+   "arma",
+   "Sagrada",
+   "Prata Negra"
+  ],
+  [
+   "arma",
+   "Alvorada",
+   "Profana"
+  ],
+  [
+   "arma",
+   "Alvorada",
+   "Sombria"
+  ],
+  [
+   "arma",
+   "Alvorada",
+   "Tumular"
+  ],
+  [
+   "arma",
+   "Alvorada",
+   "Prata Negra"
+  ],
+  [
+   "arma",
+   "Sombria",
+   "Luminosa"
+  ],
+  [
+   "arma",
+   "Sombria",
+   "Cristalina"
+  ],
+  [
+   "arma",
+   "Sombria",
+   "Ferro Estelar"
+  ],
+  [
+   "arma",
+   "Flamejante",
+   "Congelante"
+  ],
+  [
+   "arma",
+   "Flamejante",
+   "Gelo Eterno"
+  ],
+  [
+   "arma",
+   "Congelante",
+   "Magmarita"
+  ],
+  [
+   "arma",
+   "Silenciosa",
+   "Cantante"
+  ],
+  [
+   "arma",
+   "Silenciosa",
+   "Rompante"
+  ],
+  [
+   "arma",
+   "Piedosa",
+   "Assassina"
+  ],
+  [
+   "arma",
+   "Piedosa",
+   "Lancinante"
+  ],
+  [
+   "arma",
+   "Piedosa",
+   "Sanguinária"
+  ],
+  [
+   "arma",
+   "Piedosa",
+   "Sepulcral"
+  ],
+  [
+   "arma",
+   "Piedosa",
+   "Vorpal"
+  ],
+  [
+   "arma",
+   "Âmbar Feérico",
+   "Assassina"
+  ],
+  [
+   "arma",
+   "Âmbar Feérico",
+   "Lancinante"
+  ],
+  [
+   "arma",
+   "Âmbar Feérico",
+   "Sanguinária"
+  ],
+  [
+   "arma",
+   "Âmbar Feérico",
+   "Vorpal"
+  ],
+  [
+   "arma",
+   "Maciça",
+   "Flogisto"
+  ],
+  [
+   "armadura",
+   "Discreta",
+   "Cerimonial"
+  ],
+  [
+   "armadura",
+   "Discreta",
+   "Espinhosa"
+  ],
+  [
+   "armadura",
+   "Discreta",
+   "Lustrosa"
+  ],
+  [
+   "armadura",
+   "Discreta",
+   "Macabra"
+  ],
+  [
+   "armadura",
+   "Discreta",
+   "Reforçada"
+  ],
+  [
+   "armadura",
+   "Discreta",
+   "Assustadora"
+  ],
+  [
+   "armadura",
+   "Discreta",
+   "Hipnótica"
+  ],
+  [
+   "armadura",
+   "Discreta",
+   "Reluzente"
+  ],
+  [
+   "armadura",
+   "Discreta",
+   "Sulfúrica"
+  ],
+  [
+   "armadura",
+   "Reforçada",
+   "Delicada"
+  ],
+  [
+   "armadura",
+   "Amaldiçoada",
+   "Abençoada"
+  ],
+  [
+   "armadura",
+   "Amaldiçoada",
+   "Chifre de Unicórnio"
+  ],
+  [
+   "armadura",
+   "Abençoada",
+   "Fantasmagórica"
+  ],
+  [
+   "armadura",
+   "Abençoada",
+   "Prata Negra"
+  ],
+  [
+   "armadura",
+   "Opaca",
+   "Cerimonial"
+  ],
+  [
+   "armadura",
+   "Opaca",
+   "Lustrosa"
+  ],
+  [
+   "armadura",
+   "Opaca",
+   "Esmérica"
+  ],
+  [
+   "armadura",
+   "Opaca",
+   "Luminescente"
+  ],
+  [
+   "armadura",
+   "Opaca",
+   "Reluzente"
+  ],
+  [
+   "armadura",
+   "Sombria",
+   "Lustrosa"
+  ],
+  [
+   "armadura",
+   "Sombria",
+   "Reluzente"
+  ],
+  [
+   "armadura",
+   "Sombria",
+   "Zelosa"
+  ],
+  [
+   "armadura",
+   "Sombria",
+   "Ferro Estelar"
+  ],
+  [
+   "armadura",
+   "Fantasmagórica",
+   "Lustrosa"
+  ],
+  [
+   "armadura",
+   "Fantasmagórica",
+   "Reluzente"
+  ],
+  [
+   "armadura",
+   "Fantasmagórica",
+   "Ferro Estelar"
+  ],
+  [
+   "armadura",
+   "Enraizada",
+   "Acrobática"
+  ],
+  [
+   "armadura",
+   "Enraizada",
+   "Alada"
+  ],
+  [
+   "escudo",
+   "Discreto",
+   "Cerimonial"
+  ],
+  [
+   "escudo",
+   "Discreto",
+   "Espinhoso"
+  ],
+  [
+   "escudo",
+   "Discreto",
+   "Lustroso"
+  ],
+  [
+   "escudo",
+   "Discreto",
+   "Macabro"
+  ],
+  [
+   "escudo",
+   "Discreto",
+   "Reforçado"
+  ],
+  [
+   "escudo",
+   "Discreto",
+   "Assustador"
+  ],
+  [
+   "escudo",
+   "Discreto",
+   "Reluzente"
+  ],
+  [
+   "escudo",
+   "Amaldiçoado",
+   "Abençoado"
+  ],
+  [
+   "escudo",
+   "Amaldiçoado",
+   "Chifre de Unicórnio"
+  ],
+  [
+   "escudo",
+   "Abençoado",
+   "Prata Negra"
+  ],
+  [
+   "escudo",
+   "Enraizado",
+   "Animado"
+  ]
  ]
 };
 
