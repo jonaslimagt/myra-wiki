@@ -182,9 +182,9 @@ export const HABITATS = [
     anchor: 'planar',
     examples: {
       Iniciante: ['um círculo de cogumelos', 'um reflexo que mostra outro lugar'],
-      Veterano: ['encruzilhada feérica', 'um Rasgo para um plano elemental'],
+      Veterano: ['encruzilhada feérica', 'um Rasgo para o Plano Elemental'],
       Campeão: ['uma corte da Feéria', 'as fronteiras de Averno ou dos Elísios'],
-      Lenda: ['Celestia', 'o coração de um plano elemental', 'o domínio de um Arconte']
+      Lenda: ['Celestia', 'o coração de um domínio do Plano Elemental', 'o domínio de um Arconte']
     },
     hints: ['Feérico', 'Celestial', 'Ínfero', 'Abissal', 'Etéreo', 'Extraplanar', 'Cósmico', 'Anômalo', 'Onírico', 'Geométrico', 'Ilusório', 'Radiante', 'Sombrio', 'Psiônico']
   }

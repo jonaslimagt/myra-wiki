@@ -68,7 +68,7 @@ export const SPECIES = {
           { value: 'Possui quatro olhos, ao invés de dois.', short: 'quatro olhos' },
           { value: 'Suas escleras são totalmente negras ou outro tom estranho para os outros.', short: 'escleras negras' },
           { value: 'Seu tom de pele é bem diferente do habitual: azul, vermelho, branco etc.', short: 'cor incomum' },
-          { value: 'Inscritos em uma língua exótica, como Celestial ou Infernal, recobrem seu corpo.', short: 'inscrições pelo corpo' },
+          { value: 'Inscritos em uma língua exótica, como Celestial ou Leteu, recobrem seu corpo.', short: 'inscrições pelo corpo' },
           { value: 'Possui chifres, quantos quiser.', short: 'chifres' },
           { value: 'Possui dois polegares em cada mão.', short: 'polidactilia' },
           { value: 'Seu porte físico é maior e mais largo que o normal.', short: 'porte avantajado' },

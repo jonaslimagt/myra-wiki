@@ -1202,12 +1202,12 @@ export const AMEACAS = [
  {
   "nome": "Perigos Elementais",
   "resumo": "A fúria dos elementos e o que vem dos seus planos",
-  "descricao": "A fúria dos elementos e o que vem dos seus planos: elementais, gênios, Rasgos para planos elementais e a própria natureza em fúria.",
+  "descricao": "A fúria dos elementos e o que vem do seu plano: elementais, gênios, Rasgos para o Plano Elemental e a própria natureza em fúria.",
   "exemplos": {
    "Iniciante": "Elemental menor zombeteiro, avalanche, tempestade de areia",
-   "Veterano": "Elemental grande, tempestade em alto-mar, um Rasgo para um plano elemental",
+   "Veterano": "Elemental grande, tempestade em alto-mar, um Rasgo para o Plano Elemental",
    "Campeão": "Gênio, erupção, um mar revolto que não acalma",
-   "Lenda": "Elemental ancião, um senhor dos gênios, um plano elemental derramando-se no mundo"
+   "Lenda": "Elemental ancião, um senhor dos gênios, o Plano Elemental derramando-se no mundo"
   },
   "wiki": "biblioteca/tabelas/aventuras/ameacas.md#perigos-elementais"
  },
@@ -2446,13 +2446,13 @@ export const LOCAIS = [
  },
  {
   "nome": "Planar",
-  "resumo": "Outros planos: a Feéria, os elementais, Averno, os Elísios, Celestia",
-  "descricao": "Outros planos: a Feéria, os planos elementais, Averno, os Elísios, Celestia. Chegar é difícil; voltar, mais ainda.",
+  "resumo": "Outros planos: a Feéria, o Plano Elemental, Averno, os Elísios, Celestia",
+  "descricao": "Outros planos: a Feéria, o Plano Elemental, Averno, os Elísios, Celestia. Chegar é difícil; voltar, mais ainda.",
   "exemplos": {
    "Iniciante": "Um círculo de cogumelos, um reflexo que mostra outro lugar",
-   "Veterano": "Encruzilhada feérica, um Rasgo para um plano elemental",
+   "Veterano": "Encruzilhada feérica, um Rasgo para o Plano Elemental",
    "Campeão": "Uma corte da Feéria, as fronteiras de Averno ou dos Elísios",
-   "Lenda": "Celestia, o coração de um plano elemental, o domínio de um Arconte"
+   "Lenda": "Celestia, o coração de um domínio do Plano Elemental, o domínio de um Arconte"
   },
   "wiki": "biblioteca/tabelas/aventuras/locais.md#planar",
   "tracos": [
