@@ -284,6 +284,13 @@ nav:
       - História:
           - Introdução: biblioteca/historia/historia.md
           - Estilhaçar: biblioteca/historia/estilhacar.md
+          - Linha do Tempo: biblioteca/historia/linha-do-tempo.md
+      - Magia e Tecnologia:
+          - Introdução: biblioteca/magia-e-tecnologia/magia-e-tecnologia.md
+          - Mana: biblioteca/magia-e-tecnologia/mana.md
+      - Mundo:
+          - Introdução: biblioteca/mundo/mundo.md
+          - Planos de Existência: biblioteca/mundo/planos-de-existencia.md
       - Nações e Estados:
           - Introdução: biblioteca/nacoes-e-estados/nacoes-e-estados.md
           - Águas Livres:
@@ -371,6 +378,10 @@ nav:
               - Introdução: biblioteca/organizacoes/pequena-familia/pequena-familia.md
           - Rosa Azul:
               - Introdução: biblioteca/organizacoes/rosa-azul/rosa-azul.md
+      - Sociedade:
+          - Introdução: biblioteca/sociedade/sociedade.md
+          - Idiomas de Myra: biblioteca/sociedade/idiomas-de-myra.md
+          - Moedas de Myra: biblioteca/sociedade/moedas-de-myra.md
       - Tabelas:
           - Introdução: biblioteca/tabelas/tabelas.md
           - Ancestralidades:

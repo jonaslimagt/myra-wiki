@@ -17,11 +17,11 @@ Cada classe representa uma identidade central no seu mundo — seja marcial, má
 ---
 ### Sistema Unificado de Mana
 
-Neste mundo, **a mana é a essência de todo o poder** — um recurso único que alimenta magia, técnicas físicas, estamina e até mesmo manobras estratégicas. Toda classe e arquétipo utiliza o mesmo recurso de pontos de mana, seja para lançar magias, canalizar fúria interior, desferir uma sequência de golpes ou inspirar aliados.
+Em Myra, a [Mana](../magia-e-tecnologia/mana.md) existe em tudo, mas só alguns conseguem canalizá-la. Nas regras, essa capacidade é representada por um **recurso único de pontos de mana**, que alimenta magia, técnicas físicas, estamina e até mesmo manobras estratégicas. Toda classe e arquétipo utiliza esse mesmo recurso, seja para lançar magias, canalizar fúria interior, desferir uma sequência de golpes ou inspirar aliados.
 
-A mana é seu medidor universal: **magia, fôlego e tempo de ação comprimidos em um único fluxo**. Gastá-la pode potencializar ataques, ativar habilidades sobrenaturais, sustentar posturas defensivas ou estender a resistência para além dos limites mortais. Uma vez esgotada, um personagem fica debilitado: mais lento, mais vulnerável e forçado a depender do mínimo esforço físico.
+A mana é o medidor universal do personagem: **magia, fôlego e tempo de ação comprimidos em um único fluxo**. Gastá-la pode potencializar ataques, ativar habilidades sobrenaturais, sustentar posturas defensivas ou estender a resistência para além dos limites mortais. Uma vez esgotada, o personagem fica debilitado: mais lento, mais vulnerável e forçado a depender do mínimo esforço físico.
 
-Este sistema garante que **todos os heróis, marciais ou conjuradores, estão sujeitos à mesma economia de poder**. A vitória depende não apenas da força ou habilidade, mas de **quão prudentemente se gere o fluxo de mana** — equilibrando surtos de poder com a paciência para resistir.
+Este sistema garante que **todos os heróis, marciais ou conjuradores, estão sujeitos à mesma economia de poder**. A vitória depende não apenas da força ou habilidade, mas de **quão prudentemente se gere o fluxo de mana**, equilibrando surtos de poder com a paciência para resistir.
 
 ---
 ## Classes

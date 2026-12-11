@@ -31,7 +31,7 @@ Há diversas eras, a Indomável reinava sobre as criaturas de Myra junto com seu
 
 ## História Conhecida da Indomável
 
-Quando as Entidades Primordiais ainda guerreavam entre si, a Indomável e seu irmão, o [Pastor](pastor.md), vieram do plano da Terra e encontraram o Plano Material. Ali criaram os dragões: o Pastor os abençoou com coragem e sabedoria, e a Indomável os presenteou com fúria e ambição. Para protegê-los da inveja de outras deidades, os dois criaram ainda os sete [Dragões Celestiais](../dragoes-celestiais/dragoes-celestiais.md) e os ofereceram a Celestia como servos e protetores dos planos superiores.
+Quando as Entidades Primordiais ainda guerreavam entre si, a Indomável e seu irmão, o [Pastor](pastor.md), vieram do Domínio da Terra, no Plano Elemental, e encontraram o Plano Material. Ali criaram os dragões: o Pastor os abençoou com coragem e sabedoria, e a Indomável os presenteou com fúria e ambição. Para protegê-los da inveja de outras deidades, os dois criaram ainda os sete [Dragões Celestiais](../dragoes-celestiais/dragoes-celestiais.md) e os ofereceram a Celestia como servos e protetores dos planos superiores.
 
 Depois da guerra contra o irmão, a Indomável passou séculos cicatrizando suas feridas. Muito tempo depois, quando o [Valente](../entidades-mortas-ou-perdidas/valente.md) morreu ao tentar fechar o Rasgo aberto sobre [Safimon](../../nacoes-e-estados/liga-das-cidades-livres/safimon/safimon.md) no [Estilhaçar](../../historia/estilhacar.md), foi ela quem assumiu o posto de Arconte da Bravura.
 

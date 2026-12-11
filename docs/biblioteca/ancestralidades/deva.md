@@ -13,7 +13,7 @@ Algumas exceções à regra, porém, descem de suas moradas em Celestia e conviv
 |1|Você possui quatro olhos, ao invés de dois.|
 |2|Suas escleras são totalmente negras ou outro tom estranho para os outros.|
 |3|Seu tom de pele é bem diferente do habitual: azul, vermelho, branco etc.|
-|4|Inscritos em uma língua exótica, como Celestial ou Infernal, recobrem seu corpo.|
+|4|Inscritos em uma língua exótica, como Celestial ou Leteu, recobrem seu corpo.|
 |5|Você possui chifres. Quantos quiser.|
 |6|Você possui dois polegares em cada mão.|
 |7|Seu porte físico é maior e mais largo que o normal.|

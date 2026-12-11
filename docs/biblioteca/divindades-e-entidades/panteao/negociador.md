@@ -29,7 +29,7 @@ O Arconte dos planos inferiores conhecido como o Negociador é o mestre dos cont
 
 ## História Conhecida do Negociador
 
-Quando os [Dragões Celestiais](../dragoes-celestiais/dragoes-celestiais.md) se cansaram de servir aos Arcontes e passaram a desejar a liberdade, o Negociador seduziu Topaz, a Virtude da Ciência, com promessas e ofertas, para que convencesse os irmãos a se libertarem por meio de um pacto obscuro. Os sete realizaram o ritual e se livraram das obrigações divinas, mas foram enganados no processo: tornaram-se servos do Negociador, amaldiçoados com os pecados capitais. Ruby comandou seus exércitos em Avernus, e [Obsidian](../zodiaco/obsidian.md), o mais poderoso deles, foi elevado a Guardião do [Zodíaco](../zodiaco/zodiaco.md) para defender os interesses de seu senhor.
+Quando os [Dragões Celestiais](../dragoes-celestiais/dragoes-celestiais.md) se cansaram de servir aos Arcontes e passaram a desejar a liberdade, o Negociador seduziu Topaz, a Virtude da Ciência, com promessas e ofertas, para que convencesse os irmãos a se libertarem por meio de um pacto obscuro. Os sete realizaram o ritual e se livraram das obrigações divinas, mas foram enganados no processo: tornaram-se servos do Negociador, amaldiçoados com os pecados capitais. Ruby comandou seus exércitos em Averno, e [Obsidian](../zodiaco/obsidian.md), o mais poderoso deles, foi elevado a Guardião do [Zodíaco](../zodiaco/zodiaco.md) para defender os interesses de seu senhor.
 
 Séculos depois, [Tenji Aotsuki](../zodiaco/tenji-aotsuki.md), filho da dragoa Sapphire, quebrou o contrato e libertou os Dragões Celestiais. Topaz, fiel ao Negociador, morreu em combate contra o sobrinho e seus companheiros, e Ruby hoje comanda suas próprias tropas insurgentes nos planos inferiores.
 

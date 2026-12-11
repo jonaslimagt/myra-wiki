@@ -1,6 +1,6 @@
 # Relatório de publicação
 
-- Notas publicadas: **397**
+- Notas publicadas: **405**
 - Notas ocultas: **32**
 - Notas secretas (nomes não listados): **1**
 - Imagens copiadas: **48**

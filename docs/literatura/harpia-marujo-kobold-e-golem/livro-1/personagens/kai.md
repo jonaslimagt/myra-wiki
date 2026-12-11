@@ -43,7 +43,7 @@
 
 ### Origem
 
-Um dia, um jovem Kobold astuto e corajoso apareceu na casa do Clã Mori, pedindo ao jovem daimio, Mori Nobukage, uma chance de servi-lo e provar a ele que poderia ser digno de ser um samurai. Os conselheiros de Nobukage lhe disseram para não aceitar tal criatura, mas ele ficou tão fascinado com a coragem de Kai, que decidiu dizer sim. Por 27 anos, Kai serviu a seu mestre e o clã com completa lealdade, se tornando o mais dedicado servo e o melhor dos conselheiros, esperando pela oportunidade de ter o direito de empunhar uma das espadas do clã. Então Nobukage decidiu tornar o Kobold, agora já um ancião, em seu samurai para cumprir a importante missão de levar o **Graal do Reavivamento**, um artefato mantido escondido pelo clã por séculos, até seu novo esconderijo nas distantes terras do leste, no Oceano Estreito.
+Um dia, um jovem Kobold astuto e corajoso apareceu na casa do Clã Mori, pedindo ao jovem daimio, Mori Nobukage, uma chance de servi-lo e provar a ele que poderia ser digno de ser um samurai. Os conselheiros de Nobukage lhe disseram para não aceitar tal criatura, mas ele ficou tão fascinado com a coragem de Kai, que decidiu dizer sim. Por 27 anos, Kai serviu a seu mestre e o clã com completa lealdade, se tornando o mais dedicado servo e o melhor dos conselheiros, esperando pela oportunidade de ter o direito de empunhar uma das espadas do clã. Então Nobukage decidiu tornar o Kobold, agora já um ancião, em seu samurai para cumprir a importante missão de levar o **Graal do Reavivamento**, um artefato mantido escondido pelo clã por séculos, até seu novo esconderijo nas distantes terras do leste, no Mar Estreito.
 ### Principais Eventos
 
 - Apareceu na casa do Clã Mori pedindo para ser aceito como servo e samurai;

@@ -15,7 +15,7 @@
 
 </aside>
 
-O Augusto foi o antigo líder do Panteão e senhor de Celestia. Para encerrar a guerra entre os Titãs Primordiais, como desejava a Ordem, ele matou o próprio pai, o Senhor Primordial do Plano do Ar. Sua resistência durante a Revolta do Usurpador garantiu a prisão do insurgente e lhe rendeu o comando de Celestia e dos vinte Arcontes.
+O Augusto foi o antigo líder do Panteão e senhor de Celestia. Para encerrar a guerra entre os Titãs Primordiais, como desejava a Ordem, ele matou o próprio pai, o Senhor Primordial do Domínio do Ar. Sua resistência durante a Revolta do Usurpador garantiu a prisão do insurgente e lhe rendeu o comando de Celestia e dos vinte Arcontes.
 
 Seu reinado, porém, foi marcado pelo medo. Movido por uma profecia, uma revelação sobre o futuro, ele matou a esposa grávida, a [Graciosa](graciosa.md), e escondeu o crime. Com a irmã dela, a [Zelosa](../panteao/zelosa.md), teve o [Valente](valente.md). Conivente com os abusos de outros Arcontes contra os mortais, acabou derrubado pela própria filha, a Marechal, que descobriu a verdade e liderou a revolução que a transformou na [Superiora](../panteao/superiora.md). O Augusto morreu com a cabeça fincada na mesma lança com que matou a primeira esposa.
 

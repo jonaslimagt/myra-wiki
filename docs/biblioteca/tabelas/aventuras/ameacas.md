@@ -159,14 +159,14 @@ Tudo o que tem sangue feérico, os yokais e a flora mágica. Seguem regras próp
 
 ### Perigos Elementais
 
-A fúria dos elementos e o que vem dos seus planos: elementais, gênios, Rasgos para planos elementais e a própria natureza em fúria.
+A fúria dos elementos e o que vem do seu plano: elementais, gênios, Rasgos para o Plano Elemental e a própria natureza em fúria.
 
 | Patamar | Exemplos |
 |---------|----------|
 | **Iniciante** | Elemental menor zombeteiro, avalanche, tempestade de areia |
-| **Veterano** | Elemental grande, tempestade em alto-mar, um Rasgo para um plano elemental |
+| **Veterano** | Elemental grande, tempestade em alto-mar, um Rasgo para o Plano Elemental |
 | **Campeão** | Gênio, erupção, um mar revolto que não acalma |
-| **Lenda** | Elemental ancião, um senhor dos gênios, um plano elemental derramando-se no mundo |
+| **Lenda** | Elemental ancião, um senhor dos gênios, o Plano Elemental derramando-se no mundo |
 
 ### Aberrações do Abismo
 

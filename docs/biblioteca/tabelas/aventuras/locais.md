@@ -23,7 +23,7 @@ Os locais são por onde a aventura passa. Cada um é uma **categoria aberta**: q
 |  17  | **Mar & Costa**        | Praias, ilhas, navios e alto-mar                                               |
 |  18  | **Subterrâneo**        | Cavernas, minas, túneis e esgotos                                              |
 |  19  | **Covil**              | O território de uma criatura                                                   |
-|  20  | **Planar**             | Outros planos: a Feéria, os elementais, Averno, os Elísios, Celestia           |
+|  20  | **Planar**             | Outros planos: a Feéria, o Plano Elemental, Averno, os Elísios, Celestia           |
 
 Do 1 ao 12, lugares feitos ou ocupados por alguém; do 13 ao 20, o mundo natural e o além.
 
@@ -487,14 +487,14 @@ O território de uma criatura, não de uma pessoa. Ela conhece cada canto e não
 
 ### Planar
 
-Outros planos: a Feéria, os planos elementais, Averno, os Elísios, Celestia. Chegar é difícil; voltar, mais ainda.
+Outros planos: a Feéria, o Plano Elemental, Averno, os Elísios, Celestia. Chegar é difícil; voltar, mais ainda.
 
 | Patamar | Exemplos |
 |---------|----------|
 | **Iniciante** | Um círculo de cogumelos, um reflexo que mostra outro lugar |
-| **Veterano** | Encruzilhada feérica, um Rasgo para um plano elemental |
+| **Veterano** | Encruzilhada feérica, um Rasgo para o Plano Elemental |
 | **Campeão** | Uma corte da Feéria, as fronteiras de Averno ou dos Elísios |
-| **Lenda** | Celestia, o coração de um plano elemental, o domínio de um Arconte |
+| **Lenda** | Celestia, o coração de um domínio do Plano Elemental, o domínio de um Arconte |
 
 | 1d10 | Traço          | Em poucas palavras                   |
 | ---- | -------------- | ------------------------------------ |

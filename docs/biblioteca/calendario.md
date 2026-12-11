@@ -22,4 +22,4 @@ Cada mês tem 28 dias, o mesmo ciclo da Lua, divididos em quatro semanas de sete
 | Serpentário | Outono                                 |
 | Sagitário   | Final do outono                        |
 
-Os anos são contados a partir do surgimento dos primeiros Rasgos, há pouco mais de quatro séculos: esse é o Ano 0.
+Os anos são contados a partir do surgimento dos primeiros Rasgos, há pouco mais de quatro séculos: esse é o Ano 0. Os anos anteriores são marcados como AR (antes dos Rasgos) e os posteriores como DR (depois dos Rasgos), e o ano atual é 436 DR. Veja a [Linha do Tempo](historia/linha-do-tempo.md).

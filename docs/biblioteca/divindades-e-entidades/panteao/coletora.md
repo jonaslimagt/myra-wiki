@@ -6,7 +6,7 @@
 <div class="ib-sub" markdown="span">Arconte do [Panteão](panteao.md)</div>
 <div class="ib-secao" markdown="span">Divindade</div>
 <div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Domínio</div><div class="ib-valor" markdown="span">Arconte da Morte, do Acaso e da Guerra</div></div>
-<div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Devotos</div><div class="ib-valor" markdown="span">Espíritos do plano de Umbra e outras criaturas sob influência desse plano</div></div>
+<div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Devotos</div><div class="ib-valor" markdown="span">Espíritos do Além e outras criaturas sob influência desse plano</div></div>
 <div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Símbolo sagrado</div><div class="ib-valor" markdown="span">Um corvo com três cabeças</div></div>
 <div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Canalizar divindade</div><div class="ib-valor" markdown="span">Qualquer</div></div>
 <div class="ib-linha" markdown="block"><div class="ib-campo" markdown="span">Arma preferida</div><div class="ib-valor" markdown="span">Gadanho</div></div>
@@ -17,7 +17,7 @@
 
 </aside>
 
-A Arconte Tríplice controla os domínios da morte, da guerra e da fertilidade e por isso é chamada como a deusa de três faces: A Mãe, A Guerreira e A Louca. É a senhora do plano de Umbra e também herdeira do plano de Feéria. É vista com muito temor por muitos, mas os mais estudiosos ou mais devotos compreendem que representa o próprio ciclo da vida, do começo e do fim, algo confirmado por sua neutralidade no Panteão.
+A Arconte Tríplice controla os domínios da morte, da guerra e da fertilidade e por isso é chamada como a deusa de três faces: A Mãe, A Guerreira e A Louca. É a senhora do Além e também herdeira do plano de Feéria. É vista com muito temor por muitos, mas os mais estudiosos ou mais devotos compreendem que representa o próprio ciclo da vida, do começo e do fim, algo confirmado por sua neutralidade no Panteão.
 
 - **Crenças e Objetivos**
 	- Garantir que tudo terá seu fim para um novo começo;
